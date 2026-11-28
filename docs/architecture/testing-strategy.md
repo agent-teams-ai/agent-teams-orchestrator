@@ -430,8 +430,19 @@ AR observation subscriptions use the AR Published Language and its qualified
 adapter. They are not assumed to be JetStream consumers. The direct JetStream
 rule applies to declared internal durable publications and subscriptions.
 
-Server workload architecture targets thousands of simultaneously running agents.
-Each qualification states the exact admitted execution concurrency, command and
+Qualification covers both ends of the
+[concurrent execution target](deployment-profiles.md#concurrent-execution-target).
+The minimum supported native and small-server compositions record cold installed
+start, readiness, ready idle, idle with a durable future obligation, first actual
+execution, and sustained one-agent execution. Measure the complete selected
+process tree, including role processes, sidecars, native dependencies, AR, and
+provider execution. Record component and aggregate CPU, memory, disk growth,
+connections and handles, startup and first-use latency, exact hardware,
+configuration, artifact versions, and observation duration. A two-role Topology
+slice does not qualify a complete useful agent composition. Numerical budgets
+remain subject to OD-030 calibration and approval.
+
+At the loaded end, each qualification states the exact admitted execution concurrency, command and
 event rates, bursts, payload sizes, fanout, data size, duration, hardware, replica
 limits, and deployed adapter set. Stored Agents, queued work, idle sessions, or
 open client connections do not establish that capacity. Exercise aggregate
@@ -460,6 +471,20 @@ and provider-adapter evidence, including admission, custody, resources, and the
 advertised execution placement. Neither modeled traffic nor a successful RPC
 qualifies provider capacity, runtime connectivity, or a production SLO.
 
+Actual execution-capacity claims also use the AR-owned
+[fleet qualification charter](https://github.com/agent-teams-ai/agent-runtime/blob/main/docs/architecture/agent-runtime-greenfield-foundation-plan.md#111-fleet-qualification-charter):
+record offered load and useful completions through execution turnover, enforce
+its bounded pending, output, and cleanup debt and cancellation/settlement
+criteria, and demonstrate the declared recovery or drain after overload. A
+sustained concurrency count alone is insufficient.
+
+Local lifecycle cases retain a pending timer or approval and an active or
+unknown operation through supported restart, sleep/wake, and update. Verify
+receipts, stale-predecessor rejection, and bounded overdue-work recovery;
+idle optimization must not drop those obligations. Reuse the existing lifecycle
+and workload fixtures for the affected capability instead of adding a parallel
+qualification framework.
+
 | Deployment form              | Additional qualification evidence                                                                                                                                                                                              |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Compose server               | Actual application/sidecar replica pairing, private network and selected resolver, authenticated readiness, stop order, restart, and bounded drain in the released composition                                                 |
@@ -467,9 +492,11 @@ qualifies provider capacity, runtime connectivity, or a production SLO.
 | Native Fully Local V1 target | Installed-package role processes and sidecars under Supervisor custody, signed offline artifacts, protected endpoints, authenticated readiness, and each released OS/architecture tuple under the local lifecycle requirements |
 
 Compose and Kubernetes both require their own evidence; one does not qualify the
-other. ADR-0115 requires Fully Local for V1; OD-021, OD-035, and OD-040 still gate
-its implementation start, followed by the existing deployment-qualification
-gates. Native evidence cannot be inferred from
+other. ADR-0115 requires Fully Local for V1. ADR-0116 resolves the OD-035 engine
+selection prerequisite with full native Temporal; OD-021 and OD-040 still block
+local package implementation start. The exact historical prerequisite set stays
+in the materialization policy. The selected adapter must then satisfy ADR-0116
+and the existing deployment-qualification gates. Native evidence cannot be inferred from
 container tests. A compact native role composition requires explicit approval
 and separate qualification, not silent co-location that removes selected process
 isolation. These obligations do not introduce production code or a checker.

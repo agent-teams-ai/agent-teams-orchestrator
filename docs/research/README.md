@@ -8,6 +8,8 @@ summary: Navigation index for time-bounded practical evidence that supports but 
 
 # Research Evidence
 
+- [Shared Research Integration Plan](shared-research-integration-plan.md)
+
 Research reports preserve dated source reviews, reconciled comparisons, and
 reproducible experiments with exact inputs, methods, evidence locations, and
 limitations. They distinguish confirmed direction, accepted decisions,
@@ -25,6 +27,10 @@ not normative architecture or transcripts invented from a synthesis.
 
 These are comparative **research records**, not approved implementation contracts or completed E2E runs. Read the owning accepted ADR/open decision for current authority.
 
+## Orchestration collaboration and research
+
+- [Orchestrator Collaboration and Research Brief, 2026-11-08](orchestrator-mvp-research-and-collaboration-2026-11-08.md)
+
 ## Module, identity, and collaboration review
 
 - [IAM Critical Decisions Review 2026-10-23](iam-critical-decisions-review-2026-10-23.md)
@@ -40,6 +46,16 @@ These are comparative **research records**, not approved implementation contract
 ## Client delivery infrastructure
 
 - [Centrifugo Desktop spike, 2026-07-28](centrifugo-desktop-spike-2026-07-28.md)
+
+## Durable workflow engines
+
+- [OpenWorkflow, DBOS, and native Temporal comparison, 2026-10-23](../open-decisions/OD-035-local-durable-workflow-engine.md#executed-research-on-2026-10-23)
+- [Original results and source hashes](evidence/od035-2026-10-23/manifest.json)
+- [Native Linux, macOS, and Windows matrix](evidence/od035-2026-10-23/native-ci/matrix.json)
+
+[ADR-0116](../decisions/0116-native-temporal-for-fully-local-durable-workflows.md)
+owns the accepted engine selection. The resolved OD-035 dossier preserves the
+full dated comparison and reproduction instructions.
 
 ## Legacy migration evidence
 

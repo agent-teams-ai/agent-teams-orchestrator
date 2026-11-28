@@ -45,7 +45,7 @@ This 2026-11-02 catalog derives reusable mechanisms from the linked [first-party
 | P19 | **Multi-host workflow without second owner.** Orchestrator can choose a durable workflow adapter while owning commands/outbox. | Do not unify AR technical journal with product workflow history. | [Temporal](https://docs.temporal.io/workflows); [our eventing](../architecture/eventing-and-reliability.md) |
 | P20 | **Health vs semantic progress separation.** Monitor resource and journal state cheaply; evaluate content only when a bounded alert justifies it. | Semantic judge advisory, never a secret-bearing tool owner. | [Our reliability objectives](../architecture/reliability-objectives.md) |
 | P21 | **Independent agent identity, session and work scope.** One participant definition, many run snapshots, separately authorized execution operations. | Preserve ADR-0100/0101 occupancy, don't equate agent with process. | [Team roster ADR](../decisions/0101-run-specific-rosters-coordination-and-exclusive-agent-occupancy.md) |
-| P22 | **Failure-safe local profile.** One shared logical contract with qualified local infrastructure profile and finite capacity. | Native PostgreSQL/JetStream under explicit Supervisor; do not silently introduce alternate semantics. | [Our deployment profiles](../architecture/deployment-profiles.md) |
+| P22 | **Failure-safe local profile.** One shared logical contract with qualified local infrastructure profile and finite capacity. | Native PostgreSQL/JetStream and selected native Temporal under explicit Supervisor; do not silently introduce alternate semantics. | [Our deployment profiles](../architecture/deployment-profiles.md) |
 
 ### Rejected anti-patterns
 
@@ -114,7 +114,7 @@ A scenario records the **owner whose test must assert the invariant**. No scenar
 | T30 | Rollback after incomplete plugin resource cleanup | No false ready; debt retained; old/new cannot both mutate | Extension Host |
 | T31 | Temporal/Restate/LangGraph replay after external write | No repeated effect without recipient idempotency; reconcile unknown | Workflow owner |
 | T32 | Long human approval wait through reboot/upgrade | Approval scope/revision retained; no auto approval or zombie task | Run/Approval |
-| T33 | Fully Local starts with network unplugged | No remote authority, finite bundled PostgreSQL/JetStream cost, explicit degraded capabilities | Local Host |
+| T33 | Fully Local starts with network unplugged | No remote authority, finite bundled PostgreSQL/JetStream and selected native Temporal cost, explicit degraded capabilities | Local Host |
 | T34 | Server role restarts while many Runs active | Owned work recovers by original receipts; no per-Agent sidecars/consumers | Deployment |
 | T35 | Mixed-version service rollout with old event schema | Compatible readers, one mutation owner, explicit quarantine on unsupported event | Semantic owner |
 | T36 | Largest advertised actual concurrent agent workload | Measured admitted executions, fairness/latency/CPU/RAM/SQL/NATS/output/backpressure/failover | Capacity/AR + Orchestrator |

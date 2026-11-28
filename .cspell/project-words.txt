@@ -1,6 +1,7 @@
 AgentRuntime
 AgentTeams
 Agno
+AGNTCY
 Awilix
 backpressure
 bootstrapper
@@ -36,6 +37,7 @@ Kitex
 Kratos
 Kysely
 Lage
+Langflow
 LangGraph
 Letta
 libpq
@@ -50,6 +52,7 @@ NATS
 noncolliding
 OpenCode
 OpenTelemetry
+OpenWorkflow
 ORAS
 outbox
 overengineering
@@ -69,6 +72,7 @@ reindexing
 replaceability
 replayable
 replayers
+rerunnable
 retryability
 ReviewRouter
 revisioned
@@ -92,6 +96,8 @@ upcaster
 upcasters
 upcasting
 Vale
+workstream
+workstreams
 worktree
 worktrees
 ZITADEL

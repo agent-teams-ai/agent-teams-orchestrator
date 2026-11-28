@@ -9,6 +9,7 @@ related:
   - ADR-0095
   - ADR-0096
   - ADR-0027
+  - ADR-0116
   - ADR-0045
   - OD-005
   - OD-014
@@ -43,6 +44,13 @@ flowchart LR
 ```
 
 ## Temporal
+
+[ADR-0116](../decisions/0116-native-temporal-for-fully-local-durable-workflows.md)
+selects full native Temporal with PostgreSQL for Fully Local, using the same
+engine family as hosted operation. This selection preserves the replaceable
+adapter boundary below. Engine replacement requires qualified drain or
+reconciliation and a fenced handoff; it does not promise portable histories or
+automatic cross-engine failover. Native release qualification remains separate.
 
 Placement:
 
@@ -310,6 +318,15 @@ ADR-0096. Exact catalog governance, lifecycle, isolation, hot update, and
 rollback remain open in OD-043. The Web and Desktop contribution model remains
 an unapproved proposal in OD-042. Neither open decision authorizes publication
 of a public SPI.
+
+Before resolving lifecycle or hot replacement, use the reviewed
+[plugin system research reference](https://github.com/agent-teams-ai/extension-foundation/blob/10deea1a11748df1fcbfc2766033c462fce3acd0/docs/research/plugin-system-research-reference.md)
+and its primary-source failure scenarios, including the pinned OpenClaw audit.
+The research distinguishes static modules, artifact installation, candidate
+readiness, new-call admission, accepted-work drain and physical retirement.
+It proposes a bounded qualification target; it does not activate an extension
+Host, adopt the private lifecycle-kernel candidate or waive OD-041's production
+qualification floor.
 
 ## Provider capability tiers
 

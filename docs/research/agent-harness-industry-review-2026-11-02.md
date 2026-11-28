@@ -22,6 +22,24 @@ Canonical local authority (re-check status, supersession and scope before change
 - [Open attention/communications design](../open-decisions/OD-026-communication-notification-and-attention.md), [semantic admission](../open-decisions/OD-031-semantic-authority-and-claim-admission.md), [last-mile effects](../open-decisions/OD-032-last-mile-side-effect-safety.md), [context convergence](../open-decisions/OD-033-ooda-convergence-and-context-activation.md), [external integrations](../open-decisions/OD-034-external-integration-management.md), [extension lifecycle](../open-decisions/OD-043-extension-lifecycle-catalog-and-hot-update.md).
 - [Agent Runtime v3 S1–S5](https://github.com/agent-teams-ai/agent-runtime/blob/main/docs/architecture/agent-runtime-architecture-program-plan.md), [greenfield fleet design](https://github.com/agent-teams-ai/agent-runtime/blob/main/docs/architecture/agent-runtime-greenfield-foundation-plan.md), [capacity/admission contract](https://github.com/agent-teams-ai/agent-runtime/blob/main/docs/architecture/capacity-admission-delivery-plan.md).
 
+## Integration status, 2026-11-28
+
+This integration reconciles the dated research with Orchestrator main
+`5eab6575ff11e981c63ea5061f1a82306c4cffbd`. [ADR-0116](../decisions/0116-native-temporal-for-fully-local-durable-workflows.md)
+already selects native Temporal for Fully Local durable workflows; OD-035 retains
+the comparison, while OD-040 owns the remaining local implementation and
+qualification. The engine choice is not reopened here.
+
+The accepted Get Modular composition and the current
+[module foundation gate](../architecture/implementation-readiness-gates.md#module-foundation-before-business-expansion)
+remain distinct from completed consumer qualification. Dynamic extension work
+follows the existing OD-043, Extension Foundation and Live Module Updates owners.
+This research adds no second loader or workflow authority.
+
+The external source review remains dated 2026-11-02. This integration does not
+claim fresh execution of competitor tests, production implementation or acceptance
+of the proposed behavioral changes.
+
 ## Research method and evidence standard
 
 For each observed practice, record: **problem / competing mechanisms / primary-source evidence / benefits / failure modes / fit to our owners / rejected variants / falsifying test / remaining uncertainty**.

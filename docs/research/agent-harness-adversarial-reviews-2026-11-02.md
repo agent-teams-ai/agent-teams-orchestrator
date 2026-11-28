@@ -23,7 +23,10 @@ Each objection must state a possible counterexample, affected owner and the smal
 
 ### First-round objection inventory
 
-## Round 1: independent mechanism critics
+`Accepted` in the tables means a correction accepted within this authored analysis,
+not a product-owner decision or an accepted ADR.
+
+## Round 1: mechanism critique lenses
 
 | Lens | Strong objection to initial attractive idea | Disposition and concrete refinement |
 | --- | --- | --- |
@@ -100,7 +103,7 @@ This round actively tries to overturn the preferred design.
 | OD-043 | Dynamic plugin process/worker isolation, generations, hot update, external artifact and cleanup semantics. | Two independent SPI implementations and forced-unload/rollback conformance |
 | Agent Runtime successor | Which harnesses provide native in-turn steer/inbox/reconnect vs only next-turn, and which profiles qualify? | Real provider-native E2E (including lost ACK and cancellation), per binary/profile |
 | Watchdog feature admission | What objectively counts as meaningful work progress; who can ask for a review? | Labelled failure corpus, precision/false-positive cost, no mutation authority |
-| Local durability | Exact workflow engine and operational footprint for Fully Local if long-lasting workflows require it. | OD-035 and actual packaged offline resource/recovery evidence |
+| Fully Local qualification | Native Temporal is selected by ADR-0116; the packaged profile, resource limits and restart/recovery evidence still need qualification. | ADR-0116, OD-040 and actual packaged offline resource/recovery evidence |
 
 ## Review coverage and completion conditions
 

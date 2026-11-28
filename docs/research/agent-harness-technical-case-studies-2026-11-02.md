@@ -67,7 +67,7 @@ Focused source and first-party documentation examination on 2026-11-02, beyond h
 
 **Good:** robust battle-tested workflows, explicit versioned execution, durable timers and human waits, tested failover operations. **Bad or expensive for us:** blindly assigning generic workers to AR's resource-affine operations violates native custody; retaining old worker versions indefinitely has operational cost; a giant prompt/history in workflow events increases storage and replay overhead; Workflow-level exactly-once does not imply external Activity effect exactly-once.
 
-**Recommended:** maintain selected Temporal adapter for appropriate product Run orchestration (ADR-0027), with immutable workflow semantic input IDs, external reference payloads, bounded history, compat/versioning and no direct AR host process ownership. Fully Local workflow selection stays OD-035, not silently Temporal-backed.
+**Recommended:** maintain selected Temporal adapter for appropriate product Run orchestration (ADR-0027), with immutable workflow semantic input IDs, external reference payloads, bounded history, compat/versioning and no direct AR host process ownership. [ADR-0116](../decisions/0116-native-temporal-for-fully-local-durable-workflows.md) already selects native Temporal for Fully Local durable workflows. OD-035 retains the comparison and OD-040 owns remaining local implementation and qualification.
 
 ### C06 — OpenHands SDK's four-package separation
 
