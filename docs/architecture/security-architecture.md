@@ -296,6 +296,25 @@ Source conflict comparison uses a tenant-keyed digest; payload integrity uses a
 separate protected digest. Ingress limits compressed expansion, chunk count,
 nesting, object count, and per-partition rate before unbounded allocation.
 
+### Protected-payload algorithm evolution
+
+ADR-0085 already records algorithm identity, key version, and encryption context
+in each payload manifest. Preserve that seam in the first storage format.
+Rewrapping the same data key qualifies key rotation; it does not by itself
+qualify a change of encryption algorithm.
+
+Before introducing a second algorithm profile, the diagnostic-payload owner
+must qualify readers and writers across supported versions, interruption and
+resumption of migration, unavailable keys, and current deletion/disclosure
+checks. An unsupported profile produces an explicit typed unavailable or
+unsupported outcome. It must not trigger plaintext, weaker-algorithm, or
+unverified fallback. Only trusted adapter policy selects supported profiles;
+a payload manifest cannot authorize an arbitrary algorithm.
+
+This conditional evidence requirement does not select another cipher or a
+generic cryptography manager. Algorithm selection and any change to accepted
+storage semantics require the owning reviewed decision.
+
 ## Server-to-local runtime connectivity
 
 A server Host cannot assume direct reachability to AR on a user device. OD-038

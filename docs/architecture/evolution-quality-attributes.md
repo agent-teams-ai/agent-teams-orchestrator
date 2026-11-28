@@ -11,6 +11,11 @@ related:
   - architecture.deployment-profiles
   - architecture.overview
   - architecture.testing
+  - architecture.repository-tooling
+  - architecture.security
+  - OD-016
+  - OD-027
+  - OD-029
 ---
 
 # Evolution and Quality Attributes
@@ -115,3 +120,23 @@ LMU and Foundation evidence; keep domain assertions local. Test the selected
 profile with a deliberate rejecting case (e.g. stale grants, retained old
 work, incompatible state or failed evaluation). The ordinary static first
 slice does not wait for unselected dynamic/offline/federated profiles.
+
+## First contracts that need explicit evolution evidence
+
+The [long-horizon research follow-through](https://github.com/agent-teams-ai/engineering-research/blob/main/docs/studies/decade-scale-architecture-follow-through-2026-11-28.md)
+records source evidence, counterexamples, and already-covered principles. Use
+the existing owners below to resolve the remaining concrete questions; research
+does not accept their open choices or qualify implementation.
+
+| First affected surface | Owning question and falsifying example |
+| --- | --- |
+| Project archive or transfer | [OD-029](../open-decisions/OD-029-data-retention-and-erasure-policy.md#project-archive-and-transfer-questions): distinguish readable archive, import, and new execution; a missing extension must not silently erase retained user work. |
+| Workflow settings | [OD-027](../open-decisions/OD-027-configurable-work-lifecycle.md#effective-settings-and-upgrade-behavior): explain effective revision and application timing; a changed default must not mutate pinned Work. |
+| Public error and recovery | [OD-016](../open-decisions/OD-016-public-error-model.md#first-recovery-contract-evidence): explain the outcome and permitted next action; an unknown effect must not become a new effect through generic retry. |
+| Product change and build graph | [Repository tooling](repository-tooling.md#change-feedback-and-dependency-locality): measure feedback and true affected scope; an unrelated rebuild and a missed real consumer are different failures. |
+| Protected-payload format | [Security architecture](security-architecture.md#protected-payload-algorithm-evolution): preserve algorithm identity now; qualify mixed readers and migration when a second profile is selected. |
+
+These are boundary-specific review and qualification tasks. They do not require
+a universal configuration, export, recovery, or migration service, nor a record
+for every function. Add the smallest relevant rejecting scenario with the first
+owning implementation and retain the existing readiness gates.

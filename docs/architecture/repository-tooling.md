@@ -662,6 +662,34 @@ repository isolation, artifact integrity, cache poisoning, outage fallback,
 retention, cost, and vendor exit. SDK publication automation is evaluated only
 when the first publishable package exists.
 
+## Change feedback and dependency locality
+
+With the first materialized product feature, record a baseline for two
+representative changes: a private implementation change preserving its public
+contract, and a public contract change affecting real consumers. Reuse the
+existing package graph and quality commands; do not add a benchmark platform.
+
+Measure time from saving a change to local diagnostics, and from committing to
+the result of required CI checks. Separate cold bootstrap from a warm run, and
+CI queue time from gate execution.
+Record the exact revision, environment, selected commands, changed packages,
+affected consumers, and cache state so later comparisons are meaningful.
+Choose feedback budgets from this baseline with the repository-tooling owner;
+the existing Architecture job timeout is not a measurement of developer feedback.
+
+For the private change, demonstrate that an invalid change is caught by its
+owning checks and explain any unrelated rebuild or gate dependency. For the
+contract change, demonstrate that a genuinely affected consumer cannot be
+omitted. Source, configuration, shared policy, and lockfile dependencies remain
+real inputs; apparent speed obtained by excluding them is not improvement.
+
+Before Stage 5 promotion or a change to graph/cache semantics, rerun the relevant
+pair and compare coverage with the full gate. A missed consumer blocks promotion;
+an unnecessary dependency is corrected at its owner. Preserve existing mandatory
+global gates until their complete dependency inputs are proven. Review measured
+feedback cost when adding a high fan-out dependency, without requiring a new
+record for every private helper or ordinary edit.
+
 ## Agent workflow
 
 Agents working in this repository must:
