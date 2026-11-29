@@ -62,6 +62,56 @@ test("manifest read and registration retain entry authority while authorization 
   }
 });
 
+for (const found of [true, false]) {
+  test(`manifest read withholds ${found ? "facts" : "absence"} when authority is revoked during storage`, { timeout: 5_000 }, async () => {
+    const scope = {
+      tenantId: "TEST_tenant",
+      projectId: "tenants/TEST_tenant/projects/TEST_project",
+      principalId: "TEST_subject",
+    };
+    const manifest = {
+      name: `${scope.projectId}/contextManifests/one`,
+      workspace: `${scope.projectId}/workspaces/one`,
+      agentProfileVersion: `${scope.projectId}/agentProfileVersions/one`,
+      runPolicySnapshot: `${scope.projectId}/runPolicySnapshots/one`,
+      instructionRef: "instructions:one",
+      createdAt: "1",
+    };
+    const { promise: reading, resolve: entered } = Promise.withResolvers<null>();
+    const { promise: gate, resolve: release } = Promise.withResolvers<null>();
+    let authorized = true;
+    const api = createManifestApi({
+      authorization: {
+        async assertAuthorized(received, action, name) {
+          assert.deepEqual(received, scope);
+          assert.equal(action, "context.read");
+          assert.equal(name, manifest.name);
+          if (!authorized) {
+            throw new SandboxManifestError("PERMISSION_DENIED", "Current manifest authority was revoked");
+          }
+        },
+      },
+      store: {
+        async read() {
+          entered(null);
+          await gate;
+          return found ? manifest : undefined;
+        },
+      },
+    });
+    const operation = api.getManifest(scope, { name: manifest.name });
+    const denied = assert.rejects(operation, (error: unknown) =>
+      error instanceof SandboxManifestError && error.code === "PERMISSION_DENIED");
+    try {
+      await reading;
+      authorized = false;
+    } finally {
+      release(null);
+    }
+    await denied;
+  });
+}
+
 // Release-custody behavior is part of the same admitted sandbox manifest test surface.
 type ReleaseMode = "healthy" | "socket-error" | "release-throws";
 

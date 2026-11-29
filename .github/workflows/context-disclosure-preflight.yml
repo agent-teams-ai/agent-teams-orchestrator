@@ -1,0 +1,78 @@
+name: Agent Context disclosure preflight
+
+on:
+  push:
+    branches: [fix/agent-context-disclosure]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: context-disclosure-${{ github.sha }}-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  scoped-context:
+    if: ${{ github.repository == 'agent-teams-ai/agent-teams-orchestrator' }}
+    name: Scoped Agent Context (Node ${{ matrix.node }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["24.21.0", "26.11.1"]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9 # v6.0.9
+        with:
+          version: 11.18.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+      - name: Bind the exact source and own the diagnostic directory
+        id: identity
+        run: |
+          set -Eeuo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          umask 077
+          evidence="$RUNNER_TEMP/context-disclosure-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir "$evidence"
+          printf 'CONTEXT_DISCLOSURE_EVIDENCE=%s\n' "$evidence" >> "$GITHUB_ENV"
+          git rev-parse HEAD 'HEAD^{tree}' > "$evidence/source.txt"
+          node --version >> "$evidence/source.txt"
+          pnpm --version >> "$evidence/source.txt"
+          cat "$evidence/source.txt"
+      - run: bash scripts/ci/check-frozen-peer-enforcement.sh
+      - run: pnpm install --frozen-lockfile --config.engine-strict=true --strict-peer-dependencies && pnpm peers check
+      - name: Verify the exact compiler for the scoped package before initialization
+        run: node packages/contexts/agent-context/tests/features/sandbox-manifest/check-compiler.ts
+      - name: Prepare the existing isolated PostgreSQL conformance binaries
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-16
+          printf 'TEST_POSTGRES_BIN=/usr/lib/postgresql/16/bin\n' >> "$GITHUB_ENV"
+          printf 'RUN_CONTEXT_OBSERVATION_PG=1\n' >> "$GITHUB_ENV"
+      - name: Run the existing strict package and PostgreSQL checks
+        run: |
+          set -Eeuo pipefail
+          pnpm --filter @agent-teams/agent-context run check 2>&1 | tee "$CONTEXT_DISCLOSURE_EVIDENCE/context-check.log"
+      - name: Verify the scoped checks preserved the committed source
+        run: |
+          git diff --exit-code --no-ext-diff --no-textconv HEAD --
+          test -z "$(git ls-files --others --exclude-standard)"
+          git rev-parse HEAD 'HEAD^{tree}' > "$CONTEXT_DISCLOSURE_EVIDENCE/scoped-source.txt"
+      - name: Retain the original scoped evidence
+        if: ${{ always() && steps.identity.outcome == 'success' }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: context-disclosure-${{ matrix.node }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.CONTEXT_DISCLOSURE_EVIDENCE }}
+          if-no-files-found: error
+          retention-days: 30
