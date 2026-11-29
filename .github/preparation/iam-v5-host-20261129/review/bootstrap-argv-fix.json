@@ -1,0 +1,26 @@
+{
+  "scope": "One-line command argument capture repair",
+  "previousCommit": "79ab69cb12ee042d932f81ecfefda16d970fa760",
+  "failedRun": 46262005225,
+  "failedJob": 141343575294,
+  "observedFailure": "jq: Unknown option --prefix; bootstrap command not executed",
+  "change": "Add jq end-of-options delimiter before captured command argv; command execution and PIPESTATUS propagation unchanged",
+  "oldHelperSha256": "6c63b3472da22ef14c73eb722a205b4da07831a8041ab56bc4336332a6c924e1",
+  "newHelperSha256": "400a902d5c83b49f45aa29e0ed745a2779ed7894078d4ac4ba3aa14f92edc561",
+  "independentReview": "PASS from central_current29 for this exact one-line diff and smoke evidence",
+  "validation": {
+    "actualProcessExit": 7,
+    "capturedFlags": [
+      "--prefix",
+      "/tmp/owned-controller",
+      "--ignore-scripts"
+    ],
+    "successCommandExit": 0,
+    "failureCommandExit": 7,
+    "laterCommandNotRun": true,
+    "helperSha256": "400a902d5c83b49f45aa29e0ed745a2779ed7894078d4ac4ba3aa14f92edc561",
+    "scope": "Argument capture and actual shell failure propagation only; no package installation or hosted gate claim"
+  },
+  "workflowDriverAndInputsUnchanged": true,
+  "nativeOrAdoptionClaim": false
+}

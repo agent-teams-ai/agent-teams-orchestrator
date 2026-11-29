@@ -33,7 +33,7 @@ run_gate() {
   shift
   [[ "$name" =~ ^[a-z0-9-]+$ ]]
   test ! -e "$IAM_EVIDENCE/$name.status.json"
-  jq -cn --args '$ARGS.positional' "$@" > "$IAM_EVIDENCE/$name.argv.json"
+  jq -cn --args '$ARGS.positional' -- "$@" > "$IAM_EVIDENCE/$name.argv.json"
   local -a statuses
   set +e
   "$@" 2>&1 | tee "$IAM_EVIDENCE/$name.log"
