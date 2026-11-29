@@ -24,6 +24,12 @@ export npm_config_verify_store_integrity=true
 export npm_config_ignore_pnpmfile=true
 export npm_config_store_dir="$IAM_ROOT/pnpm-store"
 export npm_config_network_concurrency=2
+export pnpm_config_engine_strict=true
+export pnpm_config_strict_peer_dependencies=true
+export pnpm_config_verify_store_integrity=true
+export pnpm_config_ignore_pnpmfile=true
+export pnpm_config_store_dir="$IAM_ROOT/pnpm-store"
+export pnpm_config_network_concurrency=2
 export PATH="$IAM_ROOT/bin:$PATH"
 unset GITHUB_TOKEN GH_TOKEN NODE_AUTH_TOKEN NPM_TOKEN ACTIONS_RUNTIME_TOKEN ACTIONS_ID_TOKEN_REQUEST_TOKEN
 mkdir -p "$IAM_EVIDENCE" "$IAM_ROOT/bin"
@@ -101,10 +107,15 @@ SHIM
   chmod 0755 "$IAM_ROOT/bin/pnpm"
   run_gate pnpm-version pnpm --version
   test "$(cat "$IAM_EVIDENCE/pnpm-version.log")" = 11.20.0
-  for setting in engine-strict strict-peer-dependencies verify-store-integrity ignore-pnpmfile; do
-    test "$(pnpm config get "$setting")" = true
+  for setting in engine-strict strict-peer-dependencies verify-store-integrity ignore-pnpmfile store-dir; do
+    run_gate "config-$setting" bash -eu -o pipefail -c \
+      'pnpm config get "$1" > "$2.stdout" 2> "$2.stderr"' \
+      _ "$setting" "$IAM_EVIDENCE/config-$setting"
   done
-  test "$(pnpm config get store-dir)" = "$IAM_ROOT/pnpm-store"
+  for setting in engine-strict strict-peer-dependencies verify-store-integrity ignore-pnpmfile; do
+    test "$(cat "$IAM_EVIDENCE/config-$setting.stdout")" = true
+  done
+  test "$(cat "$IAM_EVIDENCE/config-store-dir.stdout")" = "$IAM_ROOT/pnpm-store"
   cp "$IAM_PREP/input-manifest.json" "$IAM_EVIDENCE/input-manifest.json"
   sha256sum "$IAM_PREP/driver.ts" "$IAM_PREP/tsconfig.json" "$IAM_PREP/host-tools.sh" \
     > "$IAM_EVIDENCE/harness-files.sha256"
