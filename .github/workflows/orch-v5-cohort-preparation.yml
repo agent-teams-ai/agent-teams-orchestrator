@@ -1,0 +1,156 @@
+# Preparation only: the existing builder emits inert, unqualified cohort data.
+name: Orchestrator V5 Cohort Preparation
+
+on:
+  push:
+    branches: [prep/orch-v5-cohort-20261129-8441]
+
+permissions:
+  actions: read
+  checks: read
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: orch-v5-cohort-preparation-8441
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: control
+    env:
+      PNPM_MAX_WORKERS: "2"
+      NODE_OPTIONS: "--max-old-space-size=512"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: agent-teams-ai/agent-teams-orchestrator
+          ref: e5a7348e7c1ad0ca5478ef58b395a7ab2a11094f
+          path: prepared-source
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: agent-teams-ai/.github
+          ref: 14a30449f4dc9736fd680b62aa3ea86567cc10e5
+          path: central-source
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "26.11.1"
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: "11.18.0"
+          package_json_file: control/package.json
+          run_install: false
+      - name: Bind the exact reviewed sources
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "agent-teams-ai/agent-teams-orchestrator"
+          test "$GITHUB_REPOSITORY_ID" = "1310245598"
+          test "$GITHUB_EVENT_NAME" = "push"
+          test "$GITHUB_REF" = "refs/heads/prep/orch-v5-cohort-20261129-8441"
+          test "$(node --version)" = "v26.11.1"
+          test "$(pnpm --version)" = "11.18.0"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code 0dba99cda39ced8fd5b94147d53a17ab6e7ca5c5 HEAD -- . ':(exclude).github/workflows/orch-v5-cohort-preparation.yml'
+          git diff --exit-code HEAD
+          test -z "$(git ls-files --others --exclude-standard)"
+          central="$(realpath "$GITHUB_WORKSPACE/central-source")"
+          prepared="$(realpath "$GITHUB_WORKSPACE/prepared-source")"
+          test "$(git -C "$central" rev-parse HEAD)" = "14a30449f4dc9736fd680b62aa3ea86567cc10e5"
+          test "$(git -C "$central" rev-parse 'HEAD^{tree}')" = "a07e51c4568f0c3fce7801cce9cc2801c2d1225e"
+          test "$(git -C "$central" merge-base 8d8f541470be450ec850f31599749b30197bcf37 HEAD)" = "8d8f541470be450ec850f31599749b30197bcf37"
+          test "$(git -C "$prepared" rev-parse HEAD)" = "e5a7348e7c1ad0ca5478ef58b395a7ab2a11094f"
+          test "$(git -C "$prepared" rev-parse 'HEAD^{tree}')" = "b91d68346cdfdda40a9e79ccbb3858cbd3c09dd2"
+          builder="$prepared/.github/preparation/iam-e2e-20261127/resume-1518-consumer/prepared/prepare-orchestrator-v4.mjs"
+          test "$(git hash-object "$builder")" = "9eb158ab8d781ad2e273867712f08d71e7489868"
+          git -C "$central" diff --exit-code HEAD
+          git -C "$prepared" diff --exit-code HEAD
+          evidence="$RUNNER_TEMP/orch-v5-cohort-preparation"
+          mkdir "$evidence"
+          printf 'EVIDENCE=%s\nCENTRAL_ROOT=%s\nBUILDER_ROOT=%s\nBUILDER=%s\n' "$evidence" "$central" "$prepared" "$builder" >> "$GITHUB_ENV"
+          git rev-parse HEAD > "$evidence/executor-head.txt"
+          git -C "$central" show -s --format='%H%n%T%n%P%n%an%n%ae%n%cn%n%ce' HEAD > "$evidence/central-source.txt"
+          git -C "$prepared" show -s --format='%H%n%T%n%P%n%an%n%ae%n%cn%n%ce' HEAD > "$evidence/builder-source.txt"
+          node --version > "$evidence/node-version.txt"
+          pnpm --version > "$evidence/pnpm-version.txt"
+      - name: Install the unchanged Central dependency graph
+        working-directory: central-source
+        run: |
+          set -euo pipefail
+          set +e
+          pnpm install --frozen-lockfile --ignore-scripts --ignore-pnpmfile > "$EVIDENCE/install.log" 2>&1
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$EVIDENCE/install-exit-code.txt"
+          cat "$EVIDENCE/install.log"
+          exit "$result"
+      - name: Capture the actual source and original repair evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          capture="$EVIDENCE/captures"
+          mkdir "$capture"
+          cp "$CENTRAL_ROOT/governance/docs-qualified-cohorts.json" "$capture/registry"
+          cp "$CENTRAL_ROOT/governance/evidence/docs-cohorts/docs-2026-11-29-runtime-token-v3/candidate-input.json" "$capture/candidate"
+          cp "$CENTRAL_ROOT/governance/evidence/docs-cohorts/docs-2026-11-29-runtime-token-v3/publication.json" "$capture/publication"
+          cp "$CENTRAL_ROOT/governance/docs-runtime-closures/sha256-9f6614c8e0402b400053af5cb46c422ff237962994b6bcadc58021367d2a806a.json" "$capture/closure"
+          cp "$CENTRAL_ROOT/.github/workflows/docs-protocol-check.yml" "$capture/workflow"
+          cp "$CENTRAL_ROOT/scripts/verify-docs-cohort-v2-receipt.mjs" "$capture/receiptImplementation"
+          gh api 'repos/agent-teams-ai/engineering-foundation/contents/packages/docs-protocol-agent-teams/assets/docs-protocol.yml?ref=9285758e4bfb0bec9e67d8577162a34c158ef3ca' --jq 'if .type == "file" and .encoding == "base64" then .content else error("Expected the retained caller source file") end' | base64 --decode > "$capture/callerTemplate"
+          gh api 'repos/agent-teams-ai/.github/pulls/467' > "$capture/mergedPull"
+          gh api --paginate --slurp 'repos/agent-teams-ai/.github/pulls/467/commits?per_page=100' | jq 'add' > "$capture/repairCommits"
+          gh api 'repos/agent-teams-ai/.github/branches/main' > "$capture/mainBranch"
+          gh api 'repos/agent-teams-ai/.github/git/commits/8d8f541470be450ec850f31599749b30197bcf37' > "$capture/mergeCommit"
+          gh api 'repos/agent-teams-ai/.github/git/trees/0060e2cc0b790a604f6341dc43f3b863572057df?recursive=1' > "$capture/mergeTree"
+          gh api 'repos/agent-teams-ai/.github/actions/runs/46181926045' > "$capture/node26Run"
+          gh api 'repos/agent-teams-ai/.github/actions/runs/46181926045/jobs?per_page=100' > "$capture/node26Jobs"
+          gh api 'repos/agent-teams-ai/.github/actions/runs/46181926016' > "$capture/node24Run"
+          gh api 'repos/agent-teams-ai/.github/actions/runs/46181926016/jobs?per_page=100' > "$capture/node24Jobs"
+          gh api 'repos/agent-teams-ai/.github/commits/8d8f541470be450ec850f31599749b30197bcf37/check-runs?per_page=100' > "$capture/checks"
+          jq -e '.run_attempt == 1' "$capture/node26Run" > /dev/null
+          jq -e '.run_attempt == 1' "$capture/node24Run" > /dev/null
+          files='{}'
+          for key in registry candidate publication closure callerTemplate workflow receiptImplementation mergedPull repairCommits mainBranch mergeCommit mergeTree node26Run node26Jobs node24Run node24Jobs checks; do
+            path="$(realpath "$capture/$key")"
+            digest="sha256:$(sha256sum "$path" | cut -d ' ' -f 1)"
+            files="$(jq -c --arg key "$key" --arg path "$path" --arg digest "$digest" '. + {($key): {path: $path, sha256: $digest}}' <<< "$files")"
+          done
+          jq -n --arg central "$CENTRAL_ROOT" --arg observed "$(date -u +%FT%TZ)" --argjson files "$files" '{schemaVersion: 1, target: "docs-2026-11-29-orchestrator-v5", observedAt: $observed, centralRoot: $central, files: $files}' > "$EVIDENCE/input.json"
+          sha256sum "$EVIDENCE/input.json" > "$EVIDENCE/input-sha256.txt"
+      - name: Run the existing unqualified cohort builder
+        run: |
+          set -euo pipefail
+          input_digest="sha256:$(sha256sum "$EVIDENCE/input.json" | cut -d ' ' -f 1)"
+          set +e
+          timeout --signal=TERM --kill-after=10s 300s node "$BUILDER" "$EVIDENCE/input.json" "$input_digest" "$EVIDENCE/generated" > "$EVIDENCE/builder.log" 2>&1
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$EVIDENCE/builder-exit-code.txt"
+          cat "$EVIDENCE/builder.log"
+          git diff --exit-code HEAD
+          git -C "$CENTRAL_ROOT" diff --exit-code HEAD
+          git -C "$BUILDER_ROOT" diff --exit-code HEAD
+          exit "$result"
+      - name: Retain the original preparation evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: orch-v5-cohort-preparation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/orch-v5-cohort-preparation/
+          if-no-files-found: error
+          retention-days: 7
