@@ -1,0 +1,253 @@
+name: IAM Orchestrator v6 prospective Host preparation
+
+on:
+  push:
+    branches: [test/iam-orch-v6-host-20261129-1d71]
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  IAM_EXPECTED_ASSETS_SHA256: 1077e82c991663e3eac17c0e9432ea1cd09c2cdbf5010be22d381ebfc1177edc
+  IAM_EXPECTED_DRIVER_SHA256: 6bfc51b686ed8eb6f8d852077a3d4958ce1ab88ec59b8cd5ad2d9cd5c820464b
+  IAM_EXPECTED_BINDER_SHA256: e0e4ab13d0920804c8e58d5d8dcbe287ea58db967c79116399eed4cb4102cb89
+
+concurrency:
+  group: iam-orch-successor-host-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Build and resolve prospective candidate (Node 26.12.1)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      candidate-artifact-id: ${{ steps.candidate.outputs.artifact-id }}
+      candidate-artifact-digest: ${{ steps.candidate.outputs.artifact-digest }}
+      preparation-run-id: ${{ github.run_id }}
+      preparation-run-attempt: ${{ github.run_attempt }}
+      preparation-workflow-head: ${{ github.sha }}
+    steps:
+      - name: Require the bound repository branch and original push attempt
+        shell: bash
+        env:
+          IAM_EXPECTED_BRANCH: test/iam-orch-v6-host-20261129-1d71
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY_ID" = 1310245598
+          test "$GITHUB_REF" = "refs/heads/$IAM_EXPECTED_BRANCH"
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_RUN_ATTEMPT" = 1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: harness
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: 1d6a1de8e8ce8767e306077fbf509654177d1eca
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: agent-teams-ai/.github
+          ref: 67e39ebaef7711f46782975fe043c7087b459d36
+          path: central
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 26.12.1
+      - name: Bootstrap complete published controller and compile strict TypeScript 7 driver
+        shell: bash
+        run: |
+          source "$GITHUB_WORKSPACE/harness/.github/preparation/iam-orch-successor-host/host-tools.sh"
+          bootstrap_controller ci 26.12.1
+      - name: Build fixture from genuine source history and published qualification projections
+        shell: bash
+        run: |
+          source "$GITHUB_WORKSPACE/harness/.github/preparation/iam-orch-successor-host/host-tools.sh"
+          run_gate source-history git -C "$GITHUB_WORKSPACE/source" rev-parse HEAD 'HEAD^{tree}' 'HEAD^'
+          printf '%s\n' \
+            1d6a1de8e8ce8767e306077fbf509654177d1eca \
+            17d79051b5a9aa22d165b716a012f10de0a952da \
+            88e3d6081055b3d16b0369197729adab2fa2867d \
+            > "$IAM_EVIDENCE/source-history.expected"
+          cmp "$IAM_EVIDENCE/source-history.expected" "$IAM_EVIDENCE/source-history.log"
+          run_gate build "$IAM_NODE" "$IAM_PREP/driver.ts" build \
+            --source "$GITHUB_WORKSPACE/source" --central "$IAM_CENTRAL" \
+            --published "$IAM_CONTROLLER/node_modules" --inputs "$IAM_PREP/inputs" \
+            --output "$IAM_FIXTURE"
+      - name: Resolve exact candidate with strict engines and peers
+        shell: bash
+        run: |
+          source "$GITHUB_WORKSPACE/harness/.github/preparation/iam-orch-successor-host/host-tools.sh"
+          cd "$IAM_FIXTURE"
+          run_gate lock-resolve timeout --signal=TERM --kill-after=10s 600s \
+            pnpm install --lockfile-only --no-frozen-lockfile --prefer-offline \
+            --ignore-scripts --ignore-pnpmfile --verify-store-integrity \
+            --engine-strict --strict-peer-dependencies --reporter=append-only
+          run_gate resolved-verify "$IAM_NODE" "$IAM_PREP/driver.ts" verify \
+            --fixture "$IAM_FIXTURE" --central "$IAM_CENTRAL" \
+            --published "$IAM_CONTROLLER/node_modules" --inputs "$IAM_PREP/inputs" \
+            --evidence "$IAM_EVIDENCE/resolved.json" --phase resolved
+      - name: Package the verified candidate with genuine Git history and fixed controller lock
+        shell: bash
+        run: |
+          source "$GITHUB_WORKSPACE/harness/.github/preparation/iam-orch-successor-host/host-tools.sh"
+          mkdir "$IAM_ROOT/transfer"
+          cp "$IAM_CONTROLLER/package.json" "$IAM_CONTROLLER/package-lock.json" \
+            "$IAM_PREP/input-manifest.json" "$IAM_ROOT/transfer/"
+          run_gate candidate-pack tar -czf "$IAM_ROOT/transfer/candidate.tar.gz" \
+            -C "$IAM_ROOT" fixture fixture.json fixture.resolved.json
+          cd "$IAM_ROOT/transfer"
+          sha256sum candidate.tar.gz package.json package-lock.json input-manifest.json > SHA256SUMS
+          cp SHA256SUMS "$IAM_EVIDENCE/candidate.SHA256SUMS"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: candidate
+        with:
+          name: iam-successor-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/iam-orch-successor-host/transfer/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Collect available candidate diagnostics even after failure
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          source "$GITHUB_WORKSPACE/harness/.github/preparation/iam-orch-successor-host/host-tools.sh"
+          collect_diagnostics
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() }}
+        with:
+          name: iam-successor-prepare-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/iam-orch-successor-host/evidence/
+          if-no-files-found: warn
+          retention-days: 14
+
+  native:
+    needs: prepare
+    name: Full prospective repository check (Node ${{ matrix.node }}, PostgreSQL 16)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['26.12.1', '24.22.3']
+    steps:
+      - name: Require the bound repository branch and original push attempt
+        shell: bash
+        env:
+          IAM_EXPECTED_BRANCH: test/iam-orch-v6-host-20261129-1d71
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY_ID" = 1310245598
+          test "$GITHUB_REF" = "refs/heads/$IAM_EXPECTED_BRANCH"
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_RUN_ATTEMPT" = 1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: harness
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: agent-teams-ai/.github
+          ref: 67e39ebaef7711f46782975fe043c7087b459d36
+          path: central
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: ${{ matrix.node }}
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          artifact-ids: ${{ needs.prepare.outputs.candidate-artifact-id }}
+          path: ${{ runner.temp }}/iam-orch-successor-host/transfer/
+          merge-multiple: true
+      - name: Verify and restore the identical resolved candidate
+        shell: bash
+        env:
+          IAM_CANDIDATE_ARTIFACT_ID: ${{ needs.prepare.outputs.candidate-artifact-id }}
+          IAM_CANDIDATE_ARTIFACT_DIGEST: ${{ needs.prepare.outputs.candidate-artifact-digest }}
+          IAM_CANDIDATE_RUN_ID: ${{ needs.prepare.outputs.preparation-run-id }}
+          IAM_CANDIDATE_RUN_ATTEMPT: ${{ needs.prepare.outputs.preparation-run-attempt }}
+          IAM_CANDIDATE_WORKFLOW_HEAD: ${{ needs.prepare.outputs.preparation-workflow-head }}
+        run: |
+          source "$GITHUB_WORKSPACE/harness/.github/preparation/iam-orch-successor-host/host-tools.sh"
+          cd "$IAM_ROOT/transfer"
+          test "$IAM_CANDIDATE_RUN_ID" = "$GITHUB_RUN_ID"
+          test "$IAM_CANDIDATE_RUN_ATTEMPT" = "$GITHUB_RUN_ATTEMPT"
+          test "$IAM_CANDIDATE_RUN_ATTEMPT" = 1
+          test "$IAM_CANDIDATE_WORKFLOW_HEAD" = "$GITHUB_SHA"
+          [[ "$IAM_CANDIDATE_ARTIFACT_ID" =~ ^[1-9][0-9]*$ ]]
+          [[ "$IAM_CANDIDATE_ARTIFACT_DIGEST" =~ ^(sha256:)?[0-9a-f]{64}$ ]]
+          jq -n --arg run "$IAM_CANDIDATE_RUN_ID" --arg attempt "$IAM_CANDIDATE_RUN_ATTEMPT" \
+            --arg head "$IAM_CANDIDATE_WORKFLOW_HEAD" --arg id "$IAM_CANDIDATE_ARTIFACT_ID" \
+            --arg digest "$IAM_CANDIDATE_ARTIFACT_DIGEST" \
+            '{scope:"SAME_ORIGINAL_HOST_RUN_ARTIFACT_TRANSFER",runId:$run,runAttempt:$attempt,workflowHead:$head,artifactId:$id,providerReportedArtifactDigest:$digest,contentDigestManifest:"candidate.SHA256SUMS",independentOriginalZipDigestVerified:false,currentAuthoritySelected:false}' \
+            > "$IAM_EVIDENCE/transfer-identity.json"
+          run_gate candidate-digest sha256sum --check --strict SHA256SUMS
+          cmp input-manifest.json "$IAM_PREP/input-manifest.json"
+          test ! -e "$IAM_FIXTURE"
+          run_gate candidate-restore tar --no-same-owner -xzf candidate.tar.gz -C "$IAM_ROOT"
+          cp SHA256SUMS "$IAM_EVIDENCE/candidate.SHA256SUMS"
+      - name: Independently install the fixed external controller and compile strict TypeScript 7 driver
+        shell: bash
+        env:
+          IAM_EXPECTED_NODE: ${{ matrix.node }}
+        run: |
+          source "$GITHUB_WORKSPACE/harness/.github/preparation/iam-orch-successor-host/host-tools.sh"
+          bootstrap_controller ci "$IAM_EXPECTED_NODE"
+      - name: Run existing frozen peer guard and independent strict frozen installation
+        id: install
+        shell: bash
+        run: |
+          source "$GITHUB_WORKSPACE/harness/.github/preparation/iam-orch-successor-host/host-tools.sh"
+          cd "$IAM_FIXTURE"
+          run_gate frozen-peer-guard bash scripts/ci/check-frozen-peer-enforcement.sh
+          run_gate frozen-install pnpm install --frozen-lockfile \
+            --config.engine-strict=true --strict-peer-dependencies \
+            --ignore-pnpmfile --verify-store-integrity --reporter=append-only
+      - name: Check actual compiler ownership before Foundation or repository parsers
+        id: provenance
+        shell: bash
+        run: |
+          source "$GITHUB_WORKSPACE/harness/.github/preparation/iam-orch-successor-host/host-tools.sh"
+          verify_installed installed-verify
+          cd "$IAM_FIXTURE"
+          run_gate peers-check pnpm peers check
+      - name: Install real PostgreSQL 16 for mandatory native tests
+        shell: bash
+        run: |
+          source "$GITHUB_WORKSPACE/harness/.github/preparation/iam-orch-successor-host/host-tools.sh"
+          run_gate postgres-apt-update sudo apt-get update
+          run_gate postgres-apt-install sudo apt-get install --yes postgresql-16
+          run_gate postgres-version /usr/lib/postgresql/16/bin/postgres --version
+          grep -Eq '^postgres \(PostgreSQL\) 16\.' "$IAM_EVIDENCE/postgres-version.log"
+          printf '%s\n' 'TEST_POSTGRES_BIN=/usr/lib/postgresql/16/bin' 'RUN_CONTEXT_OBSERVATION_PG=1' >> "$GITHUB_ENV"
+      - name: Run the full existing repository quality and native gates
+        shell: bash
+        run: |
+          source "$GITHUB_WORKSPACE/harness/.github/preparation/iam-orch-successor-host/host-tools.sh"
+          cd "$IAM_FIXTURE"
+          run_gate repository-check pnpm check
+      - name: Verify tracked bytes, staged tree and exact resolved lock after native execution
+        if: ${{ always() && steps.install.outcome == 'success' && steps.provenance.outcome == 'success' }}
+        shell: bash
+        run: |
+          source "$GITHUB_WORKSPACE/harness/.github/preparation/iam-orch-successor-host/host-tools.sh"
+          verify_installed after-native-verify
+      - name: Collect available candidate diagnostics even after failure
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          source "$GITHUB_WORKSPACE/harness/.github/preparation/iam-orch-successor-host/host-tools.sh"
+          collect_diagnostics
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() }}
+        with:
+          name: iam-successor-native-${{ matrix.node }}-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/iam-orch-successor-host/evidence/
+          if-no-files-found: warn
+          retention-days: 14
