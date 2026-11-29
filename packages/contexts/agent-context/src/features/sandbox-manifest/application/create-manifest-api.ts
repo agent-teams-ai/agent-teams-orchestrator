@@ -13,6 +13,7 @@ export function createManifestApi(dependencies: {
       assertManifestResource(context, input.name, "contextManifests");
       await dependencies.authorization.assertAuthorized(context, "context.read", input.name);
       const manifest = await dependencies.store.read(context, input.name);
+      await dependencies.authorization.assertAuthorized(context, "context.read", input.name);
       if (!manifest) {
         throw new SandboxManifestError("NOT_FOUND", "Manifest is not registered");
       }
