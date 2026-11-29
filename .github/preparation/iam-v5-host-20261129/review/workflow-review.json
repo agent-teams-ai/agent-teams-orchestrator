@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/central_current29",
+  "reviewedAt": "2026-11-29T12:20:01Z",
+  "verdict": "PASS_FOR_ONE_REVIEWED_PROSPECTIVE_HOST_RUN",
+  "files": {
+    "iam-orch-v5-host-preparation.yml": {
+      "bytes": 9629,
+      "sha256": "53155fd251c28f17fbc6633e14f4668ee0aec0b4960f40b41de6cf7ed75a2701"
+    },
+    "host-tools.sh": {
+      "bytes": 6163,
+      "sha256": "6c63b3472da22ef14c73eb722a205b4da07831a8041ab56bc4336332a6c924e1"
+    },
+    "controller-package.json": {
+      "bytes": 305,
+      "sha256": "e8fc7466723ec5a70da370ca5ba2fa985836957d6ceb42b9589c537228b8febd"
+    },
+    "REVIEW.md": {
+      "bytes": 3859,
+      "sha256": "5b52bdfeacfc800d6ddbb9e73e42e61aee88a4f9458dc97f350159183384e229"
+    }
+  },
+  "driverReview": "driver-review.json",
+  "executionScope": "No native run or optional CI rerun by reviewer; reviewed workflow is to execute pending strict compiler/resolution/native evidence",
+  "entry": {
+    "repository": "agent-teams-ai/agent-teams-orchestrator",
+    "repositoryId": "1310245598",
+    "branch": "prep/iam-orch-v5-host-20261129",
+    "permissions": {
+      "contents": "read"
+    },
+    "oidc": "absent",
+    "persistCheckoutCredentials": false,
+    "mutableExecutionRoot": "runner.temp/iam-orch-v5-host"
+  },
+  "sourceBindings": {
+    "consumer": "1d6a1de8e8ce8767e306077fbf509654177d1eca",
+    "consumerTree": "17d79051b5a9aa22d165b716a012f10de0a952da",
+    "centralRepository": "agent-teams-ai/.github",
+    "candidate": "17445989afc7f4a9908916a9a2416802311bc8f1",
+    "candidateTree": "35df2f0108feddcbea8e68dbacba657578626d5e"
+  },
+  "reviewedMechanics": [
+    "Complete exact external npm controller installation ignores lifecycle scripts and fixes one generated npm lock; both native lanes use npmci with that same lock.",
+    "Explicit hoisted npm install is consistent with this fixed conflict-free adapter0.9 dependency graph; exact935 archive-file check remains effective.",
+    "Actual Node executable/version/platform/hash recorded. Corepack0.36 entrypoint digest matches observed physical cache; actual version verified before exact pnpm11.20 bootstrap.",
+    "Strict TypeScript7.0.2 project compilation with full declarations precedes driver invocation; incomplete local-cache compilation is not accepted as pass.",
+    "Resolver enforces engines/peers/store integrity and disables scripts/pnpmfile. Candidate is accepted only after unchanged-source census, public readonly Node26 check and exact closure9f.",
+    "Candidate tar retains genuine Git history, staged tree, file census and resolved lock marker; single actual same-run artifact ID transports it to both native lanes.",
+    "SHA256SUMS binds tar, external npm manifest/lock and input manifest. Download action performs expected provider artifact digest comparison. Original pipeline failures remain failures.",
+    "Each native lane has independent target/store/controller installation and same exact frozen candidate lock. Existing explicit native allowBuilds policy remains; no blanket native lifecycle suppression.",
+    "Actual installed compiler ownership is checked before Foundation/Doc parser gates. Frozen peer guard is a local package-manager refusal probe and does not invoke TypeScript.",
+    "Native jobs use actual PostgreSQL16 and existing TEST_POSTGRES_BIN/RUN_CONTEXT_OBSERVATION_PG controls; full pnpmcheck preserves required18 and exception[].",
+    "Post-native verifier runs whenever install/provenance succeeded, including after a failed native command, and refuses tracked/staged/lock changes.",
+    "Each executed gate captures argv, combined output and command/tee exit independently; actual nonzero command or logging result fails. Always diagnostics retain candidate inputs/lock/markers after failures.",
+    "Source and current-Q/authority/cohort registry are never mutated; no managed upgrade/finalize/restoration/adoption or product lifecycle claim."
+  ],
+  "resolvedFindings": [
+    {
+      "severity": "blocking",
+      "finding": "Central checkout named non-existent/wrong agent-teams-central repository",
+      "resolution": "Both checkouts now select agent-teams-ai/.github at exact B1744."
+    },
+    {
+      "severity": "checked-not-a-defect",
+      "finding": "Single-ID download could have nested artifact-name layout",
+      "resolution": "Actual pinned3e5f45 source uses resolvedPath for artifacts.length===1; final explicit merge-multiple:true also enforces flat layout."
+    },
+    {
+      "severity": "bounded",
+      "finding": "Npm installation might introduce nested dependency directories into strict package archive census",
+      "resolution": "Actual fixed adapter closure has one version per package with no direct bootstrap conflicts; explicit hoisted strategy selected. No broad scanner or weakened archive check added."
+    }
+  ],
+  "actionPins": {
+    "checkout": {
+      "sha": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "basis": "Existing main88 Architecture workflow"
+    },
+    "setupNode": {
+      "sha": "820762786026740c76f36085b0efc47a31fe5020",
+      "basis": "Existing main88 Architecture workflow"
+    },
+    "uploadArtifact": {
+      "sha": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "basis": "Existing main88 od035 native workflow and actual action Git commit v7.0.2"
+    },
+    "downloadArtifact": {
+      "sha": "3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c",
+      "basis": "Existing trusted8d8 workflow and exact action source; src/download-artifact.ts190-195"
+    }
+  },
+  "physicalToolObservation": {
+    "corepack": {
+      "version": "0.36.0",
+      "bin": {
+        "corepack": "./dist/corepack.js",
+        "pnpm": "./dist/pnpm.js",
+        "pnpx": "./dist/pnpx.js",
+        "yarn": "./dist/yarn.js",
+        "yarnpkg": "./dist/yarnpkg.js"
+      },
+      "engines": {
+        "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+      }
+    },
+    "typescript": {
+      "version": "7.0.2",
+      "bin": {
+        "tsc": "./bin/tsc"
+      },
+      "engines": {
+        "node": ">=16.20.0"
+      }
+    },
+    "@typescript/typescript-linux-x64": {
+      "version": "7.0.2",
+      "bin": null,
+      "engines": {
+        "node": ">=16.20.0"
+      }
+    },
+    "corepack/dist/corepack.js": {
+      "bytes": 174,
+      "sha256": "3655bc798f300951f2070fee411b337d626b0c3ae80c2d24c46ccac4595d4bf9",
+      "prefixHex": "23212f7573722f62"
+    },
+    "typescript/bin/tsc": {
+      "bytes": 44,
+      "sha256": "2219f428a7e55aaf1f7ad85b9b0f0cf5078aeb76ccc9a7c6036c92d48f492ffd",
+      "prefixHex": "23212f7573722f62"
+    },
+    "@typescript/typescript-linux-x64/lib/tsc": {
+      "bytes": 24101026,
+      "sha256": "4f2de678286401759b3fb4475bafe35b8f32b4b3a07d92642bbf37eadc9b34a4",
+      "prefixHex": "7f454c4602010100"
+    }
+  },
+  "scopeLimits": [
+    "Node24 lane is Host compatibility only; selected managed readonlycheck stays Node26.12.1.",
+    "Prospective v5 package/source checks do not resolve old8d8 global-registry incompatibility after future policy3.2 append.",
+    "Current-Q/P/completion/successor workflow/cohort remain absent/null; fresh actual final authority and lifecycle evidence are still required."
+  ],
+  "pending": [
+    "Actual complete bootstrap/strict compile",
+    "Actual strict resolution and verified transport",
+    "Both full native pnpmcheck jobs",
+    "Provider final run/job/artifact readback"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "scope": "PROSPECTIVE_HOST_PREPARATION_DELIVERY",
+  "driverIndependentReview": "PASS_FOR_REVIEWED_PROSPECTIVE_HOST_EXECUTION",
+  "driverReview": "../prospective-host-review/driver-review.json",
+  "localStrictCompilation": {
+    "compiler": "TypeScript7.0.2",
+    "node": "26.12.1",
+    "exitCode": 1,
+    "skipLibCheck": false,
+    "driverDiagnostics": [],
+    "missingDependencyDiagnostics": [
+      {
+        "code": "TS2307",
+        "file": "docs-protocol-agent-teams/dist/qualification/application/model/managed-environment.d.ts",
+        "module": "@agent-teams/docs-protocol/qualification"
+      },
+      {
+        "code": "TS2307",
+        "file": "docs-protocol-agent-teams/dist/qualification/application/model/v2-contract.d.ts",
+        "module": "@agent-teams/docs-protocol/qualification"
+      }
+    ],
+    "result": "BLOCKED_BY_INCOMPLETE_LOCAL_CONTROLLER",
+    "hostedStrictCompileRequired": true
+  },
+  "nativePatchPreflight": "PASS",
+  "fixtureCreated": false,
+  "dependenciesInstalled": false,
+  "runtimeExecuted": false,
+  "currentAuthoritySelected": false,
+  "officialLifecycleInvoked": false,
+  "receiptsCreated": false,
+  "files": {
+    "driver.ts": {
+      "sha256": "6731505652fa744799e90a25acf5397d197bf89f7723fbece53a39feef652ebf",
+      "bytes": 18471
+    },
+    "package.json": {
+      "sha256": "a8815f7606377206e5ef8de6a9923a01b14f8c374cf0a328318d454c3b758031",
+      "bytes": 334
+    },
+    "tsconfig.json": {
+      "sha256": "55e8dcdf348a0422890a51ba512fab16b0b711d73f4b0afbd9a043cb5bbc016d",
+      "bytes": 412
+    },
+    "PLAN.md": {
+      "sha256": "7a71292e6f9d8a89988fb76e6632ee6ef79682bf3aca9c83ee16e6539a1fe9c3",
+      "bytes": 6003
+    },
+    "input-manifest.json": {
+      "sha256": "095f87808b0581dd3a84c748049ca14ae2150f46b5b42efe1e85905c222d7f32",
+      "bytes": 822
+    },
+    "inputs/host-native-follow-up.patch": {
+      "sha256": "49ae34da9d0adb6b42b79addbefadcf4fd953f5e8c738be6f1b0d2e4c1281384",
+      "bytes": 5613
+    },
+    "inputs/host-source-only.patch": {
+      "sha256": "86962370826ea6a584d8ebf7abf370bdffec1b4dba742a828f20ba48a15f6f05",
+      "bytes": 284656
+    },
+    "inputs/pr111-package.json": {
+      "sha256": "8b91be1768d86f3cb2d2481353679fd68389fa189a4105580dcb6f184129f32c",
+      "bytes": 10587
+    },
+    "inputs/pr111-workspace.yaml": {
+      "sha256": "35701c169c939801991b7de795ced29d0b0cefa29fe7960df9e9b2cf169741f6",
+      "bytes": 2061
+    },
+    "inputs/published-runtime-census.json": {
+      "sha256": "bed15763d69a54276b4fc5ac7a684b025c3c32170eac9a0bbc860489f1e36595",
+      "bytes": 198736
+    },
+    "inputs/selected-lock.yaml": {
+      "sha256": "e942abda2157ae20bff1b64a14e8a8779f964a69c97441e6679594c229772e63",
+      "bytes": 340548
+    }
+  }
+}

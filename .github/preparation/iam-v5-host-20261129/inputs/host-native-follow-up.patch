@@ -1,0 +1,123 @@
+--- a/.github/workflows/architecture.yml
++++ b/.github/workflows/architecture.yml
+@@ -26,7 +26,7 @@
+           persist-credentials: false
+       - uses: pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9 # v6.0.9
+         with:
+-          version: 11.18.0
++          version: 11.20.0
+       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+         with:
+           node-version-file: .node-version
+@@ -57,10 +57,10 @@
+           persist-credentials: false
+       - uses: pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9 # v6.0.9
+         with:
+-          version: 11.18.0
++          version: 11.20.0
+       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+         with:
+-          node-version: "24.21.0"
++          node-version: "24.22.3"
+           cache: pnpm
+       - run: bash scripts/ci/check-frozen-peer-enforcement.sh
+       - run: pnpm install --frozen-lockfile --config.engine-strict=true --strict-peer-dependencies && pnpm peers check
+@@ -88,7 +88,7 @@
+           persist-credentials: false
+       - uses: pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9 # v6.0.9
+         with:
+-          version: 11.18.0
++          version: 11.20.0
+       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+         with:
+           node-version-file: .node-version
+--- a/.github/workflows/docs.yml
++++ b/.github/workflows/docs.yml
+@@ -70,7 +70,7 @@
+       - name: Install pnpm
+         uses: pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9 # v6.0.9
+         with:
+-          version: 11.18.0
++          version: 11.20.0
+           run_install: false
+ 
+       - name: Set up Node.js
+--- a/.github/workflows/od035-native-research.yml
++++ b/.github/workflows/od035-native-research.yml
+@@ -34,10 +34,10 @@
+           persist-credentials: false
+       - uses: pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9 # v6.0.9
+         with:
+-          version: 11.18.0
++          version: 11.20.0
+       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+         with:
+-          node-version: "24.21.0"
++          node-version: "24.22.3"
+           cache: pnpm
+       - name: Install the frozen research toolchain
+         run: pnpm install --frozen-lockfile --config.engine-strict=true --strict-peer-dependencies
+--- a/scripts/docs/docs-protocol-profile.test.mjs
++++ b/scripts/docs/docs-protocol-profile.test.mjs
+@@ -23,7 +23,7 @@
+     readJson("architecture/foundation/docs-protocol-qualification.json"),
+   ]);
+ 
+-  assert.equal(integration.schemaVersion, 3);
++  assert.equal(integration.schemaVersion, 4);
+   assert.deepEqual(integration.qualification, {
+     contractPath: "architecture/foundation/docs-protocol-qualification.json",
+     gateCommand: "pnpm docs:protocol:check",
+@@ -214,9 +214,9 @@
+   const { devDependencies } = await readJson("package.json");
+   const workspace = await readYaml("pnpm-workspace.yaml");
+   const roots = {
+-    "@agent-teams/docs-protocol": "0.6.2",
+-    "@agent-teams/docs-protocol-agent-teams": "0.3.2",
+-    "@agent-teams/engineering-foundation": "4.0.2",
++    "@agent-teams/docs-protocol": "0.7.0",
++    "@agent-teams/docs-protocol-agent-teams": "0.9.0",
++    "@agent-teams/engineering-foundation": "4.2.0",
+     "@agent-teams/feature-module-standard": "0.4.3",
+   };
+   assert.deepEqual(
+--- a/scripts/architecture/quality-source-coverage.test.mjs
++++ b/scripts/architecture/quality-source-coverage.test.mjs
+@@ -133,7 +133,7 @@
+ 
+ test("adoption pins the installed Foundation and Docs adapter", async () => {
+   const pkg = await readJson(repositoryRoot, "package.json");
+-  assert.equal(pkg.devDependencies["@agent-teams/engineering-foundation"], "4.0.2");
++  assert.equal(pkg.devDependencies["@agent-teams/engineering-foundation"], "4.2.0");
+   assert.equal(pkg.devDependencies["@agent-teams/feature-module-standard"], "0.4.3");
+   assert.equal(pkg.devDependencies["stack-toolchain"], "0.3.1");
+   assert.equal(foundation.version, pkg.devDependencies["@agent-teams/engineering-foundation"]);
+@@ -153,16 +153,22 @@
+   assert.throws(() => foundationRequire.resolve("@microsoft/api-extractor/package.json"), {
+     code: "MODULE_NOT_FOUND",
+   });
+-  assert.equal(pkg.devDependencies["@agent-teams/docs-protocol-agent-teams"], "0.3.2");
++  assert.equal(pkg.devDependencies["@agent-teams/docs-protocol-agent-teams"], "0.9.0");
+   const managed = await readJson(
+     repositoryRoot,
+     "architecture/foundation/docs-protocol-managed-state.json",
+   );
+-  assert.equal(managed.cohortId, "docs-2026-10-03-stable31");
+-  assert.equal(managed.packages.engineeringFoundation.version, "1.7.2");
+-  assert.equal(managed.packages.docsProtocolAgentTeams.version, "0.3.2");
+-  // Compiler/tooling migration does not rewrite a historical managed-admission receipt.
+-  assert.notEqual(managed.packages.engineeringFoundation.version, foundation.version);
++  const integration = await readJson(
++    repositoryRoot,
++    "architecture/foundation/docs-consumer-integration.json",
++  );
++  assert.equal(integration.schemaVersion, 4);
++  assert.equal(managed.schemaVersion, 3);
++  assert.equal(managed.cohortId, integration.cohort.cohortId);
++  assert.equal(managed.packages.engineeringFoundation.version, "4.2.0");
++  assert.equal(managed.packages.docsProtocolAgentTeams.version, "0.9.0");
++  // The prospective/generated target binds the actually installed Foundation.
++  assert.equal(managed.packages.engineeringFoundation.version, foundation.version);
+ });
+ 
+ test("published coverage accepts the real consumer profile", async () => {

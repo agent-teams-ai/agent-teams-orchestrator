@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/central_current29",
+  "scope": "Independent source review of prospective Host fixture driver and five-file native follow-up patch",
+  "verdict": "PASS_FOR_REVIEWED_PROSPECTIVE_HOST_EXECUTION",
+  "executionStatus": "NOT_EXECUTED_BY_REVIEWER; complete installed strict compiler and both native gates remain required",
+  "files": {
+    "host-source-only.patch": {
+      "bytes": 284656,
+      "sha256": "86962370826ea6a584d8ebf7abf370bdffec1b4dba742a828f20ba48a15f6f05",
+      "matches": true
+    },
+    "selected-lock.yaml": {
+      "bytes": 340548,
+      "sha256": "e942abda2157ae20bff1b64a14e8a8779f964a69c97441e6679594c229772e63",
+      "matches": true
+    },
+    "pr111-package.json": {
+      "bytes": 10587,
+      "sha256": "8b91be1768d86f3cb2d2481353679fd68389fa189a4105580dcb6f184129f32c",
+      "matches": true,
+      "matchesActualGitPR111": true
+    },
+    "pr111-workspace.yaml": {
+      "bytes": 2061,
+      "sha256": "35701c169c939801991b7de795ced29d0b0cefa29fe7960df9e9b2cf169741f6",
+      "matches": true,
+      "matchesActualGitPR111": true
+    },
+    "published-runtime-census.json": {
+      "bytes": 198736,
+      "sha256": "bed15763d69a54276b4fc5ac7a684b025c3c32170eac9a0bbc860489f1e36595",
+      "matches": true
+    },
+    "host-native-follow-up.patch": {
+      "bytes": 5613,
+      "sha256": "49ae34da9d0adb6b42b79addbefadcf4fd953f5e8c738be6f1b0d2e4c1281384",
+      "matches": true
+    },
+    "driver.ts": {
+      "bytes": 18471,
+      "sha256": "6731505652fa744799e90a25acf5397d197bf89f7723fbece53a39feef652ebf"
+    },
+    "package.json": {
+      "bytes": 334,
+      "sha256": "a8815f7606377206e5ef8de6a9923a01b14f8c374cf0a328318d454c3b758031"
+    },
+    "tsconfig.json": {
+      "bytes": 412,
+      "sha256": "55e8dcdf348a0422890a51ba512fab16b0b711d73f4b0afbd9a043cb5bbc016d"
+    },
+    "PLAN.md": {
+      "bytes": 6003,
+      "sha256": "7a71292e6f9d8a89988fb76e6632ee6ef79682bf3aca9c83ee16e6539a1fe9c3"
+    },
+    "mainQuality": {
+      "sha256": "167835044e04203b2872ad08a5e72e5829517d677f3621b167699a13b1c79f6e",
+      "required": 18,
+      "exceptions": []
+    }
+  },
+  "boundaries": [
+    "Public qualification export projects genuine B1744 as read-only UnselectedCohortV3, never operational selected-Q authority.",
+    "Package-private generation/profile/manifest/workspace projectors are unchanged published0.9 byte functions behind an external disposable fixture adapter; they are neither promoted to public product API nor copied into product implementation.",
+    "Canonical caller and managed state use public owning exports. No hand-authored success receipt or current-Q/P value.",
+    "Genuine detached Git source1d6/tree17d790 and B1744/tree35df2f are bound; original PR111 manifest/workspace verified independently against actual Git object c01.",
+    "Exact49-file source patch and5-file Host native follow-up preserve main88 required18 quality identities and exception[]. Existing historical evidence and accepted main documentation remain preserved.",
+    "Published adapter582 and mutation353 files require exact regular-file inventory and byte hashes before import. Complete dependencies required; partial retained runtime is not claimed executable.",
+    "Installed compiler metadata checked before public target parsing: exact7.0.2 root/five package owners, onlytypescript@7.0.2 in actual virtual store, and actual typescript-estree owner resolution.",
+    "Staged source treeOID, regular-file census, non-lock byte/mode preservation, untracked-source refusal and managed closure9f bind the real resolver output.",
+    "Independent frozen installs must keep exactly the recorded resolved lock; public Node26 check establishes file consistency only, not admission/upgrade.",
+    "Node24 compatibility lane explicitly reuses exact Node26 file-check evidence by scope and lock digest. It does not substitute process or profile runtime and does not claim a managed Node24 check."
+  ],
+  "resolvedFindings": [
+    {
+      "finding": "Unconditional public managed check under Node24 violates exact profile4 qualification runtime",
+      "resolution": "Node26 gets genuine readonlycheck; Node24 installed verification records not-run-runtime-not-selected and exact Node26 evidence digest."
+    },
+    {
+      "finding": "Raw git index digest can change under legitimate stat-cache refresh/archive relocation",
+      "resolution": "Bind semantic staged tree through gitwrite-tree instead."
+    },
+    {
+      "finding": "Listed935 hashes alone do not prove exact published archive inventory",
+      "resolution": "Exact recursive regular-file inventory, reject symlinks/special files, then all935 byte/hash comparisons."
+    },
+    {
+      "finding": "Five direct compiler owners alone miss embedded parser compiler resolution",
+      "resolution": "Actual virtual-store compiler census and every typescript-estree owner resolution added."
+    }
+  ],
+  "remainingRequiredEvidence": [
+    "Hosted external bootstrap and strict TypeScript7.0.2 project compilation with skipLibCheck=false; local incomplete-cache diagnostics are not a PASS.",
+    "Actual strict pnpm11.20 resolver, post-resolution closure9f, and same-lock transport.",
+    "Independent frozen strict installs/peer checks and full pnpmcheck on Node26.12.1 and24.22.3 with native PostgreSQL16.",
+    "No weakening/relabeling of failed or skipped mandatory tests; Linux prospective results do not claim other platforms or product lifecycle."
+  ],
+  "finalAuthorityLimit": "Confirmed old8d8 whole-registry incompatibility with future policy3.2 append. Prospective package/Host evidence remains useful; final managed adoption requires separately qualified successor workflow/cohort and fresh actualQ/P/receipt. See central/policy32-orch-coordination-finding.json.",
+  "remoteActions": [],
+  "nativeTestsRunByReviewer": []
+}

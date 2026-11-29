@@ -1,0 +1,19 @@
+# Hosted prospective Host check
+
+Install `iam-orch-v5-host-preparation.yml` as `.github/workflows/iam-orch-v5-host-preparation.yml` on the dedicated `prep/iam-orch-v5-host-20261129` branch. Install `host-tools.sh` and `controller-package.json` beside the reviewed `prospective-host` assets under `.github/preparation/iam-v5-host-20261129/`. Do not include development `node_modules` links.
+
+The workflow has read-only repository permissions and no explicit secrets. Checkout credentials are not persisted. Only the dedicated branch of repository ID 1310245598 can start the work. All mutable installation, resolution and native work occurs under an owned runner temporary directory; the fixed source and Central checkouts are inputs.
+
+Preparation uses actual Node26.12.1. The controller bootstrap has exact package pins and generates one npm lock. A strict TypeScript7.0.2 compilation precedes driver invocation. The driver authenticates its published implementation bytes and parser-owner manifests before importing the controller. Corepack0.36.0 prepares exact pnpm11.20.0; nested pnpm commands use a wrapper bound to the same physical Node executable and Corepack path.
+
+The fixture is a genuine clone of source1d6 with the real main88 ancestor and a staged working delta. It contains no synthetic commit or official lifecycle receipt. Resolution retains strict engines and peers, and disables install scripts. The owning public qualification seam verifies the canonical managed lock closure and files. The transfer artifact includes the entire fixture, `.git`, `fixture.json`, `fixture.resolved.json`, the fixed external npm lock and input manifest. Artifacts are addressed by the actual current-run artifact ID and checked against their SHA256 manifest.
+
+Two independent native jobs use Node26.12.1 and Node24.22.3. Each records the actual binary hash, installs the same external npm lock and candidate pnpm lock, checks the existing frozen peer guard, verifies the root and owning packages resolve TypeScript7.0.2 before Foundation or any repository parser, and runs `pnpm peers check`. The frozen install retains the repository's approved native build policy; it does not globally disable scripts. Both jobs install actual PostgreSQL16, set the existing `TEST_POSTGRES_BIN` and `RUN_CONTEXT_OBSERVATION_PG` controls, and run the complete existing `pnpm check`.
+
+Node24 does not pretend to be the profile's selected Node26 runtime. Its driver observation uses exact file and lock evidence bound to the preceding Node26 verification; the actual native check still runs on Node24. The candidate profile and `.node-version` remain unchanged.
+
+Every executed gate records its argument vector, log, actual command exit and logging exit. Nonzero exits fail their jobs. A second installed verification runs after native work, including after a failed native command, whenever installation and the first provenance check completed. It detects changed tracked files, staged tree or resolved lock. Evidence uploads always run and preserve failures. No test result, current Q, preparation P, adoption, restart/recovery completion, or authority receipt is inferred from preparation alone.
+
+The workflow reuses checkout/setup-node pins from current Orchestrator architecture CI, upload-artifact from its native research workflow, and download-artifact from its previously accepted Docs workflow. It adds no new quality runner or exceptions. The fixed B1744 selection remains prospective; a coordinated authority successor is still required for real managed adoption.
+
+Local validation is limited to syntax and static interface checks because the shared environment lacks the full new published controller closure, pnpm11.20, PostgreSQL16 and disk capacity for an independent installation. The hosted run is the intended execution evidence, not a claimed local pass.

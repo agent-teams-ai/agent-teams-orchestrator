@@ -1,0 +1,11 @@
+{
+  "name": "orchestrator-v5-prospective-host-fixture",
+  "private": true,
+  "type": "module",
+  "description": "One-time external qualification fixture; grants no managed adoption authority.",
+  "devDependencies": {
+    "@agent-teams/docs-protocol-agent-teams": "0.9.0",
+    "@types/node": "24.13.3",
+    "typescript": "7.0.2"
+  }
+}
