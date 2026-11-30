@@ -72,6 +72,49 @@ work for V1, without becoming resolved merely from that target selection.
 | OD-047 | [Team coordination model](OD-047-team-coordination-model.md)                                                             | architecture/domain      | Resolved by ADR-0101 |
 | OD-048 | [Mixed Human and AI Team Participation](OD-048-mixed-human-and-ai-team-participation.md) | architecture/domain | Open |
 
+## Cross-product decision closure (2026-11-30)
+
+Before assigning a slice crossing the Platform boundary, use the existing
+[Platform-Orchestrator review](https://github.com/agent-teams-ai/agent-teams-platform/blob/main/docs/architecture/platform-orchestrator-review/README.md)
+and its owner matrices and concurrency traces as the joint decision route.
+It does not replace this repository's accepted ADRs, local open decisions,
+or [implementation readiness gates](../architecture/implementation-readiness-gates.md).
+
+- Resolve OD-012 and OD-019 at the first protected cross-product surface:
+  stable principal and scope mapping, exact provider request and outcome,
+  proof freshness, disclosure and revocation. Preserve independent standalone
+  authority. Review the active IAM proposal in
+  [Orchestrator #111](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/111)
+  before selecting any duplicate contract; a Draft does not accept it.
+- Resolve the applicable OD-006, OD-013, OD-016 and OD-019 representation and
+  recovery questions before publishing the Orchestrator-owned composite
+  managed scope capability. Platform ADR-0008 defines the consumer's semantic
+  need, not the Orchestrator wire schema. Orchestration Scope owns internal
+  create/bind/admit, outcome lookup and readiness evidence; the Platform
+  process cannot write or independently coordinate those substeps.
+- Resolve OD-032 with OD-004 before the first applicable effect: identify the
+  last owner-local admission, receiver enforcement and original-outcome
+  recovery. Do not conflate Platform grant revocation, Run cutoff and AR
+  technical containment. Keep [runtime boundary](../architecture/runtime-boundary.md)
+  and OD-038 applicable to the selected connectivity profile.
+- Resolve OD-009 and OD-029 before freezing the relevant durable formats and
+  retention policy. Jointly specify the supported retry/restore horizon,
+  independent Platform/Orchestrator restore, authority continuity and
+  deletion/old-command rejection. A portable archive cannot confer current
+  execution authority. Offline collaboration follows the separate
+  [central proposal](https://github.com/agent-teams-ai/.github/pull/475).
+- Resolve OD-037 before the first commercial capability integration and
+  preserve OD-024 usage/budget semantics. A subscription, a grant, a Run
+  admission, a capacity reservation and physical execution are separate.
+  Baseline standalone work does not require the commercial Platform.
+
+Each item is a prerequisite only for the dependent contract or slice.
+Use the existing owner record to settle the remaining choices with concrete
+alternatives, a selected bounded contract, compatible versions and independent
+positive and rejecting cases. Preserve the existing five gates; do not turn
+this navigation into a sixth gate, implement an unaccepted choice, or delay
+independent design work.
+
 Use the [open-decision template](../templates/open-decision.md) for new entries.
 CI verifies that every record is listed and that table owner and status match its
 frontmatter.
