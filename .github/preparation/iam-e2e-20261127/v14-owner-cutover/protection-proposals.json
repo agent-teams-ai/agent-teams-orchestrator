@@ -1,0 +1,637 @@
+{
+  "schema": "orchestrator-v14-owner-cutover-proposal/v1",
+  "classification": "INERT_PREPARATION_ONLY_NOT_AUTHORIZATION_OR_HOSTED_PROOF",
+  "as_of": "2026-11-30",
+  "target": {
+    "repository": "agent-teams-ai/.github",
+    "pr": 498,
+    "base": "1784dbe5fcf41e1f3329e8aa0c563fc4346f7f4b",
+    "head": "f114f5cdab1d8e3d27c08a8f0d94f8fdc6e884ff",
+    "source_candidate": "eb050684064c66817e68664435f79e9de4fa09ac",
+    "source_ref": "refs/heads/governance/runtime-admission-source-successor-v14",
+    "source_tree": "10b7e488f2f53e84cc376c681edf131a1f6eccf6",
+    "changed_paths": 35
+  },
+  "references": {
+    "owner_packet": "https://github.com/agent-teams-ai/.github/pull/498#issuecomment-7279969704",
+    "full_native_preparation": "https://github.com/agent-teams-ai/.github/actions/runs/46419031336",
+    "live_read_only_preparation": "https://github.com/agent-teams-ai/.github/actions/runs/46421053578",
+    "owning_planner": "https://github.com/agent-teams-ai/.github/blob/eb050684064c66817e68664435f79e9de4fa09ac/scripts/runtime-admission-source-successor-v14.ts"
+  },
+  "current_readback": {
+    "main": {
+      "id": 19979783,
+      "name": "Protect main",
+      "target": "branch",
+      "source_type": "Repository",
+      "source": "agent-teams-ai/.github",
+      "enforcement": "active",
+      "conditions": {
+        "ref_name": {
+          "exclude": [],
+          "include": [
+            "~DEFAULT_BRANCH"
+          ]
+        }
+      },
+      "rules": [
+        {
+          "type": "deletion"
+        },
+        {
+          "type": "non_fast_forward"
+        },
+        {
+          "type": "required_linear_history"
+        },
+        {
+          "type": "required_status_checks",
+          "parameters": {
+            "strict_required_status_checks_policy": true,
+            "do_not_enforce_on_create": false,
+            "required_status_checks": [
+              {
+                "context": "check",
+                "integration_id": 15368
+              },
+              {
+                "context": "trusted-validation",
+                "integration_id": 15368
+              },
+              {
+                "context": "runtime-admission-source-successor-v4",
+                "integration_id": 15368
+              },
+              {
+                "context": "trusted-admission-authority-evolution-v1",
+                "integration_id": 15368
+              },
+              {
+                "context": "trusted-admission-evidence",
+                "integration_id": 15368
+              }
+            ]
+          }
+        },
+        {
+          "type": "pull_request",
+          "parameters": {
+            "required_approving_review_count": 0,
+            "dismiss_stale_reviews_on_push": true,
+            "required_reviewers": [],
+            "require_code_owner_review": false,
+            "dismissal_restriction": {
+              "enabled": false,
+              "allowed_actors": []
+            },
+            "require_last_push_approval": false,
+            "required_review_thread_resolution": true,
+            "require_extra_approval_for_unattributed_changes": true,
+            "allowed_merge_methods": [
+              "squash"
+            ]
+          }
+        }
+      ],
+      "node_id": "RRS_lACqUmVwb3NpdG9yec5OdEoNzgEw3gc",
+      "created_at": "2026-07-29T18:09:16.022+03:00",
+      "updated_at": "2026-11-29T19:43:25.275+02:00",
+      "bypass_actors": [
+        {
+          "actor_id": 13103045,
+          "actor_type": "User",
+          "bypass_mode": "pull_request"
+        }
+      ],
+      "current_user_can_bypass": "pull_requests_only",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/agent-teams-ai/.github/rulesets/19979783"
+        },
+        "html": {
+          "href": "https://github.com/agent-teams-ai/.github/rules/19979783"
+        }
+      }
+    },
+    "identity": {
+      "id": 24363205,
+      "name": "Commit author identity",
+      "target": "branch",
+      "source_type": "Repository",
+      "source": "agent-teams-ai/.github",
+      "enforcement": "active",
+      "conditions": {
+        "ref_name": {
+          "exclude": [],
+          "include": [
+            "~DEFAULT_BRANCH"
+          ]
+        }
+      },
+      "rules": [
+        {
+          "type": "required_status_checks",
+          "parameters": {
+            "strict_required_status_checks_policy": true,
+            "do_not_enforce_on_create": false,
+            "required_status_checks": [
+              {
+                "context": "commit-author-identity",
+                "integration_id": 15368
+              }
+            ]
+          }
+        }
+      ],
+      "node_id": "RRS_lACqUmVwb3NpdG9yec5OdEoNzgFzwMU",
+      "created_at": "2026-10-02T15:23:08.317+03:00",
+      "updated_at": "2026-11-26T17:12:56.738+02:00",
+      "bypass_actors": [
+        {
+          "actor_id": 13103045,
+          "actor_type": "User",
+          "bypass_mode": "pull_request"
+        }
+      ],
+      "current_user_can_bypass": "pull_requests_only",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/agent-teams-ai/.github/rulesets/24363205"
+        },
+        "html": {
+          "href": "https://github.com/agent-teams-ai/.github/rules/24363205"
+        }
+      }
+    },
+    "predecessor_source": {
+      "id": 28123607,
+      "name": "Immutable runtime admission source successor v4",
+      "target": "branch",
+      "source_type": "Repository",
+      "source": "agent-teams-ai/.github",
+      "enforcement": "active",
+      "conditions": {
+        "ref_name": {
+          "exclude": [],
+          "include": [
+            "refs/heads/governance/runtime-admission-source-successor-v4"
+          ]
+        }
+      },
+      "rules": [
+        {
+          "type": "deletion"
+        },
+        {
+          "type": "non_fast_forward"
+        },
+        {
+          "type": "update"
+        }
+      ],
+      "node_id": "RRS_lACqUmVwb3NpdG9yec5OdEoNzgGtIdc",
+      "created_at": "2026-11-26T02:34:21.412+02:00",
+      "updated_at": "2026-11-26T02:34:21.436+02:00",
+      "bypass_actors": [],
+      "current_user_can_bypass": "never",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/agent-teams-ai/.github/rulesets/28123607"
+        },
+        "html": {
+          "href": "https://github.com/agent-teams-ai/.github/rules/28123607"
+        }
+      }
+    }
+  },
+  "source_lock_proposal": {
+    "name": "Immutable runtime admission source successor v14",
+    "target": "branch",
+    "enforcement": "active",
+    "conditions": {
+      "ref_name": {
+        "exclude": [],
+        "include": [
+          "refs/heads/governance/runtime-admission-source-successor-v14"
+        ]
+      }
+    },
+    "bypass_actors": [],
+    "rules": [
+      {
+        "type": "deletion"
+      },
+      {
+        "type": "non_fast_forward"
+      },
+      {
+        "type": "update",
+        "parameters": {
+          "update_allows_fetch_and_merge": false
+        }
+      }
+    ]
+  },
+  "phases": [
+    {
+      "phase": "add",
+      "expected_previous_contexts": [
+        "check",
+        "trusted-validation",
+        "runtime-admission-source-successor-v4",
+        "trusted-admission-authority-evolution-v1",
+        "trusted-admission-evidence"
+      ],
+      "expected_result_contexts": [
+        "check",
+        "trusted-validation",
+        "runtime-admission-source-successor-v4",
+        "trusted-admission-authority-evolution-v1",
+        "trusted-admission-evidence",
+        "runtime-admission-source-successor-v14"
+      ],
+      "proposed_body": {
+        "name": "Protect main",
+        "target": "branch",
+        "enforcement": "active",
+        "conditions": {
+          "ref_name": {
+            "exclude": [],
+            "include": [
+              "~DEFAULT_BRANCH"
+            ]
+          }
+        },
+        "rules": [
+          {
+            "type": "deletion"
+          },
+          {
+            "type": "non_fast_forward"
+          },
+          {
+            "type": "required_linear_history"
+          },
+          {
+            "type": "required_status_checks",
+            "parameters": {
+              "strict_required_status_checks_policy": true,
+              "do_not_enforce_on_create": false,
+              "required_status_checks": [
+                {
+                  "context": "check",
+                  "integration_id": 15368
+                },
+                {
+                  "context": "trusted-validation",
+                  "integration_id": 15368
+                },
+                {
+                  "context": "runtime-admission-source-successor-v4",
+                  "integration_id": 15368
+                },
+                {
+                  "context": "trusted-admission-authority-evolution-v1",
+                  "integration_id": 15368
+                },
+                {
+                  "context": "trusted-admission-evidence",
+                  "integration_id": 15368
+                },
+                {
+                  "context": "runtime-admission-source-successor-v14",
+                  "integration_id": 15368
+                }
+              ]
+            }
+          },
+          {
+            "type": "pull_request",
+            "parameters": {
+              "required_approving_review_count": 0,
+              "dismiss_stale_reviews_on_push": true,
+              "required_reviewers": [],
+              "require_code_owner_review": false,
+              "dismissal_restriction": {
+                "enabled": false,
+                "allowed_actors": []
+              },
+              "require_last_push_approval": false,
+              "required_review_thread_resolution": true,
+              "require_extra_approval_for_unattributed_changes": true,
+              "allowed_merge_methods": [
+                "squash"
+              ]
+            }
+          }
+        ],
+        "bypass_actors": [
+          {
+            "actor_id": 13103045,
+            "actor_type": "User",
+            "bypass_mode": "pull_request"
+          }
+        ]
+      }
+    },
+    {
+      "phase": "retire",
+      "expected_previous_contexts": [
+        "check",
+        "trusted-validation",
+        "runtime-admission-source-successor-v4",
+        "trusted-admission-authority-evolution-v1",
+        "trusted-admission-evidence",
+        "runtime-admission-source-successor-v14"
+      ],
+      "expected_result_contexts": [
+        "check",
+        "trusted-validation",
+        "runtime-admission-source-successor-v14"
+      ],
+      "proposed_body": {
+        "name": "Protect main",
+        "target": "branch",
+        "enforcement": "active",
+        "conditions": {
+          "ref_name": {
+            "exclude": [],
+            "include": [
+              "~DEFAULT_BRANCH"
+            ]
+          }
+        },
+        "rules": [
+          {
+            "type": "deletion"
+          },
+          {
+            "type": "non_fast_forward"
+          },
+          {
+            "type": "required_linear_history"
+          },
+          {
+            "type": "required_status_checks",
+            "parameters": {
+              "strict_required_status_checks_policy": true,
+              "do_not_enforce_on_create": false,
+              "required_status_checks": [
+                {
+                  "context": "check",
+                  "integration_id": 15368
+                },
+                {
+                  "context": "trusted-validation",
+                  "integration_id": 15368
+                },
+                {
+                  "context": "runtime-admission-source-successor-v14",
+                  "integration_id": 15368
+                }
+              ]
+            }
+          },
+          {
+            "type": "pull_request",
+            "parameters": {
+              "required_approving_review_count": 0,
+              "dismiss_stale_reviews_on_push": true,
+              "required_reviewers": [],
+              "require_code_owner_review": false,
+              "dismissal_restriction": {
+                "enabled": false,
+                "allowed_actors": []
+              },
+              "require_last_push_approval": false,
+              "required_review_thread_resolution": true,
+              "require_extra_approval_for_unattributed_changes": true,
+              "allowed_merge_methods": [
+                "squash"
+              ]
+            }
+          }
+        ],
+        "bypass_actors": [
+          {
+            "actor_id": 13103045,
+            "actor_type": "User",
+            "bypass_mode": "pull_request"
+          }
+        ]
+      }
+    },
+    {
+      "phase": "restore",
+      "expected_previous_contexts": [
+        "check",
+        "trusted-validation",
+        "runtime-admission-source-successor-v14"
+      ],
+      "expected_result_contexts": [
+        "check",
+        "trusted-validation",
+        "runtime-admission-source-successor-v14",
+        "runtime-admission-source-successor-v4",
+        "trusted-admission-authority-evolution-v1",
+        "trusted-admission-evidence"
+      ],
+      "proposed_body": {
+        "name": "Protect main",
+        "target": "branch",
+        "enforcement": "active",
+        "conditions": {
+          "ref_name": {
+            "exclude": [],
+            "include": [
+              "~DEFAULT_BRANCH"
+            ]
+          }
+        },
+        "rules": [
+          {
+            "type": "deletion"
+          },
+          {
+            "type": "non_fast_forward"
+          },
+          {
+            "type": "required_linear_history"
+          },
+          {
+            "type": "required_status_checks",
+            "parameters": {
+              "strict_required_status_checks_policy": true,
+              "do_not_enforce_on_create": false,
+              "required_status_checks": [
+                {
+                  "context": "check",
+                  "integration_id": 15368
+                },
+                {
+                  "context": "trusted-validation",
+                  "integration_id": 15368
+                },
+                {
+                  "context": "runtime-admission-source-successor-v14",
+                  "integration_id": 15368
+                },
+                {
+                  "context": "runtime-admission-source-successor-v4",
+                  "integration_id": 15368
+                },
+                {
+                  "context": "trusted-admission-authority-evolution-v1",
+                  "integration_id": 15368
+                },
+                {
+                  "context": "trusted-admission-evidence",
+                  "integration_id": 15368
+                }
+              ]
+            }
+          },
+          {
+            "type": "pull_request",
+            "parameters": {
+              "required_approving_review_count": 0,
+              "dismiss_stale_reviews_on_push": true,
+              "required_reviewers": [],
+              "require_code_owner_review": false,
+              "dismissal_restriction": {
+                "enabled": false,
+                "allowed_actors": []
+              },
+              "require_last_push_approval": false,
+              "required_review_thread_resolution": true,
+              "require_extra_approval_for_unattributed_changes": true,
+              "allowed_merge_methods": [
+                "squash"
+              ]
+            }
+          }
+        ],
+        "bypass_actors": [
+          {
+            "actor_id": 13103045,
+            "actor_type": "User",
+            "bypass_mode": "pull_request"
+          }
+        ]
+      }
+    },
+    {
+      "phase": "remove",
+      "expected_previous_contexts": [
+        "check",
+        "trusted-validation",
+        "runtime-admission-source-successor-v14",
+        "runtime-admission-source-successor-v4",
+        "trusted-admission-authority-evolution-v1",
+        "trusted-admission-evidence"
+      ],
+      "expected_result_contexts": [
+        "check",
+        "trusted-validation",
+        "runtime-admission-source-successor-v4",
+        "trusted-admission-authority-evolution-v1",
+        "trusted-admission-evidence"
+      ],
+      "proposed_body": {
+        "name": "Protect main",
+        "target": "branch",
+        "enforcement": "active",
+        "conditions": {
+          "ref_name": {
+            "exclude": [],
+            "include": [
+              "~DEFAULT_BRANCH"
+            ]
+          }
+        },
+        "rules": [
+          {
+            "type": "deletion"
+          },
+          {
+            "type": "non_fast_forward"
+          },
+          {
+            "type": "required_linear_history"
+          },
+          {
+            "type": "required_status_checks",
+            "parameters": {
+              "strict_required_status_checks_policy": true,
+              "do_not_enforce_on_create": false,
+              "required_status_checks": [
+                {
+                  "context": "check",
+                  "integration_id": 15368
+                },
+                {
+                  "context": "trusted-validation",
+                  "integration_id": 15368
+                },
+                {
+                  "context": "runtime-admission-source-successor-v4",
+                  "integration_id": 15368
+                },
+                {
+                  "context": "trusted-admission-authority-evolution-v1",
+                  "integration_id": 15368
+                },
+                {
+                  "context": "trusted-admission-evidence",
+                  "integration_id": 15368
+                }
+              ]
+            }
+          },
+          {
+            "type": "pull_request",
+            "parameters": {
+              "required_approving_review_count": 0,
+              "dismiss_stale_reviews_on_push": true,
+              "required_reviewers": [],
+              "require_code_owner_review": false,
+              "dismissal_restriction": {
+                "enabled": false,
+                "allowed_actors": []
+              },
+              "require_last_push_approval": false,
+              "required_review_thread_resolution": true,
+              "require_extra_approval_for_unattributed_changes": true,
+              "allowed_merge_methods": [
+                "squash"
+              ]
+            }
+          }
+        ],
+        "bypass_actors": [
+          {
+            "actor_id": 13103045,
+            "actor_type": "User",
+            "bypass_mode": "pull_request"
+          }
+        ]
+      }
+    }
+  ],
+  "prerequisites": [
+    "Offline review inputs only. Never use without fresh owner-authenticated readback, exact live tuple and independent acceptance. Abort on any drift and regenerate using the owning planner.",
+    "Create source lock first; read back protection and no bypass, then publish accepted source once. PR498 must be Ready before defining-source qualification.",
+    "Do not add V14 until genuine protected-source qualification and positive/runtime-negative/admission-negative canaries have their intended outcomes. Never manually synthesize a status.",
+    "Do not retire predecessors until V14 is required and rejected canaries are blocked. Do not use any existing owner bypass grant.",
+    "Ordinary squash merge #498 only after required checks and independent approval. Restore all three predecessors and confirm live readback before removing V14.",
+    "Do not mutate identity rule, unrelated locks, #496 or PR111 during this cutover."
+  ],
+  "not_completed": [
+    "protected source qualification",
+    "live canaries",
+    "ruleset change",
+    "merge",
+    "Q selection",
+    "physical consumer E2E"
+  ]
+}
