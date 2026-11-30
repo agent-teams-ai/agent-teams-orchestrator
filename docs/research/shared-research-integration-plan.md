@@ -185,3 +185,27 @@ Memory to verified scoped access. These refine existing owners, not new gates.
 Reconcile against current owner tests before any implementation. The
 central record explicitly keeps unverified deployment behavior open.
 Zero production changes; no adopted ADR, dependency or qualification.
+
+### Retained evidence and owner gap reconciliation
+
+The [third pinned review](https://github.com/agent-teams-ai/engineering-research/blob/d55ef151e3d0f12840764ee6e07041f24e43c7a2/docs/competitors/competitor-watchlist.md#agentfield-evidence-reconciliation-and-owner-gap-review-2026-11-30)
+retains the previous eight and eight further executed isolated cases,
+exact source/log Git blobs and the current owner evidence inventory.
+All 16 cases passed their observation or control assertions, not an
+upstream server or product E2E. No existing qualification is promoted.
+
+The new SQLite probe demonstrates that the inspected upstream storage lookup
+may skip weighted selection even for versioned-only registrations. For the
+new-Run version-selection seam, test actual routing rather than the setter
+or selector in isolation; persist the selected version and reject a stale
+configuration/authority basis. The approval probe reproduces an old explicit
+request ID resolving a later waiter through execution-ID fallback. OD-026
+must reject conflicting round, Run, execution generation and effect
+identities at admission and continuation; an unknown old round is never
+an answer to a new round. Existing Temporal native component evidence and
+the Run authority state model cover different scopes and do not need
+replacement. Real cross-Run pure artifact reuse and the remote enrollment
+slice remain owner-specific decisions, not new product requirements.
+
+Use the existing owner slices and negative tests for remaining real-system
+qualification. No new dependency, production change or accepted decision.
