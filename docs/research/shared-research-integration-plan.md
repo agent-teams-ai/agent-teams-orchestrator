@@ -163,3 +163,25 @@ uncovered owner gap. A separate new graph engine, universal agent manager,
 scheduler, policy engine or custom discovery protocol is out of scope.
 Zero new production lines. Do not reopen accepted choices, treat this
 research as an implementation instruction, or add a new release gate.
+
+### Deeper verification and owner follow-through
+
+The [second pinned source review](https://github.com/agent-teams-ai/engineering-research/blob/3b8f8648a78e68292bf5cff64ace0373f69083f4/docs/competitors/competitor-watchlist.md#agentfield-deeper-verification-2026-11-30)
+contains AF-R01-R08, thirty immutable source references, eight executed
+isolated algorithm probes, counterevidence, alternatives and remaining
+real-system E2E experiments. The extracted Go probe is not an upstream
+server run or product qualification.
+
+AF-R01 confirms the source matcher ignores the version and invocation occurrence; isolated numeric
+canonicalization probes collapse distinct large integers and duplicate fields. Keep ADR-0046 and OD-032
+exact-value and receipt semantics; distinguish Temporal history, same-operation receipt replay, and
+opt-in pure-result reuse across Runs. Test late child completion, deliberate repeated equal input and
+lost successor response. AF-R02 confirms a zero-weight selector can receive traffic and has no
+Run-affinity input: separate disabled eligibility and persist selected profile per Run. AF-R04 requires
+typed approval round, effect, responder and cutoff; a completed form is not a mandatory safety approval.
+AF-R06/R07 require durable remote intent and separate external discovery/binding/authority; AF-R08 routes
+Memory to verified scoped access. These refine existing owners, not new gates.
+
+Reconcile against current owner tests before any implementation. The
+central record explicitly keeps unverified deployment behavior open.
+Zero production changes; no adopted ADR, dependency or qualification.
