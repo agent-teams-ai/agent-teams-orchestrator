@@ -246,3 +246,28 @@ Do not build a second relay or scheduler.
 
 Use the existing owner qualification for the remaining real-system
 experiments. No production change or new release gate is introduced.
+
+### Released-server evidence refinement
+
+The [released-server verification](https://github.com/agent-teams-ai/engineering-research/blob/ea134a9cf6916080edecde8a0f388d740c058edf/docs/competitors/competitor-watchlist.md#agentfield-released-server-verification-2026-11-30)
+retains the hash-verified AgentField v0.1.147 binary identity, three
+successful local HTTP experiment scripts and five real-server scenario
+groups, separately from the 53 isolated cases. The earlier inability
+to acquire the binary is resolved. The control plane and SQLite were
+real; worker and receiver were synthetic loopback fixtures.
+
+The actual released-server evidence now confirms the version-routing
+and re-registration behavior, the execution-level direct approval round
+semantics, and the early terminal webhook plus crash-after-claim
+observations. A signed callback naming the old round was correctly
+rejected, whereas the execution-level direct answer resolved the current
+round. Preserve exact round and authority identity, immutable eligible
+event and durable claim receipt. The real controller restart retained
+the unresolved delivery; no normal recovery was observed through startup
+and one complete polling interval. These tests strengthen OD-026/OD-032
+acceptance, not a new notification owner or an adopted dependency.
+
+Multi-controller PostgreSQL, real provider continuation and shared-tenant
+qualification remain separate owner-local obligations. This document
+promotes only the competitor evidence class for the tested scenarios;
+no qualification of our product, new decision or release gate follows.
