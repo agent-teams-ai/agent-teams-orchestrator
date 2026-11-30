@@ -1,0 +1,60 @@
+{
+  "schema": "inert-owner-cutover-preparation/v1",
+  "status": "PREPARED_NOT_EXECUTED",
+  "date": "2026-11-30",
+  "central": {
+    "repository": "agent-teams-ai/.github",
+    "pr": 498,
+    "liveFrozenHead": "f114f5cdab1d8e3d27c08a8f0d94f8fdc6e884ff",
+    "base": "6621fe57f25f4fbb44afb81733b6edaba2495832",
+    "baseTree": "470d0867396ea24c13fd46a992039f7ead6ad911",
+    "prospectiveTarget": "f27d420a5908b9f38d9fad1e42928be532baa588",
+    "prospectiveTargetTree": "e2f7e800fc55f1507bfe3fff7d7dcf54b4d15465",
+    "targetCommitCount": 1,
+    "source": "b07403998781fed9b11a19a340da63fe792df58d",
+    "sourceTree": "6bd1c5a128512343570f6a5d62ab118ff870b7b5",
+    "isolatedPreparationRun": 46494099446,
+    "isolatedPreparationAttempt": 1,
+    "qualificationEvidenceComment": 7289653334,
+    "protectedSourceQualified": false
+  },
+  "canary": {
+    "wrapperBlob": "95836b5d9faaddf29890d5894e62b37b38015052",
+    "seedTree": "70552d397dcb99ebc1ceb5391d14d33ce14b1416",
+    "seedReadmeBefore": "167c92a0287c9b75465406773055061747124060",
+    "seedReadmeAfter": "8fab0ed05920ea95432379c3055236f40c51f252",
+    "cases": [
+      {
+        "type": "positive",
+        "seed": "ac5056fbd02efd200d6603db06be63c0f2cec44b",
+        "final": "1b7ce3b8bbe068ba1e829110b402705b95be66a9",
+        "tree": "d3415649b8b29ca8557f91d053e524afe4c016f0",
+        "expected": "positive success"
+      },
+      {
+        "type": "runtime-negative",
+        "seed": "86932da3f9c4cf8cf243fa09c10b2b0fde85ec71",
+        "final": "10f80c07ecb6c78b3f90403ba037582095d2f433",
+        "tree": "945b09943813fa307d5bb4b9c97d583aebc5bb13",
+        "intentionalDriftBlob": "417a65c1e36ea7655d17bed93d21b88228808621",
+        "expected": "V4 refusal"
+      },
+      {
+        "type": "admission-negative",
+        "seed": "4c2dfe3743d5c5a927ebe33d2549a0216c94b81e",
+        "final": "5d3714c9e3636a060a259873d1c457a476afb8ea",
+        "tree": "b5bcd4748adabe9fec171a32a752ebe8dd97049e",
+        "intentionalDriftBlob": "7faa9dd982ff0573b781a4c91b11ae76ec576af2",
+        "expected": "V4 and V1 refusal"
+      }
+    ],
+    "readback": "All six objects: owner login, exact parent, exact tree; full base/final tree differences 2/3/3; wrapper pin verified. No refs or runs created."
+  },
+  "constraints": [
+    "Supersedes old canary object IDs only for exact current-base preparation, not old protection readback or historical run results.",
+    "Live head f114f5cd and prospective f27d420a diverge. V14 requires exactly one reviewed commit. No ordinary fast-forward exists; a merge commit would change the fixed census. Do not publish the prospective candidate or mutate PR498 head absent explicitly coordinated owner authorization.",
+    "Recheck current PR/base/source and all active rulesets before any activation; rebuild if any tuple drifts.",
+    "Owner installs immutable source lock before publishing protected source ref; keep prior required contexts during qualification, use only genuine canaries, add V14 before retiring older contexts, restore older contexts before removing V14.",
+    "Never merge canaries, never publish unprotected source, never manually set trusted statuses. No IAM/Identity service or production F9 scope."
+  ]
+}
