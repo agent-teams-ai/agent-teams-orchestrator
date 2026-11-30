@@ -293,3 +293,20 @@ principal, current authority, and equivalent direct and stream
 access checks. Separate participation history from current permission.
 This is competitor evidence, not qualification of our product.
 No new dependency, authority owner or release gate is introduced.
+
+### Released signed DID evidence refinement
+
+The [signed DID experiment](https://github.com/agent-teams-ai/engineering-research/blob/8311cc73702c94458e8a2483956d78dae7b03c2d/docs/competitors/competitor-watchlist.md#af-l08--actual-signed-did-request-and-memory-scope-boundaries)
+adds 14 passing HTTP assertions on the verified release. Verified
+DID precedence, body tampering rejection, timestamp checks and
+same-process signature replay rejection are positive controls.
+Two separately signed synthetic agent identities using one shared
+API key still share session-scoped access. This is not an
+independently credentialed tenant test or a signature bypass.
+
+For Run and Agent Context, independently authorize the verified
+principal for the precise session or Run and intended operation;
+shared selector semantics are not a tenant isolation contract.
+Cross-process replay, resource-selector binding and DID revocation
+are open qualification questions. No new dependency, adopted
+architecture decision, product qualification or gate follows.
