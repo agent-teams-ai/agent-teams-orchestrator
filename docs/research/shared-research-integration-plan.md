@@ -156,7 +156,7 @@ do not replace our durable intent, generation/fence and multi-profile
 requirements. AgentField's handler-registration benchmark is not an active
 coding-agent capacity result; neither is our architecture target.
 
-The central record includes counterevidence, alternatives, ordinal scores,
+The central record includes contrary evidence, alternatives, ordinal scores,
 conditional LOC ranges, research/stop criteria and exact source pins. Start
 with existing evidence inventory and one disposable counterexample per
 uncovered owner gap. A separate new graph engine, universal agent manager,
@@ -168,7 +168,7 @@ research as an implementation instruction, or add a new release gate.
 
 The [second pinned source review](https://github.com/agent-teams-ai/engineering-research/blob/3b8f8648a78e68292bf5cff64ace0373f69083f4/docs/competitors/competitor-watchlist.md#agentfield-deeper-verification-2026-11-30)
 contains AF-R01-R08, thirty immutable source references, eight executed
-isolated algorithm probes, counterevidence, alternatives and remaining
+isolated algorithm probes, contrary evidence, alternatives and remaining
 real-system E2E experiments. The extracted Go probe is not an upstream
 server run or product qualification.
 
