@@ -72,6 +72,43 @@ work for V1, without becoming resolved merely from that target selection.
 | OD-047 | [Team coordination model](OD-047-team-coordination-model.md)                                                             | architecture/domain      | Resolved by ADR-0101 |
 | OD-048 | [Mixed Human and AI Team Participation](OD-048-mixed-human-and-ai-team-participation.md) | architecture/domain | Open |
 
+## Owner-selected product boundary (2026-11-30)
+
+The product owner confirms **independent products, narrow contracts, and a
+replaceable Authority Provider**. Platform supplies managed customer and
+commercial authority through explicit contracts. Orchestrator owns business
+coordination, its own scope and Run admission; AR owns technical execution.
+Standalone and Fully Local do not depend on commercial Platform or cloud
+Identity. Preserve independent releases and consumer-owned feature ports.
+
+Compatible adapter substitution is not transfer of authority. The configured
+scope binding and its current source determine the authority; never switch to
+another grant owner on an unavailable or denied result. Share technical
+mechanisms, not product grants or domain persistence. The
+[Platform boundary](https://github.com/agent-teams-ai/agent-teams-platform/blob/main/docs/architecture/platform-orchestrator-boundary.md)
+records the corresponding product direction. OD-012/019 remain open for
+the exact public provider contract, binding and continuity rules.
+
+The next dependent decisions should include three proposed cases from the
+[additional contract research](https://github.com/agent-teams-ai/engineering-research/blob/45887cc6476955e8a1ca9990be4f4d214eaf3c5b/docs/studies/decade-scale-architecture-follow-through-2026-11-28.md):
+
+- OD-012/019: a delayed decision from the predecessor authority cannot
+  authorize the successor binding. Qualify compatible replacement within
+  one source separately from a true authority change. Preserve the I1
+  direct-read scope and check the actual returned resource version.
+- The first composite managed-scope contract: settle narrow preparation
+  authority separately from ordinary Work and Run admission. Platform
+  cannot wait for a readiness receipt that in turn requires the same
+  ordinary gate to be open. Keep ordinary access denied, enforce the exact
+  lifecycle and scope preconditions, and reject a late predecessor receipt.
+- OD-009/016/029: credential renewal does not change stable command intent.
+  Resolve the exact replay key, semantic conflict, current outcome disclosure
+  and recovery when the retained receipt has expired or continuity is lost.
+
+This owner decision selects strategic architecture, not a public SPI, schema,
+migration protocol, TTL, or implementation admission. These contract cases
+remain proposed and belong to the existing decision and readiness routes.
+
 ## Cross-product decision closure (2026-11-30)
 
 Before assigning a slice crossing the Platform boundary, use the existing
