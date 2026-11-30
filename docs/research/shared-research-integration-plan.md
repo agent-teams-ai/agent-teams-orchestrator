@@ -126,3 +126,40 @@ work and count the remaining slice once. Tests, configuration and release work
 are separate estimates. A new implementation choice requires the existing
 owner's concrete alternatives and approval route; this report adds no new
 approval ritual for routine documentation or existing authorized work.
+
+## AgentField follow-through (2026-11-30)
+
+The [pinned AgentField audit](https://github.com/agent-teams-ai/engineering-research/blob/253e4308d916064d91f8651b07cfda46c43653c6/docs/competitors/competitor-watchlist.md#agentfield-targeted-source-audit-2026-11-30)
+records twelve positive patterns, twelve limitations/antipatterns and ten
+rejecting scenarios with immutable upstream source references. This section
+routes those findings to existing Orchestrator owners, not new accepted
+decisions. The upstream tests were inspected, not executed. Current
+implementation and conditional target guarantees remain distinct.
+
+| Priority and finding | Existing owner | Proposed refinement and rejecting evidence |
+| --- | --- | --- |
+| P0, AF-P04/E03 | Run Orchestration, Work Coordination and [OD-024](../open-decisions/OD-024-usage-accounting-boundaries-and-exact-quantities.md) | Bound dynamic recursive fan-out by Run-level descendant/depth/work/cost limits, not only per-worker concurrency. Race child admission, cancel, retry, quota expiry and cross-pool placement; parents waiting for children must not deadlock technical capacity. Runtime retains technical reservations. |
+| P0, AF-A01/A03/A04/E01 | [Eventing](../architecture/eventing-and-reliability.md), [OD-013](../open-decisions/OD-013-partial-failure-and-compensation.md), [OD-032](../open-decisions/OD-032-last-mile-side-effect-safety.md) | A start receipt survives response loss and controller death; original operation identity prevents duplicate external effects. Unknown acceptance requires reconciliation. Retain PostgreSQL, JetStream and Temporal behind owned ports. Do not substitute a process-local queue or replay an entire prompt on timeout. |
+| P0, AF-P05/A02/E02 | [OD-038](../open-decisions/OD-038-runtime-worker-connectivity-and-enrollment.md), [runtime boundary](../architecture/runtime-boundary.md) | Compare outbound remote-worker link with accepted transport choices; separate enrollment, worker/boot, session and generation. Stale reconnect, old output, overlapping versions and loss of link cannot revive dispatch authority. AR owns physical custody. |
+| P0, AF-P06/A08/E04 | [OD-026](../open-decisions/OD-026-communication-notification-and-attention.md) and existing [asynchronous question proposal](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/104) | Separate durable question/answer from native approval and continuation; kill both processes while parked, revoke permission, deliver stale and duplicate answers, test optional fallback versus mandatory approval. Unaffected branches continue without retaining execution permits. |
+| P1, AF-P02/E07 | Execution Observation, [OD-014](../open-decisions/OD-014-observability-and-opentelemetry.md) and [public contracts](../architecture/public-control-contracts.md) | Actual execution/delegation DAG is a read projection of authoritative observations, not another workflow state owner. Separate planned dependencies, actual calls, attempts, output provenance, usage and approval. Rebuild with replay/cursor gaps; bound graph growth, redact and authorize each edge. |
+| P1, AF-P03/E06 | Run Orchestration, Agent Context, OD-032 | Research explicit successor-Run reuse of still-valid pure outputs or immutable artifacts. Distinguish Temporal history replay, command idempotency and cross-Run reuse. Bind exact operation/context/schema/config/artifact and current authority; repeated equal inputs may be distinct operations. A prior write is reconciled, not cached as a new successful write. |
+| P1, AF-P01/E08 | Public control SDK and runtime boundary | Offer ergonomic typed start/observe/cancel with durable operation receipts and structured error categories, from CLI, Desktop, Web and later external consumers. Do not expose private runtime calls, assign process-per-agent, or bypass Team/Task/Run admission. |
+| P2, AF-P08/P09/E09 | Run/profile owner and [OD-034](../open-decisions/OD-034-external-integration-management.md) | Compare pinned profile cohort selection for new Runs only; active Runs retain accepted basis. External agent catalog/adapter remains deferred until a concrete consumer and trust/lifecycle scope exist; compare MCP/A2A first. |
+| P2, AF-P10/P11/E10 | OD-032, existing Agent Context/Memory and Platform authority owners | Receipts may provide verifiable provenance; memory and discovery remain data with scope, freshness and deletion semantics. Neither signatures nor retrieved context grant permission or prove task correctness. |
+
+Retain [ADR-0114](../decisions/0114-canonical-backend-stack-and-distributed-role-adoption.md)
+and [ADR-0116](../decisions/0116-native-temporal-for-fully-local-durable-workflows.md).
+AgentField documents best-effort interrupted-run handoff, same-input reuse,
+process-local concurrency limits and single-replica node constraints. These
+do not replace our durable intent, generation/fence and multi-profile
+requirements. AgentField's handler-registration benchmark is not an active
+coding-agent capacity result; neither is our architecture target.
+
+The central record includes counterevidence, alternatives, ordinal scores,
+conditional LOC ranges, research/stop criteria and exact source pins. Start
+with existing evidence inventory and one disposable counterexample per
+uncovered owner gap. A separate new graph engine, universal agent manager,
+scheduler, policy engine or custom discovery protocol is out of scope.
+Zero new production lines. Do not reopen accepted choices, treat this
+research as an implementation instruction, or add a new release gate.
