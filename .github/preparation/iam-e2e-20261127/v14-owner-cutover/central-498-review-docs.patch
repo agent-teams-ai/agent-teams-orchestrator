@@ -1,0 +1,37 @@
+# Inert review correction proposal; not an admitted source or executed migration.
+# Central #498 review 6115620966, exact head f114f5cdab1d8e3d27c08a8f0d94f8fdc6e884ff.
+# Preimages: engineering-quality.md 9d787bfd34d6afda6e44073fbaa214772fa8028b;
+# docs-b304-policy-transition-wip.md 04d313022637b656ed69119b4444922c5c85f500.
+# Do not apply directly to the frozen head: V14 currently binds one exact commit
+# and 35 file images. A changed head requires a separately reviewed replacement
+# binding, complete native and trusted qualification and rebuilt canaries.
+diff --git a/docs/engineering-quality.md b/docs/engineering-quality.md
+--- a/docs/engineering-quality.md
++++ b/docs/engineering-quality.md
+@@ -587,6 +587,9 @@
+ already QUALIFIED `docs-2026-11-29-stable37` record and event. ORCH's literal
+-`docs-2026-11-29-orchestrator-v6` binding cannot activate or select until the
+-exact genuine qualified record/event exists in the live operation base. All
+-four candidate authority slots remain null. Head data, environment and CLI
+-cannot supply a target or grant.
++`docs-2026-11-29-orchestrator-v6` binding requires the exact genuine qualified
++record/event in the live operation base. Central main `1784dbe5` already
++contains that exact record/event and the pending generation-3 ORCH row.
++Installation is still inert: all four candidate authority slots remain null.
++Protected V14 delivery, genuine proof and owner authorization, and the ordinary
++single-wave/consumer gates remain separate prerequisites. Head data,
++environment and CLI cannot supply a target or grant.
+ 
+diff --git a/docs/development/docs-b304-policy-transition-wip.md b/docs/development/docs-b304-policy-transition-wip.md
+--- a/docs/development/docs-b304-policy-transition-wip.md
++++ b/docs/development/docs-b304-policy-transition-wip.md
+@@ -454,3 +454,8 @@
+-## ORCH pending-retarget amendment (2026-11-29)
++## Historical ORCH pending-retarget amendment (2026-11-29; v5 superseded)
++
++The v5 target, record/event digests and adoption references in this section are
++historical preparation, not current authority. The later isolated current
++target section binds v6; Central #497 delivered that exact qualified record
++and event on main `1784dbe5`. All four authority slots remain null.
+ 
+ The fourth and final literal slot is `orch`, repository
