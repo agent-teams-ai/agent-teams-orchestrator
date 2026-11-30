@@ -225,3 +225,24 @@ Test two controllers with controlled barriers and interruption between
 writes; no new approval service or distributed lock is proposed. These
 are source-based transaction projections, not actual upstream Go or
 product E2E results. Preserve existing owner scope and qualification.
+
+### Delivery and observation evidence refinement
+
+The [relay and delivery verification](https://github.com/agent-teams-ai/engineering-research/blob/62f578ed254c5211659e8fc9f12a3b0a1e9aad57/docs/competitors/competitor-watchlist.md#agentfield-durable-relay-and-webhook-delivery-verification-2026-11-30)
+contains seven additional isolated SQL assertions and a retained
+child-process claim-exit experiment. The complete shared dossier has
+53 isolated cases; it is not a full upstream server or product E2E.
+
+The durable relay and delivery study distinguishes a stored transcript
+from a command receipt and a terminal event. The inspected upstream
+webhook SQL accepts pending registrations before terminal execution,
+and a committed delivery claim is not selected again after a process
+exit. A stale final update can also overwrite a newer delivery.
+Reuse the existing event and notification owners: immutable eligible
+event, bounded claim and generation, exact receiver identity, durable
+retry state, and reconciliation of uncertain acceptance. For observed
+events, preserve the owner feed, cursor and explicit retention gaps.
+Do not build a second relay or scheduler.
+
+Use the existing owner qualification for the remaining real-system
+experiments. No production change or new release gate is introduced.
