@@ -125,7 +125,11 @@ or [implementation readiness gates](../architecture/implementation-readiness-gat
   before selecting any duplicate contract; a Draft does not accept it.
   The first read must settle how the decision binds to the actual resource
   version returned: reject or check again when the version changes after
-  admission. Source and projection checks alone do not establish that proof.
+  admission. Compare revisions only within proven owner histories. A restored
+  authority binding or resource can reuse a revision for different facts;
+  matching numbers without continuity cannot qualify the old decision. Source
+  and projection checks alone do not establish that proof. Use the rejecting
+  and positive cases in the [bounded continuity model](https://github.com/agent-teams-ai/engineering-research/blob/a88423f9b5a4d0e7d4d6869e4ffecd6b122cb921/docs/studies/decade-scale-architecture-follow-through-2026-11-28.md#restore-continuity-equal-revisions-are-not-equal-histories).
 - Resolve the applicable OD-006, OD-013, OD-016 and OD-019 representation and
   recovery questions before publishing the Orchestrator-owned composite
   managed scope capability. Platform ADR-0008 defines the consumer's semantic
