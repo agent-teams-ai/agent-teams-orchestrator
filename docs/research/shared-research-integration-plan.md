@@ -310,3 +310,23 @@ shared selector semantics are not a tenant isolation contract.
 Cross-process replay, resource-selector binding and DID revocation
 are open qualification questions. No new dependency, adopted
 architecture decision, product qualification or gate follows.
+
+### Released crash and recovery evidence refinement
+
+The [worker replacement experiment](https://github.com/agent-teams-ai/engineering-research/blob/35c858927d075a4a3c3db371a13f98d2e5d36c59/docs/competitors/competitor-watchlist.md#af-l09--live-worker-replacement-and-terminal-state-divergence)
+reproduced an execution changing from failed to succeeded after
+the old worker's late response, while its workflow record stayed
+failed. Both stored rows were read back directly. The
+[controller timer](https://github.com/agent-teams-ai/engineering-research/blob/35c858927d075a4a3c3db371a13f98d2e5d36c59/docs/competitors/competitor-watchlist.md#af-l10--controller-crash-during-deferred-orphan-reap)
+and [queue crash](https://github.com/agent-teams-ai/engineering-research/blob/35c858927d075a4a3c3db371a13f98d2e5d36c59/docs/competitors/competitor-watchlist.md#af-l11--accepted-queue-after-hard-controller-crash)
+experiments also demonstrate lost deferred recovery and dispatch
+progress after process death, under the isolated local profile.
+
+For existing Run, workflow and observation owners, accept and
+persist the exact generation and operation basis before dispatch.
+Reject stale terminal writes; reconstruct projections from the
+committed authority and retain late observations separately.
+Test hard controller death after admission, and before or after
+worker dispatch; reconcile unknown acceptance without repeating
+effects. Preserve existing Temporal and durable event contracts.
+No new scheduler, dependency, product qualification or gate.
