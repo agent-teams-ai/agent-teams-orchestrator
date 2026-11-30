@@ -6,6 +6,7 @@ owner: work-coordination
 summary: Define configurable Work lifecycle, workflow versioning, migrations, and task-view projections.
 related:
   - ADR-0072
+  - ADR-0020
   - architecture.context-map
   - domain.contexts.work-coordination
   - OD-006
@@ -104,6 +105,38 @@ must resolve any additional scope before it enters binding precedence. Ambiguous
 matches prevent publication. A Team selector needs a concrete non-overlapping
 policy. Binding changes affect new Work; existing Work requires explicit rebind
 or migration. A binding selects lifecycle semantics, not permission authority.
+
+## Effective settings and upgrade behavior
+
+Before freezing the first workflow settings API or UI, resolve these questions
+within Work Coordination; a generic configuration service is not required:
+
+- Which authorized view explains the effective value, owning scope, contributing
+  binding or default, and exact published revision? Hidden policy or secret
+  values must not leak through an explanation.
+- When does a change apply: new Work, an explicit rebind, or a separately approved
+  migration of existing Work? A current Run is not changed by editing a default.
+- What does reset mean for this field: remove an override and inherit the current
+  default, or select an explicitly named published revision? The operation must
+  state its target and timing; those meanings cannot be silently interchangeable.
+- How do absent values, an explicitly selected value equal to today's default,
+  and an explicit clear survive an upgrade? Preserve the typed update semantics
+  in [ADR-0020](../decisions/0020-typed-updates-and-etags.md); an upgrade cannot
+  infer user intent from value equality.
+- Which definition and binding revisions does a preview describe? Applying that
+  preview must use those revisions or return a concurrency conflict requiring
+  a refreshed preview. Previewed configuration never freezes authorization.
+- What happens when a required definition, extension, or migration dependency is
+  unavailable? Show the unresolved dependency and the owner's recovery path;
+  do not silently select another lifecycle.
+
+The minimum fixture uses one real binding: preview it, publish a new default,
+and apply against the old expected revisions. The result must either preserve
+the previewed resolution under the declared contract or reject the stale apply;
+it cannot report one lifecycle and create Work with another. After an upgrade,
+existing Work keeps its pinned revision, new Work uses the resolved binding,
+and reset has its documented meaning. Exercise absent, explicit-default, and
+clear separately. Exact precedence and migration choices remain open here.
 
 ## State semantics under evaluation
 

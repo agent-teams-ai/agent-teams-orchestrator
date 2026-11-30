@@ -1,5 +1,6 @@
 AgentRuntime
 AgentTeams
+Agno
 AGNTCY
 Awilix
 backpressure
@@ -18,11 +19,14 @@ Cordis
 custodied
 Dapr
 DBOS
+dedup
+Dify
 Dinero
 Drizzle
 effectful
 forgeable
 frontmatter
+HITL
 idempotency
 idempotent
 idempotently
@@ -35,6 +39,7 @@ Kysely
 Lage
 Langflow
 LangGraph
+Letta
 libpq
 likec
 livelock
@@ -50,6 +55,7 @@ OpenTelemetry
 OpenWorkflow
 ORAS
 outbox
+overengineering
 Oxlint
 oxlintrc
 Pagefind
@@ -57,7 +63,9 @@ PITR
 ponyfill
 ponyfills
 PostgreSQL
+preauthorized
 preflights
+Pydantic
 readback
 reauthentication
 reindexing
@@ -83,6 +91,7 @@ Ubiquitous
 undispatched
 unredacted
 unrepresentable
+unstarted
 upcaster
 upcasters
 upcasting
