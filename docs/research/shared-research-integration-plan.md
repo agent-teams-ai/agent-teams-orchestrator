@@ -271,3 +271,25 @@ Multi-controller PostgreSQL, real provider continuation and shared-tenant
 qualification remain separate owner-local obligations. This document
 promotes only the competitor evidence class for the tested scenarios;
 no qualification of our product, new decision or release gate follows.
+
+### Released replay and Memory evidence refinement
+
+The [nested replay experiment](https://github.com/agent-teams-ai/engineering-research/blob/0db211120c59078fdcca68de82ec971925084192/docs/competitors/competitor-watchlist.md#af-l06--actual-nested-replay-and-occurrence-identity)
+confirms that the actual released controller can reuse the first
+original result for two equal-input child occurrences. Preserve distinct
+intended operation identity and separate receipt replay, durable workflow
+history and opt-in pure-result reuse. Existing Run and Temporal owners
+remain authoritative; no additional cache or workflow engine is proposed.
+
+The [Memory authority experiment](https://github.com/agent-teams-ai/engineering-research/blob/0db211120c59078fdcca68de82ec971925084192/docs/competitors/competitor-watchlist.md#af-l07--actual-memory-scope-and-caller-identity-boundaries)
+adds 32 HTTP assertions across two local authorization profiles.
+Explicit session/workflow reads and history have shared selector
+semantics, while wildcard history excludes non-participating events.
+Registered actor ownership is checked, but unsigned API-key callers
+use asserted identity even with DID request authentication enabled.
+For existing Run and Agent Context contracts, resource identifiers
+are locators, not permission grants. Require verified tenant and
+principal, current authority, and equivalent direct and stream
+access checks. Separate participation history from current permission.
+This is competitor evidence, not qualification of our product.
+No new dependency, authority owner or release gate is introduced.
