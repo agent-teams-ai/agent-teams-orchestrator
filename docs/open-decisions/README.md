@@ -104,6 +104,9 @@ The next dependent decisions should include three proposed cases from the
 - OD-009/016/029: credential renewal does not change stable command intent.
   Resolve the exact replay key, semantic conflict, current outcome disclosure
   and recovery when the retained receipt has expired or continuity is lost.
+  The [cross-version replay comparison](https://github.com/agent-teams-ai/engineering-research/blob/6f7669f070011e4751550b343471fb11e99ab31d/docs/studies/decade-scale-architecture-follow-through-2026-11-28.md#replay-compatibility-across-contract-versions)
+  supplies bounded positive and rejecting cases for OD-016; an unsupported
+  representation must not create new intent.
 
 This owner decision selects strategic architecture, not a public SPI, schema,
 migration protocol, TTL, or implementation admission. These contract cases
@@ -148,7 +151,10 @@ or [implementation readiness gates](../architecture/implementation-readiness-gat
   the guard against reuse, and require current authority before revealing an
   old receipt. A missing record after restore is not proof of no effect.
   A portable archive cannot confer current
-  execution authority. Offline collaboration follows the separate
+  execution authority. The [composed-delay and restore cases](https://github.com/agent-teams-ai/engineering-research/blob/6f7669f070011e4751550b343471fb11e99ab31d/docs/studies/decade-scale-architecture-follow-through-2026-11-28.md#compaction-across-delayed-delivery-and-restored-queues)
+  inform the owner-specific admission-horizon proof, conditional on established
+  original-identity cutoff and continuity evidence.
+  Offline collaboration follows the separate
   [central proposal](https://github.com/agent-teams-ai/.github/pull/475).
 - Resolve OD-037 before the first commercial capability integration and
   preserve OD-024 usage/budget semantics. A subscription, a grant, a Run
