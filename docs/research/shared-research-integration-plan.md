@@ -209,3 +209,19 @@ slice remain owner-specific decisions, not new product requirements.
 
 Use the existing owner slices and negative tests for remaining real-system
 qualification. No new dependency, production change or accepted decision.
+
+### Approval transaction evidence refinement
+
+The [approval storage study](https://github.com/agent-teams-ai/engineering-research/blob/095e98ae29f7d57a3a4c269381ebc48f90ee9ec9/docs/competitors/competitor-watchlist.md#agentfield-approval-storage-transition-verification-2026-11-30)
+retains eight additional SQLite projection cases. AgentField's storage
+locks and terminal state guards are real protections, but the projected
+admission predicates allow a conflicting or delayed decision to write
+a different pending round even with serialized transactions. A fresh
+sequential duplicate and terminal cancellation are correctly rejected.
+OD-026 should admit the exact question, round, effect and authority
+generation in the same transaction as the decision receipt and outbox
+intent. A duplicate must replay that receipt, not resolve another round.
+Test two controllers with controlled barriers and interruption between
+writes; no new approval service or distributed lock is proposed. These
+are source-based transaction projections, not actual upstream Go or
+product E2E results. Preserve existing owner scope and qualification.
