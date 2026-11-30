@@ -1,0 +1,267 @@
+{
+  "schema": "orchestrator-post-c-import-baseline/v1",
+  "classification": "READ_ONLY_GIT_IMAGE_COMPARISON_NOT_PHYSICAL_OR_HOSTED_E2E",
+  "date": "2026-11-30",
+  "pr": 111,
+  "previousCandidate": "c01efb6813f0c048497caeefbb8235cead480cb2",
+  "currentCandidate": "1516c9e89aee737fe80e3debf4a532c37df004ac",
+  "currentBase": "88e3d6081055b3d16b0369197729adab2fa2867d",
+  "prospectiveHarness": "af4f1d32186383e2efef45a7594bb6bb92b845f3",
+  "prospectiveRun": "https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/46322705122",
+  "baseline": {
+    "package.json": {
+      "sha": "b3f101a41c8fd117e5bf823d1c68b400f1bd25c0",
+      "mode": "100644"
+    },
+    "pnpm-workspace.yaml": {
+      "sha": "6c75d07c465bc677ed00405188abd43de67c1bad",
+      "mode": "100644"
+    },
+    "pnpm-lock.yaml": {
+      "sha": "f427bad7dc78bf8a606dfeab30f991b714462fb3",
+      "mode": "100644"
+    },
+    ".node-version": {
+      "sha": "d8750199bbef3481a89eaf452088c384f4025508",
+      "mode": "100644"
+    },
+    ".github/workflows/docs-protocol.yml": {
+      "sha": "7ebfa3fdad403362a46bf0ad0968bf1304a560fa",
+      "mode": "100644"
+    },
+    "architecture/foundation/docs-consumer-integration.json": {
+      "sha": "7e894509034b4b95358c82540145727e21f75a20",
+      "mode": "100644"
+    },
+    "architecture/foundation/required-quality-tests.json": {
+      "sha": "d5b90120e48c63206bb4b8ab7d17ea417fd94cbb",
+      "mode": "100644"
+    }
+  },
+  "prospectiveInputBlobs": {
+    "pr111-package.json": {
+      "sha": "b3f101a41c8fd117e5bf823d1c68b400f1bd25c0",
+      "mode": "100644"
+    },
+    "pr111-workspace.yaml": {
+      "sha": "6c75d07c465bc677ed00405188abd43de67c1bad",
+      "mode": "100644"
+    },
+    "selected-lock.yaml": {
+      "sha": "25d8ab021474f993db9fd6a6ef0f1292be7b7f20",
+      "mode": "100644"
+    },
+    "host-source-only.patch": {
+      "sha": "e363b221841b0c48af8ac58d55d748034bad6131",
+      "mode": "100644"
+    },
+    "host-native-follow-up.patch": {
+      "sha": "11fb83c15b294b654e6fb610e7592eb9c9e9b2b8",
+      "mode": "100644"
+    }
+  },
+  "reconciledChanges": [
+    {
+      "path": ".cspell/project-words.txt",
+      "previous": {
+        "sha": "79c10d3eb6bf2916d2dfbd42c7ef2133478c8f6f",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "79e554aad05f97a6f9b48c32d28346aa4461e2d0",
+        "mode": "100644"
+      },
+      "overlapsProspectiveHostPatch": false
+    },
+    {
+      "path": "docs/architecture/evolution-quality-attributes.md",
+      "previous": {
+        "sha": "29eed0b7cb293e3661073545af460a6adfa7e605",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "2177422189f7e048abcded88e245a12e37bfa962",
+        "mode": "100644"
+      },
+      "overlapsProspectiveHostPatch": false
+    },
+    {
+      "path": "docs/architecture/repository-tooling.md",
+      "previous": {
+        "sha": "f88124ae84135fc90184b46429b3d7d1bb0ea834",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "a7878519e4ccefb34b6271cff1bfb6e16ec4a989",
+        "mode": "100644"
+      },
+      "overlapsProspectiveHostPatch": true
+    },
+    {
+      "path": "docs/architecture/security-architecture.md",
+      "previous": {
+        "sha": "9a039d9960560dfa559a8ae1f9495396d3389a94",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "23f242a8054f59c5295e75b35c905becfabb3bfd",
+        "mode": "100644"
+      },
+      "overlapsProspectiveHostPatch": false
+    },
+    {
+      "path": "docs/open-decisions/OD-016-public-error-model.md",
+      "previous": {
+        "sha": "5a5be21c8be73fa9a0f8114942537f6378ba0436",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "932716ae5a5cb9fca738023e4ae4a554b7e6e29d",
+        "mode": "100644"
+      },
+      "overlapsProspectiveHostPatch": false
+    },
+    {
+      "path": "docs/open-decisions/OD-026-communication-notification-and-attention.md",
+      "previous": {
+        "sha": "593d9223047259c92270e664f443fdbe0cb0bf0d",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "8d4b5186c6ba8b9a4eead55b900d4ee88a0b8990",
+        "mode": "100644"
+      },
+      "overlapsProspectiveHostPatch": false
+    },
+    {
+      "path": "docs/open-decisions/OD-027-configurable-work-lifecycle.md",
+      "previous": {
+        "sha": "f0830246c7c8bf1ef3f69aa7b86457f830aea92d",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "673ca182c7c77695878324cfbb0e8d00eea69d91",
+        "mode": "100644"
+      },
+      "overlapsProspectiveHostPatch": false
+    },
+    {
+      "path": "docs/open-decisions/OD-029-data-retention-and-erasure-policy.md",
+      "previous": {
+        "sha": "09d5f1d5b003e22615626f4d962dd0a761ad7838",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "29118388754dc586cb47939d9856c3576c3f534d",
+        "mode": "100644"
+      },
+      "overlapsProspectiveHostPatch": false
+    },
+    {
+      "path": "docs/open-decisions/OD-033-ooda-convergence-and-context-activation.md",
+      "previous": {
+        "sha": "8f244864fd76072141f7e91a6c563246362bd7e3",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "5abf8eabb09b9facdbad238cca42f4ca3d6493f4",
+        "mode": "100644"
+      },
+      "overlapsProspectiveHostPatch": false
+    },
+    {
+      "path": "docs/open-decisions/OD-043-extension-lifecycle-catalog-and-hot-update.md",
+      "previous": {
+        "sha": "b77ce2f2891ea9810dd7f322d53c7e0a51ffaf77",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "78953020d6f14caa92bc712a9f9f5bb8311d5f0b",
+        "mode": "100644"
+      },
+      "overlapsProspectiveHostPatch": true
+    },
+    {
+      "path": "docs/research/README.md",
+      "previous": {
+        "sha": "56ef3e7d49aad648c1a6af43f0c995b32990c004",
+        "mode": "100644"
+      },
+      "current": {
+        "sha": "582627d77ec89ea4010ae8bcc9edd4da825063eb",
+        "mode": "100644"
+      },
+      "overlapsProspectiveHostPatch": true
+    },
+    {
+      "path": "docs/research/agent-harness-adversarial-reviews-2026-11-02.md",
+      "previous": null,
+      "current": {
+        "sha": "be1d22bf168de637fa03b39fda0e1dcabb933b0d",
+        "mode": "100644"
+      },
+      "overlapsProspectiveHostPatch": false
+    },
+    {
+      "path": "docs/research/agent-harness-industry-review-2026-11-02.md",
+      "previous": null,
+      "current": {
+        "sha": "73c3b436a72130f7be02dbac7c797a3ebd05e388",
+        "mode": "100644"
+      },
+      "overlapsProspectiveHostPatch": false
+    },
+    {
+      "path": "docs/research/agent-harness-mechanism-options-2026-11-02.md",
+      "previous": null,
+      "current": {
+        "sha": "0b3d173596ca4dcda9709a9975b396ba49043f38",
+        "mode": "100644"
+      },
+      "overlapsProspectiveHostPatch": false
+    },
+    {
+      "path": "docs/research/agent-harness-patterns-antipatterns-e2e-2026-11-02.md",
+      "previous": null,
+      "current": {
+        "sha": "988360fa9bd9767c0ab770cf83f5186d39a5c77f",
+        "mode": "100644"
+      },
+      "overlapsProspectiveHostPatch": false
+    },
+    {
+      "path": "docs/research/agent-harness-source-catalog-2026-11-02.md",
+      "previous": null,
+      "current": {
+        "sha": "41b3b6c1257fa2ba7c32c7ce61d5cde9d5b2c0e9",
+        "mode": "100644"
+      },
+      "overlapsProspectiveHostPatch": false
+    },
+    {
+      "path": "docs/research/agent-harness-technical-case-studies-2026-11-02.md",
+      "previous": null,
+      "current": {
+        "sha": "75d824c7a83b6cefb5ae9817c4f37b4d5149867b",
+        "mode": "100644"
+      },
+      "overlapsProspectiveHostPatch": false
+    },
+    {
+      "path": "docs/research/asynchronous-question-mechanism-2026-11-22.md",
+      "previous": null,
+      "current": {
+        "sha": "52a067abb0de850dfdee7acf93132569c6035da0",
+        "mode": "100644"
+      },
+      "overlapsProspectiveHostPatch": false
+    }
+  ],
+  "importRules": [
+    "Re-read exact current PR and main before integration. Abort on drift and regenerate baseline.",
+    "Only import actual authenticated post-C managed and Host export. Do not use this comparison as a lifecycle receipt or use the prospective lock as a substitute for a proven output.",
+    "Do not replay the historical whole Host patch onto PR111; current head already includes the reviewed Host source candidate.",
+    "Preserve every reconciled file. In the three overlapping documentation paths perform a three-way, semantic reconciliation of any actual required post-C change; retain the 18 IAM directions and OD-043 obligations. Review all new deltas before commit.",
+    "Run complete required PR checks and ordinary merge; independently verify resulting main and observed/CANARY."
+  ]
+}
