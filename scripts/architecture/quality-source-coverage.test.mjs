@@ -135,7 +135,7 @@ test("fixture paths reject traversal, absolute paths, and symlink escapes", asyn
       await symlink(outside, join(root, "escape"), "dir");
       await assert.rejects(
         safeRepositorySource(await realpath(root), "escape/secret.txt"),
-        /inside its root/u,
+        /inside the repository root/u,
       );
     } finally {
       await rm(root, { recursive: true, force: true });
