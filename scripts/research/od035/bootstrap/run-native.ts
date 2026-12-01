@@ -169,10 +169,14 @@ try {
       summary.databaseStopped = true;
     } catch (error) { summary.databaseStopped = false; summary.cleanupError = (error instanceof Error ? error.message : 'Unknown cleanup failure').replaceAll(password, '[redacted]'); exitStatus = 1; }
   }
+  if (summary.databaseStopped === true || phase === 'bootstrap fault control') {
+    try { await rm(temporary, { recursive: true, force: true, ...(platform() === 'win32' ? { maxRetries: 20, retryDelay: 100 } : {}) }); }
+    catch (error) { summary.cleanupError = (error instanceof Error ? error.message : 'Unknown cleanup failure').replaceAll(password, '[redacted]'); exitStatus = 1; }
+  }
+  if (exitStatus !== 0) { summary.outcome = 'failed'; }
   summary.finishedAt = new Date().toISOString();
   await writeFile(join(output, 'native-summary.json'), `${JSON.stringify(summary, null, 2)}\n`);
   console.log(JSON.stringify(summary));
-  if (summary.databaseStopped === true || phase === 'bootstrap fault control') { await rm(temporary, { recursive: true, force: true, ...(platform() === 'win32' ? { maxRetries: 20, retryDelay: 100 } : {}) }); }
 }
 // async-exit-hook in this distribution forces beforeExit to zero, overriding exitCode.
 // All owned cleanup and evidence writes have completed before this explicit status.
