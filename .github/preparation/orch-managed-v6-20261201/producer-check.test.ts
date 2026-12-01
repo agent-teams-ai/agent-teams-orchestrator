@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { row, type Row } from "./preflight-contract.ts";
+import { row, text, type Row } from "./preflight-contract.ts";
 import { sha256 } from "./host-contract.ts";
 import { changedGate, contractRun, producerGuard, publishedInputs } from "./producer-check.ts";
+import { assertFormatReport, callerFormatFiles, runLiteralFormat } from "./producer-format.ts";
 
 const binding: unknown = JSON.parse(readFileSync(new URL("binding.json", import.meta.url), "utf8"));
 function environment(): Row {
@@ -222,3 +223,198 @@ for (const [label, invalid] of [
     assert.throws(() => contractRun(invalid));
   });
 }
+
+const preparation = ".github/preparation/orch-managed-v6-20261201";
+const maintained = [
+  ...readdirSync(new URL(".", import.meta.url))
+    .filter((name) => name.endsWith(".ts") || name === "tsconfig.json")
+    .map((name) => preparation + "/" + name),
+  ".github/workflows/orchestrator-v6-producer-20261201.yml",
+  ".github/workflows/orchestrator-managed-v6-20261201.yml",
+].toSorted();
+void test("literal formatter retains all caller sources, strict config and both workflows", () => {
+  assert.deepEqual(callerFormatFiles([...maintained, "src/unrelated.ts"]), maintained);
+  assert.equal(maintained.filter((path) => path.endsWith(".ts")).length, 12);
+  const config: unknown = JSON.parse(
+    readFileSync(new URL("tsconfig.json", import.meta.url), "utf8"),
+  );
+  const included = row(config)["include"];
+  assert(Array.isArray(included));
+  assert.deepEqual(
+    included.map((name: unknown) => preparation + "/" + text(name)).toSorted(),
+    maintained.filter((path) => path.endsWith(".ts")),
+  );
+});
+void test("literal formatter automatically includes a future caller source", () => {
+  const added = preparation + "/future-source.ts";
+  assert.deepEqual(callerFormatFiles([...maintained, added]), [...maintained, added].toSorted());
+});
+void test("literal formatter refuses deletion from the maintained file census", () => {
+  for (const omitted of maintained) {
+    assert.throws(() => callerFormatFiles(maintained.filter((path) => path !== omitted)));
+  }
+  assert.throws(() => callerFormatFiles([...maintained, text(maintained[0])]));
+});
+function formatFixture(): { report: Row; files: string[] } {
+  const files = [...maintained];
+  const digest = sha256(Buffer.from(JSON.stringify(files)));
+  return {
+    files,
+    report: {
+      command: "format:check",
+      status: "passed",
+      exitCode: 0,
+      durationMs: 1,
+      details: {
+        schemaVersion: 1,
+        requested: [...files],
+        validated: [...files],
+        attempted: [...files],
+        digests: { requested: digest, validated: digest, attempted: digest },
+        batches: [
+          {
+            files: [...files],
+            completed: true,
+            result: {
+              exitCode: 0,
+              signal: null,
+              stdout: "TEST formatter output",
+              stderr: "",
+              facts: {
+                initiatingCause: "exit",
+                completionRequestedBeforeExitObservation: false,
+                observedExit: { exitCode: 0, signal: null },
+                lateFailureCodes: [],
+                outputBounded: true,
+                incompleteCustody: false,
+              },
+            },
+          },
+        ],
+        completed: true,
+        sourceBytesUnchanged: true,
+      },
+    },
+  };
+}
+function formatBatch(report: Row): Row {
+  const batches = row(report["details"])["batches"];
+  assert(Array.isArray(batches));
+  return row(batches[0]);
+}
+void test("literal formatter accepts only the full completed immutable source census", () => {
+  const { report, files } = formatFixture();
+  assertFormatReport(report, files);
+  const first = formatBatch(report);
+  const second = structuredClone(first);
+  first["files"] = files.slice(0, 7);
+  second["files"] = files.slice(7);
+  row(report["details"])["batches"] = [first, second];
+  assertFormatReport(report, files);
+});
+void test("literal formatter invokes only the marker1 public API with the full literal census", async () => {
+  const { report, files } = formatFixture();
+  const signal = new AbortController().signal;
+  let calls = 0;
+  const api = {
+    formatFilesContractVersion: 1,
+    runCommand(input: Row) {
+      calls++;
+      assert.deepEqual(input, {
+        command: "format:check",
+        cwd: "/TEST/producer",
+        signal,
+        formatFiles: files,
+      });
+      assert.notEqual(input["formatFiles"], files);
+      return report;
+    },
+  };
+  assert.equal(await runLiteralFormat(api, "/TEST/producer", files, signal), report);
+  assert.equal(calls, 1);
+  for (const marker of [undefined, 0, 2, "1"]) {
+    await assert.rejects(
+      runLiteralFormat(
+        { ...api, formatFilesContractVersion: marker },
+        "/TEST/producer",
+        files,
+        signal,
+      ),
+    );
+  }
+  await assert.rejects(
+    runLiteralFormat({ ...api, runCommand: null }, "/TEST/producer", files, signal),
+  );
+  assert.equal(calls, 1);
+});
+for (const [scope, field, invalid] of [
+  ["report", "command", "lint"],
+  ["report", "status", "failed"],
+  ["report", "exitCode", 1],
+  ["report", "durationMs", -1],
+  ["report", "durationMs", Number.NaN],
+  ["details", "schemaVersion", 2],
+  ["details", "completed", false],
+  ["details", "sourceBytesUnchanged", false],
+  ["details", "sourceBytesUnchanged", null],
+  ["details", "failure", "TOOLCHAIN_CANCELLED"],
+  ["details", "retainedControlDirectory", "/TEST/retained"],
+  ["details", "requested", []],
+  ["details", "validated", []],
+  ["details", "attempted", []],
+  ["details", "batches", []],
+  ["batch", "completed", false],
+  ["batch", "files", []],
+  ["batch", "result", null],
+  ["result", "exitCode", 1],
+  ["result", "signal", "SIGTERM"],
+  ["result", "stdout", null],
+  ["result", "stderr", null],
+  ["facts", "initiatingCause", "deadline"],
+  ["facts", "completionRequestedBeforeExitObservation", true],
+  ["facts", "observedExit", { exitCode: 1, signal: null }],
+  ["facts", "outputBounded", false],
+  ["facts", "incompleteCustody", true],
+  ["facts", "lateFailureCodes", ["TEST_LATE_FAILURE"]],
+] as const) {
+  void test(`literal formatter rejects ${scope}.${field}=${JSON.stringify(invalid)}`, () => {
+    const { report, files } = formatFixture();
+    const batch = formatBatch(report);
+    const result = row(batch["result"]);
+    const target = {
+      report,
+      details: row(report["details"]),
+      batch,
+      result,
+      facts: row(result["facts"]),
+    }[scope];
+    target[field] = invalid;
+    assert.throws(() => {
+      assertFormatReport(report, files);
+    });
+  });
+}
+for (const field of ["requested", "validated", "attempted"]) {
+  void test("literal formatter rejects " + field + " census digest drift", () => {
+    const { report, files } = formatFixture();
+    row(row(report["details"])["digests"])[field] = "0".repeat(64);
+    assert.throws(() => {
+      assertFormatReport(report, files);
+    });
+  });
+}
+void test("literal formatter refuses partial, repeated, reordered and foreign batch coverage", () => {
+  const { files } = formatFixture();
+  for (const invalid of [
+    files.slice(1),
+    [...files, files[0]],
+    files.toReversed(),
+    [...files.slice(1), "TEST-foreign.ts"],
+  ]) {
+    const { report } = formatFixture();
+    formatBatch(report)["files"] = invalid;
+    assert.throws(() => {
+      assertFormatReport(report, files);
+    });
+  }
+});

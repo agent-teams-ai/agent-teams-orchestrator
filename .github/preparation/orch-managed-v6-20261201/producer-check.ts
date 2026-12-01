@@ -5,6 +5,7 @@ import { dirname, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { assertBinding, row, rows, text, type Row } from "./preflight-contract.ts";
 import { metadata, pathName, sha256 } from "./host-contract.ts";
+import { assertFormatReport, callerFormatFiles } from "./producer-format.ts";
 
 const preparation = fileURLToPath(new URL("./", import.meta.url));
 const workflow = ".github/workflows/orchestrator-v6-producer-20261201.yml";
@@ -282,6 +283,10 @@ async function finish(current: Context): Promise<void> {
   }
   if (current.lane !== "inputs") {
     changedGate(await json(join(current.evidence, "commands/changed-fast.stdout.json")), input);
+    assertFormatReport(
+      await json(join(current.evidence, "commands/caller-format.stdout.json")),
+      callerFormatFiles(rows(input["files"]).map((record) => text(record["path"]))),
+    );
     const ownership = await json(join(current.evidence, "commands/source-ownership.stdout.json"));
     assert.equal(
       ownership["nodeVersion"],

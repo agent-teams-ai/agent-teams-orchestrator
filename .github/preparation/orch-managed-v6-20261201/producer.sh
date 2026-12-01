@@ -74,9 +74,6 @@ else
   run caller-lint pnpm lint:fast:files "${caller_sources[@]}"
   run caller-type-aware pnpm lint:type-aware:files "${caller_sources[@]}"
   run caller-typecheck pnpm exec tsc --project "$PREP/tsconfig.json" --pretty false
-  run caller-format pnpm exec oxfmt --config node_modules/stack-toolchain/presets/format.json --check \
-    "${caller_sources[@]}" "$PREP/tsconfig.json" \
-    .github/workflows/orchestrator-v6-producer-20261201.yml \
-    .github/workflows/orchestrator-managed-v6-20261201.yml
+  run caller-format node "$PREP/producer-format.ts"
 fi
 node "$PREP/producer-check.ts" finish

@@ -24,6 +24,7 @@
     "preflight-contract.ts",
     "producer-check.ts",
     "producer-check.test.ts",
-    "producer-source-runtime.ts"
+    "producer-source-runtime.ts",
+    "producer-format.ts"
   ]
 }
