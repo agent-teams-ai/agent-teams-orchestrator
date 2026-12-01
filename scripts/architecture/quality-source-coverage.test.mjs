@@ -54,7 +54,9 @@ async function copyFixtureSource(source, destination) {
   await cp(source, destination, {
     recursive: true,
     filter: async (candidatePath) => {
-      if (candidatePath.split(/[\\/]/u).includes("node_modules")) return false;
+      if (candidatePath.split(/[\\/]/u).includes("node_modules")) {
+        return false;
+      }
       assert.ok(
         !(await lstat(candidatePath)).isSymbolicLink(),
         "Fixture source must not contain nested symbolic links.",
