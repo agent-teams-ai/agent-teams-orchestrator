@@ -183,12 +183,14 @@ Node `24.21.0` retains an explicit compatibility lane. Foundation's public
 remains separate.
 `quality:coverage:test` invokes the installed runner with
 `architecture/foundation/required-quality-tests.json`. Its narrow consumer
-adapter authenticates the reviewed 18-identity contract with an exact SHA-256
+adapter authenticates the reviewed 22-identity contract with an exact SHA-256
 and binds the complete selected file list before execution. Removing a critical
 identity fails admission even when all three protected files remain selected.
 Required source
 boundary, coverage, and runner regression identities must complete; the live
-contract has no OS exceptions. Other test runners retain their existing routes.
+contract has no OS exceptions. The macOS and Windows host jobs also execute the
+three focused filesystem-confinement regressions, including Windows directory
+junctions. Other test runners retain their existing routes.
 `foundation:boundaries:negative` aliases this combined critical gate, and
 `foundation:check` runs it once in both fast and full checks.
 

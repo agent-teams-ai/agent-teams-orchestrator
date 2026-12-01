@@ -25,6 +25,27 @@
     {
       "file": "scripts/architecture/quality-source-coverage.test.mjs",
       "names": [
+        "fixture paths reject traversal, absolute paths, and symlink escapes"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/architecture/quality-source-coverage.test.mjs",
+      "names": [
+        "quality topology rejects package catalog paths outside the repository"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/architecture/quality-source-coverage.test.mjs",
+      "names": [
+        "quality topology refuses external projection inputs and production roots"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/architecture/quality-source-coverage.test.mjs",
+      "names": [
         "active coverage binds exact tools, authority, scope and a single full typed route"
       ],
       "kind": "test"
@@ -110,6 +131,13 @@
       "file": "scripts/architecture/required-quality-tests.test.mjs",
       "names": [
         "mandatory selection rejects dropping a whole protected file"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/architecture/required-quality-tests.test.mjs",
+      "names": [
+        "mandatory contract rejects removing a critical identity while all protected files remain selected"
       ],
       "kind": "test"
     },
