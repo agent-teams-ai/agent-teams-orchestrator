@@ -97,7 +97,7 @@ async function fixture(action) {
       await mkdir(dirname(destination), { recursive: true });
       await cp(source, destination, {
         recursive: true,
-        filter: (source) => !source.split(/[\\/]/u).includes("node_modules"),
+        filter: (candidatePath) => !candidatePath.split(/[\\/]/u).includes("node_modules"),
       });
     }
     // Static scope checks read the consumer's installed Stack preset metadata.
