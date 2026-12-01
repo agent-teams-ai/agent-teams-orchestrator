@@ -173,6 +173,58 @@ a public provider hostname or mutable factor-enrolled flag is insufficient.
 D8 separately retains the finite scope/bound of native per-session logout with
 lost delivery. D3 selection neither resolves D8 nor accepts a numerical SLO.
 
+### Owner-confirmed replaceable Authority Provider boundary — 2026-12-01
+
+The owner selected **independent products, narrow consumer-owned contracts, and a replaceable Authority Provider**. This is now the architecture direction. It does not select a new concrete identity provider, define a released public SPI, or permit two independent authorities to own the same grant or lifecycle fact. The provisional Keycloak + OpenFGA preference above remains provisional and owner-local.
+
+#### Three changes that must not be conflated
+
+| Change | What changes | What must remain invariant |
+| --- | --- | --- |
+| Replace a provider implementation | Adapter, transport, deployment, or internal implementation behind the existing provider contract | The same logical authority owner and source of truth; stable subject/actor mapping; grant semantics; current authority epoch and policy revision. This is not an authority transfer. |
+| Migrate an authentication issuer | Issuer, signing keys, login/recovery flow, and verified issuer-subject binding | Product-owned memberships, grants, Tenant/Project ownership, and business policy do not move merely because authentication moved. Revalidate the identity mapping; never infer it from an email or untrusted payload. |
+| Transfer authority ownership | The system that is entitled to create/revoke the relevant membership, grant, or lifecycle fact | Exactly one active writer at a time. Transfer requires an explicit fenced cutover, a new monotonically distinguishable authority generation, reconciliation of in-flight operations, and a retained transfer receipt. |
+
+**No automatic failover to another authority owner.** If Authority A is unavailable, the outage does not make Authority B the owner and does not authorize B to issue a competing allow. Sensitive mutations fail closed or remain explicitly pending/unknown until A recovers or an authorized ownership transfer completes. A cached projection may serve only a separately declared read profile with bounded freshness; it cannot silently authorize a high-risk mutation or erase revocation debt.
+
+#### Narrow consumer contract — semantic requirements, not a selected wire schema
+
+- The consumer supplies a provider-neutral, authenticated request context: subject, acting actor/delegation where applicable, client/workload identity, product scope, target resource, requested action, and the operation's stable business identity. The adapter validates issuer, subject, audience, token type and delegation provenance before translating to provider-specific inputs.
+- The decision result distinguishes **allow**, **deny**, and **indeterminate/unavailable**. It carries enough provenance for the consumer to bind the result to the logical authority owner, authority generation, policy revision and an explicit freshness/expiry boundary. Exact field names and serialization remain open; do not leak vendor SDK objects, raw tokens, database models or provider-specific grant types into the consumer contract.
+- The provider answers authorization questions; the product retains business invariants, canonical domain state, entitlement semantics and the final check at the actual effect receiver. An allow from the provider is necessary where policy requires it, but it is not proof that a business operation is valid or that an external effect completed.
+- Business operation identity is independent of access-token bytes, refresh-token rotation, adapter implementation and transport request IDs. A retry after credential refresh must address the same original operation and receipt; unknown outcomes are reconciled under that identity, never converted into a new effect by minting a new ID.
+- Project preparation is a distinct, narrowly scoped capability. It may permit creation/bootstrap of the target's minimum metadata and binding, but it does not imply ordinary Task/Run execution, arbitrary project administration or a reusable broad grant. This avoids the circular dependency where Orchestrator needs a fully admitted project to prepare the project that Platform must then admit.
+
+#### Failure, revocation and transfer invariants
+
+1. One writer per fact. Do not dual-write grants or membership state to Platform Authority and Standalone Authority, and do not merge their results as a union.
+2. Every authority-changing decision is bound to the current owner/generation and policy revision at the point of the actual mutation or effect dispatch. A stale allow from a previous owner must be rejected after transfer, even if its token remains cryptographically valid.
+3. A source revocation and its authorization projection are different events. Stronger consistency on the projection store can bypass its cache, but cannot prove that an upstream IAM revocation has already been delivered and applied. Track source revision, projection revision and freshness separately.
+4. If transfer is required, fence the old writer before enabling the new one; reconcile accepted, rejected and unknown operations; verify the imported state and source revision; then publish the new owner binding. Rollback is another explicit transfer with a new generation, not a silent fallback to the previous provider.
+5. Provider outages do not justify relaxing issuer/audience checks, accepting stale authority generations, or treating missing decisions as permission. Recovery preserves original operation IDs and receipts.
+
+#### Falsifying E2E cases
+
+| Case | Required observable result |
+| --- | --- |
+| Old provider A issued an allow; authority ownership is transferred to B | The old allow is refused at the real receiver after the generation changes; B's current decision is required. |
+| A is unavailable while B is healthy but is not the owner | No B-issued allow or dual-write is accepted; the mutation remains fail-closed/pending. |
+| Only the authentication issuer changes | The same business grant is not widened; issuer-subject and actor mappings are revalidated independently. |
+| Token refresh occurs after an accepted command but before its response | Replay uses the same business operation ID and returns/reconciles the original receipt; no duplicate effect. |
+| Project preparation is allowed but ordinary Run is not | Bootstrap succeeds only for the bounded preparation action; Task/Run dispatch is refused. |
+| Source revocation is delayed in the authorization projection | Sensitive dispatch observes the required source freshness or refuses; a cache-bypass read is not misrepresented as source synchronization. |
+| Ownership transfer races an in-flight mutation | Exactly one owner/generation wins; the old writer is fenced and unknown outcomes remain attached to the original operation. |
+
+#### Research basis and limits
+
+- [RFC 8693 — OAuth 2.0 Token Exchange](https://www.rfc-editor.org/rfc/rfc8693.html) distinguishes the subject and acting actor in delegated token exchange. That is useful for preserving who is acting for whom; it does not itself transfer business-authority ownership.
+- [RFC 8725 — JWT Best Current Practices](https://www.rfc-editor.org/rfc/rfc8725.html) requires context-appropriate issuer/subject and audience validation and recommends mutually exclusive validation rules for distinct JWT kinds. This supports separating authentication provenance from product authorization; it does not define the product's grant model.
+- [Google AIP-155 — Request identification](https://google.aip.dev/155) describes stable request IDs as an idempotency mechanism for retries and deduplication. Applying that identity across token refresh and provider-adapter changes is an explicit product contract inference, not a claim made by AIP-155 about our system.
+- [Zanzibar](https://www.usenix.org/conference/atc19/presentation/pang) demonstrates causal ordering and external consistency for authorization decisions. [OpenFGA's consistency options](https://openfga.dev/blog/query-consistency-options-announcement) distinguish cache-minimizing and higher-consistency queries; neither removes the need to prove that the upstream source revocation reached the projection.
+- The single-writer, authority-generation and explicit-transfer rules above are the selected architecture's safety invariants and proposed falsifiers. They are not yet a qualified implementation, measured availability target or adopted public wire schema.
+
+The next owning ADR must select the exact consumer contract and the first qualified provider slice. Preserve the current Keycloak/OpenFGA preference as provisional until its identity lifecycle, revocation, outage, recovery and transfer cases pass the actual acceptance experiment. This section adds no provider, SDK, database, runtime or release dependency.
+
 ## First IAM implementation increments
 
 The owner requested a finite implementation handoff on 2026-11-26: build the
