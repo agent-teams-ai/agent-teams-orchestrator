@@ -206,7 +206,7 @@ async function runScenarioGroup4(context:HarnessContext) {
     const a=await create('stale');const old=await worker('predecessor');const predecessorPid=old.pid;assert(predecessorPid!==undefined);
     await event('pause-before-effect',a.id,predecessorPid);assert(old.kill('SIGSTOP'));await business.replace(a.id);await delay(1000);await worker('successor');const final=await terminal(a.runId);assert.equal(final?.status,'completed');assert(old.kill('SIGCONT'));
     const predecessorCallback=await event('business-callback-finished',a.id,predecessorPid);assert.equal(predecessorCallback?.detail,'stale-generation');await delay(2100);const snapshot=await business.snapshot(a.id);
-    const afterResume=await terminal(a.runId);assert.equal(afterResume.status,'completed');assert.deepEqual(afterResume.output,final?.output);
+    const afterResume=await terminal(a.runId);assert.equal(afterResume?.status,'completed');assert.deepEqual(afterResume?.output,final?.output);
     assert.equal(snapshot.state.counter,'1');assert(snapshot.trace.some(x=>x.detail==='stale-generation'));assert.equal(snapshot.trace.filter(x=>x.event==='after-effect').length,1);
     const history=await pool<{stepName:string;status:string;count:string}[]>`SELECT step_name,status,count(*)::text AS count FROM ow_engine_fixture.step_attempts WHERE workflow_run_id=${a.runId} GROUP BY step_name,status`;
     return {...a,final,predecessorCallback,afterResume,snapshot,history,observation:'old callback attempted business write; app generation rejected it; completed successor result remained unchanged'};
