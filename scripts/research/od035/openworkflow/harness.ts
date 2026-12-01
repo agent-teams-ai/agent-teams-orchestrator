@@ -195,8 +195,8 @@ async function runScenarioGroup3(context:HarnessContext) {
 async function runScenarioGroup4(context:HarnessContext) {
   const {event,worker,create,run,terminal,parked,scenario,business,ow,pool}=context;
   await scenario('cancel-active-callback-requires-business-cutoff',async()=>{
-    const a=await create('cancel-active');await worker();await event('active-callback',a.id);await business.cancel(a.id);await ow.cancelWorkflowRun(a.runId);await delay(1800);const final=await run(a.runId);const snapshot=await business.snapshot(a.id);
-    assert.equal(final?.status,'canceled');assert.equal(snapshot.state.counter,'0');assert.equal(snapshot.trace[0]?.detail,'canceled');return {...a,final,snapshot,observation:'callback continues after engine cancellation; business cutoff rejects effect'};
+    const a=await create('cancel-active');await worker();await event('active-callback',a.id);await business.cancel(a.id);await ow.cancelWorkflowRun(a.runId);const callback=await event('business-callback-finished',a.id);const final=await run(a.runId);const snapshot=await business.snapshot(a.id);
+    assert.equal(callback.detail,'canceled');assert.equal(final?.status,'canceled');assert.equal(snapshot.state.counter,'0');assert.equal(snapshot.trace[0]?.detail,'canceled');return {...a,callback,final,snapshot,observation:'callback continues after engine cancellation; business cutoff rejects effect'};
   });
   await scenario('SIGSTOP-predecessor-lease-takeover-resume-fencing',async()=>{
     const a=await create('stale');const old=await worker('predecessor');await event('pause-before-effect',a.id);old.kill('SIGSTOP');await business.replace(a.id);await delay(1000);await worker('successor');const final=await terminal(a.runId);assert.equal(final?.status,'completed');old.kill('SIGCONT');await event('business-callback-finished',a.id);await delay(2100);const snapshot=await business.snapshot(a.id);

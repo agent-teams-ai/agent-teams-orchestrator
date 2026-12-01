@@ -57,7 +57,7 @@ async function main() {
   ow.implementWorkflow<{id:string},unknown>({name:'cancel-active',version:'1'},async({input,step})=>{
     await step.run({name:'active-effect'},async()=>{
       marker('active-callback',input.id); await delay(1500);
-      return business.activate(input.id,`${input.id}:activate`);
+      const outcome=await business.activate(input.id,`${input.id}:activate`);marker('business-callback-finished',input.id,outcome.outcome);return outcome;
     });
   });
   ow.implementWorkflow<{id:string},unknown>({name:'stale',version:'1'},async({input,step})=>{
