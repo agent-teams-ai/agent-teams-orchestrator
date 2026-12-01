@@ -161,7 +161,7 @@ async function runScenarioGroup2(context:HarnessContext) {
   });
 }
 async function runScenarioGroup3(context:HarnessContext) {
-  const {worker,kill,create,run,terminal,parked,scenario,business,ow,eventually}=context;
+  const {event,worker,kill,create,run,terminal,parked,scenario,business,ow,eventually}=context;
   await scenario('pending-approval-explicit-incompatible-version-routes-N-and-Nminus1',async()=>{
     const old=await create('upgrade',false);const p=await worker();await parked(old.runId);await kill(p);
     const before=await business.snapshot(old.id);assert.equal(before.state.approved,false);assert.equal(before.state.counter,'0');
