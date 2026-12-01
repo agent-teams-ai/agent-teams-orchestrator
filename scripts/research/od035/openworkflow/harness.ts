@@ -56,7 +56,11 @@ async function createContext() {
     return {id,runId:handle.workflowRun.id};
   }
   async function run(runId:string) {return backend.getWorkflowRun({workflowRunId:runId});}
-  async function terminal(runId:string,timeout=15000) {return eventually(()=>run(runId),r=>!!r&&['completed','failed','canceled'].includes(r.status),timeout);}
+  async function terminal(runId:string,timeout=15000) {
+    const result=await eventually(()=>run(runId),r=>!!r&&['completed','failed','canceled'].includes(r.status),timeout);
+    if(result===null){throw new Error(`Terminal workflow run ${runId} was not observed`);}
+    return result;
+  }
   async function parked(runId:string) {return eventually(()=>run(runId),r=>r?.status==='running'&&r.workerId===null);}
   async function scenario(name:string,body:()=>Promise<unknown>) {
     if(process.env.SPIKE_SCENARIOS!==undefined&&!process.env.SPIKE_SCENARIOS.split(',').some(value=>name.includes(value))){return;}
