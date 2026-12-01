@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "scope": "selection-template-no-authority",
+  "centralSourceSuccessor": {
+    "sourcePullRequests": [],
+    "mergedCommit": null,
+    "protectedTrustedSource": null,
+    "protectedQualificationRunId": null,
+    "protectedQualificationRunAttempt": null
+  },
+  "orchestratorQ": {
+    "incidentArchivePullRequest": null,
+    "incidentArchiveCommit": null,
+    "incidentProofSha256": null,
+    "operationPullRequest": null,
+    "operationHead": null,
+    "executionEnvelopeSha256": null,
+    "ownerDecisionCommentId": null,
+    "verifierSource": null,
+    "completedOperationReceiptSha256": null,
+    "currentProtectedAuthorityRevision": null,
+    "currentProtectedAuthorityTree": null
+  },
+  "physicalExecution": {
+    "harnessRevision": null,
+    "harnessTree": null,
+    "sourceRevision": "1d6a1de8e8ce8767e306077fbf509654177d1eca",
+    "sourceTree": "17d79051b5a9aa22d165b716a012f10de0a952da",
+    "targetCohort": "docs-2026-11-29-orchestrator-v6",
+    "runId": null,
+    "runAttempt": null,
+    "artifacts": []
+  },
+  "postLifecycleHost": {
+    "inputPr111Revision": "853c4820af50fd5a1e4b12713abf6def8c9d5d1d",
+    "integratedRevision": null,
+    "integratedTree": null,
+    "architectureRunId": null,
+    "node24RunId": null,
+    "windowsHostRunId": null,
+    "macosHostRunId": null,
+    "pg16HostRunId": null,
+    "docsProtocolRunId": null
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "scope": "inert-physical-preparation-provenance",
+  "authority": false,
+  "physicalLifecycleExecuted": false,
+  "intendedPreparationBranch": "prep/orchestrator-managed-v6-20261201",
+  "exactParent": "853c4820af50fd5a1e4b12713abf6def8c9d5d1d",
+  "parentTree": "65e774c9116b914b90e3e0838c0ad0bd83b7f75d",
+  "payloadUnchangedFromReviewedLocalPreparation": true,
+  "payload": [
+    {
+      "path": ".github/inputs/controller-package-lock.json",
+      "bytes": 19726,
+      "sha256": "sha256:ca769ee4b7bb0145a80af986bb45f4fed27f1a3318118c53e2aa50a93917ef52",
+      "gitBlob": "c538167c5f95e971701aa41a6237972561f74b1c"
+    },
+    {
+      "path": ".github/inputs/controller-package.json",
+      "bytes": 305,
+      "sha256": "sha256:e8fc7466723ec5a70da370ca5ba2fa985836957d6ceb42b9589c537228b8febd",
+      "gitBlob": "ab88b4ec7885b12909310f62802a2657a95ea6fc"
+    },
+    {
+      "path": ".github/inputs/harness-input-binding.json",
+      "bytes": 2936,
+      "sha256": "sha256:f785cec6bdd64eeb1a4587643260be7685a0aff85a3cea3050e2943383d78b51",
+      "gitBlob": "db83f0a9b17e3e47eb89c5d18dcceb20a13b60cf"
+    },
+    {
+      "path": ".github/inputs/selected-target-lock-report.json",
+      "bytes": 2919,
+      "sha256": "sha256:098d4e1533ced50b678f74f43abf70328d40727d7c9678bc53e8c1f74c9a8a9d",
+      "gitBlob": "7d1e820d9e58befc33cdcb893ab09e8e78b479f1"
+    },
+    {
+      "path": ".github/inputs/selected-target-lock.yaml",
+      "bytes": 320744,
+      "sha256": "sha256:31e45d7035395b20e960c283f9a7b84413174431099006ff54cd5ee426d46c43",
+      "gitBlob": "ec140d5e17b23f571ca8582a37397b472fd0066d"
+    },
+    {
+      "path": ".github/inputs/target-runtime-closure.json",
+      "bytes": 29244,
+      "sha256": "sha256:938fba792075fc24c8f276023107110ef59358a36e16ee16a607ba0fb7589325",
+      "gitBlob": "2be82e3721fdf391d86174402cf653b7f4192b64"
+    },
+    {
+      "path": ".github/scripts/orchestrator-host-integration.mjs",
+      "bytes": 43548,
+      "sha256": "sha256:cad8a1f074e0999ee944bd5686f2918ebfce7bef1fee7f3a9506e01e094063ba",
+      "gitBlob": "1c092589bbab1989e66957a66cc966a52f3a3b5a"
+    },
+    {
+      "path": ".github/scripts/orchestrator-managed-lifecycle.sh",
+      "bytes": 34000,
+      "sha256": "sha256:842bf109eabfe3bf5d0aa245f797bb74b7a8fab92665e98cb45747232b7e772f",
+      "gitBlob": "80120823d63ab467d5d28e0a7416042400c2a99b"
+    },
+    {
+      "path": ".github/scripts/orchestrator-selected-lock.mjs",
+      "bytes": 21413,
+      "sha256": "sha256:fa648f53c76c2762fb40eda89331d931e91c633007ae57c126d341c698b7924b",
+      "gitBlob": "7aa7eaa36d80465bb90627792e58241dc4e722b9"
+    }
+  ],
+  "retainedSources": [
+    {
+      "path": "retained/orchestrator-selected-lock.mjs",
+      "gitBlob": "0e12c038074d1acf7d854a142e66ff2d1212065e",
+      "source": "https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/c29a5b3d4dbe4beabfc0e5acc1d026eeedc54a14/.github/scripts/orchestrator-selected-lock.mjs"
+    },
+    {
+      "path": "retained/orchestrator-managed-lifecycle.sh",
+      "gitBlob": "c1e60803ea4c701baa04a1f1f67e1c9b91f0ef10",
+      "source": "https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/test/iam-managed-e2e-20261127/.github/scripts/orchestrator-managed-lifecycle.sh"
+    },
+    {
+      "path": "retained/orchestrator-host-integration.mjs",
+      "gitBlob": "b1efe00b7823e2a72ac35d08acbda4efc5ede054",
+      "source": "https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/test/iam-managed-e2e-20261127/.github/scripts/orchestrator-host-integration.mjs"
+    },
+    {
+      "path": "retained/host-preparation-driver.ts",
+      "gitBlob": "aba23363acd20c0380732b7454d7c7b32e623e33",
+      "source": "https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/af4f1d32186383e2efef45a7594bb6bb92b845f3/.github/preparation/iam-orch-successor-host/driver.ts"
+    },
+    {
+      "path": "inputs/source-pnpm-lock.yaml",
+      "gitBlob": "18c3a6cc736795cffcb24595eb30d3630837dcce",
+      "source": "https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/88e3d6081055b3d16b0369197729adab2fa2867d/pnpm-lock.yaml"
+    },
+    {
+      "path": "inputs/v6-runtime-closure.json",
+      "gitBlob": "2be82e3721fdf391d86174402cf653b7f4192b64",
+      "source": "https://github.com/agent-teams-ai/.github/blob/6621fe57f25f4fbb44afb81733b6edaba2495832/governance/docs-runtime-closures/sha256-938fba792075fc24c8f276023107110ef59358a36e16ee16a607ba0fb7589325.json"
+    },
+    {
+      "path": "inputs/central-registry.json",
+      "gitBlob": "da9e7b345fb93821e730ca59074c8113ac23f883",
+      "source": "https://github.com/agent-teams-ai/.github/blob/6621fe57f25f4fbb44afb81733b6edaba2495832/governance/docs-qualified-cohorts.json"
+    },
+    {
+      "path": "inputs/central-policy.json",
+      "gitBlob": "01009b53b088bfaef1b0b7caab2f6fa1051e5473",
+      "source": "https://github.com/agent-teams-ai/.github/blob/6621fe57f25f4fbb44afb81733b6edaba2495832/governance/docs-protocol-policy-v2.json"
+    },
+    {
+      "path": "inputs/pr111-package.json",
+      "gitBlob": "b3f101a41c8fd117e5bf823d1c68b400f1bd25c0",
+      "source": "https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/853c4820af50fd5a1e4b12713abf6def8c9d5d1d/package.json"
+    }
+  ],
+  "completedLocalPreparationChecks": {
+    "scope": "local-preparation-validation",
+    "physicalLifecycleExecuted": false,
+    "remoteMutations": false,
+    "checks": [
+      "embedded-python-0",
+      "embedded-python-1",
+      "embedded-python-2",
+      "embedded-js-0",
+      "embedded-js-1",
+      "bash -n candidate/.github/scripts/orchestrator-managed-lifecycle.sh",
+      "node --check candidate/.github/scripts/orchestrator-host-integration.mjs",
+      "node --check candidate/.github/scripts/orchestrator-selected-lock.mjs",
+      "node controller/node_modules/typescript/bin/tsc -p candidate/tsconfig.json --noEmit --pretty false",
+      "unfilled authority refused before output",
+      "workflow YAML unique keys and aliases admitted",
+      "all workflow actions use immutable SHA references",
+      "unchanged 110-minute job timeout",
+      "no stale original physical source/cohort/package pins in executable scripts"
+    ],
+    "unfilledRendererExitCode": 1,
+    "unfilledRendererDiagnostic": "Central revision must be the observed nonzero immutable SHA; no default or latest selection"
+  },
+  "publishedControllerBytes": {
+    "schemaVersion": 1,
+    "scope": "local-published-controller-byte-census",
+    "qualificationAuthority": false,
+    "adoptionAuthorized": false,
+    "physicalLifecycleExecuted": false,
+    "packages": [
+      {
+        "name": "@agent-teams/docs-protocol-agent-teams",
+        "version": "0.9.0",
+        "integrity": "sha512-H13b1TqJhzPGysaRmkGxqw0VdajjYdJW+LLTVDi+1s8vmo2RmMiZkedOWkF4EGb8Ft+PVHPSnAlD7xFfVAtZ4Q==",
+        "archiveSha256": "4ae3d8225d8f326f92c55f94b6d5c853b93f4d9783ef7be4ec7d8c23c68683ec",
+        "verifiedRegularFiles": 582,
+        "buildIdentity": "sha256:a2cf460f245da6ebcdb6b4afdba19dfa78997f774ab7ce64d3e10952aada9cd4"
+      },
+      {
+        "name": "@agent-teams/repository-mutation",
+        "version": "0.5.2",
+        "integrity": "sha512-eK/HsE/1qt+TXzrrbggXykZJXloFZfZD0ZlwdGbm2Jc9O6lAlhu7+w9BdSeryX/vCyMYWeRLv38S/7V717RPMg==",
+        "archiveSha256": "7232f641ad670abccd1af40262c2a49aa699d3dca1eea0598523c7c316e41ceb",
+        "verifiedRegularFiles": 353,
+        "buildIdentity": "sha256:89c1df01b0fd3ea5d8db6adf51fa65a92f8509aaffde78217cb31a2c9084e8e1"
+      }
+    ]
+  },
+  "publishedOwnerLockPreflight": {
+    "schemaVersion": 1,
+    "scope": "local-published-implementation-lock-preflight",
+    "qualificationAuthority": false,
+    "currentAuthoritySelected": false,
+    "preparationOrAdoptionAuthorized": false,
+    "physicalLifecycleExecuted": false,
+    "controllerVersion": "0.9.0",
+    "sourceRevision": "1d6a1de8e8ce8767e306077fbf509654177d1eca",
+    "cohortId": "docs-2026-11-29-orchestrator-v6",
+    "ownerLockScopeAccepted": true,
+    "observation": {
+      "runtimeClosureDigest": "sha256:938fba792075fc24c8f276023107110ef59358a36e16ee16a607ba0fb7589325"
+    }
+  },
+  "hostCompositionPreflight": {
+    "schemaVersion": 1,
+    "scope": "local-prospective-host-composition-preflight",
+    "qualificationAuthority": false,
+    "physicalLifecycleExecuted": false,
+    "hostBase": "853c4820af50fd5a1e4b12713abf6def8c9d5d1d",
+    "controllerVersion": "0.9.0",
+    "ownerProjectedPhysicalTarget": true,
+    "physicalEnginePreserved": ">=24.21.0 <25 || >=26.0.0 <27",
+    "hostPackageReconciled": true,
+    "hostWorkspaceReconciled": true,
+    "researchScriptsPreserved": true,
+    "engines": {
+      "node": ">=24.22.3 <25 || >=26.12.1 <27",
+      "pnpm": "11.20.0"
+    },
+    "packageManager": "pnpm@11.20.0"
+  },
+  "hostEditPreflight": {
+    "scope": "local-exact-preimage-reconciliation-preflight",
+    "physicalLifecycleExecuted": false,
+    "hostBase": "853c4820af50fd5a1e4b12713abf6def8c9d5d1d",
+    "sourcePreimages": {
+      ".github/workflows/architecture.yml": "sha256:13754604bb761c62ff88c70cd7bc4f806cd96917a6f302a96c73b474ed427ee5",
+      ".github/workflows/docs.yml": "sha256:58488ee5c0b37356647f3549319b6c4bf3e140780ab0682c2de880773383c3d4",
+      ".github/workflows/od035-native-research.yml": "sha256:0d2e185d8964d4526100823f2e4552b117a1101827aa650bbd7184d182b3548d",
+      "scripts/docs/docs-protocol-profile.test.mjs": "sha256:1dd1fc30f37bb610eb3b972357a114b01ade9f2501d2c754c89d32df23975989",
+      "scripts/architecture/quality-source-coverage.test.mjs": "sha256:89e84389099641afc835d1bfefccfeec09a12e1b5b92bb2c5c0a20056fe14869",
+      ".github/workflows/reviewrouter-interaction.yml": "sha256:336a904791d2e84164b44b2342aa5acc6d63cff36aac71cbce80a8c6fc8b8843",
+      "scripts/security/validate-reviewrouter-workflow.mjs": "sha256:44f481ff03624c87fb3fa48846e44609fc728a8497e17de7bbbdcb5793e6e66c"
+    },
+    "selectedEdits": [
+      {
+        "path": ".github/workflows/architecture.yml",
+        "before": "version: 11.18.0",
+        "after": "version: 11.20.0",
+        "count": 3
+      },
+      {
+        "path": ".github/workflows/docs.yml",
+        "before": "version: 11.18.0",
+        "after": "version: 11.20.0",
+        "count": 1
+      },
+      {
+        "path": ".github/workflows/od035-native-research.yml",
+        "before": "version: 11.18.0",
+        "after": "version: 11.20.0",
+        "count": 1
+      },
+      {
+        "path": "scripts/docs/docs-protocol-profile.test.mjs",
+        "before": "assert.equal(integration.schemaVersion, 3);",
+        "after": "assert.equal(integration.schemaVersion, 4);",
+        "count": 1
+      },
+      {
+        "path": "scripts/docs/docs-protocol-profile.test.mjs",
+        "before": "\"@agent-teams/docs-protocol\": \"0.6.2\"",
+        "after": "\"@agent-teams/docs-protocol\": \"0.7.0\"",
+        "count": 1
+      },
+      {
+        "path": "scripts/docs/docs-protocol-profile.test.mjs",
+        "before": "\"@agent-teams/docs-protocol-agent-teams\": \"0.3.2\"",
+        "after": "\"@agent-teams/docs-protocol-agent-teams\": \"0.9.0\"",
+        "count": 1
+      },
+      {
+        "path": "scripts/architecture/quality-source-coverage.test.mjs",
+        "before": "assert.equal(pkg.devDependencies[\"@agent-teams/docs-protocol-agent-teams\"], \"0.3.2\");",
+        "after": "assert.equal(pkg.devDependencies[\"@agent-teams/docs-protocol-agent-teams\"], \"0.9.0\");",
+        "count": 1
+      },
+      {
+        "path": "scripts/architecture/quality-source-coverage.test.mjs",
+        "before": "assert.equal(managed.cohortId, \"docs-2026-10-03-stable31\");",
+        "after": "assert.equal(managed.cohortId, \"docs-2026-11-29-orchestrator-v6\");",
+        "count": 1
+      },
+      {
+        "path": "scripts/architecture/quality-source-coverage.test.mjs",
+        "before": "assert.equal(managed.packages.engineeringFoundation.version, \"1.7.2\");",
+        "after": "assert.equal(managed.packages.engineeringFoundation.version, \"4.2.1\");",
+        "count": 1
+      },
+      {
+        "path": "scripts/architecture/quality-source-coverage.test.mjs",
+        "before": "assert.equal(managed.packages.docsProtocolAgentTeams.version, \"0.3.2\");",
+        "after": "assert.equal(managed.packages.docsProtocolAgentTeams.version, \"0.9.0\");",
+        "count": 1
+      },
+      {
+        "path": "scripts/architecture/quality-source-coverage.test.mjs",
+        "before": "// Compiler/tooling migration does not rewrite a historical managed-admission receipt.",
+        "after": "// Managed Docs and the installed Host Foundation must share the admitted current tuple.",
+        "count": 1
+      },
+      {
+        "path": "scripts/architecture/quality-source-coverage.test.mjs",
+        "before": "assert.notEqual(managed.packages.engineeringFoundation.version, foundation.version);",
+        "after": "assert.equal(managed.packages.engineeringFoundation.version, foundation.version);",
+        "count": 1
+      },
+      {
+        "path": ".github/workflows/architecture.yml",
+        "before": "node-version: \"24.21.0\"",
+        "after": "node-version: \"24.22.3\"",
+        "count": 1
+      },
+      {
+        "path": ".github/workflows/od035-native-research.yml",
+        "before": "node-version: \"24.21.0\"",
+        "after": "node-version: \"24.22.3\"",
+        "count": 1
+      },
+      {
+        "path": ".github/workflows/reviewrouter-interaction.yml",
+        "before": "node-version: \"26.11.1\"",
+        "after": "node-version: \"26.12.1\"",
+        "count": 1
+      },
+      {
+        "path": "scripts/architecture/quality-source-coverage.test.mjs",
+        "before": "assert.equal(pkg.devDependencies[\"@agent-teams/engineering-foundation\"], \"4.0.2\");",
+        "after": "assert.equal(pkg.devDependencies[\"@agent-teams/engineering-foundation\"], \"4.2.1\");",
+        "count": 1
+      },
+      {
+        "path": "scripts/docs/docs-protocol-profile.test.mjs",
+        "before": "\"@agent-teams/engineering-foundation\": \"4.0.2\"",
+        "after": "\"@agent-teams/engineering-foundation\": \"4.2.1\"",
+        "count": 1
+      },
+      {
+        "path": "scripts/security/validate-reviewrouter-workflow.mjs",
+        "before": "336a904791d2e84164b44b2342aa5acc6d63cff36aac71cbce80a8c6fc8b8843",
+        "after": "0f9aa7afe102feccf23de1ed53fac5fe8a76bad738fc3fda50a79016fa22006f",
+        "count": 1
+      }
+    ],
+    "proseEdits": [],
+    "changedFiles": 7,
+    "selectedEditCount": 18,
+    "researchImplementationChanged": false,
+    "researchWorkflowChanges": "Only pnpm 11.20.0 and Node 24.22.3 pins on later managed derivative; existing remote PR unchanged"
+  },
+  "selectionTemplate": {
+    "centralSourceSuccessor": "generic empty fields for actual completed protected source chain; no V14/V15 result preselected",
+    "orchestratorQ": "all future fields null"
+  },
+  "validationNote": "Historical local preflight records retain their original workspace-relative paths. They are preflight evidence, not hosted lifecycle or authority receipts."
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "kind": "orchestrator-selected-lock-draft",
+  "mode": "construct",
+  "outcome": "constructed-unadmitted",
+  "qualificationAuthority": false,
+  "publicAdmission": "not-run",
+  "ownerSource": "https://github.com/agent-teams-ai/engineering-foundation/blob/23acc1283caa576d2303a588eaaeb6ddc2911eb0/packages/docs-protocol-agent-teams/src/consumer-integration/adapters/node-consumer-restoration-lock.ts",
+  "sourceLock": {
+    "sha256": "sha256:0ebee389b33d6ee41beb3f4a3dd28e20f956c177b17a2911d5a812160ea07044",
+    "gitBlob": "596614ef81a97d2b825e06d15086ca36dd20656a",
+    "bytes": 318745
+  },
+  "targetClosure": {
+    "sha256": "sha256:938fba792075fc24c8f276023107110ef59358a36e16ee16a607ba0fb7589325",
+    "gitBlob": "2be82e3721fdf391d86174402cf653b7f4192b64",
+    "bytes": 29244,
+    "adapterVersion": "0.9.0",
+    "packageManager": "pnpm@11.20.0",
+    "packageCount": 90,
+    "coordinates": [
+      {
+        "integrity": "sha512-eK/HsE/1qt+TXzrrbggXykZJXloFZfZD0ZlwdGbm2Jc9O6lAlhu7+w9BdSeryX/vCyMYWeRLv38S/7V717RPMg==",
+        "name": "@agent-teams/repository-mutation",
+        "role": "transitive",
+        "version": "0.5.2"
+      },
+      {
+        "integrity": "sha512-a6SOuytNOoKJVW+pp51AUMhrjzTvbYvro6nUuAFqmu0l0G63xkSAnhpwlaPJbHSbSBvoIawm8z+nL8OVMFIY3A==",
+        "name": "@agent-teams/document-authoring",
+        "role": "transitive",
+        "version": "0.3.9"
+      },
+      {
+        "integrity": "sha512-ckvYov3PeJpsmc00NzTJmi9ZYdr67jdDLhKQTryd5WqRtSnh3l3jsl3XQSgJ5bVTlU05vcRoPjiRdM0c4mSl2Q==",
+        "name": "@agent-teams/docs-protocol",
+        "role": "direct",
+        "version": "0.7.0"
+      },
+      {
+        "integrity": "sha512-H13b1TqJhzPGysaRmkGxqw0VdajjYdJW+LLTVDi+1s8vmo2RmMiZkedOWkF4EGb8Ft+PVHPSnAlD7xFfVAtZ4Q==",
+        "name": "@agent-teams/docs-protocol-agent-teams",
+        "role": "direct",
+        "version": "0.9.0"
+      },
+      {
+        "integrity": "sha512-AJzvXKOQcV5OaMNY10/K5qd0/48EpW6HnhaDA3voDbJHKXfiIyN476DAOLnxOy7Wz/5U08g8kKaA0YIdgBjZAA==",
+        "name": "@agent-teams/engineering-foundation",
+        "role": "direct",
+        "version": "4.2.1"
+      }
+    ]
+  },
+  "selectedLock": {
+    "sha256": "sha256:31e45d7035395b20e960c283f9a7b84413174431099006ff54cd5ee426d46c43",
+    "gitBlob": "ec140d5e17b23f571ca8582a37397b472fd0066d",
+    "bytes": 320744
+  },
+  "counts": {
+    "sourceManagedSnapshots": 84,
+    "sourceForeignSnapshots": 1016,
+    "sourcePreservedSnapshots": 1016,
+    "sourcePreservedPackages": 1016,
+    "targetManagedSnapshots": 90,
+    "sourceComments": 0
+  },
+  "collisions": [],
+  "inspection": {
+    "commentsPreserved": true,
+    "nonOwnedProjectionPreserved": true,
+    "managedGraphMatchesSelectedInput": true
+  },
+  "sourceRevision": "1d6a1de8e8ce8767e306077fbf509654177d1eca",
+  "sourceTree": "17d79051b5a9aa22d165b716a012f10de0a952da",
+  "originalMainRevision": "88e3d6081055b3d16b0369197729adab2fa2867d"
+}
