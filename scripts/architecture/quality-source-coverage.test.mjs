@@ -83,13 +83,14 @@ async function writeJson(root, name, value) {
   await writeFile(join(root, name), `${JSON.stringify(value, null, 2)}\n`);
 }
 
-async function fixture(action) {
+async function fixture(action, sourceRepositoryRoot = repositoryRoot) {
   const root = await mkdtemp(join(tmpdir(), "orchestrator-quality-coverage-"));
   try {
     await mkdir(join(root, "apps"));
     await mkdir(join(root, "tooling"));
-    const topology = await readJson(repositoryRoot, QUALITY_TOPOLOGY_PATH);
-    const sourceRoot = await realpath(repositoryRoot);
+    const sourceRoot = await realpath(sourceRepositoryRoot);
+    const topologySource = await safeRepositorySource(sourceRoot, QUALITY_TOPOLOGY_PATH);
+    const topology = JSON.parse(await readFile(topologySource, "utf8"));
     const destinationRoot = await realpath(root);
     for (const name of [
       "package.json",
@@ -160,6 +161,14 @@ test("fixture paths reject traversal, absolute paths, and symlink escapes", asyn
     await assert.rejects(
       copyFixtureSource(await safeRepositorySource(await realpath(root), "source"), join(root, "copy")),
       /must not contain nested symbolic links/u,
+    );
+    // The topology itself is an input, before its derived fixture paths are copied.
+    await mkdir(join(outside, "foundation"));
+    await writeFile(join(outside, "foundation/quality-source-topology.json"), "not JSON");
+    await linkDirectory(outside, join(root, "architecture"));
+    await assert.rejects(
+      fixture(async () => assert.fail("External topology must not reach the fixture action."), root),
+      /inside the repository root/u,
     );
     if (process.platform !== "win32") {
       await rm(nested);
