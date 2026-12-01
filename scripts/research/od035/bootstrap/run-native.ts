@@ -7,6 +7,7 @@ import { tmpdir, platform, arch, userInfo } from 'node:os';
 import { dirname, join, resolve as resolvePath } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { postgresBinaries } from './postgres-binaries.ts';
+import { assertNativeResult } from './validate-native-result.ts';
 
 const root = resolvePath(dirname(fileURLToPath(import.meta.url)), '..');
 const candidate = process.argv[2];
@@ -154,7 +155,7 @@ try {
   phase = `execute ${candidate} scenarios`;
   await execute(process.execPath, ['--import', 'tsx', script], join(root, candidate), environment);
   const results: unknown = JSON.parse(await readFile(join(output, 'results.json'), 'utf8'));
-  if (typeof results !== 'object' || results === null) { throw new Error('Engine fixture did not produce a JSON result object'); }
+  assertNativeResult(candidate, results);
   summary.outcome = 'passed';
 } catch (error) {
   summary.outcome = 'failed';

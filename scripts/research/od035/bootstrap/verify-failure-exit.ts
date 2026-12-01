@@ -5,6 +5,23 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { assertNativeResult } from './validate-native-result.ts';
+
+assertNativeResult('openworkflow', { results: [{ status: 'passed' }, { status: 'skipped' }] });
+assertNativeResult('dbos', { scenarios: [{ outcome: 'pass' }, { outcome: 'skipped' }] });
+assertNativeResult('temporal', { allExecutedScenariosPassed: true, scenarios: { approval: { pass: true }, resourceSnapshot: {} } });
+assert.throws(() => { assertNativeResult('openworkflow', []); }, /scenario evidence/);
+assert.throws(() => { assertNativeResult('openworkflow', { results: [] }); }, /scenario evidence/);
+assert.throws(() => { assertNativeResult('openworkflow', { results: [{ status: 'skipped' }] }); }, /scenario evidence/);
+assert.throws(() => { assertNativeResult('openworkflow', { results: [{ status: 'passed' }, { status: 'failed' }] }); }, /scenario evidence/);
+assert.throws(() => { assertNativeResult('dbos', { scenarios: [{ outcome: 'pass' }, { outcome: 'fail' }] }); }, /scenario evidence/);
+assert.throws(() => { assertNativeResult('dbos', { scenarios: [] }); }, /scenario evidence/);
+assert.throws(() => { assertNativeResult('temporal', { allExecutedScenariosPassed: true, scenarios: {} }); }, /scenario evidence/);
+assert.throws(() => { assertNativeResult('temporal', { scenarios: { approval: { pass: true } } }); }, /scenario evidence/);
+assert.throws(() => { assertNativeResult('temporal', { allExecutedScenariosPassed: true, error: {}, scenarios: { approval: { pass: true } } }); }, /scenario evidence/);
+assert.throws(() => { assertNativeResult('temporal', { allExecutedScenariosPassed: true, scenarios: { approval: { pass: true }, recovery: { pass: false } } }); }, /scenario evidence/);
+console.log('PASS native evidence validation: 13 cases');
+
 const output = await mkdtemp(join(tmpdir(), 'od035-exit-control-'));
 try {
   await writeFile(join(output, 'results.json'), '{"results":[{"scenario":"prior-run","status":"passed"}]}');
