@@ -536,6 +536,11 @@
       "id": "ADR-0117",
       "path": "docs/decisions/0117-reconcile-mandatory-module-composition.md",
       "immutableDigest": "sha256:c968f0f38ca902483dad4d2aa95f72702e20df7115f5580929b3ffce6e38712c"
+    },
+    {
+      "id": "ADR-0119",
+      "path": "docs/decisions/0119-manual-after-turn-portable-continuation-design.md",
+      "immutableDigest": "sha256:6eb86ec26e57f0dbabb9a325d14b6dda5ca6f749421dee80061ed195b6780c0a"
     }
   ]
 }
