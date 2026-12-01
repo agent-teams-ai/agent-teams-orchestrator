@@ -215,7 +215,9 @@ async function runScenarioGroup5(context:HarnessContext) {
   await scenario('pending-backlog-delays-awakened-control-negative-control',async()=>{
     const control=await create('wake-control');const old=await worker('base',1);await parked(control.runId);await kill(old);
     const busy=[];for(let i=0;i<20;i++){busy.push(await create('busy'));}
-    await ow.sendSignal({signal:control.id,data:{}});const start=Date.now();await worker('base',1);await terminal(control.runId);const latencyMs=Date.now()-start;
+    await ow.sendSignal({signal:control.id,data:{}});const start=Date.now();await worker('base',1);const controlFinal=await terminal(control.runId);const latencyMs=Date.now()-start;
+    assert.equal(controlFinal?.status,'completed');
+    const ordinaryFinals=await Promise.all(busy.map(a=>terminal(a.runId)));assert(ordinaryFinals.every(r=>r?.status==='completed'));
     const ordinary=await Promise.all(busy.map(a=>business.snapshot(a.id)));const target=await business.snapshot(control.id);
     const allOrdinaryFinished=ordinary.every(r=>r.trace.some(x=>x.event==='ordinary-finished'));
     const controlSeq=BigInt(traceEvent(target.trace,'control-progress').seq);
