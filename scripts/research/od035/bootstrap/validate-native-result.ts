@@ -100,7 +100,15 @@ export function assertNativeResult(candidate: Candidate, value: unknown, host: N
         return isWindowsSkip(candidate, name, host)
           ? entry[field] === 'skipped' && hasSkipReason(entry)
           : entry[field] === passed;
-      }) && remaining.size === 0) { return; }
+      }) && remaining.size === 0) {
+        if (candidate === 'openworkflow') { return; }
+        // DBOS writes intermediate snapshots after every scenario, before finalization.
+        const { finishedAt, summary } = value;
+        const skipped = nativeScenarioNames.dbos.filter(name => isWindowsSkip('dbos', name, host)).length;
+        if (typeof finishedAt === 'string' && finishedAt.trim().length > 0 &&
+          isRecord(summary) && summary.passed === rows.length - skipped &&
+          summary.failed === 0 && summary.skipped === skipped) { return; }
+      }
     }
   }
   throw new Error(`${candidate} did not produce successful executed scenario evidence`);

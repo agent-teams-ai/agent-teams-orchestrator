@@ -15,11 +15,14 @@ const owWindows = ow.map(row => row.scenario.startsWith('SIGSTOP') ? { ...row, s
 const dbosWindows = dbos.map(row => row.name.startsWith('paused-predecessor-replacement-resume-') ? { ...row, outcome: 'skipped', reason: 'POSIX only' } : row);
 const temporalWindows = { ...temporal, scenarios: { ...temporal.scenarios, pausedPredecessorAfterReplacement: { executed: false, reason: 'POSIX only' } } };
 
+const dbosReport = { scenarios: dbos, finishedAt: '2026-01-01T00:00:00.000Z', summary: { passed: dbos.length, failed: 0, skipped: 0 } };
+const dbosWindowsReport = { ...dbosReport, scenarios: dbosWindows, summary: { passed: dbosWindows.filter(row => row.outcome === 'pass').length, failed: 0, skipped: dbosWindows.filter(row => row.outcome === 'skipped').length } };
+
 assertNativeResult('openworkflow', { results: ow }, 'linux');
-assertNativeResult('dbos', { scenarios: dbos }, 'linux');
+assertNativeResult('dbos', dbosReport, 'linux');
 assertNativeResult('temporal', temporal, 'linux');
 assertNativeResult('openworkflow', { results: owWindows }, 'win32');
-assertNativeResult('dbos', { scenarios: dbosWindows }, 'win32');
+assertNativeResult('dbos', dbosWindowsReport, 'win32');
 assertNativeResult('temporal', temporalWindows, 'win32');
 const invalid: Array<[Parameters<typeof assertNativeResult>[0], unknown, NodeJS.Platform?]> = [
   ['openworkflow', []],
@@ -31,12 +34,18 @@ const invalid: Array<[Parameters<typeof assertNativeResult>[0], unknown, NodeJS.
   ['openworkflow', { results: [{ ...ow[0], status: 'failed' }, ...ow.slice(1)] }],
   ['openworkflow', { results: owWindows }],
   ['openworkflow', { results: owWindows.map(row => ({ ...row, reason: '' })) }, 'win32'],
-  ['dbos', { scenarios: [] }],
-  ['dbos', { scenarios: dbos.slice(1) }],
-  ['dbos', { scenarios: [...dbos.slice(1), dbos[1]] }],
-  ['dbos', { scenarios: [{ ...dbos[0], outcome: 'fail' }, ...dbos.slice(1)] }],
-  ['dbos', { scenarios: dbosWindows }],
-  ['dbos', { scenarios: dbosWindows.map(row => ({ ...row, reason: '' })) }, 'win32'],
+  ['dbos', { ...dbosReport, scenarios: [] }],
+  ['dbos', { ...dbosReport, scenarios: dbos.slice(1) }],
+  ['dbos', { ...dbosReport, scenarios: [...dbos.slice(1), dbos[1]] }],
+  ['dbos', { ...dbosReport, scenarios: [{ ...dbos[0], outcome: 'fail' }, ...dbos.slice(1)] }],
+  ['dbos', { ...dbosReport, scenarios: dbosWindows }],
+  ['dbos', { ...dbosWindowsReport, scenarios: dbosWindows.map(row => ({ ...row, reason: '' })) }, 'win32'],
+  ['dbos', { ...dbosReport, finishedAt: '', summary: { passed: 0, failed: 0, skipped: 0 } }],
+  ['dbos', { ...dbosReport, finishedAt: '' }],
+  ['dbos', { ...dbosReport, summary: { passed: dbos.length, failed: 1, skipped: 0 } }],
+  ['dbos', { ...dbosReport, summary: { passed: dbos.length - 1, failed: 0, skipped: 1 } }],
+  ['dbos', { ...dbosWindowsReport, summary: dbosReport.summary }, 'win32'],
+  ['dbos', { scenarios: dbos }],
   ['temporal', { allExecutedScenariosPassed: true, scenarios: {} }],
   ['temporal', { scenarios: temporal.scenarios }],
   ['temporal', { ...temporal, error: {} }],
