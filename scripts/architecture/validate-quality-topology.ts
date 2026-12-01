@@ -42,6 +42,12 @@ function assertWithinRepository(root: string, candidate: string, label: string):
   );
 }
 
+async function confinedRepositoryPath(root: string, path: string, label: string): Promise<string> {
+  const actual = await realpath(resolve(root, path));
+  assertWithinRepository(root, actual, label);
+  return actual;
+}
+
 type MaterializedModule = {
   readonly root: string;
   readonly sourceRoot: string;
@@ -120,11 +126,13 @@ async function materializedModules(root: string, value: unknown): Promise<Materi
 // its materialized package facts into the public mapper's supported input, then
 // records neutral quality roots rather than forging another standard identity.
 export async function deriveQualityTopology(root = process.cwd()): Promise<QualityProjection> {
+  const repositoryRoot = await realpath(root);
   const inputs = new Map(
     await Promise.all(
-      PROJECTION_INPUTS.map(
-        async (path) => [path, await readFile(resolve(root, path), "utf8")] as const,
-      ),
+      PROJECTION_INPUTS.map(async (path) => {
+        const input = await confinedRepositoryPath(repositoryRoot, path, "Quality projection input");
+        return [path, await readFile(input, "utf8")] as const;
+      }),
     ),
   );
   const read = (path: string): string => {
@@ -141,9 +149,14 @@ export async function deriveQualityTopology(root = process.cwd()): Promise<Quali
   const adoption = record(authority["adoption"], "FMS adoption must be a record.");
   const scope = record(adoption["scope"], "FMS scope must be a record.");
   const productionRoots = strings(scope["production_roots"]);
+  await Promise.all(
+    productionRoots.map((path) =>
+      confinedRepositoryPath(repositoryRoot, path, "Quality production root"),
+    ),
+  );
   validateConstructActivation(
     adoption["constructs"],
-    await readProductionFeaturePaths(root, productionRoots),
+    await readProductionFeaturePaths(repositoryRoot, productionRoots),
   );
   const catalog = record(parse(read(CATALOG_PATH)), "Package catalog must be a record.");
   const quality = record(parse(read(QUALITY_PROFILE_PATH)), "Quality profile must be a record.");
@@ -183,9 +196,15 @@ export async function deriveQualityTopology(root = process.cwd()): Promise<Quali
 }
 
 export async function checkQualityTopology(root = process.cwd()): Promise<void> {
+  const repositoryRoot = await realpath(root);
+  const projection = await confinedRepositoryPath(
+    repositoryRoot,
+    QUALITY_TOPOLOGY_PATH,
+    "Quality topology projection",
+  );
   assert.deepEqual(
-    JSON.parse(await readFile(resolve(root, QUALITY_TOPOLOGY_PATH), "utf8")),
-    await deriveQualityTopology(root),
+    JSON.parse(await readFile(projection, "utf8")),
+    await deriveQualityTopology(repositoryRoot),
     "Quality topology projection has drifted from accepted authority or materialized packages.",
   );
 }

@@ -37,7 +37,7 @@
     },
     {
       "path": "scripts/architecture/validate-quality-topology.ts",
-      "sha256": "4b57485b8e4a411727b01bb10cc17e0f4b2a8fdda57f57d11b0cc89bd6c9142e"
+      "sha256": "b625f9441bfc2ad2a2f322ee7d551630e84312c543ff07439ae40b3a30f17489"
     }
   ]
 }

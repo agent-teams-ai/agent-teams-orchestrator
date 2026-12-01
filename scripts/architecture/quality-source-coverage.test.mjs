@@ -185,6 +185,39 @@ test("quality topology rejects package catalog paths outside the repository", as
   });
 });
 
+test("quality topology refuses external projection inputs and production roots", async () => {
+  if (process.platform === "win32") {
+    return;
+  }
+  const outside = await mkdtemp(join(tmpdir(), "orchestrator-quality-outside-"));
+  try {
+    await fixture(async (root) => {
+      const input = join(root, "architecture/package-catalog.yaml");
+      const externalInput = join(outside, "catalog.yaml");
+      await writeFile(externalInput, await readFile(input));
+      await rm(input);
+      await symlink(externalInput, input);
+      await assert.rejects(checkQualityTopology(root), /Quality projection input must resolve inside/u);
+    });
+    await fixture(async (root) => {
+      const apps = join(root, "apps");
+      await rm(apps, { recursive: true });
+      await symlink(outside, apps, "dir");
+      await assert.rejects(checkQualityTopology(root), /Quality production root must resolve inside/u);
+    });
+    await fixture(async (root) => {
+      const projection = join(root, QUALITY_TOPOLOGY_PATH);
+      const externalProjection = join(outside, "projection.json");
+      await writeFile(externalProjection, await readFile(projection));
+      await rm(projection);
+      await symlink(externalProjection, projection);
+      await assert.rejects(checkQualityTopology(root), /Quality topology projection must resolve inside/u);
+    });
+  } finally {
+    await rm(outside, { recursive: true, force: true });
+  }
+});
+
 test("active coverage binds exact tools, authority, scope and a single full typed route", async () => {
   await checkQualityTopology(repositoryRoot);
   const config = parse(await readFile(join(repositoryRoot, "foundation.config.yaml"), "utf8"));
