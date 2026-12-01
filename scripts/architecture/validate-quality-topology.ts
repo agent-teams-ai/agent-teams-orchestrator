@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFile, stat } from "node:fs/promises";
-import { resolve } from "node:path";
+import { readFile, realpath, stat } from "node:fs/promises";
+import { isAbsolute, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 import {
@@ -21,6 +21,27 @@ const CATALOG_PATH = "architecture/package-catalog.yaml";
 const ADAPTER_PATH = "scripts/architecture/validate-quality-topology.ts";
 const PROJECTION_INPUTS = [AUTHORITY_PATH, CATALOG_PATH, QUALITY_PROFILE_PATH, ADAPTER_PATH];
 
+function canonicalRepositoryPath(value: unknown, label: string): asserts value is string {
+  assert.ok(
+    typeof value === "string" &&
+      value.length > 0 &&
+      !isAbsolute(value) &&
+      !value.includes("\\") &&
+      !value.includes(":") &&
+      !/[\\u0000-\\u001f\\u007f]/u.test(value) &&
+      value.split("/").every((part) => part.length > 0 && part !== "." && part !== ".."),
+    `${label} must be a canonical repository-relative path.`,
+  );
+}
+
+function assertWithinRepository(root: string, candidate: string, label: string): void {
+  const path = relative(root, candidate);
+  assert.ok(
+    path.length > 0 && path !== ".." && !path.startsWith(`..${sep}`) && !isAbsolute(path),
+    `${label} must resolve inside the repository root.`,
+  );
+}
+
 type MaterializedModule = {
   readonly root: string;
   readonly sourceRoot: string;
@@ -38,34 +59,50 @@ function record(value: unknown, label: string): Record<string, unknown> {
 function strings(value: unknown): readonly string[] {
   assert.ok(Array.isArray(value), "Quality topology requires an explicit path list.");
   return value.map((path: unknown) => {
-    assert.ok(typeof path === "string", "Quality topology paths must be strings.");
+    canonicalRepositoryPath(path, "Quality topology path");
     return path;
   });
 }
 
 async function materializedModules(root: string, value: unknown): Promise<MaterializedModule[]> {
   assert.ok(Array.isArray(value), "Quality topology requires the package catalog.");
+  const repositoryRoot = await realpath(root);
   const modules: MaterializedModule[] = [];
   for (const item of value) {
     const entry = record(item, "Package catalog entries must be records.");
     const packageRoot = entry["path"];
-    assert.ok(typeof packageRoot === "string", "Package catalog paths must be strings.");
+    canonicalRepositoryPath(packageRoot, "Package catalog path");
+    let packageDirectory: string;
     try {
-      await stat(resolve(root, packageRoot, "package.json"));
+      packageDirectory = await realpath(resolve(repositoryRoot, packageRoot));
     } catch (error) {
       if (error instanceof Error && "code" in error && error.code === "ENOENT") {
         continue;
       }
       throw error;
     }
+    assertWithinRepository(repositoryRoot, packageDirectory, "Package catalog directory");
+    let packageManifest: string;
+    try {
+      packageManifest = await realpath(resolve(packageDirectory, "package.json"));
+    } catch (error) {
+      if (error instanceof Error && "code" in error && error.code === "ENOENT") {
+        continue;
+      }
+      throw error;
+    }
+    assertWithinRepository(repositoryRoot, packageManifest, "Package manifest");
+    assert.ok((await stat(packageManifest)).isFile(), "Package manifest must be a file.");
     assert.notEqual(
       entry["role"],
       "app",
       "Materialized applications require explicit quality adoption.",
     );
     for (const directory of ["src", "tests"]) {
+      const materializedDirectory = await realpath(resolve(packageDirectory, directory));
+      assertWithinRepository(repositoryRoot, materializedDirectory, `Package ${directory} root`);
       assert.ok(
-        (await stat(resolve(root, packageRoot, directory))).isDirectory(),
+        (await stat(materializedDirectory)).isDirectory(),
         `Quality topology requires ${packageRoot}/${directory}.`,
       );
     }
@@ -121,7 +158,7 @@ export async function deriveQualityTopology(root = process.cwd()): Promise<Quali
     "Quality topology path has drifted.",
   );
   const sourcePolicyPath = quality["sourcePolicyPath"];
-  assert.ok(typeof sourcePolicyPath === "string", "Quality source policy must be explicit.");
+  canonicalRepositoryPath(sourcePolicyPath, "Quality source policy path");
   const topology = projectQualitySourceTopology(
     {
       schemaVersion: 1,

@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readFile, realpath, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { createRequire } from "node:module";
-import { dirname, join } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { parse } from "yaml";
@@ -19,6 +19,37 @@ const stackRoot = dirname(fileURLToPath(import.meta.resolve("stack-toolchain/pac
 const profilePath = "architecture/foundation/quality-source-coverage.yaml";
 const moduleRoot = "packages/platform/local-host-control";
 const admittedRoots = ["packages/contexts/agent-context", "packages/platform/local-host-control"];
+function canonicalRelativePath(root, value, label) {
+  assert.ok(
+    typeof value === "string" &&
+      value.length > 0 &&
+      !isAbsolute(value) &&
+      !value.includes("\\") &&
+      !value.includes(":") &&
+      !/[\\u0000-\\u001f\\u007f]/u.test(value) &&
+      value.split("/").every((part) => part.length > 0 && part !== "." && part !== ".."),
+    `${label} must be a canonical repository-relative path.`,
+  );
+  const resolved = resolve(root, value);
+  const path = relative(root, resolved);
+  assert.ok(
+    path.length > 0 && path !== ".." && !path.startsWith(`..${sep}`) && !isAbsolute(path),
+    `${label} must stay inside its root.`,
+  );
+  return resolved;
+}
+
+async function safeRepositorySource(root, value) {
+  const source = canonicalRelativePath(root, value, "Fixture source path");
+  const actual = await realpath(source);
+  const path = relative(root, actual);
+  assert.ok(
+    path.length > 0 && path !== ".." && !path.startsWith(`..${sep}`) && !isAbsolute(path),
+    "Fixture source symlinks must resolve inside the repository root.",
+  );
+  return actual;
+}
+
 const ceiling = (max) => ({
   "max-lines": ["error", { max, skipBlankLines: true, skipComments: true }],
 });
@@ -38,6 +69,8 @@ async function fixture(action) {
     await mkdir(join(root, "apps"));
     await mkdir(join(root, "tooling"));
     const topology = await readJson(repositoryRoot, QUALITY_TOPOLOGY_PATH);
+    const sourceRoot = await realpath(repositoryRoot);
+    const destinationRoot = await realpath(root);
     for (const name of [
       "package.json",
       "pnpm-workspace.yaml",
@@ -59,8 +92,10 @@ async function fixture(action) {
           ["src", "tests", "package.json", "tsconfig.json"].map((leaf) => `${packageRoot}/${leaf}`),
         ),
     ].filter((candidate, index, names) => names.indexOf(candidate) === index)) {
-      await mkdir(join(root, dirname(name)), { recursive: true });
-      await cp(join(repositoryRoot, name), join(root, name), {
+      const source = await safeRepositorySource(sourceRoot, name);
+      const destination = canonicalRelativePath(destinationRoot, name, "Fixture destination path");
+      await mkdir(dirname(destination), { recursive: true });
+      await cp(source, destination, {
         recursive: true,
         filter: (source) => !source.split(/[\\/]/u).includes("node_modules"),
       });
@@ -78,6 +113,37 @@ async function fixture(action) {
   }
 }
 
+test("fixture paths reject traversal, absolute paths, and symlink escapes", async () => {
+  for (const value of [
+    "../package.json",
+    "packages/../../etc/passwd",
+    "/etc/passwd",
+    "C:/runner/secret",
+    "packages//context",
+    "packages/./context",
+  ]) {
+    assert.throws(
+      () => canonicalRelativePath(repositoryRoot, value, "Fixture path"),
+      /canonical repository-relative path/u,
+    );
+  }
+  if (process.platform !== "win32") {
+    const root = await mkdtemp(join(tmpdir(), "orchestrator-fixture-root-"));
+    const outside = await mkdtemp(join(tmpdir(), "orchestrator-fixture-outside-"));
+    try {
+      await writeFile(join(outside, "secret.txt"), "outside");
+      await symlink(outside, join(root, "escape"), "dir");
+      await assert.rejects(
+        safeRepositorySource(await realpath(root), "escape/secret.txt"),
+        /inside its root/u,
+      );
+    } finally {
+      await rm(root, { recursive: true, force: true });
+      await rm(outside, { recursive: true, force: true });
+    }
+  }
+});
+
 function inspect(root) {
   const result = spawnSync(
     process.execPath,
@@ -87,6 +153,17 @@ function inspect(root) {
   assert.equal(result.error, undefined, result.stderr);
   return { status: result.status, report: JSON.parse(result.stdout) };
 }
+
+test("quality topology rejects package catalog paths outside the repository", async () => {
+  await fixture(async (root) => {
+    const path = join(root, "architecture/package-catalog.yaml");
+    const source = await readFile(path, "utf8");
+    const changed = source.replace("path: apps/cli", "path: ../../outside");
+    assert.notEqual(changed, source, "expected the canonical app catalog entry");
+    await writeFile(path, changed);
+    await assert.rejects(checkQualityTopology(root), /canonical repository-relative path/u);
+  });
+});
 
 test("active coverage binds exact tools, authority, scope and a single full typed route", async () => {
   await checkQualityTopology(repositoryRoot);
