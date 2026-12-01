@@ -23,6 +23,7 @@ boundaries:
     dependencyMode: development
     roots:
       - scripts/research/od035/bootstrap/run-native.ts
+      - scripts/research/od035/bootstrap/validate-native-result.ts
       - scripts/research/od035/bootstrap/verify-failure-exit.ts
     entrypoints:
       - scripts/research/od035/bootstrap/run-native.ts
