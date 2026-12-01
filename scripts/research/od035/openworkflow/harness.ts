@@ -92,25 +92,35 @@ async function runScenarioGroup0(context:HarnessContext) {
   });
 }
 async function runScenarioGroup1(context:HarnessContext) {
-  const {event,worker,kill,create,terminal,parked,scenario,business,ow,pool,eventually}=context;
+  const {event,worker,kill,create,run,terminal,parked,scenario,business,ow,pool,eventually}=context;
   await scenario('supported-recurring-reconciliation-after-worker-outage',async()=>{
     const id=`${namespaceId}-reconcile-${++serial}`;await business.create(id,false);
     const schedule=await ow.scheduleWorkflow({name:'reconcile'},{id},{id:`${id}:schedule`,cron:'* * * * * *'});
-    let p=await worker();await delay(1500);await kill(p);await business.approve(id);await delay(1400);
+    async function readScheduleRuns() {
+      const rows=await pool<{id:string;version:string|null;status:string;workflowScheduleId:string}[]>`SELECT id,version,status,workflow_schedule_id FROM ow_engine_fixture.workflow_runs WHERE namespace_id=${namespaceId} AND workflow_schedule_id=${schedule.id}`;
+      return Promise.all(rows.map(async row=>{
+        const output=row.status==='completed'?(await run(row.id))?.output:undefined;
+        const outcome=output!==null&&typeof output==='object'&&'outcome' in output&&typeof output.outcome==='string'?output.outcome:null;
+        return {...row,outcome};
+      }));
+    }
+    const recovered=(row:Awaited<ReturnType<typeof readScheduleRuns>>[number])=>
+      row.status==='completed'&&(row.outcome==='applied'||row.outcome==='duplicate-receipt');
+    let p=await worker();
+    const beforeOutage=await eventually(readScheduleRuns,rows=>rows.some(r=>r.status==='completed'&&r.outcome==='approval-pending'));
+    assert(!beforeOutage.some(recovered));
+    await kill(p);await business.approve(id);await delay(1400);
     const committed=await business.snapshot(id);assert.equal(committed.state.counter,'0');
     p=await worker();await eventually(()=>business.snapshot(id),r=>r.state.counter==='1');
-    // The business commit precedes the engine terminal checkpoint. Stop future
-    // ticks, then wait for the exact scheduled run to become terminal before
-    // stopping its worker; otherwise this assertion races the durable completion.
+    // An earlier approval-pending tick can already be completed. Require a
+    // durable engine result that observed the applied effect or its receipt.
     await ow.schedules.delete(schedule.id);
-    const runs=await eventually(
-      ()=>pool<{id:string;version:string|null;status:string;workflowScheduleId:string}[]>`SELECT id,version,status,workflow_schedule_id FROM ow_engine_fixture.workflow_runs WHERE namespace_id=${namespaceId} AND workflow_schedule_id=${schedule.id}`,
-      rows=>rows.some(r=>r.status==='completed'),
-    );
+    const runs=await eventually(readScheduleRuns,rows=>rows.some(recovered));
+    const completedRecovery=runs.find(recovered);assert(completedRecovery);
     await kill(p);
     const snapshot=await business.snapshot(id);
-    assert(snapshot.state.counter==='1' && runs.some(r=>r.status==='completed'));
-    return {id,schedule,committed,snapshot,runs,observation:'supported persisted cron dispatch; finite per-tick workflow, no repository scheduler; retention still unbounded across runs'};
+    assert.equal(snapshot.state.counter,'1');
+    return {id,schedule,beforeOutage,committed,snapshot,runs,completedRecovery,observation:'supported persisted cron dispatch; finite per-tick workflow, no repository scheduler; retention still unbounded across runs'};
   });
   await scenario('recurring-schedule-rejects-versioned-workflow-negative-control',async()=>{
     const id=`${namespaceId}-schedule-version-${++serial}`;await business.create(id,true);
