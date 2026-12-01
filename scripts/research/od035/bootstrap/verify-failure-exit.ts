@@ -20,7 +20,13 @@ assert.throws(() => { assertNativeResult('temporal', { allExecutedScenariosPasse
 assert.throws(() => { assertNativeResult('temporal', { scenarios: { approval: { pass: true } } }); }, /scenario evidence/);
 assert.throws(() => { assertNativeResult('temporal', { allExecutedScenariosPassed: true, error: {}, scenarios: { approval: { pass: true } } }); }, /scenario evidence/);
 assert.throws(() => { assertNativeResult('temporal', { allExecutedScenariosPassed: true, scenarios: { approval: { pass: true }, recovery: { pass: false } } }); }, /scenario evidence/);
-console.log('PASS native evidence validation: 13 cases');
+assertNativeResult('temporal', { allExecutedScenariosPassed: true, scenarios: { approval: { pass: true }, paused: { executed: false, reason: 'POSIX only' } } });
+assert.throws(() => { assertNativeResult('temporal', { allExecutedScenariosPassed: true, scenarios: { approval: { pass: true }, recovery: { pass: 'false' } } }); }, /scenario evidence/);
+assert.throws(() => { assertNativeResult('temporal', { allExecutedScenariosPassed: true, scenarios: { approval: { pass: true }, recovery: {} } }); }, /scenario evidence/);
+assert.throws(() => { assertNativeResult('temporal', { allExecutedScenariosPassed: true, scenarios: { approval: { pass: true }, recovery: { pass: true, executed: false } } }); }, /scenario evidence/);
+assert.throws(() => { assertNativeResult('temporal', { allExecutedScenariosPassed: true, scenarios: { approval: { pass: true }, recovery: { executed: false } } }); }, /scenario evidence/);
+assert.throws(() => { assertNativeResult('temporal', { allExecutedScenariosPassed: true, scenarios: { approval: { pass: true }, recovery: { executed: false, reason: ' ' } } }); }, /scenario evidence/);
+console.log('PASS native evidence validation: 19 cases');
 
 const output = await mkdtemp(join(tmpdir(), 'od035-exit-control-'));
 try {
