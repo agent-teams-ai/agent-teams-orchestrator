@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { cp, mkdir, mkdtemp, readFile, realpath, rm, symlink, writeFile } from "node:fs/promises";
+import { cp, lstat, mkdir, mkdtemp, readFile, realpath, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { createRequire } from "node:module";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
@@ -50,6 +50,20 @@ async function safeRepositorySource(root, value) {
   return actual;
 }
 
+async function copyFixtureSource(source, destination) {
+  await cp(source, destination, {
+    recursive: true,
+    filter: async (candidatePath) => {
+      if (candidatePath.split(/[\\/]/u).includes("node_modules")) return false;
+      assert.ok(
+        !(await lstat(candidatePath)).isSymbolicLink(),
+        "Fixture source must not contain nested symbolic links.",
+      );
+      return true;
+    },
+  });
+}
+
 const ceiling = (max) => ({
   "max-lines": ["error", { max, skipBlankLines: true, skipComments: true }],
 });
@@ -95,10 +109,7 @@ async function fixture(action) {
       const source = await safeRepositorySource(sourceRoot, name);
       const destination = canonicalRelativePath(destinationRoot, name, "Fixture destination path");
       await mkdir(dirname(destination), { recursive: true });
-      await cp(source, destination, {
-        recursive: true,
-        filter: (candidatePath) => !candidatePath.split(/[\\/]/u).includes("node_modules"),
-      });
+      await copyFixtureSource(source, destination);
     }
     // Static scope checks read the consumer's installed Stack preset metadata.
     // The typed execution witness below still performs its own frozen install.
@@ -136,6 +147,13 @@ test("fixture paths reject traversal, absolute paths, and symlink escapes", asyn
       await assert.rejects(
         safeRepositorySource(await realpath(root), "escape/secret.txt"),
         /inside the repository root/u,
+      );
+      const source = join(root, "source");
+      await mkdir(source);
+      await symlink(join(outside, "secret.txt"), join(source, "nested-link"));
+      await assert.rejects(
+        copyFixtureSource(await safeRepositorySource(await realpath(root), "source"), join(root, "copy")),
+        /must not contain nested symbolic links/u,
       );
     } finally {
       await rm(root, { recursive: true, force: true });
