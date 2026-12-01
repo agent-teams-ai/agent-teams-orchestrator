@@ -91,6 +91,9 @@ async function runScenarioGroup0(context:HarnessContext) {
     return {...a,committed,final,snapshot,signalSends:0,observation:'durable authoritative approval survives sender/worker crash with no wake delivery; engine timeout causes fresh read'};
   });
 }
+function recovered(row:{status:string;outcome:string|null}):boolean {
+  return row.status==='completed'&&(row.outcome==='applied'||row.outcome==='duplicate-receipt');
+}
 async function runScenarioGroup1(context:HarnessContext) {
   const {event,worker,kill,create,run,terminal,parked,scenario,business,ow,pool,eventually}=context;
   await scenario('supported-recurring-reconciliation-after-worker-outage',async()=>{
@@ -104,8 +107,6 @@ async function runScenarioGroup1(context:HarnessContext) {
         return {...row,outcome};
       }));
     }
-    const recovered=(row:Awaited<ReturnType<typeof readScheduleRuns>>[number])=>
-      row.status==='completed'&&(row.outcome==='applied'||row.outcome==='duplicate-receipt');
     let p=await worker();
     const beforeOutage=await eventually(readScheduleRuns,rows=>rows.some(r=>r.status==='completed'&&r.outcome==='approval-pending'));
     assert(!beforeOutage.some(recovered));
