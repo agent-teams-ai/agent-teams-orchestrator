@@ -153,22 +153,29 @@ async function runScenarioGroup2(context:HarnessContext) {
     assert.equal(final?.status,'completed');assert.equal(snapshot.state.counter,'1');assert.equal(snapshot.trace.filter(x=>x.event==='before-timer').length,1);return {...a,asleep,final,snapshot};
   });
   await scenario('pending-approval-compatible-code-named-step-identity',async()=>{
-    const a=await create('upgrade');const p=await worker();await parked(a.runId);await kill(p);await business.approve(a.id);await ow.sendSignal({signal:a.id,data:{approved:true}});await worker('compatible');
+    const a=await create('upgrade',false);const p=await worker();await parked(a.runId);await kill(p);
+    const before=await business.snapshot(a.id);assert.equal(before.state.approved,false);assert.equal(before.state.counter,'0');
+    await business.approve(a.id);await ow.sendSignal({signal:a.id,data:{approved:true}});await worker('compatible');
     const final=await terminal(a.runId);const snapshot=await business.snapshot(a.id);
-    assert.equal(final?.status,'completed');assert.equal(snapshot.trace.filter(x=>x.event==='prepared').length,1);assert.equal(snapshot.trace.filter(x=>x.event==='new-compatible-step').length,1);return {...a,final,snapshot};
+    assert.equal(final?.status,'completed');assert.equal(snapshot.state.counter,'1');assert.equal(snapshot.trace.filter(x=>x.event==='prepared').length,1);assert.equal(snapshot.trace.filter(x=>x.event==='new-compatible-step').length,1);return {...a,before,final,snapshot};
   });
 }
 async function runScenarioGroup3(context:HarnessContext) {
   const {worker,kill,create,run,terminal,parked,scenario,business,ow,eventually}=context;
   await scenario('pending-approval-explicit-incompatible-version-routes-N-and-Nminus1',async()=>{
-    const old=await create('upgrade');const p=await worker();await parked(old.runId);await kill(p);await business.approve(old.id);await ow.sendSignal({signal:old.id,data:{approved:true}});
+    const old=await create('upgrade',false);const p=await worker();await parked(old.runId);await kill(p);
+    const before=await business.snapshot(old.id);assert.equal(before.state.approved,false);assert.equal(before.state.counter,'0');
+    await business.approve(old.id);await ow.sendSignal({signal:old.id,data:{approved:true}});
     const next=await create('upgrade',true,'2');await worker('v2-only');await parked(next.runId);
     const oldWithOnlyV2=await eventually(()=>run(old.runId),r=>r?.status==='pending');assert.equal(oldWithOnlyV2?.version,'1');
+    const whileV2Only=await business.snapshot(old.id);assert.equal(whileV2Only.state.counter,'0');assert(!whileV2Only.trace.some(x=>x.event==='version-route'));
     for(const child of children){await kill(child);}
     await worker();await ow.sendSignal({signal:next.id,data:{approved:true}});
     const finals=await Promise.all([terminal(old.runId),terminal(next.runId)]);const snapshots=await Promise.all([business.snapshot(old.id),business.snapshot(next.id)]);
-    const oldSnapshot=snapshots.at(0);const newSnapshot=snapshots.at(1);assert(oldSnapshot!==undefined&&newSnapshot!==undefined);assert.equal(traceEvent(oldSnapshot.trace,'version-route').detail,'1');assert.equal(traceEvent(newSnapshot.trace,'version-route').detail,'2');
-    return {old,next,oldWithOnlyV2,finals,snapshots};
+    const oldSnapshot=snapshots.at(0);const newSnapshot=snapshots.at(1);assert(oldSnapshot!==undefined&&newSnapshot!==undefined);
+    assert.equal(finals.at(0)?.status,'completed');assert.equal(finals.at(0)?.version,'1');assert.equal(finals.at(1)?.status,'completed');assert.equal(finals.at(1)?.version,'2');
+    assert.equal(oldSnapshot.state.counter,'1');assert.equal(newSnapshot.state.counter,'1');assert.equal(traceEvent(oldSnapshot.trace,'version-route').detail,'1');assert.equal(traceEvent(newSnapshot.trace,'version-route').detail,'2');
+    return {old,next,before,oldWithOnlyV2,whileV2Only,finals,snapshots};
   });
   await scenario('unsafe-step-rename-same-version-negative-control',async()=>{
     const a=await create('upgrade');const p=await worker();await parked(a.runId);await kill(p);await business.approve(a.id);await ow.sendSignal({signal:a.id,data:{approved:true}});await worker('unsafe-change');const final=await terminal(a.runId);const snapshot=await business.snapshot(a.id);
