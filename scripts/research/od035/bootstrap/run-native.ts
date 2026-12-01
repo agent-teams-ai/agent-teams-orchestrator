@@ -15,6 +15,9 @@ if (candidate !== 'openworkflow' && candidate !== 'dbos' && candidate !== 'tempo
 }
 const output = resolvePath(process.env.SPIKE_OUTPUT_DIR ?? join(root, 'native-results', `${platform()}-${arch()}-${candidate}`));
 await mkdir(output, { recursive: true });
+// A reused output directory must not retain a previous run's evidence.
+await rm(join(output, 'results.json'), { force: true });
+await rm(join(output, 'native-summary.json'), { force: true });
 const temporary = await mkdtemp(join(tmpdir(), 'od035-native-'));
 const password = randomBytes(24).toString('hex');
 const summary: Record<string, unknown> = {

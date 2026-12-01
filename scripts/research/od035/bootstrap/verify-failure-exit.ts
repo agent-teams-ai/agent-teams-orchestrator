@@ -1,12 +1,15 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const output = await mkdtemp(join(tmpdir(), 'od035-exit-control-'));
 try {
+  await writeFile(join(output, 'results.json'), '{"results":[{"scenario":"prior-run","status":"passed"}]}');
+  await writeFile(join(output, 'native-summary.json'), '{"outcome":"passed"}');
+  await writeFile(join(output, 'unrelated.txt'), 'preserve');
   const bootstrap = join(dirname(fileURLToPath(import.meta.url)), 'run-native.ts');
   const child = spawnSync(process.execPath, ['--import', 'tsx', bootstrap, 'dbos'], {
     env: { ...process.env, SPIKE_OUTPUT_DIR: output, OD035_RESEARCH_FORCE_BOOTSTRAP_FAILURE: '1' },
@@ -17,7 +20,9 @@ try {
   const summary: unknown = JSON.parse(await readFile(join(output, 'native-summary.json'), 'utf8'));
   assert.ok(typeof summary === 'object' && summary !== null && 'outcome' in summary && summary.outcome === 'failed');
   assert.ok('error' in summary && typeof summary.error === 'string' && summary.error.includes('intentional-bootstrap-failure'));
-  console.log('PASS intentional bootstrap failure preserves exit status 1 and failure evidence');
+  await assert.rejects(readFile(join(output, 'results.json')), { code: 'ENOENT' });
+  assert.equal(await readFile(join(output, 'unrelated.txt'), 'utf8'), 'preserve');
+  console.log('PASS intentional bootstrap failure preserves exit status 1 and only current evidence');
 } finally {
   await rm(output, { recursive: true, force: true });
 }
