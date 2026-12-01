@@ -26,7 +26,7 @@ function canonicalRelativePath(root, value, label) {
       !isAbsolute(value) &&
       !value.includes("\\") &&
       !value.includes(":") &&
-      !/[\\u0000-\\u001f\\u007f]/u.test(value) &&
+      !Array.from(value).some((character) => { const code = character.charCodeAt(0); return code < 0x20 || code === 0x7f; }) &&
       value.split("/").every((part) => part.length > 0 && part !== "." && part !== ".."),
     `${label} must be a canonical repository-relative path.`,
   );
