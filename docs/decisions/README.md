@@ -39,6 +39,7 @@ discovery. The lifecycle lists below remain the complete status ledger.
 
 ## Accepted decisions
 
+- [ADR-0119: Manual After-turn Portable Continuation Design](0119-manual-after-turn-portable-continuation-design.md)
 - [ADR-0117: Reconcile Mandatory Module Composition](0117-reconcile-mandatory-module-composition.md)
 - [ADR-0111: Human Collaboration and Execution Directory Terminology](0111-human-collaboration-and-execution-directory-terminology.md)
 

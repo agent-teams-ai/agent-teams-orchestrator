@@ -104,4 +104,10 @@ a later local transaction.
 
 ## Resolution
 
-Open.
+Open. [ADR-0119](../decisions/0119-manual-after-turn-portable-continuation-design.md)
+selects one stable participant with sequential distinct technical targets for
+the first manual portable continuation design. Current selection is bounded and
+revision-checked; predecessor inventory and obligations remain separate. Existing
+Run transactions and separate process commands remain authoritative. Exact
+repository/aggregate materialization and unrelated tactical choices stay open;
+this design does not expand sandbox implementation admission.

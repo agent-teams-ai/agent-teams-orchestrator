@@ -130,6 +130,13 @@ Connect/MCP/Desktop conformance, real provider execution, qualified server
 availability, Fully Local materialization or any release qualification. Those
 implementation and deployment proofs follow their owning contracts.
 
+[ADR-0119](../decisions/0119-manual-after-turn-portable-continuation-design.md)
+selects a manual after-turn portable continuation design only. Its additional
+Context, Run and Runtime capabilities have no implementation admission here.
+The current sandbox rows above and the five broader gate statuses are unchanged.
+Scoped implementation-start admission remains pending; an owning implementation
+must also satisfy the existing first-materialization role gate before acceptance.
+
 ## Module foundation before business expansion
 
 ADR-0117 makes Get Modular mandatory and adds a composition prerequisite before

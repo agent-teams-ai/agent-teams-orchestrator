@@ -53,4 +53,8 @@ provider-neutral outcomes and never recreate those mechanisms.
 
 ## Resolution
 
-Open.
+Open. [ADR-0119](../decisions/0119-manual-after-turn-portable-continuation-design.md)
+selects separate context application and exact target/source evidence for the
+first manual after-turn portable continuation design. The inspected interactive
+API/SPI lacks that capability; inline-only targets remain unsupported. This is
+not implementation admission or closure of the remaining runtime-port choices.
