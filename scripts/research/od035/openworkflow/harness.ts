@@ -182,11 +182,12 @@ async function runScenarioGroup3(context:HarnessContext) {
     assert.equal(final?.status,'completed');assert.equal(snapshot.trace.filter(x=>x.event==='prepared').length,2);return {...a,final,snapshot,observation:'renaming a completed named step executes callback again; no incompatible-history rejection'};
   });
   await scenario('cancel-parked-run-before-late-approval',async()=>{
-    const a=await create('cancel',false);await worker();await parked(a.runId);
+    const a=await create('cancel',false);await worker();await event('before-wait',a.id);await parked(a.runId);
     const before=await business.snapshot(a.id);assert.equal(before.state.approved,false);assert.equal(before.state.canceled,false);assert.equal(before.state.counter,'0');
     await business.cancel(a.id);await ow.cancelWorkflowRun(a.runId);
     const canceled=await run(a.runId);assert.equal(canceled?.status,'canceled');
-    await business.approve(a.id);const sent=await ow.sendSignal({signal:a.id,data:{approved:true}});await delay(500);const final=await run(a.runId);const snapshot=await business.snapshot(a.id);
+    await business.approve(a.id);const sent=await ow.sendSignal({signal:a.id,data:{approved:true}});assert.equal(sent.workflowRunIds.length,0);
+    const final=await run(a.runId);const snapshot=await business.snapshot(a.id);
     assert.equal(final?.status,'canceled');assert.equal(snapshot.state.approved,true);assert.equal(snapshot.state.canceled,true);assert.equal(snapshot.state.counter,'0');assert(!snapshot.trace.some(x=>x.event==='activate-attempt'));
     return {...a,before,canceled,final,sent,snapshot};
   });
