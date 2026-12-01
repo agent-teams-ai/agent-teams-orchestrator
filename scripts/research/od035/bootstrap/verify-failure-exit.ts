@@ -5,28 +5,58 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { assertNativeResult } from './validate-native-result.ts';
+import { assertNativeResult, nativeScenarioNames } from './validate-native-result.ts';
 
-assertNativeResult('openworkflow', { results: [{ status: 'passed' }, { status: 'skipped' }] });
-assertNativeResult('dbos', { scenarios: [{ outcome: 'pass' }, { outcome: 'skipped' }] });
-assertNativeResult('temporal', { allExecutedScenariosPassed: true, scenarios: { approval: { pass: true }, resourceSnapshot: {} } });
-assert.throws(() => { assertNativeResult('openworkflow', []); }, /scenario evidence/);
-assert.throws(() => { assertNativeResult('openworkflow', { results: [] }); }, /scenario evidence/);
-assert.throws(() => { assertNativeResult('openworkflow', { results: [{ status: 'skipped' }] }); }, /scenario evidence/);
-assert.throws(() => { assertNativeResult('openworkflow', { results: [{ status: 'passed' }, { status: 'failed' }] }); }, /scenario evidence/);
-assert.throws(() => { assertNativeResult('dbos', { scenarios: [{ outcome: 'pass' }, { outcome: 'fail' }] }); }, /scenario evidence/);
-assert.throws(() => { assertNativeResult('dbos', { scenarios: [] }); }, /scenario evidence/);
-assert.throws(() => { assertNativeResult('temporal', { allExecutedScenariosPassed: true, scenarios: {} }); }, /scenario evidence/);
-assert.throws(() => { assertNativeResult('temporal', { scenarios: { approval: { pass: true } } }); }, /scenario evidence/);
-assert.throws(() => { assertNativeResult('temporal', { allExecutedScenariosPassed: true, error: {}, scenarios: { approval: { pass: true } } }); }, /scenario evidence/);
-assert.throws(() => { assertNativeResult('temporal', { allExecutedScenariosPassed: true, scenarios: { approval: { pass: true }, recovery: { pass: false } } }); }, /scenario evidence/);
-assertNativeResult('temporal', { allExecutedScenariosPassed: true, scenarios: { approval: { pass: true }, paused: { executed: false, reason: 'POSIX only' } } });
-assert.throws(() => { assertNativeResult('temporal', { allExecutedScenariosPassed: true, scenarios: { approval: { pass: true }, recovery: { pass: 'false' } } }); }, /scenario evidence/);
-assert.throws(() => { assertNativeResult('temporal', { allExecutedScenariosPassed: true, scenarios: { approval: { pass: true }, recovery: {} } }); }, /scenario evidence/);
-assert.throws(() => { assertNativeResult('temporal', { allExecutedScenariosPassed: true, scenarios: { approval: { pass: true }, recovery: { pass: true, executed: false } } }); }, /scenario evidence/);
-assert.throws(() => { assertNativeResult('temporal', { allExecutedScenariosPassed: true, scenarios: { approval: { pass: true }, recovery: { executed: false } } }); }, /scenario evidence/);
-assert.throws(() => { assertNativeResult('temporal', { allExecutedScenariosPassed: true, scenarios: { approval: { pass: true }, recovery: { executed: false, reason: ' ' } } }); }, /scenario evidence/);
-console.log('PASS native evidence validation: 19 cases');
+const ow = nativeScenarioNames.openworkflow.map(scenario => ({ scenario, status: 'passed' }));
+const dbos = nativeScenarioNames.dbos.map(name => ({ name, outcome: 'pass' }));
+const temporalScenarios = Object.fromEntries(nativeScenarioNames.temporal.map(name => [name, { pass: true }]));
+const temporal = { allExecutedScenariosPassed: true, scenarios: { ...temporalScenarios, resourceSnapshot: {} } };
+const owWindows = ow.map(row => row.scenario.startsWith('SIGSTOP') ? { ...row, status: 'skipped', reason: 'POSIX only' } : row);
+const dbosWindows = dbos.map(row => row.name.startsWith('paused-predecessor-replacement-resume-') ? { ...row, outcome: 'skipped', reason: 'POSIX only' } : row);
+const temporalWindows = { ...temporal, scenarios: { ...temporal.scenarios, pausedPredecessorAfterReplacement: { executed: false, reason: 'POSIX only' } } };
+
+assertNativeResult('openworkflow', { results: ow }, 'linux');
+assertNativeResult('dbos', { scenarios: dbos }, 'linux');
+assertNativeResult('temporal', temporal, 'linux');
+assertNativeResult('openworkflow', { results: owWindows }, 'win32');
+assertNativeResult('dbos', { scenarios: dbosWindows }, 'win32');
+assertNativeResult('temporal', temporalWindows, 'win32');
+const invalid: Array<[Parameters<typeof assertNativeResult>[0], unknown, NodeJS.Platform?]> = [
+  ['openworkflow', []],
+  ['openworkflow', { results: [] }],
+  ['openworkflow', { results: ow.slice(1) }],
+  ['openworkflow', { results: [...ow.slice(1), ow[1]] }],
+  ['openworkflow', { results: [{ scenario: 'unregistered', status: 'passed' }, ...ow.slice(1)] }],
+  ['openworkflow', { results: ow.map(row => ({ ...row, status: 'skipped' })) }],
+  ['openworkflow', { results: [{ ...ow[0], status: 'failed' }, ...ow.slice(1)] }],
+  ['openworkflow', { results: owWindows }],
+  ['openworkflow', { results: owWindows.map(row => ({ ...row, reason: '' })) }, 'win32'],
+  ['dbos', { scenarios: [] }],
+  ['dbos', { scenarios: dbos.slice(1) }],
+  ['dbos', { scenarios: [...dbos.slice(1), dbos[1]] }],
+  ['dbos', { scenarios: [{ ...dbos[0], outcome: 'fail' }, ...dbos.slice(1)] }],
+  ['dbos', { scenarios: dbosWindows }],
+  ['dbos', { scenarios: dbosWindows.map(row => ({ ...row, reason: '' })) }, 'win32'],
+  ['temporal', { allExecutedScenariosPassed: true, scenarios: {} }],
+  ['temporal', { scenarios: temporal.scenarios }],
+  ['temporal', { ...temporal, error: {} }],
+  ['temporal', { ...temporal, failedAt: 'now' }],
+  ['temporal', { ...temporal, scenarios: { resourceSnapshot: { pass: true } } }],
+  ['temporal', { ...temporal, scenarios: { ...temporal.scenarios, resourceSnapshot: { pass: true } } }],
+  ['temporal', { ...temporal, scenarios: { ...temporalScenarios } }],
+  ['temporal', { ...temporal, scenarios: { ...temporal.scenarios, unregistered: { pass: true } } }],
+  ['temporal', { ...temporal, scenarios: { ...temporal.scenarios, earlyAndDuplicateApproval: { pass: false } } }],
+  ['temporal', { ...temporal, scenarios: { ...temporal.scenarios, earlyAndDuplicateApproval: { pass: 'false' } } }],
+  ['temporal', { ...temporal, scenarios: { ...temporal.scenarios, earlyAndDuplicateApproval: {} } }],
+  ['temporal', { ...temporal, scenarios: { ...temporal.scenarios, earlyAndDuplicateApproval: { pass: true, executed: false } } }],
+  ['temporal', temporalWindows],
+  ['temporal', { ...temporalWindows, scenarios: { ...temporalWindows.scenarios, pausedPredecessorAfterReplacement: { executed: false } } }, 'win32'],
+  ['temporal', { ...temporalWindows, scenarios: { ...temporalWindows.scenarios, pausedPredecessorAfterReplacement: { executed: false, reason: ' ' } } }, 'win32'],
+];
+for (const [candidate, report, host = 'linux'] of invalid) {
+  assert.throws(() => { assertNativeResult(candidate, report, host); }, /scenario evidence/);
+}
+console.log(`PASS native evidence validation: ${String(invalid.length + 6)} cases`);
 
 const output = await mkdtemp(join(tmpdir(), 'od035-exit-control-'));
 try {
