@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { cp, lstat, mkdir, mkdtemp, readFile, realpath, rm, symlink, writeFile } from "node:fs/promises";
+import { cp, lstat, mkdir, mkdtemp, readFile, realpath, rename, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { createRequire } from "node:module";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { parse } from "yaml";
-import { checkQualityTopology, QUALITY_TOPOLOGY_PATH } from "./validate-quality-topology.ts";
+import { checkQualityTopology, deriveQualityTopology, QUALITY_TOPOLOGY_PATH } from "./validate-quality-topology.ts";
 
 const repositoryRoot = fileURLToPath(new URL("../../", import.meta.url));
 const foundationRoot = dirname(
@@ -49,6 +49,10 @@ async function safeRepositorySource(root, value) {
   );
   return actual;
 }
+
+// Windows directory junctions exercise realpath/lstat without requiring file-symlink privileges.
+const linkDirectory = (target, link) =>
+  symlink(target, link, process.platform === "win32" ? "junction" : "dir");
 
 async function copyFixtureSource(source, destination) {
   await cp(source, destination, {
@@ -140,27 +144,34 @@ test("fixture paths reject traversal, absolute paths, and symlink escapes", asyn
       /canonical repository-relative path/u,
     );
   }
-  if (process.platform !== "win32") {
-    const root = await mkdtemp(join(tmpdir(), "orchestrator-fixture-root-"));
-    const outside = await mkdtemp(join(tmpdir(), "orchestrator-fixture-outside-"));
-    try {
-      await writeFile(join(outside, "secret.txt"), "outside");
-      await symlink(outside, join(root, "escape"), "dir");
+  const root = await mkdtemp(join(tmpdir(), "orchestrator-fixture-root-"));
+  const outside = await mkdtemp(join(tmpdir(), "orchestrator-fixture-outside-"));
+  try {
+    await writeFile(join(outside, "secret.txt"), "outside");
+    await linkDirectory(outside, join(root, "escape"));
+    await assert.rejects(
+      safeRepositorySource(await realpath(root), "escape/secret.txt"),
+      /inside the repository root/u,
+    );
+    const source = join(root, "source");
+    await mkdir(source);
+    const nested = join(source, "nested-link");
+    await linkDirectory(outside, nested);
+    await assert.rejects(
+      copyFixtureSource(await safeRepositorySource(await realpath(root), "source"), join(root, "copy")),
+      /must not contain nested symbolic links/u,
+    );
+    if (process.platform !== "win32") {
+      await rm(nested);
+      await symlink(join(outside, "secret.txt"), nested);
       await assert.rejects(
-        safeRepositorySource(await realpath(root), "escape/secret.txt"),
-        /inside the repository root/u,
-      );
-      const source = join(root, "source");
-      await mkdir(source);
-      await symlink(join(outside, "secret.txt"), join(source, "nested-link"));
-      await assert.rejects(
-        copyFixtureSource(await safeRepositorySource(await realpath(root), "source"), join(root, "copy")),
+        copyFixtureSource(await safeRepositorySource(await realpath(root), "source"), join(root, "copy-file")),
         /must not contain nested symbolic links/u,
       );
-    } finally {
-      await rm(root, { recursive: true, force: true });
-      await rm(outside, { recursive: true, force: true });
     }
+  } finally {
+    await rm(root, { recursive: true, force: true });
+    await rm(outside, { recursive: true, force: true });
   }
 });
 
@@ -186,31 +197,43 @@ test("quality topology rejects package catalog paths outside the repository", as
 });
 
 test("quality topology refuses external projection inputs and production roots", async () => {
-  if (process.platform === "win32") {
-    return;
-  }
   const outside = await mkdtemp(join(tmpdir(), "orchestrator-quality-outside-"));
   try {
     await fixture(async (root) => {
-      const input = join(root, "architecture/package-catalog.yaml");
-      const externalInput = join(outside, "catalog.yaml");
-      await writeFile(externalInput, await readFile(input));
-      await rm(input);
-      await symlink(externalInput, input);
-      await assert.rejects(checkQualityTopology(root), /Quality projection input must resolve inside/u);
+      if (process.platform === "win32") {
+        const architecture = join(root, "architecture");
+        const external = join(outside, "architecture");
+        await rename(architecture, external);
+        await linkDirectory(external, architecture);
+        await assert.rejects(deriveQualityTopology(root), /Quality projection input must resolve inside/u);
+      } else {
+        const input = join(root, "architecture/package-catalog.yaml");
+        const externalInput = join(outside, "catalog.yaml");
+        await writeFile(externalInput, await readFile(input));
+        await rm(input);
+        await symlink(externalInput, input);
+        await assert.rejects(checkQualityTopology(root), /Quality projection input must resolve inside/u);
+      }
     });
     await fixture(async (root) => {
       const apps = join(root, "apps");
       await rm(apps, { recursive: true });
-      await symlink(outside, apps, "dir");
+      await linkDirectory(outside, apps);
       await assert.rejects(checkQualityTopology(root), /Quality production root must resolve inside/u);
     });
     await fixture(async (root) => {
       const projection = join(root, QUALITY_TOPOLOGY_PATH);
-      const externalProjection = join(outside, "projection.json");
-      await writeFile(externalProjection, await readFile(projection));
-      await rm(projection);
-      await symlink(externalProjection, projection);
+      if (process.platform === "win32") {
+        const parent = dirname(projection);
+        const external = join(outside, "foundation");
+        await rename(parent, external);
+        await linkDirectory(external, parent);
+      } else {
+        const externalProjection = join(outside, "projection.json");
+        await writeFile(externalProjection, await readFile(projection));
+        await rm(projection);
+        await symlink(externalProjection, projection);
+      }
       await assert.rejects(checkQualityTopology(root), /Quality topology projection must resolve inside/u);
     });
   } finally {
