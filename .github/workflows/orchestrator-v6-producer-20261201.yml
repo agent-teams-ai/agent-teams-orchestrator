@@ -21,8 +21,11 @@ jobs:
     env:
       PRODUCER_LANE: inputs
       PRODUCER_CHECKOUT: ${{ github.workspace }}/harness
-      PRODUCER_EVIDENCE: ${{ runner.temp }}/orch-v6-producer-${{ github.run_id }}-${{ github.run_attempt }}-inputs
     steps:
+      - name: Bind runner-local evidence directory
+        run: |
+          printf 'PRODUCER_EVIDENCE=%s/orch-v6-producer-%s-%s-%s\n' \
+            "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$PRODUCER_LANE" >> "$GITHUB_ENV"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           path: harness
@@ -67,8 +70,11 @@ jobs:
     env:
       PRODUCER_LANE: ${{ matrix.lane }}
       PRODUCER_CHECKOUT: ${{ github.workspace }}/harness
-      PRODUCER_EVIDENCE: ${{ runner.temp }}/orch-v6-producer-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.lane }}
     steps:
+      - name: Bind runner-local evidence directory
+        run: |
+          printf 'PRODUCER_EVIDENCE=%s/orch-v6-producer-%s-%s-%s\n' \
+            "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$PRODUCER_LANE" >> "$GITHUB_ENV"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           path: harness
