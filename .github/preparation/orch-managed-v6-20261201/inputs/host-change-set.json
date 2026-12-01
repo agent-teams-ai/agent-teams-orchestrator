@@ -1,0 +1,840 @@
+{
+  "schemaVersion": 1,
+  "scope": "INERT_EXACT_CANDIDATE_DELTA",
+  "sourceRevision": "1d6a1de8e8ce8767e306077fbf509654177d1eca",
+  "sourceTree": "17d79051b5a9aa22d165b716a012f10de0a952da",
+  "candidateRevision": "853c4820af50fd5a1e4b12713abf6def8c9d5d1d",
+  "candidateTree": "65e774c9116b914b90e3e0838c0ad0bd83b7f75d",
+  "changes": [
+    {
+      "path": ".github/workflows/architecture.yml",
+      "before": {
+        "bytes": 3840,
+        "sha256": "0c85e32d43fde1b444ac14657912c06524d330313f7cfa6340298620c59be85b",
+        "gitBlob": "29f9c93222095b09dce8497cb242d04836da9483",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 4217,
+        "sha256": "13754604bb761c62ff88c70cd7bc4f806cd96917a6f302a96c73b474ed427ee5",
+        "gitBlob": "1b425fbaee0af9dd7680135de462c5c3bf312717",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": ".oxlintrc.base.json",
+      "before": {
+        "bytes": 1674,
+        "sha256": "d3c219c584684d0a6c5c605b9c546d7346bcdf7451d7d71a188fc7d550ac651e",
+        "gitBlob": "1ef6dc3aa2e90746893775eb3f5b5fc78a32411b",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 1634,
+        "sha256": "46e9fef6737fe3679621fc366606b7a205b99ae678e8e92ffb8387e44d9d5dc4",
+        "gitBlob": "be94c6d9cffc7739a228776b92e4155a6ac8fac4",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": ".oxlintrc.research.json",
+      "before": {
+        "bytes": 363,
+        "sha256": "a99c117539f46173d5f9c948127c160b3cc51efc572e4c0efad746b604eda947",
+        "gitBlob": "6bdc43234c5f585d4e58b346347db341dd07d548",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 343,
+        "sha256": "278f1e9bb7cfc1e599bb3e5451f334bce405cbb29615d7b8631a1c742a8045da",
+        "gitBlob": "d034a200db647126db4032e49c742bc06a952f5e",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": ".oxlintrc.type-aware.json",
+      "before": {
+        "bytes": 5970,
+        "sha256": "cadad668a94f935c2d94a272da218c1835a16b9e1d548072d8641281f23c1101",
+        "gitBlob": "d0773aaaf9e1c797c95edfa19d2fa9a846acd234",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 5950,
+        "sha256": "8ab2e67e94eea98a07155426514f0cce7b54a0b22c8cf94daa4233a3fbb5e371",
+        "gitBlob": "33a1a3b78b553a7c733629b0349007f09406d057",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "AGENTS.md",
+      "before": {
+        "bytes": 19276,
+        "sha256": "b226a7354eca94ba88a7a8684a4d4c090dbbee5474d564e4dae205486689af5c",
+        "gitBlob": "f26d47f48696b7d9332e5ab5bf5436fda2114a1f",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 20511,
+        "sha256": "8ebca89d2891c038f61709207f82e3a3d17f757e9f2754c7454679ebda13967d",
+        "gitBlob": "e38c2c245dfb2457c95ff9b1623db0083ce24f3e",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "architecture/foundation/dependency-declarations.yaml",
+      "before": {
+        "bytes": 568,
+        "sha256": "2dbce603076cc8d39a41a15bf984500b8a38fbf943988a325f0c39be6405588a",
+        "gitBlob": "aff24c069edc876cff4534a1c1dd6ace38142924",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 610,
+        "sha256": "b2fe7f4a0bbac7001e8997645818e531898949c2027cd5caa384266ef435b193",
+        "gitBlob": "247375c7de17057bfdc542454f419731c84f82c2",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "architecture/foundation/quality-feature-topology.json",
+      "before": {
+        "bytes": 970,
+        "sha256": "eeeb6a1d8d73d791832acdb2d2f4fa1d99535ac8b85f39a3c4873c86a5067e1f",
+        "gitBlob": "b66a85fee26cd1b8392b3fcdbb1637d957de98c4",
+        "mode": "100644"
+      },
+      "after": null
+    },
+    {
+      "path": "architecture/foundation/quality-source-coverage.yaml",
+      "before": {
+        "bytes": 492,
+        "sha256": "e666381e54a324dad0ce3dcca195c929573b47ffaf916cf7e4b8be6599253d89",
+        "gitBlob": "c05de1dc257c3b3b81ae1b77e92e0bb7c5a7a497",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 422,
+        "sha256": "b0a5ce096fa576ce93252490c5c1b49ebd45c7a7d4d139b5284960a6625073fe",
+        "gitBlob": "9a965999252007e0e934aba0e8df971621a2d764",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "architecture/foundation/quality-source-topology.json",
+      "before": null,
+      "after": {
+        "bytes": 1161,
+        "sha256": "ccbf756818df8716bb9f9ed4754642e87e9c03fe34cfd95d89b2a57f30221de3",
+        "gitBlob": "b9be0215053da7bc76bea43d642daf9ee4ee63c6",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "architecture/foundation/required-quality-tests.json",
+      "before": {
+        "bytes": 3791,
+        "sha256": "167835044e04203b2872ad08a5e72e5829517d677f3621b167699a13b1c79f6e",
+        "gitBlob": "ad5adeafa997470c3a523d597db0dde020c8b78b",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 4669,
+        "sha256": "c646bbb57ba731d46774f7d8979d1726079a5a3c0014ca620fd273ac2f210e2a",
+        "gitBlob": "1bd00f589a97f52b8f5de9c5a3b952fff6e7d9f0",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "architecture/foundation/source-dependencies.yaml",
+      "before": {
+        "bytes": 18834,
+        "sha256": "c73ada7c94113f19e6a77fa47b4b7035345a9c46990637abe53ced2360d374d0",
+        "gitBlob": "89d68a081c29848a1cfd8d9795ff5be3b7a342ab",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 18899,
+        "sha256": "4433b32927cedde50100f64e70381a0595b9ad517063f74da361958282f4ef08",
+        "gitBlob": "13dadba938242c34368014697df8e59d2b8e8119",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "docs/README.md",
+      "before": {
+        "bytes": 20140,
+        "sha256": "7ccd2170a068e22235a85b0dd46d1fb4628aaed6c92301a5227fdb05ad9942f2",
+        "gitBlob": "afcb3a7296ce3907db707b440e2b0da8bf60893b",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 21193,
+        "sha256": "0a5539a1b8ba87be22b9e5170a2be49060a7d3c4686896e77352072567bcfcbc",
+        "gitBlob": "3b73a9de75cbd2f771b41b938c313a04106c3047",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "docs/architecture/composition-and-dependency-injection.md",
+      "before": {
+        "bytes": 25262,
+        "sha256": "ce499fbfa22c47c307a441658422b1411946fbddcb3ec6a2a15bfb90f7b06a61",
+        "gitBlob": "4f20abc337dc9fa3a35b9d6691d705c15b503711",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 40281,
+        "sha256": "23f28087304a9248d35a7a07a0af9855b130e270a735f845a6db3447cc1a04d3",
+        "gitBlob": "6c0cca54018f95e91d2dc866b0a616575c55779a",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "docs/architecture/dependency-rules.md",
+      "before": {
+        "bytes": 20466,
+        "sha256": "fbb7d2819b743208c8c8023adb95ed9fc4b4ca67847300cb4668a1c2f8bb656d",
+        "gitBlob": "55468b45c6c93dea71e14a2b2d40d1bd700b0e59",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 21043,
+        "sha256": "4d693986dc59ab613b0ffdce73032cf659629630b4814e641f0ba0686969a51e",
+        "gitBlob": "1e66402399b9366be2d5f83cab42e839d2c74243",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "docs/architecture/extension-points.md",
+      "before": {
+        "bytes": 15971,
+        "sha256": "f1889e5e533a219b5d83f5d0d136fc8a43c42df6a6c3bc0e685cdf043913c208",
+        "gitBlob": "6e5a8e2616103c1bf71dbc3069e93ffc8eb53593",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 17830,
+        "sha256": "1351ceb8a969aaa864e1cf5adca772fdb65f6cd20764adc79e2f337ec2beea14",
+        "gitBlob": "e99c3649a8abd34974f173203f692def3bddb0aa",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "docs/architecture/feature-module-standard.md",
+      "before": {
+        "bytes": 27408,
+        "sha256": "c62d9f84980b4acf433253c956d7333f54c9aeb3445213f0645124e263ae73c4",
+        "gitBlob": "44d5ef8e01e6d7d58242546be3dd76c9ca3dc83b",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 28363,
+        "sha256": "731870304514e41c3974d03673a6f8ff9d033cfa437bc232aac59c854e8a440d",
+        "gitBlob": "6619441e3d820f68ed07de0ceee3da7edade3838",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "docs/architecture/implementation-readiness-gates.md",
+      "before": {
+        "bytes": 23837,
+        "sha256": "553e761298318c874b3089b8dae3a30aa0776d76c50659e93d42587138bee0db",
+        "gitBlob": "4091760a91b8a9f2852275c6f28de2c790a9d16c",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 29390,
+        "sha256": "7179c2ea3e8641ba6552f5861867751ec670a8aa93441d8af8d07fd22a2f1c5f",
+        "gitBlob": "7bdc9baac539229e03ef03970a389e1fbc58ed6d",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "docs/architecture/overview.md",
+      "before": {
+        "bytes": 16819,
+        "sha256": "6e36a79b78dba62679348f0bcb0c4afd0d9cf9cb68607ff24dc1116e87989e3a",
+        "gitBlob": "7bbf294ea81f956b1b09298023aacb1b4e899941",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 17328,
+        "sha256": "6dd8786d125bd988623629c9ce9e9588fcb6e47d5cac7212fadfc9cbf5bfe145",
+        "gitBlob": "2637a0de59f3330df1602f46371e3a72cdedb238",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "docs/architecture/repository-tooling.md",
+      "before": {
+        "bytes": 48723,
+        "sha256": "a53f8174b83edab4c6f103fd2136ba27df9118f5f0cdbcc5eb37de1ba704e55d",
+        "gitBlob": "f8a5cf65a3ca7f51ae051718739154021f18e206",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 70725,
+        "sha256": "c99ee0b54b6b09272a07d12438147618e71f0f5aaeac84b7ee069e103a0b9f0d",
+        "gitBlob": "3a5320f17629a13972054ed484683cb015534366",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "docs/decisions/0118-full-foundation-capability-adoption.md",
+      "before": null,
+      "after": {
+        "bytes": 11650,
+        "sha256": "f0be0522db7ac6a13f6f5590d3a424837aecff00ff48cb999dfcf3e3888b4d66",
+        "gitBlob": "a8d8aaec8ec29c412fb5f99606fd6399d814c80d",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "docs/decisions/README.md",
+      "before": {
+        "bytes": 18438,
+        "sha256": "ecec23bdf2cac52841509151d74dec743f05f2a307055d91b2c51a8af02aa21a",
+        "gitBlob": "8ad8047cfe80a93b249fb58992c3c55b4944ca24",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 18533,
+        "sha256": "d07962a2f6786f96afdfbe187ab6ad6f6282b5fee41737fab0a9c428cb7cb4d4",
+        "gitBlob": "a9608290ffaca0bdbacc1434b6ceae117255c679",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "docs/domain/contexts/access-control/README.md",
+      "before": {
+        "bytes": 1287,
+        "sha256": "743297b0fd2557050724db4ce5eb5d730e1cf16d86574d0fdbd75a888e7386ff",
+        "gitBlob": "69a474a1522e8264f3e95c2da4d3558223c591fa",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 1757,
+        "sha256": "038b9bba4c34da01aaef74fbc4770046c2776523d66211f9fa774ede227e138a",
+        "gitBlob": "d94ea15f68485c8af363707537401aebcd7c5d21",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "docs/domain/contexts/identity-registry/README.md",
+      "before": {
+        "bytes": 604,
+        "sha256": "cb845aaffadf04ed07266ee24bfc183fa86e23b8d5801aaafe7e234d2f06671a",
+        "gitBlob": "536ad97ca6aaec0ef8766c28d688d6fd70311dc3",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 1056,
+        "sha256": "d905dd0f1613bdf3d092eaaa88f7073f4f27a9f248d7a6f95689189efb399080",
+        "gitBlob": "b51f028bb195f3967fd10751c0b6a60e7934b951",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "docs/open-decisions/OD-012-identity-authorization-tenant-isolation.md",
+      "before": {
+        "bytes": 16233,
+        "sha256": "03a4b76e19dbc112f633c3c1a5841c26d010b1a98a87603ceafc4806cbc01e82",
+        "gitBlob": "2e83bba2eee866cf6b68ab319648d52993f65bb0",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 42728,
+        "sha256": "7dbf2c09c4c35c5e39ae50b230b881ce48c7e5cb530e29750257822212bd9744",
+        "gitBlob": "6f37981ccfa6305b8ce0955ec27af07bd0d3c105",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "docs/open-decisions/OD-020-architecture-conformance-tooling.md",
+      "before": {
+        "bytes": 2742,
+        "sha256": "28b259608c48036536788c3c4cd15a4bae28504fc9d2331fc6802f63d67f456e",
+        "gitBlob": "b7e607c4bc2d96a6aa63d7414964391e58892ecc",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 3554,
+        "sha256": "d29fc2afa25f16683e2fcf8cb1d1f1db03e0f2c5d2dbd117e43fedbd3240416e",
+        "gitBlob": "692bdff6743d4b48108e9a7e700b0e4aaa0bc5ce",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "docs/open-decisions/OD-043-extension-lifecycle-catalog-and-hot-update.md",
+      "before": {
+        "bytes": 8601,
+        "sha256": "ebd0cc7f7fa2dd360f25a7df73c3e287a4079b49e80b18b1c5d6063ea571ad99",
+        "gitBlob": "493a7cadec221e1e00e35b10ac262e391e79df4d",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 36717,
+        "sha256": "39307864639283526a45fd559511b3666a206e21be2489976ab2e883da85ac1a",
+        "gitBlob": "78953020d6f14caa92bc712a9f9f5bb8311d5f0b",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "docs/open-decisions/README.md",
+      "before": {
+        "bytes": 10349,
+        "sha256": "683ec0b6a7d3f09092d4ed8858e47d1d6d707e83ab5c90e4017b65cc5c075bb9",
+        "gitBlob": "9a5e2738c1dadeeb20830ee2a62467538a822263",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 17748,
+        "sha256": "283370c70cd45b757d04a992751317b289344d70c1416caf3dd2ae5c850fef65",
+        "gitBlob": "a3283edbd6b14b305774b464c9c21912afa0edaf",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "docs/research/README.md",
+      "before": {
+        "bytes": 4637,
+        "sha256": "2f13e2a10a4d3fdcfcc3fb784eab27ba2c9dd73634f2445c6a6e02d058a725c4",
+        "gitBlob": "52b7644f3232a1d55d0650a25e5627b7acff661d",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 4739,
+        "sha256": "3cd8437679e7c0a7eccdd0ea0f45d46d2dcf5d94946d363b62cd4dd346027b2c",
+        "gitBlob": "582627d77ec89ea4010ae8bcc9edd4da825063eb",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "docs/research/orchestrator-full-foundation-review-2026-11-26.md",
+      "before": null,
+      "after": {
+        "bytes": 42500,
+        "sha256": "3efa6018162020846cd446b08d9acf2cb0dba4db6f14553229969f2ef0e0940f",
+        "gitBlob": "853854610a349ba4546cd5a5f072ed70830e30a8",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "docs/research/orchestrator-mvp-research-and-collaboration-2026-11-08.md",
+      "before": {
+        "bytes": 71469,
+        "sha256": "25f2a65d34b160ad9c436e5e604fff9bbc988e0eed891e42c258257d193a1dcf",
+        "gitBlob": "14a12d390b67752fc40272c50003a8ee918fc662",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 74934,
+        "sha256": "eace35d5bad93287b3a333e69536babc2d6a740565584c57def5a23655879ef5",
+        "gitBlob": "3714dfa6bda264cfa0bf4995bc9ed4f44095c850",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "package.json",
+      "before": {
+        "bytes": 10503,
+        "sha256": "963e94932e30912d0f1096682ffd7492aca588e3c0ac29ae8874bfe8c833f97b",
+        "gitBlob": "aa31272868ff5e1a1ad4b74e95973a38d762e951",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 10587,
+        "sha256": "8b91be1768d86f3cb2d2481353679fd68389fa189a4105580dcb6f184129f32c",
+        "gitBlob": "b3f101a41c8fd117e5bf823d1c68b400f1bd25c0",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "packages/contexts/agent-context/tests/features/sandbox-manifest/pg-fixture.ts",
+      "before": {
+        "bytes": 2298,
+        "sha256": "1495a73bd7d7c55c4493dcb11b0dc9a705d22a3981d127ae2f0c12a73f713e34",
+        "gitBlob": "53c9a31fbfdf4f53d228efc65a6f488bc05e2297",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 3148,
+        "sha256": "de896fad568505e4bc09111cd4dd69bb543f1ba9693c02a053f2b8b0cb266962",
+        "gitBlob": "c92f194e39b82cd9dca05f5f48d30e12010cf920",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "packages/contexts/agent-context/tsconfig.json",
+      "before": {
+        "bytes": 372,
+        "sha256": "7b8644d83a3dccf3dd920b58e109e6012cb9f11a657bae2f3cbc36fc9b3d0da0",
+        "gitBlob": "07181439429a99046bb1155cab53e4d9bf5313bf",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 394,
+        "sha256": "0b88c6a5aad4e913f074aebf49dad92b00b445dbe3584397086d00badd84cf29",
+        "gitBlob": "db5a90ed466decc594cdc1deed1a59f6eaf83ece",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "packages/platform/local-host-control/tsconfig.json",
+      "before": {
+        "bytes": 395,
+        "sha256": "42ae2eff49d4712368d27e372ac606515c4a6a1c1ca9dabb2bf4a9776b66c263",
+        "gitBlob": "0d12000479ab8a79d064975013f378e9184883b2",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 417,
+        "sha256": "124ad640907fb0deff1f02936fc20f1c00feda65a50df360d64394e37cc78465",
+        "gitBlob": "6c431a5d788452b77b31dd54da93dd422c8366d7",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "before": {
+        "bytes": 318745,
+        "sha256": "0ebee389b33d6ee41beb3f4a3dd28e20f956c177b17a2911d5a812160ea07044",
+        "gitBlob": "596614ef81a97d2b825e06d15086ca36dd20656a",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 335010,
+        "sha256": "38e91c2a01c3f603987f2e95201114b349505a5b1578734fb8e0edd47b5b5783",
+        "gitBlob": "f427bad7dc78bf8a606dfeab30f991b714462fb3",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "before": {
+        "bytes": 2086,
+        "sha256": "fecf519f8e8554783176c1263e58f8d2f1a892279f712e69188fe9f73cedfc32",
+        "gitBlob": "4d333def331898c8cb6f7b65a82e07ded24547d8",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 2061,
+        "sha256": "35701c169c939801991b7de795ced29d0b0cefa29fe7960df9e9b2cf169741f6",
+        "gitBlob": "6c75d07c465bc677ed00405188abd43de67c1bad",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "scripts/architecture/quality-source-coverage.test.mjs",
+      "before": {
+        "bytes": 19346,
+        "sha256": "7dfcc96b4b24f7de3b001c7e978bdb27be51b60eae16e292f4226fc0f8563bdc",
+        "gitBlob": "2af7f8353427c61400cff2a24b4a9a0b73fd97ab",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 29031,
+        "sha256": "89e84389099641afc835d1bfefccfeec09a12e1b5b92bb2c5c0a20056fe14869",
+        "gitBlob": "ca2c838f8a23cf2f342ca31ce68e1ab898f0b001",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "scripts/architecture/required-quality-tests.test.mjs",
+      "before": {
+        "bytes": 6259,
+        "sha256": "ed20dfbe0c297a7b8ddb6e442aa00f084e854a4c94d5c2f1ec67deff31e5d791",
+        "gitBlob": "da936dbc88ae9dd07f1f261ece7f3494c1ca2983",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 6307,
+        "sha256": "1e70a381620fead87bcd930b54e2639f0439ef161d412201386e78e449469c16",
+        "gitBlob": "e8cd2a41a8390b528cb23632e5104c929abf3fee",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "scripts/architecture/run-required-quality-tests.mjs",
+      "before": {
+        "bytes": 2402,
+        "sha256": "87c6455afde86c1240a12fb884a87cb78ad655c2664d148bce5f66f76390969f",
+        "gitBlob": "e0ef586289e6b87d675a11015b720e432e2d963f",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 2402,
+        "sha256": "aa7025c4b0e1dddd0a0fd613229771af679ed304a4e0a2157f84f9c88517d7c5",
+        "gitBlob": "22bbdbfc79b486942210a8caae9fcacf325844b8",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "scripts/architecture/validate-quality-topology.mjs",
+      "before": {
+        "bytes": 3139,
+        "sha256": "1c465b2534a19243fff5131e1f3a4328a918bf9e5fc74731ce3fe7f6ab488c59",
+        "gitBlob": "790c5f8d80366e5dbc86280305d0f75d27de5de5",
+        "mode": "100644"
+      },
+      "after": null
+    },
+    {
+      "path": "scripts/architecture/validate-quality-topology.ts",
+      "before": null,
+      "after": {
+        "bytes": 8438,
+        "sha256": "b625f9441bfc2ad2a2f322ee7d551630e84312c543ff07439ae40b3a30f17489",
+        "gitBlob": "7933a0758e4ab74a78d00a4e43c86a52728ad6db",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "scripts/docs/docs-protocol-profile.test.mjs",
+      "before": {
+        "bytes": 8083,
+        "sha256": "a5437092908de19f58eda3a2990a3c4396ddc9a6a4348ea1dd7e11d6b22e50a4",
+        "gitBlob": "e84611fb95f801d0c12ddd6fa62f29c89bca8e68",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 8136,
+        "sha256": "1dd1fc30f37bb610eb3b972357a114b01ade9f2501d2c754c89d32df23975989",
+        "gitBlob": "430781d91b46a26c89c9060348bbb1cf92abaac0",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "scripts/docs/run-vale.mjs",
+      "before": {
+        "bytes": 5669,
+        "sha256": "5583b094644438c55150e6e6dc30af5eae6f9daf20044dcba49705fc2f5c65dd",
+        "gitBlob": "db472208735b1c436f0c95edab862fc97cffa1dd",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 5731,
+        "sha256": "266ff7c77cd0db4548e5534230324fd68735438ee8ef4a17e2c4b6705f6d9c54",
+        "gitBlob": "805622082d0931220551acf2efde3e37cb9d082d",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "scripts/lint/validate-lint-config.test.mjs",
+      "before": {
+        "bytes": 20111,
+        "sha256": "f7d4f57aa760f9bcd30005d8a7f7d1564b689518d0a6921b21a1a50d4c45e8dd",
+        "gitBlob": "8336b432f0f0f99a748c413bf218323a105f936b",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 19928,
+        "sha256": "c0d60548d231c7a4346f4b0af9d8722b0b89619bb889873fdad12fe435f3e702",
+        "gitBlob": "607170e0cfb7f2841e04a8b4bbf778e5a0fed5b0",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "scripts/orchestration-specs/tsconfig.json",
+      "before": {
+        "bytes": 215,
+        "sha256": "2ade58f9784fc6c177fa0ecf7b88554b8dbb8c0ab2cd9c300ba9e6d619c32be2",
+        "gitBlob": "3011158d447823a44b0f3292c290d813354aa978",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 195,
+        "sha256": "d8a721407d91434d4f8d76986cd0e2e7b55823dcf5cbadb9eb44ccd97c9baf34",
+        "gitBlob": "2f71f42ef4a42fdd34a6c6df3d989dab54c02576",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "scripts/research/od035/bootstrap/run-native.ts",
+      "before": {
+        "bytes": 9825,
+        "sha256": "69bce9fc22df98ec797e7d273fa19528e50cabb53a1ff27ea6b1d1a935ee874f",
+        "gitBlob": "163f8823f625ffffa56d0e7b7f0082027bd3138b",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 10467,
+        "sha256": "ce9bff91bcf61fb04a7872ff33578ae734b7c82ef402deda40008561236e36b3",
+        "gitBlob": "417329ad45f03a876997cc39095bfbd468e48d95",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "scripts/research/od035/bootstrap/validate-native-result.ts",
+      "before": null,
+      "after": {
+        "bytes": 5923,
+        "sha256": "97f621d7abc21d678e50a2a47886a94d1fda1dc36b4e5db3588f85bea668ef04",
+        "gitBlob": "55949212b68b850d328317ad7b3c61fc900a020f",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "scripts/research/od035/bootstrap/verify-failure-exit.ts",
+      "before": {
+        "bytes": 1325,
+        "sha256": "d568d048080980cf27407eef4e7f05078037b2802051abfe19e7714372ea31c2",
+        "gitBlob": "a14bbd39efa7ca469f7b8f3b5872d073ccd6be7c",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 6557,
+        "sha256": "974b13f805beb6c37eac625d1bf9e5ac945c986c4ea902819807b59d88d15267",
+        "gitBlob": "1440d76390a1bb89fc3a028c4bbf72f2a32e7b62",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "scripts/research/od035/openworkflow/harness.ts",
+      "before": {
+        "bytes": 22012,
+        "sha256": "ea2a064ab2870ec5b4815f3960d94a8606061bf96badf50ae172f3c4acc86463",
+        "gitBlob": "f8a5378564d6f384b6f227d0fa554c48857e26bc",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 25340,
+        "sha256": "6f86323fcf62a465fab183dac0e8291458ba4121b639c69416e0769182b44346",
+        "gitBlob": "ca9fc0cd9d6d18a1fddfef584b3da68a0240e9b2",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "scripts/research/od035/openworkflow/worker.ts",
+      "before": {
+        "bytes": 6150,
+        "sha256": "e585f5a11f64e3abcdd83c4c076b4767f0e895d95e2f80abdff34235319ae0a9",
+        "gitBlob": "185240491f6734c481a1b195c380958802824c74",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 6320,
+        "sha256": "b6c0165e999910884882ec08e0fc7445a2a83865547da62bd04fd76a92f48600",
+        "gitBlob": "ac44ec91db3e9a4130602a8aad3b74764085e219",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "scripts/research/od035/tsconfig.json",
+      "before": {
+        "bytes": 252,
+        "sha256": "8408fca0c3a9944ae1a3d8d17f9ec8835e6c96e86fd561a3d55090079169fc60",
+        "gitBlob": "1cdf4349fd20cb703485de552ea08f06cfa30811",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 232,
+        "sha256": "ec4aa27a3ad812c2496f4671be81167939305b7cdeb41f460a8e6f056115d7ee",
+        "gitBlob": "80c06df0e13816b8fde055fb4146cf9c87bbeebc",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "toolchain.config.json",
+      "before": null,
+      "after": {
+        "bytes": 558,
+        "sha256": "572d57ca8142d89c64808fb34549c1f21ea5179d664972b154e4b0f81171ba6c",
+        "gitBlob": "1ca6198dd1d005000e34bfea7f6ac22486e17941",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "tooling/architecture-conformance/dependency-cruiser.config.cjs",
+      "before": {
+        "bytes": 1686,
+        "sha256": "8dbad80933468101d54529f959164ad438b3d851286a3230cfb22b34edf2cfc8",
+        "gitBlob": "a586d777a166793d3033743d1a8ff7d0889e9c0a",
+        "mode": "100644"
+      },
+      "after": null
+    },
+    {
+      "path": "tooling/architecture-conformance/package.json",
+      "before": {
+        "bytes": 609,
+        "sha256": "5c6f9d75f87da8e731682bf28c804455aa6f8357980dcffe2f38a0fda7b67216",
+        "gitBlob": "b47ceb2cc826e69bb54fc43794aec69f56311d58",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 567,
+        "sha256": "a38f90ff4d6f35859a440caa8d18446a10794cea6acce94be490f800d21acbfb",
+        "gitBlob": "2dc3392efe88ae93a19eca4f3c121e5049544b13",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "tooling/architecture-conformance/scripts/check-conformance.mjs",
+      "before": {
+        "bytes": 4275,
+        "sha256": "7eb10a73d44ee09737dfe211f20433862b4a11c7a02eb67516eaca4bf04904ac",
+        "gitBlob": "e6b5bfa6d1e635a98f013d564a50ffa7ffc3901c",
+        "mode": "100644"
+      },
+      "after": null
+    },
+    {
+      "path": "tooling/architecture-conformance/scripts/check-conformance.ts",
+      "before": null,
+      "after": {
+        "bytes": 4302,
+        "sha256": "1692c02e6f94a7b2b2f688fb8cc3d7a3f9d14f2a0f6d16f4800b120ab6ba8884",
+        "gitBlob": "8848b4e0b83d2e32d520458943b25d31b963ae59",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "tooling/architecture-conformance/scripts/run-advisory-graph.mjs",
+      "before": {
+        "bytes": 1302,
+        "sha256": "8b63901133ad4a58eda73a7bd75894d52e6acb77419e24a8a1a60201f477e077",
+        "gitBlob": "589ec64b6d4373c2e8b16462f52c8d4dbc3d5a18",
+        "mode": "100644"
+      },
+      "after": null
+    },
+    {
+      "path": "tooling/architecture-conformance/scripts/run-advisory-graph.test.ts",
+      "before": null,
+      "after": {
+        "bytes": 2713,
+        "sha256": "3e6aa85f18c1bdb7328a8634761b83030c225ee8d80dcf9b6d7694bd6385b1ba",
+        "gitBlob": "2ede9e6dfbdb7f371708e6169c934fb8bd22ddc6",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "tooling/architecture-conformance/scripts/run-advisory-graph.ts",
+      "before": null,
+      "after": {
+        "bytes": 4494,
+        "sha256": "47d23efc8ee7ec7ce1011caa2d25d6a267acb8172c6fb6ea659f1ccc27dd00d6",
+        "gitBlob": "f1de103606ffea4c13bc6a81cc13f75fc0c2b37b",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "tsconfig.json",
+      "before": {
+        "bytes": 581,
+        "sha256": "d490f29993e9c8b5fdf886bb0b1a0dd053717e01cf68e64ae112211118df4e01",
+        "gitBlob": "348bf9afdf2466f6d0f5f465c047786aacbb6d65",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 955,
+        "sha256": "7a978c449f35191ad82ab41010a22ba0225295359058fb4416af05b8c4b19dea",
+        "gitBlob": "ff3eb68ca18ddf57389a570b213f700e055c7f36",
+        "mode": "100644"
+      }
+    }
+  ]
+}

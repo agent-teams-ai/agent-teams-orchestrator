@@ -1,0 +1,92 @@
+name: Orchestrator v6 managed lifecycle
+
+on:
+  push:
+    branches: [test/orch-managed-v6-20261201]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: orchestrator-v6-managed-lifecycle
+  cancel-in-progress: false
+
+jobs:
+  physical:
+    runs-on: ubuntu-24.04
+    env:
+      ORCH_EXECUTION_MODE: physical
+    # Original physical lifecycle budget plus both full Host compatibility lanes.
+    timeout-minutes: 150
+    steps:
+      - name: Select isolated lifecycle directories
+        shell: bash
+        run: |
+          printf 'E2E_PRODUCER_PREFLIGHT=%s/orch-v6-preflight-%s-%s.json\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+          printf 'E2E_ROOT=%s/orch-v6-managed-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+          printf 'E2E_CONSUMER=%s/consumer\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+          printf 'E2E_CANDIDATE=%s/candidate\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+          printf 'E2E_SELECTED_TARGET_LOCKFILE=%s/harness/.github/preparation/orch-managed-v6-20261201/inputs/selected-target-lock.yaml\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+          printf 'E2E_SELECTED_TARGET_LOCK_SHA256=%s\n' 'sha256:bd660f782de0d4fa0c17d1943433e1de11f403531bab405c29651bded81a406c' >> "$GITHUB_ENV"
+          printf 'E2E_HARNESS_INPUT_BINDING=%s/harness/.github/preparation/orch-managed-v6-20261201/binding.json\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+          printf 'E2E_TARGET_RUNTIME_CLOSURE=%s/harness/.github/preparation/orch-managed-v6-20261201/inputs/target-runtime-closure.json\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: harness
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 1d6a1de8e8ce8767e306077fbf509654177d1eca
+          fetch-depth: 0
+          path: consumer
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 853c4820af50fd5a1e4b12713abf6def8c9d5d1d
+          fetch-depth: 0
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 26.12.1
+          check-latest: false
+      - name: Retain physical Node 26 path
+        shell: bash
+        run: printf 'AGENT_TEAMS_DOCS_UPGRADE_NODE26_EXECUTABLE=%s\n' "$(readlink -f "$(command -v node)")" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24.22.3
+          check-latest: false
+      - name: Retain physical Node 24 path
+        shell: bash
+        run: printf 'AGENT_TEAMS_DOCS_UPGRADE_NODE24_EXECUTABLE=%s\n' "$(readlink -f "$(command -v node)")" >> "$GITHUB_ENV"
+      - name: Check the inert caller and rejecting producer preflight
+        run: node --test harness/.github/preparation/orch-managed-v6-20261201/preflight.test.ts harness/.github/preparation/orch-managed-v6-20261201/host-contract.test.ts
+      - name: Exercise public controller on the same disposable root
+        shell: bash
+        env:
+          CENTRAL_READ_TOKEN: ${{ github.token }}
+        run: bash harness/.github/preparation/orch-managed-v6-20261201/lifecycle.sh
+      - name: Prepare actual PostgreSQL 16 Host binaries
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-16
+          echo 'TEST_POSTGRES_BIN=/usr/lib/postgresql/16/bin' >> "$GITHUB_ENV"
+          echo 'RUN_CONTEXT_OBSERVATION_PG=1' >> "$GITHUB_ENV"
+      - name: Verify the current Host after C on the same physical root
+        shell: bash
+        env:
+          CENTRAL_READ_TOKEN: ${{ github.token }}
+        run: bash harness/.github/preparation/orch-managed-v6-20261201/host.sh
+      - name: Retain actual evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: orchestrator-v6-managed-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.E2E_ROOT }}/evidence
+            ${{ env.E2E_PRODUCER_PREFLIGHT }}
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "scope": "INERT_MANAGED_LIFECYCLE_PREPARATION",
+  "executionAuthority": null,
+  "consumer": {
+    "repository": "agent-teams-ai/agent-teams-orchestrator",
+    "repositoryId": 1310245598,
+    "mainRevision": "88e3d6081055b3d16b0369197729adab2fa2867d",
+    "sourceRevision": "1d6a1de8e8ce8767e306077fbf509654177d1eca",
+    "sourceTree": "17d79051b5a9aa22d165b716a012f10de0a952da",
+    "sourceLockSha256": "0ebee389b33d6ee41beb3f4a3dd28e20f956c177b17a2911d5a812160ea07044"
+  },
+  "candidate": {
+    "pullNumber": 111,
+    "headRevision": "853c4820af50fd5a1e4b12713abf6def8c9d5d1d",
+    "headTree": "65e774c9116b914b90e3e0838c0ad0bd83b7f75d",
+    "headRef": "docs/iam-selected-directions-20261126",
+    "requiredQualityIdentities": 22,
+    "iamDirections": 18,
+    "files": {
+      ".github/workflows/docs-protocol.yml": {
+        "blob": "7ebfa3fdad403362a46bf0ad0968bf1304a560fa",
+        "sha256": "27d2ec2d28219b5d0a3aeaf2bf45480694ea317003799e9e43c04f8d3b73d8b7",
+        "bytes": 262
+      },
+      "architecture/foundation/docs-consumer-integration.json": {
+        "blob": "7e894509034b4b95358c82540145727e21f75a20",
+        "sha256": "d9c9c92cae27d4e542e200fc34b850d8c7c3a59ffe7751e1d1be8cdba2cfc722",
+        "bytes": 3223
+      },
+      "architecture/foundation/docs-protocol-managed-state.json": {
+        "blob": "c00951134077c0097c7efa32cb50b1e4daba96ed",
+        "sha256": "13d3b8804951dbe8c4b09b764e915e584cce923c6767d6518aa5adc53c13de05",
+        "bytes": 2539
+      },
+      "package.json": {
+        "blob": "b3f101a41c8fd117e5bf823d1c68b400f1bd25c0",
+        "sha256": "8b91be1768d86f3cb2d2481353679fd68389fa189a4105580dcb6f184129f32c",
+        "bytes": 10587
+      },
+      "pnpm-workspace.yaml": {
+        "blob": "6c75d07c465bc677ed00405188abd43de67c1bad",
+        "sha256": "35701c169c939801991b7de795ced29d0b0cefa29fe7960df9e9b2cf169741f6",
+        "bytes": 2061
+      },
+      "pnpm-lock.yaml": {
+        "blob": "f427bad7dc78bf8a606dfeab30f991b714462fb3",
+        "sha256": "38e91c2a01c3f603987f2e95201114b349505a5b1578734fb8e0edd47b5b5783",
+        "bytes": 335010
+      },
+      ".node-version": {
+        "blob": "d8750199bbef3481a89eaf452088c384f4025508",
+        "sha256": "45507e6d96329a845faa642c0f485313bcb2ca1e08b043589cde4ddd15969cd6",
+        "bytes": 8
+      },
+      "architecture/foundation/required-quality-tests.json": {
+        "blob": "1bd00f589a97f52b8f5de9c5a3b952fff6e7d9f0",
+        "sha256": "c646bbb57ba731d46774f7d8979d1726079a5a3c0014ca620fd273ac2f210e2a",
+        "bytes": 4669
+      },
+      "docs/open-decisions/OD-012-identity-authorization-tenant-isolation.md": {
+        "blob": "6f37981ccfa6305b8ce0955ec27af07bd0d3c105",
+        "sha256": "7dbf2c09c4c35c5e39ae50b230b881ce48c7e5cb530e29750257822212bd9744",
+        "bytes": 42728
+      },
+      "docs/open-decisions/OD-043-extension-lifecycle-catalog-and-hot-update.md": {
+        "blob": "78953020d6f14caa92bc712a9f9f5bb8311d5f0b",
+        "sha256": "39307864639283526a45fd559511b3666a206e21be2489976ab2e883da85ac1a",
+        "bytes": 36717
+      }
+    }
+  },
+  "target": {
+    "cohortId": "docs-2026-11-29-orchestrator-v6",
+    "recordDigest": "sha256:ba7404460d532f93d3f4802da3be3269a0beb43d5947d12da610f27cd7c1c830",
+    "qualifiedEventDigest": "sha256:809e2e874afe183455a444337b3012592c74c38c22f6f9946a5e28f3700e0663",
+    "runtimeClosureDigest": "sha256:938fba792075fc24c8f276023107110ef59358a36e16ee16a607ba0fb7589325",
+    "node24": "24.22.3",
+    "node26": "26.12.1",
+    "sourcePnpm": "11.18.0",
+    "targetPnpm": "11.20.0",
+    "controllerVersion": "0.9.0",
+    "controllerArchiveSha256": "4ae3d8225d8f326f92c55f94b6d5c853b93f4d9783ef7be4ec7d8c23c68683ec",
+    "controllerIntegrity": "sha512-H13b1TqJhzPGysaRmkGxqw0VdajjYdJW+LLTVDi+1s8vmo2RmMiZkedOWkF4EGb8Ft+PVHPSnAlD7xFfVAtZ4Q=="
+  },
+  "inputs": {
+    "candidate-required-quality-tests.json": {
+      "bytes": 4669,
+      "sha256": "c646bbb57ba731d46774f7d8979d1726079a5a3c0014ca620fd273ac2f210e2a",
+      "gitBlob": "1bd00f589a97f52b8f5de9c5a3b952fff6e7d9f0"
+    },
+    "controller-package-lock.json": {
+      "bytes": 19726,
+      "sha256": "ca769ee4b7bb0145a80af986bb45f4fed27f1a3318118c53e2aa50a93917ef52",
+      "gitBlob": "c538167c5f95e971701aa41a6237972561f74b1c"
+    },
+    "controller-package.json": {
+      "bytes": 305,
+      "sha256": "e8fc7466723ec5a70da370ca5ba2fa985836957d6ceb42b9589c537228b8febd",
+      "gitBlob": "ab88b4ec7885b12909310f62802a2657a95ea6fc"
+    },
+    "host-change-set.json": {
+      "bytes": 28810,
+      "sha256": "57c066675c6eb33d819956d60db5caa928c64e3b6bb01571e89479b4e2be1414",
+      "gitBlob": "92439c1ee72532732c7c50f27e2fccb17b1157a0"
+    },
+    "host-retargets.json": {
+      "bytes": 5713,
+      "sha256": "5bf68f60257ff98ff85dd42126410f6cf9ffd5903ff66144168c696df0c00429",
+      "gitBlob": "08c5fb3ec39aaa3da19594884ac9879ed418b596"
+    },
+    "physical-lock-construction.json": {
+      "bytes": 2996,
+      "sha256": "ae5145099ad074ff4457290c1236edce23654d09eaa93904d39993bf81d0b331",
+      "gitBlob": "14d449e58dc68c7ec1cb0dcf4b2971ec613ec382"
+    },
+    "prospective-input-manifest.json": {
+      "bytes": 822,
+      "sha256": "716cf23311e6c5af32a47bee805267c2930adcaae22b1a9617081905166ac8c3",
+      "gitBlob": "a49aed6e1a5baf2dfcef5ff4214cbc894818dde5"
+    },
+    "published-runtime-census.json": {
+      "bytes": 198736,
+      "sha256": "bed15763d69a54276b4fc5ac7a684b025c3c32170eac9a0bbc860489f1e36595",
+      "gitBlob": "d1fa9d9111a64abaeb10f290d08a65c03c942af6"
+    },
+    "qualified-target.json": {
+      "bytes": 10543,
+      "sha256": "73bc0f6baa5fbcc9f753958fb3907563c821b06b14e2284196f4574b40d90539",
+      "gitBlob": "fe86b83e48bb8be8bb7af68f50ac0276528ade02"
+    },
+    "retained-input-manifest.json": {
+      "bytes": 1129,
+      "sha256": "d6d8f0d13de888fd064dbe10765a756460fb110ec0d89b8a846e4787c8fdcab7",
+      "gitBlob": "56bce13e3d6e292bd7cc87e0af8241d05c71ffae"
+    },
+    "selected-host-lock.yaml": {
+      "bytes": 334725,
+      "sha256": "77a24b55d77260ef73c39eeee692ac4be72155a32967d0696a75c97af16cbe2d",
+      "gitBlob": "25d8ab021474f993db9fd6a6ef0f1292be7b7f20"
+    },
+    "selected-target-lock.yaml": {
+      "bytes": 320740,
+      "sha256": "bd660f782de0d4fa0c17d1943433e1de11f403531bab405c29651bded81a406c",
+      "gitBlob": "b52d6411ca40f6fc5decd6c9deb4e8e40c54863c"
+    },
+    "target-runtime-closure.json": {
+      "bytes": 29244,
+      "sha256": "938fba792075fc24c8f276023107110ef59358a36e16ee16a607ba0fb7589325",
+      "gitBlob": "2be82e3721fdf391d86174402cf653b7f4192b64"
+    }
+  },
+  "pendingAuthorityFields": [
+    "revision",
+    "policyBlob",
+    "registryBlob",
+    "selectionPullNumber",
+    "selectionPullId",
+    "selectionHeadRevision",
+    "selectionMergeRevision",
+    "selectionAuthorityBlob",
+    "revocationPullNumber",
+    "revocationPullId",
+    "revocationHeadRevision",
+    "revokedAuthorityBlob"
+  ],
+  "claims": {
+    "hostedLifecyclePassed": false,
+    "qualificationAccepted": false,
+    "authoritySelected": false,
+    "candidateImported": false,
+    "consumerMainMerged": false
+  },
+  "sameRootHost": {
+    "hostLockSha256": "77a24b55d77260ef73c39eeee692ac4be72155a32967d0696a75c97af16cbe2d",
+    "hostChangeSetSha256": "57c066675c6eb33d819956d60db5caa928c64e3b6bb01571e89479b4e2be1414",
+    "hostRetargetsSha256": "5bf68f60257ff98ff85dd42126410f6cf9ffd5903ff66144168c696df0c00429",
+    "postgresMajor": 16,
+    "nodeVersions": [
+      "26.12.1",
+      "24.22.3"
+    ],
+    "sourceDeltaPaths": 60,
+    "retargetPaths": 5,
+    "fullRepositoryCommand": [
+      "pnpm",
+      "check"
+    ],
+    "requiresActualC": true,
+    "reusePhysicalConsumerRoot": true,
+    "hostedHostPassed": false
+  }
+}

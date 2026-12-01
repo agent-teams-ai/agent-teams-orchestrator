@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "scope": "INERT_SOURCE_AND_HOST_INPUTS",
+  "sourceRevision": "1d6a1de8e8ce8767e306077fbf509654177d1eca",
+  "sourceTree": "17d79051b5a9aa22d165b716a012f10de0a952da",
+  "sourceLock": {
+    "bytes": 318745,
+    "sha256": "0ebee389b33d6ee41beb3f4a3dd28e20f956c177b17a2911d5a812160ea07044",
+    "gitBlob": "596614ef81a97d2b825e06d15086ca36dd20656a"
+  },
+  "physicalLock": {
+    "bytes": 320740,
+    "sha256": "bd660f782de0d4fa0c17d1943433e1de11f403531bab405c29651bded81a406c",
+    "gitBlob": "b52d6411ca40f6fc5decd6c9deb4e8e40c54863c"
+  },
+  "physicalConstruction": "constructed-unadmitted",
+  "physicalPublicAdmission": "not-run",
+  "hostLock": {
+    "bytes": 334725,
+    "sha256": "77a24b55d77260ef73c39eeee692ac4be72155a32967d0696a75c97af16cbe2d",
+    "gitBlob": "25d8ab021474f993db9fd6a6ef0f1292be7b7f20"
+  },
+  "prospectiveInputSource": "af4f1d32186383e2efef45a7594bb6bb92b845f3",
+  "currentCandidate": "853c4820af50fd5a1e4b12713abf6def8c9d5d1d",
+  "requiredQualityIdentities": 22,
+  "iamDirections": 18,
+  "hostedLifecyclePassed": false,
+  "hostedHostPassed": false,
+  "qualificationAccepted": false
+}

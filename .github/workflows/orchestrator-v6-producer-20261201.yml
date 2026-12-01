@@ -1,0 +1,95 @@
+name: Orchestrator v6 inert producer checks
+
+on:
+  push:
+    branches: [prep/orch-v6-producer-20261201]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: orchestrator-v6-producer-${{ github.sha }}
+  cancel-in-progress: false
+
+env:
+  ORCH_EXECUTION_MODE: producer
+
+jobs:
+  producer-inputs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PRODUCER_LANE: inputs
+      PRODUCER_CHECKOUT: ${{ github.workspace }}/harness
+      PRODUCER_EVIDENCE: ${{ runner.temp }}/orch-v6-producer-${{ github.run_id }}-${{ github.run_attempt }}-inputs
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: harness
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 26.12.1
+          check-latest: false
+      - name: Retain target Node 26 input
+        run: printf 'PRODUCER_NODE26_EXECUTABLE=%s\n' "$(readlink -f "$(command -v node)")" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24.22.3
+          check-latest: false
+      - name: Retain target Node 24 input
+        run: printf 'PRODUCER_NODE24_EXECUTABLE=%s\n' "$(readlink -f "$(command -v node)")" >> "$GITHUB_ENV"
+      - name: Verify inert inputs and published controller without a consumer
+        run: bash harness/.github/preparation/orch-managed-v6-20261201/producer.sh inputs
+      - name: Retain original producer input evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: orchestrator-v6-producer-inputs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.PRODUCER_EVIDENCE }}
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+
+  source-feedback:
+    name: source-feedback (${{ matrix.node }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - node: 26.11.1
+            lane: source-node26
+          - node: 24.21.0
+            lane: source-node24
+    env:
+      PRODUCER_LANE: ${{ matrix.lane }}
+      PRODUCER_CHECKOUT: ${{ github.workspace }}/harness
+      PRODUCER_EVIDENCE: ${{ runner.temp }}/orch-v6-producer-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: harness
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9
+        with:
+          version: 11.18.0
+          run_install: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: ${{ matrix.node }}
+          check-latest: false
+      - name: Run the unchanged source toolchain and full routed fast gate
+        run: bash harness/.github/preparation/orch-managed-v6-20261201/producer.sh source
+      - name: Retain original source feedback evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: orchestrator-v6-producer-${{ matrix.lane }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.PRODUCER_EVIDENCE }}
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30

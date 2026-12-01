@@ -1,0 +1,26 @@
+{
+  "host-source-only.patch": {
+    "sha256": "86962370826ea6a584d8ebf7abf370bdffec1b4dba742a828f20ba48a15f6f05",
+    "bytes": 284656
+  },
+  "selected-lock.yaml": {
+    "sha256": "77a24b55d77260ef73c39eeee692ac4be72155a32967d0696a75c97af16cbe2d",
+    "bytes": 334725
+  },
+  "pr111-package.json": {
+    "sha256": "8b91be1768d86f3cb2d2481353679fd68389fa189a4105580dcb6f184129f32c",
+    "bytes": 10587
+  },
+  "pr111-workspace.yaml": {
+    "sha256": "35701c169c939801991b7de795ced29d0b0cefa29fe7960df9e9b2cf169741f6",
+    "bytes": 2061
+  },
+  "published-runtime-census.json": {
+    "sha256": "bed15763d69a54276b4fc5ac7a684b025c3c32170eac9a0bbc860489f1e36595",
+    "bytes": 198736
+  },
+  "host-native-follow-up.patch": {
+    "sha256": "49ae34da9d0adb6b42b79addbefadcf4fd953f5e8c738be6f1b0d2e4c1281384",
+    "bytes": 5613
+  }
+}

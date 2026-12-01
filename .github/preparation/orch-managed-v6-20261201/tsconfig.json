@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "skipLibCheck": false,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "types": ["node"]
+  },
+  "include": [
+    "preflight.ts",
+    "preflight.test.ts",
+    "installed-runtime.ts",
+    "host-contract.ts",
+    "host-contract.test.ts",
+    "host-integration.ts",
+    "host-runtime.ts",
+    "preflight-contract.ts",
+    "producer-check.ts",
+    "producer-check.test.ts",
+    "producer-source-runtime.ts"
+  ]
+}

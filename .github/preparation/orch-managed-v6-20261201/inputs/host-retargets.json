@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "scope": "INERT_POST_C_ASSERTION_AND_TOOLCHAIN_RETARGET",
+  "candidateRevision": "853c4820af50fd5a1e4b12713abf6def8c9d5d1d",
+  "changes": [
+    {
+      "path": "scripts/architecture/quality-source-coverage.test.mjs",
+      "before": {
+        "bytes": 29031,
+        "sha256": "89e84389099641afc835d1bfefccfeec09a12e1b5b92bb2c5c0a20056fe14869",
+        "gitBlob": "ca2c838f8a23cf2f342ca31ce68e1ab898f0b001",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 29078,
+        "sha256": "692d27552c072bb82a30118e13a4c2fb64386192df4e9792adc4dad8c2abde9d",
+        "gitBlob": "1bddfad0030647315bb222b96c1fe3e6638be89e",
+        "mode": "100644"
+      },
+      "replacements": [
+        {
+          "before": "pkg.devDependencies[\"@agent-teams/engineering-foundation\"], \"4.0.2\"",
+          "after": "pkg.devDependencies[\"@agent-teams/engineering-foundation\"], \"4.2.1\"",
+          "count": 1
+        },
+        {
+          "before": "pkg.devDependencies[\"@agent-teams/docs-protocol-agent-teams\"], \"0.3.2\"",
+          "after": "pkg.devDependencies[\"@agent-teams/docs-protocol-agent-teams\"], \"0.9.0\"",
+          "count": 1
+        },
+        {
+          "before": "managed.cohortId, \"docs-2026-10-03-stable31\"",
+          "after": "managed.cohortId, \"docs-2026-11-29-orchestrator-v6\"",
+          "count": 1
+        },
+        {
+          "before": "managed.packages.engineeringFoundation.version, \"1.7.2\"",
+          "after": "managed.packages.engineeringFoundation.version, \"4.2.1\"",
+          "count": 1
+        },
+        {
+          "before": "managed.packages.docsProtocolAgentTeams.version, \"0.3.2\"",
+          "after": "managed.packages.docsProtocolAgentTeams.version, \"0.9.0\"",
+          "count": 1
+        },
+        {
+          "before": "// Compiler/tooling migration does not rewrite a historical managed-admission receipt.\n  assert.notEqual(managed.packages.engineeringFoundation.version, foundation.version);",
+          "after": "// The actual managed C output and installed Host must select the same qualified tuple.\n  assert.equal(managed.schemaVersion, 3);\n  assert.equal(managed.packages.engineeringFoundation.version, foundation.version);",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "scripts/docs/docs-protocol-profile.test.mjs",
+      "before": {
+        "bytes": 8136,
+        "sha256": "1dd1fc30f37bb610eb3b972357a114b01ade9f2501d2c754c89d32df23975989",
+        "gitBlob": "430781d91b46a26c89c9060348bbb1cf92abaac0",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 8136,
+        "sha256": "b9ad556e9e086f1e9fdee2cc51f3e09c40d8678e08b7a93670157e56b1d93ccf",
+        "gitBlob": "563d47d5d8639538f9daa4889b442eb388fd2251",
+        "mode": "100644"
+      },
+      "replacements": [
+        {
+          "before": "\"@agent-teams/docs-protocol\": \"0.6.2\"",
+          "after": "\"@agent-teams/docs-protocol\": \"0.7.0\"",
+          "count": 1
+        },
+        {
+          "before": "\"@agent-teams/docs-protocol-agent-teams\": \"0.3.2\"",
+          "after": "\"@agent-teams/docs-protocol-agent-teams\": \"0.9.0\"",
+          "count": 1
+        },
+        {
+          "before": "\"@agent-teams/engineering-foundation\": \"4.0.2\"",
+          "after": "\"@agent-teams/engineering-foundation\": \"4.2.1\"",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/architecture.yml",
+      "before": {
+        "bytes": 4217,
+        "sha256": "13754604bb761c62ff88c70cd7bc4f806cd96917a6f302a96c73b474ed427ee5",
+        "gitBlob": "1b425fbaee0af9dd7680135de462c5c3bf312717",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 4217,
+        "sha256": "04b06a6437a6d5745d3274728b10f4d5de9d8ca762f1c67b38d50e34b645d0a6",
+        "gitBlob": "bb4cf2a7579b65d15f1b12677a989280ed47f8f5",
+        "mode": "100644"
+      },
+      "replacements": [
+        {
+          "before": "version: 11.18.0",
+          "after": "version: 11.20.0",
+          "count": 3
+        },
+        {
+          "before": "node-version: \"24.21.0\"",
+          "after": "node-version: \"24.22.3\"",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/docs.yml",
+      "before": {
+        "bytes": 2497,
+        "sha256": "58488ee5c0b37356647f3549319b6c4bf3e140780ab0682c2de880773383c3d4",
+        "gitBlob": "6f88c289e559b624d9bad1bef89f2838abc8d9c9",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 2497,
+        "sha256": "7ffb1856e37498d54f0370e8a8d1ac65b069fc5e577558d003bf9861e927b566",
+        "gitBlob": "00fff88903ebb454cca4cbafa5584f1bd584bc99",
+        "mode": "100644"
+      },
+      "replacements": [
+        {
+          "before": "version: 11.18.0",
+          "after": "version: 11.20.0",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/od035-native-research.yml",
+      "before": {
+        "bytes": 2025,
+        "sha256": "0d2e185d8964d4526100823f2e4552b117a1101827aa650bbd7184d182b3548d",
+        "gitBlob": "37162633524ff1ff4d14afa3ac57ad86a19628c0",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 2025,
+        "sha256": "a2d4639b09317b9d41999cfff585e4c6e47ac7dde5f3f997938505aaed4a3faf",
+        "gitBlob": "fa4b2f00bb30936fcb4392170c58f4c37bdace19",
+        "mode": "100644"
+      },
+      "replacements": [
+        {
+          "before": "version: 11.18.0",
+          "after": "version: 11.20.0",
+          "count": 1
+        },
+        {
+          "before": "node-version: \"24.21.0\"",
+          "after": "node-version: \"24.22.3\"",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "requiredQualityIdentities": 22,
+  "iamDirections": 18
+}
