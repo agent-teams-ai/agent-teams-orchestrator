@@ -78,20 +78,20 @@ async function runScenarioGroup0(context:HarnessContext) {
   await scenario('raw-early-signal-is-lost-negative-control',async()=>{
     const a=await create('raw');const sent=await ow.sendSignal({signal:a.id,data:{approved:true}});
     assert.equal(sent.workflowRunIds.length,0);await worker();const final=await terminal(a.runId);
-    assert.deepEqual(final?.output,{received:false});return {...a,sent,final};
+    assert.deepEqual(final.output,{received:false});return {...a,sent,final};
   });
   await scenario('approval-commit-before-wait-durable-timeout-rechecks',async()=>{
     const a=await create('approval',false);await worker();await event('before-wait',a.id);
     await business.approve(a.id);const sent=await ow.sendSignal({signal:a.id,data:{approved:true}});assert.equal(sent.workflowRunIds.length,0);
     const final=await terminal(a.runId);const snapshot=await business.snapshot(a.id);
-    assert.equal(final?.status,'completed');assert.equal(snapshot.state.counter,'1');
+    assert.equal(final.status,'completed');assert.equal(snapshot.state.counter,'1');
     return {...a,sent,final,snapshot,mechanism:'feature-specific loop; step.waitForSignal timeout; named step per authoritative read'};
   });
   await scenario('approval-COMMIT-process-dies-before-signal-recovered-with-no-send',async()=>{
     const a=await create('approval',false);const p=await worker();await event('before-wait',a.id);
     await business.approve(a.id);await kill(p);const committed=await business.snapshot(a.id);
     await worker();const final=await terminal(a.runId);const snapshot=await business.snapshot(a.id);
-    assert.equal(final?.status,'completed');assert.equal(snapshot.state.counter,'1');
+    assert.equal(final.status,'completed');assert.equal(snapshot.state.counter,'1');
     return {...a,committed,final,snapshot,signalSends:0,observation:'durable authoritative approval survives sender/worker crash with no wake delivery; engine timeout causes fresh read'};
   });
 }
@@ -138,7 +138,7 @@ async function runScenarioGroup1(context:HarnessContext) {
     const first=await ow.sendSignal({signal:a.id,data:{approved:true},idempotencyKey:`${a.id}:approval`});
     const second=await ow.sendSignal({signal:a.id,data:{approved:true},idempotencyKey:`${a.id}:approval`});
     const final=await terminal(a.runId);const duplicate=await business.activate(a.id,`${a.id}:activate`);const snapshot=await business.snapshot(a.id);
-    assert.equal(final?.status,'completed');assert.equal(snapshot.state.counter,'1');assert.equal(duplicate.outcome,'duplicate-receipt');
+    assert.equal(final.status,'completed');assert.equal(snapshot.state.counter,'1');assert.equal(duplicate.outcome,'duplicate-receipt');
     return {...a,first,second,duplicate,snapshot};
   });
 }
@@ -149,19 +149,19 @@ async function runScenarioGroup2(context:HarnessContext) {
     const before=await business.snapshot(a.id);assert.equal(before.state.counter,'1');
     const historyBefore=await pool<{stepName:string;status:string}[]>`SELECT step_name,status FROM ow_engine_fixture.step_attempts WHERE workflow_run_id=${a.runId}`;
     assert.equal(historyBefore[0]?.status,'running');await kill(p);await worker();const final=await terminal(a.runId);const after=await business.snapshot(a.id);
-    assert.equal(final?.status,'completed');assert.equal(after.state.counter,'1');assert.deepEqual(after.trace.map(x=>x.detail),['applied','duplicate-receipt']);
+    assert.equal(final.status,'completed');assert.equal(after.state.counter,'1');assert.deepEqual(after.trace.map(x=>x.detail),['applied','duplicate-receipt']);
     return {...a,historyBefore,before,after,final,guaranteeOwner:'business transaction + command receipt, not engine exactly-once'};
   });
   await scenario('durable-timer-SIGKILL-restart',async()=>{
     const a=await create('timer');const p=await worker();const asleep=await parked(a.runId);await kill(p);await delay(1400);await worker();const final=await terminal(a.runId);const snapshot=await business.snapshot(a.id);
-    assert.equal(final?.status,'completed');assert.equal(snapshot.state.counter,'1');assert.equal(snapshot.trace.filter(x=>x.event==='before-timer').length,1);return {...a,asleep,final,snapshot};
+    assert.equal(final.status,'completed');assert.equal(snapshot.state.counter,'1');assert.equal(snapshot.trace.filter(x=>x.event==='before-timer').length,1);return {...a,asleep,final,snapshot};
   });
   await scenario('pending-approval-compatible-code-named-step-identity',async()=>{
     const a=await create('upgrade',false);const p=await worker();await parked(a.runId);await kill(p);
     const before=await business.snapshot(a.id);assert.equal(before.state.approved,false);assert.equal(before.state.counter,'0');
     await business.approve(a.id);await ow.sendSignal({signal:a.id,data:{approved:true}});await worker('compatible');
     const final=await terminal(a.runId);const snapshot=await business.snapshot(a.id);
-    assert.equal(final?.status,'completed');assert.equal(snapshot.state.counter,'1');assert.equal(snapshot.trace.filter(x=>x.event==='prepared').length,1);assert.equal(snapshot.trace.filter(x=>x.event==='new-compatible-step').length,1);return {...a,before,final,snapshot};
+    assert.equal(final.status,'completed');assert.equal(snapshot.state.counter,'1');assert.equal(snapshot.trace.filter(x=>x.event==='prepared').length,1);assert.equal(snapshot.trace.filter(x=>x.event==='new-compatible-step').length,1);return {...a,before,final,snapshot};
   });
 }
 async function runScenarioGroup3(context:HarnessContext) {
@@ -183,7 +183,7 @@ async function runScenarioGroup3(context:HarnessContext) {
   });
   await scenario('unsafe-step-rename-same-version-negative-control',async()=>{
     const a=await create('upgrade');const p=await worker();await parked(a.runId);await kill(p);await business.approve(a.id);await ow.sendSignal({signal:a.id,data:{approved:true}});await worker('unsafe-change');const final=await terminal(a.runId);const snapshot=await business.snapshot(a.id);
-    assert.equal(final?.status,'completed');assert.equal(snapshot.trace.filter(x=>x.event==='prepared').length,2);return {...a,final,snapshot,observation:'renaming a completed named step executes callback again; no incompatible-history rejection'};
+    assert.equal(final.status,'completed');assert.equal(snapshot.trace.filter(x=>x.event==='prepared').length,2);return {...a,final,snapshot,observation:'renaming a completed named step executes callback again; no incompatible-history rejection'};
   });
   await scenario('cancel-parked-run-before-late-approval',async()=>{
     const a=await create('cancel',false);await worker();await event('before-wait',a.id);await parked(a.runId);
@@ -192,7 +192,7 @@ async function runScenarioGroup3(context:HarnessContext) {
     const canceled=await run(a.runId);assert.equal(canceled?.status,'canceled');
     await business.approve(a.id);const sent=await ow.sendSignal({signal:a.id,data:{approved:true}});assert.equal(sent.workflowRunIds.length,0);
     const final=await run(a.runId);const snapshot=await business.snapshot(a.id);
-    assert.equal(final?.status,'canceled');assert.equal(snapshot.state.approved,true);assert.equal(snapshot.state.canceled,true);assert.equal(snapshot.state.counter,'0');assert(!snapshot.trace.some(x=>x.event==='activate-attempt'));
+    assert.equal(final.status,'canceled');assert.equal(snapshot.state.approved,true);assert.equal(snapshot.state.canceled,true);assert.equal(snapshot.state.counter,'0');assert(!snapshot.trace.some(x=>x.event==='activate-attempt'));
     return {...a,before,canceled,final,sent,snapshot};
   });
 }
@@ -200,20 +200,20 @@ async function runScenarioGroup4(context:HarnessContext) {
   const {event,worker,create,run,terminal,parked,scenario,business,ow,pool}=context;
   await scenario('cancel-active-callback-requires-business-cutoff',async()=>{
     const a=await create('cancel-active');await worker();await event('active-callback',a.id);await business.cancel(a.id);await ow.cancelWorkflowRun(a.runId);const callback=await event('business-callback-finished',a.id);if(callback===undefined){throw new Error('business callback completion event was not observed');}const final=await run(a.runId);const snapshot=await business.snapshot(a.id);
-    assert.equal(callback.detail,'canceled');assert.equal(final?.status,'canceled');assert.equal(snapshot.state.counter,'0');assert.equal(snapshot.trace[0]?.detail,'canceled');return {...a,callback,final,snapshot,observation:'callback continues after engine cancellation; business cutoff rejects effect'};
+    assert.equal(callback.detail,'canceled');assert.equal(final.status,'canceled');assert.equal(snapshot.state.counter,'0');assert.equal(snapshot.trace[0]?.detail,'canceled');return {...a,callback,final,snapshot,observation:'callback continues after engine cancellation; business cutoff rejects effect'};
   });
   await scenario('SIGSTOP-predecessor-lease-takeover-resume-fencing',async()=>{
     const a=await create('stale');const old=await worker('predecessor');const predecessorPid=old.pid;assert(predecessorPid!==undefined);
-    await event('pause-before-effect',a.id,predecessorPid);assert(old.kill('SIGSTOP'));await business.replace(a.id);await delay(1000);await worker('successor');const final=await terminal(a.runId);assert.equal(final?.status,'completed');assert(old.kill('SIGCONT'));
+    await event('pause-before-effect',a.id,predecessorPid);assert(old.kill('SIGSTOP'));await business.replace(a.id);await delay(1000);await worker('successor');const final=await terminal(a.runId);assert.equal(final.status,'completed');assert(old.kill('SIGCONT'));
     const predecessorCallback=await event('business-callback-finished',a.id,predecessorPid);assert.equal(predecessorCallback?.detail,'stale-generation');await delay(2100);const snapshot=await business.snapshot(a.id);
-    const afterResume=await terminal(a.runId);assert.equal(afterResume?.status,'completed');assert.deepEqual(afterResume?.output,final?.output);
+    const afterResume=await terminal(a.runId);assert.equal(afterResume.status,'completed');assert.deepEqual(afterResume.output,final.output);
     assert.equal(snapshot.state.counter,'1');assert(snapshot.trace.some(x=>x.detail==='stale-generation'));assert.equal(snapshot.trace.filter(x=>x.event==='after-effect').length,1);
     const history=await pool<{stepName:string;status:string;count:string}[]>`SELECT step_name,status,count(*)::text AS count FROM ow_engine_fixture.step_attempts WHERE workflow_run_id=${a.runId} GROUP BY step_name,status`;
     return {...a,final,predecessorCallback,afterResume,snapshot,history,observation:'old callback attempted business write; app generation rejected it; completed successor result remained unchanged'};
   });
   await scenario('waiting-workflows-free-concurrency-slot-control-progress',async()=>{
     const waiters=[];for(let i=0;i<15;i++){waiters.push(await create('cancel'));}
-    await worker('base',1);await Promise.all(waiters.map(a=>parked(a.runId)));const started=Date.now();const control=await create('control');const final=await terminal(control.runId);const latencyMs=Date.now()-started;assert.equal(final?.status,'completed');assert(latencyMs<5000);
+    await worker('base',1);await Promise.all(waiters.map(a=>parked(a.runId)));const started=Date.now();const control=await create('control');const final=await terminal(control.runId);const latencyMs=Date.now()-started;assert.equal(final.status,'completed');assert(latencyMs<5000);
     for(const a of waiters){await ow.cancelWorkflowRun(a.runId);}return {waiters:waiters.length,workerConcurrency:1,control,latencyMs,scope:'15 parked waits only; not enterprise scale or CPU/control reserve evidence'};
   });
 }
@@ -223,8 +223,8 @@ async function runScenarioGroup5(context:HarnessContext) {
     const control=await create('wake-control');const old=await worker('base',1);await parked(control.runId);await kill(old);
     const busy=[];for(let i=0;i<20;i++){busy.push(await create('busy'));}
     await ow.sendSignal({signal:control.id,data:{}});const start=Date.now();await worker('base',1);const controlFinal=await terminal(control.runId);const latencyMs=Date.now()-start;
-    assert.equal(controlFinal?.status,'completed');
-    const ordinaryFinals=await Promise.all(busy.map(a=>terminal(a.runId)));assert(ordinaryFinals.every(r=>r?.status==='completed'));
+    assert.equal(controlFinal.status,'completed');
+    const ordinaryFinals=await Promise.all(busy.map(a=>terminal(a.runId)));assert(ordinaryFinals.every(r=>r.status==='completed'));
     const ordinary=await Promise.all(busy.map(a=>business.snapshot(a.id)));const target=await business.snapshot(control.id);
     const allOrdinaryFinished=ordinary.every(r=>r.trace.some(x=>x.event==='ordinary-finished'));
     const controlSeq=BigInt(traceEvent(target.trace,'control-progress').seq);
@@ -238,7 +238,7 @@ async function runScenarioGroup5(context:HarnessContext) {
   });
   await scenario('1000-total-step-attempt-limit-negative-control',async()=>{
     const a=await create('limit');await worker();const final=await terminal(a.runId,30000);const count=await pool<{count:string}[]>`SELECT count(*)::text AS count FROM ow_engine_fixture.step_attempts WHERE workflow_run_id=${a.runId}`;
-    assert.equal(final?.status,'failed');assert.equal(errorCode(final.error),'STEP_LIMIT_EXCEEDED');assert.equal(count.at(0)?.count,'1000');return {...a,final,count,observation:'a permanent polling loop needs bounded segments and cannot run forever in one engine run'};
+    assert.equal(final.status,'failed');assert.equal(errorCode(final.error),'STEP_LIMIT_EXCEEDED');assert.equal(count.at(0)?.count,'1000');return {...a,final,count,observation:'a permanent polling loop needs bounded segments and cannot run forever in one engine run'};
   });}
 async function runScenarios(context:HarnessContext) {
   await runScenarioGroup0(context);
