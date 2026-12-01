@@ -98,10 +98,19 @@ async function runScenarioGroup1(context:HarnessContext) {
     const schedule=await ow.scheduleWorkflow({name:'reconcile'},{id},{id:`${id}:schedule`,cron:'* * * * * *'});
     let p=await worker();await delay(1500);await kill(p);await business.approve(id);await delay(1400);
     const committed=await business.snapshot(id);assert.equal(committed.state.counter,'0');
-    p=await worker();const snapshot=await eventually(()=>business.snapshot(id),r=>r.state.counter==='1');
-    await ow.schedules.delete(schedule.id);await kill(p);
-    const runs=await pool<{id:string;version:string|null;status:string;workflowScheduleId:string}[]>`SELECT id,version,status,workflow_schedule_id FROM ow_engine_fixture.workflow_runs WHERE namespace_id=${namespaceId} AND workflow_schedule_id=${schedule.id}`;
-    assert(runs.some(r=>r.status==='completed'));return {id,schedule,committed,snapshot,runs,observation:'supported persisted cron dispatch; finite per-tick workflow, no repository scheduler; retention still unbounded across runs'};
+    p=await worker();await eventually(()=>business.snapshot(id),r=>r.state.counter==='1');
+    // The business commit precedes the engine terminal checkpoint. Stop future
+    // ticks, then wait for the exact scheduled run to become terminal before
+    // stopping its worker; otherwise this assertion races the durable completion.
+    await ow.schedules.delete(schedule.id);
+    const runs=await eventually(
+      ()=>pool<{id:string;version:string|null;status:string;workflowScheduleId:string}[]>`SELECT id,version,status,workflow_schedule_id FROM ow_engine_fixture.workflow_runs WHERE namespace_id=${namespaceId} AND workflow_schedule_id=${schedule.id}`,
+      rows=>rows.some(r=>r.status==='completed'),
+    );
+    await kill(p);
+    const snapshot=await business.snapshot(id);
+    assert(snapshot.state.counter==='1' && runs.some(r=>r.status==='completed'));
+    return {id,schedule,committed,snapshot,runs,observation:'supported persisted cron dispatch; finite per-tick workflow, no repository scheduler; retention still unbounded across runs'};
   });
   await scenario('recurring-schedule-rejects-versioned-workflow-negative-control',async()=>{
     const id=`${namespaceId}-schedule-version-${++serial}`;await business.create(id,true);

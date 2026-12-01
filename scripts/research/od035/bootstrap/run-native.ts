@@ -59,7 +59,9 @@ async function execute(command: string, args: string[], cwd: string, env: NodeJS
   await new Promise<void>((resolve, reject) => {
     const child = spawn(command, args, { cwd, env, stdio: 'inherit', windowsHide: true });
     child.once('error', reject);
-    child.once('exit', (code, signal) => {
+    // Wait for stdio handles to close as well as process exit; Windows may still
+    // hold the owned PostgreSQL directory until the pg_ctl child emits "close".
+    child.once('close', (code, signal) => {
       if (code === 0) { resolve(); }
       else { reject(new Error(`${command} exited ${String(code)} (${String(signal)})`)); }
     });
@@ -167,7 +169,7 @@ try {
   summary.finishedAt = new Date().toISOString();
   await writeFile(join(output, 'native-summary.json'), `${JSON.stringify(summary, null, 2)}\n`);
   console.log(JSON.stringify(summary));
-  if (summary.databaseStopped === true || phase === 'bootstrap fault control') { await rm(temporary, { recursive: true, force: true }); }
+  if (summary.databaseStopped === true || phase === 'bootstrap fault control') { await rm(temporary, { recursive: true, force: true, ...(platform() === 'win32' ? { maxRetries: 20, retryDelay: 100 } : {}) }); }
 }
 // async-exit-hook in this distribution forces beforeExit to zero, overriding exitCode.
 // All owned cleanup and evidence writes have completed before this explicit status.
