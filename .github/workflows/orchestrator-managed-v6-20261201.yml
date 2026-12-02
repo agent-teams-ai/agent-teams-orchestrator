@@ -33,6 +33,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           path: harness
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -42,7 +43,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 853c4820af50fd5a1e4b12713abf6def8c9d5d1d
+          ref: 08a29746ab0bf244a1978f3a72713a902a45286c
           fetch-depth: 0
           path: candidate
           persist-credentials: false

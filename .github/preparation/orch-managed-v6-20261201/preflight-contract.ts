@@ -7,7 +7,7 @@ export function callable(value: unknown): value is (input: Row) => unknown {
 export const repository = "agent-teams-ai/agent-teams-orchestrator";
 export const central = "agent-teams-ai/.github";
 const main = "88e3d6081055b3d16b0369197729adab2fa2867d";
-export const candidate = "853c4820af50fd5a1e4b12713abf6def8c9d5d1d";
+export const candidate = "08a29746ab0bf244a1978f3a72713a902a45286c";
 const cohort = "docs-2026-11-29-orchestrator-v6";
 export const policyPath = "governance/docs-protocol-policy-v2.json";
 export const registryPath = "governance/docs-qualified-cohorts.json";
@@ -62,7 +62,7 @@ export function assertBinding(value: unknown): Row {
   assert.match(text(consumer["sourceLockSha256"]), /^[0-9a-f]{64}$/u);
   assert.equal(pull["pullNumber"], 111);
   assert.equal(pull["headRevision"], candidate);
-  assert.equal(pull["headTree"], "65e774c9116b914b90e3e0838c0ad0bd83b7f75d");
+  assert.equal(pull["headTree"], "e8f1e49a693f19f364bb0754c607b84fe3415b3d");
   assert.equal(pull["headRef"], "docs/iam-selected-directions-20261126");
   assert.equal(pull["requiredQualityIdentities"], 22);
   assert.equal(pull["iamDirections"], 18);
@@ -102,11 +102,11 @@ export function assertBinding(value: unknown): Row {
   );
   assert.deepEqual(binding["sameRootHost"], {
     hostLockSha256: "77a24b55d77260ef73c39eeee692ac4be72155a32967d0696a75c97af16cbe2d",
-    hostChangeSetSha256: "57c066675c6eb33d819956d60db5caa928c64e3b6bb01571e89479b4e2be1414",
-    hostRetargetsSha256: "5bf68f60257ff98ff85dd42126410f6cf9ffd5903ff66144168c696df0c00429",
+    hostChangeSetSha256: "54f250e1bc0c847702a3bcaef10f6bc27e19f465a8e3dee7be5f6a4e1f72dbe1",
+    hostRetargetsSha256: "0e7553044a13c6dd467d91c604cfd62956f6a0794f49d880be7934a0e7771300",
     postgresMajor: 16,
     nodeVersions: ["26.12.1", "24.22.3"],
-    sourceDeltaPaths: 60,
+    sourceDeltaPaths: 61,
     retargetPaths: 5,
     fullRepositoryCommand: ["pnpm", "check"],
     requiresActualC: true,

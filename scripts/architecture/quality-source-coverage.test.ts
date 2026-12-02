@@ -1,32 +1,82 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { cp, lstat, mkdir, mkdtemp, readFile, realpath, rename, rm, symlink, writeFile } from "node:fs/promises";
+import {
+  cp,
+  lstat,
+  mkdir,
+  mkdtemp,
+  readFile,
+  realpath,
+  rename,
+  rm,
+  symlink,
+  writeFile,
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { createRequire } from "node:module";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { parse } from "yaml";
-import { checkQualityTopology, deriveQualityTopology, QUALITY_TOPOLOGY_PATH } from "./validate-quality-topology.ts";
+import {
+  checkQualityTopology,
+  deriveQualityTopology,
+  QUALITY_TOPOLOGY_PATH,
+} from "./validate-quality-topology.ts";
+
+type JsonRecord = Record<string, unknown>;
+
+function isRecord(value: unknown): value is JsonRecord {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function record(value: unknown): JsonRecord {
+  assert.ok(isRecord(value), "Fixture JSON value must be a record.");
+  return value;
+}
+
+function records(value: unknown): JsonRecord[] {
+  assert.ok(
+    Array.isArray(value) && value.every(isRecord),
+    "Fixture JSON value must be a record list.",
+  );
+  return value;
+}
+
+function text(value: unknown): string {
+  assert.ok(typeof value === "string", "Fixture JSON value must be a string.");
+  return value;
+}
+
+function strings(value: unknown): string[] {
+  assert.ok(
+    Array.isArray(value) && value.every((entry: unknown) => typeof entry === "string"),
+    "Fixture JSON value must be a string list.",
+  );
+  return value;
+}
 
 const repositoryRoot = fileURLToPath(new URL("../../", import.meta.url));
 const foundationRoot = dirname(
   fileURLToPath(import.meta.resolve("@agent-teams/engineering-foundation/package.json")),
 );
-const foundation = JSON.parse(await readFile(join(foundationRoot, "package.json"), "utf8"));
-const cli = join(foundationRoot, foundation.bin["agent-teams-foundation"]);
+const foundation = await readJson(foundationRoot, "package.json");
+const cli = join(foundationRoot, text(record(foundation["bin"])["agent-teams-foundation"]));
 const stackRoot = dirname(fileURLToPath(import.meta.resolve("stack-toolchain/package.json")));
 const profilePath = "architecture/foundation/quality-source-coverage.yaml";
 const moduleRoot = "packages/platform/local-host-control";
 const admittedRoots = ["packages/contexts/agent-context", "packages/platform/local-host-control"];
-function canonicalRelativePath(root, value, label) {
+function canonicalRelativePath(root: string, value: unknown, label: string): string {
   assert.ok(
     typeof value === "string" &&
       value.length > 0 &&
       !isAbsolute(value) &&
       !value.includes("\\") &&
       !value.includes(":") &&
-      !Array.from(value).some((character) => { const code = character.charCodeAt(0); return code < 0x20 || code === 0x7f; }) &&
+      !Array.from(value).some((character) => {
+        const code = character.charCodeAt(0);
+        return code < 0x20 || code === 0x7f;
+      }) &&
       value.split("/").every((part) => part.length > 0 && part !== "." && part !== ".."),
     `${label} must be a canonical repository-relative path.`,
   );
@@ -39,7 +89,7 @@ function canonicalRelativePath(root, value, label) {
   return resolved;
 }
 
-async function safeRepositorySource(root, value) {
+async function safeRepositorySource(root: string, value: unknown): Promise<string> {
   const source = canonicalRelativePath(root, value, "Fixture source path");
   const actual = await realpath(source);
   const path = relative(root, actual);
@@ -51,10 +101,10 @@ async function safeRepositorySource(root, value) {
 }
 
 // Windows directory junctions exercise realpath/lstat without requiring file-symlink privileges.
-const linkDirectory = (target, link) =>
+const linkDirectory = (target: string, link: string): Promise<void> =>
   symlink(target, link, process.platform === "win32" ? "junction" : "dir");
 
-async function copyFixtureSource(source, destination) {
+async function copyFixtureSource(source: string, destination: string): Promise<void> {
   await cp(source, destination, {
     recursive: true,
     filter: async (candidatePath) => {
@@ -70,27 +120,30 @@ async function copyFixtureSource(source, destination) {
   });
 }
 
-const ceiling = (max) => ({
+const ceiling = (max: number) => ({
   "max-lines": ["error", { max, skipBlankLines: true, skipComments: true }],
 });
 
-async function readJson(root, name) {
-  return JSON.parse(await readFile(join(root, name), "utf8"));
+async function readJson(root: string, name: string): Promise<JsonRecord> {
+  return record(JSON.parse(await readFile(join(root, name), "utf8")));
 }
 
-async function writeJson(root, name, value) {
+async function writeJson(root: string, name: string, value: unknown): Promise<void> {
   await mkdir(join(root, dirname(name)), { recursive: true });
   await writeFile(join(root, name), `${JSON.stringify(value, null, 2)}\n`);
 }
 
-async function fixture(action, sourceRepositoryRoot = repositoryRoot) {
+async function fixture(
+  action: (root: string) => Promise<void>,
+  sourceRepositoryRoot = repositoryRoot,
+): Promise<void> {
   const root = await mkdtemp(join(tmpdir(), "orchestrator-quality-coverage-"));
   try {
     await mkdir(join(root, "apps"));
     await mkdir(join(root, "tooling"));
     const sourceRoot = await realpath(sourceRepositoryRoot);
     const topologySource = await safeRepositorySource(sourceRoot, QUALITY_TOPOLOGY_PATH);
-    const topology = JSON.parse(await readFile(topologySource, "utf8"));
+    const topology = record(JSON.parse(await readFile(topologySource, "utf8")));
     const destinationRoot = await realpath(root);
     for (const name of [
       "package.json",
@@ -101,13 +154,13 @@ async function fixture(action, sourceRepositoryRoot = repositoryRoot) {
       "toolchain.config.json",
       profilePath,
       QUALITY_TOPOLOGY_PATH,
-      ...topology.derivedFrom.map(({ path }) => path),
+      ...records(topology["derivedFrom"]).map(({ path }) => text(path)),
       "architecture/foundation/source-dependencies.yaml",
       "architecture/foundation/suppression-governance.yaml",
       ".oxlintrc.base.json",
       ".oxlintrc.common.json",
       ".oxlintrc.type-aware.json",
-      ...topology.packageRoots
+      ...strings(topology["packageRoots"])
         .filter((packageRoot) => packageRoot !== ".")
         .flatMap((packageRoot) =>
           ["src", "tests", "package.json", "tsconfig.json"].map((leaf) => `${packageRoot}/${leaf}`),
@@ -159,7 +212,10 @@ test("fixture paths reject traversal, absolute paths, and symlink escapes", asyn
     const nested = join(source, "nested-link");
     await linkDirectory(outside, nested);
     await assert.rejects(
-      copyFixtureSource(await safeRepositorySource(await realpath(root), "source"), join(root, "copy")),
+      copyFixtureSource(
+        await safeRepositorySource(await realpath(root), "source"),
+        join(root, "copy"),
+      ),
       /must not contain nested symbolic links/u,
     );
     // The topology itself is an input, before its derived fixture paths are copied.
@@ -167,14 +223,20 @@ test("fixture paths reject traversal, absolute paths, and symlink escapes", asyn
     await writeFile(join(outside, "foundation/quality-source-topology.json"), "not JSON");
     await linkDirectory(outside, join(root, "architecture"));
     await assert.rejects(
-      fixture(async () => assert.fail("External topology must not reach the fixture action."), root),
+      fixture(
+        async () => assert.fail("External topology must not reach the fixture action."),
+        root,
+      ),
       /inside the repository root/u,
     );
     if (process.platform !== "win32") {
       await rm(nested);
       await symlink(join(outside, "secret.txt"), nested);
       await assert.rejects(
-        copyFixtureSource(await safeRepositorySource(await realpath(root), "source"), join(root, "copy-file")),
+        copyFixtureSource(
+          await safeRepositorySource(await realpath(root), "source"),
+          join(root, "copy-file"),
+        ),
         /must not contain nested symbolic links/u,
       );
     }
@@ -184,14 +246,14 @@ test("fixture paths reject traversal, absolute paths, and symlink escapes", asyn
   }
 });
 
-function inspect(root) {
+function inspect(root: string): { status: number | null; report: JsonRecord } {
   const result = spawnSync(
     process.execPath,
     [cli, "check", "quality.source-coverage", "--consumer", root, "--json"],
     { encoding: "utf8", timeout: 60_000 },
   );
   assert.equal(result.error, undefined, result.stderr);
-  return { status: result.status, report: JSON.parse(result.stdout) };
+  return { status: result.status, report: record(JSON.parse(result.stdout)) };
 }
 
 test("quality topology rejects package catalog paths outside the repository", async () => {
@@ -214,21 +276,30 @@ test("quality topology refuses external projection inputs and production roots",
         const external = join(outside, "architecture");
         await rename(architecture, external);
         await linkDirectory(external, architecture);
-        await assert.rejects(deriveQualityTopology(root), /Quality projection input must resolve inside/u);
+        await assert.rejects(
+          deriveQualityTopology(root),
+          /Quality projection input must resolve inside/u,
+        );
       } else {
         const input = join(root, "architecture/package-catalog.yaml");
         const externalInput = join(outside, "catalog.yaml");
         await writeFile(externalInput, await readFile(input));
         await rm(input);
         await symlink(externalInput, input);
-        await assert.rejects(checkQualityTopology(root), /Quality projection input must resolve inside/u);
+        await assert.rejects(
+          checkQualityTopology(root),
+          /Quality projection input must resolve inside/u,
+        );
       }
     });
     await fixture(async (root) => {
       const apps = join(root, "apps");
       await rm(apps, { recursive: true });
       await linkDirectory(outside, apps);
-      await assert.rejects(checkQualityTopology(root), /Quality production root must resolve inside/u);
+      await assert.rejects(
+        checkQualityTopology(root),
+        /Quality production root must resolve inside/u,
+      );
     });
     await fixture(async (root) => {
       const projection = join(root, QUALITY_TOPOLOGY_PATH);
@@ -243,7 +314,10 @@ test("quality topology refuses external projection inputs and production roots",
         await rm(projection);
         await symlink(externalProjection, projection);
       }
-      await assert.rejects(checkQualityTopology(root), /Quality topology projection must resolve inside/u);
+      await assert.rejects(
+        checkQualityTopology(root),
+        /Quality topology projection must resolve inside/u,
+      );
     });
   } finally {
     await rm(outside, { recursive: true, force: true });
@@ -252,35 +326,40 @@ test("quality topology refuses external projection inputs and production roots",
 
 test("active coverage binds exact tools, authority, scope and a single full typed route", async () => {
   await checkQualityTopology(repositoryRoot);
-  const config = parse(await readFile(join(repositoryRoot, "foundation.config.yaml"), "utf8"));
-  assert.equal(config.schemaVersion, 2);
-  assert.deepEqual(config.capabilities["quality.source-coverage"], { configPath: profilePath });
-  const profile = parse(await readFile(join(repositoryRoot, profilePath), "utf8"));
-  assert.equal(profile.schemaVersion, 5);
-  assert.equal(profile.budgetMs, 120000);
-  assert.equal(profile.topologyPath, QUALITY_TOPOLOGY_PATH);
-  assert.equal(profile.toolchainConfigPath, "toolchain.config.json");
+  const config = record(
+    parse(await readFile(join(repositoryRoot, "foundation.config.yaml"), "utf8")),
+  );
+  assert.equal(config["schemaVersion"], 2);
+  assert.deepEqual(record(config["capabilities"])["quality.source-coverage"], {
+    configPath: profilePath,
+  });
+  const profile = record(parse(await readFile(join(repositoryRoot, profilePath), "utf8")));
+  assert.equal(profile["schemaVersion"], 5);
+  assert.equal(profile["budgetMs"], 120000);
+  assert.equal(profile["topologyPath"], QUALITY_TOPOLOGY_PATH);
+  assert.equal(profile["toolchainConfigPath"], "toolchain.config.json");
   assert.equal(Object.hasOwn(profile, "featureProfilePath"), false);
   assert.equal(Object.hasOwn(profile, "compilerProjects"), false);
-  assert.equal(profile.lintConfigPath, ".oxlintrc.type-aware.json");
-  const toolchain = await readJson(repositoryRoot, profile.toolchainConfigPath);
+  assert.equal(profile["lintConfigPath"], ".oxlintrc.type-aware.json");
+  const toolchain = await readJson(repositoryRoot, text(profile["toolchainConfigPath"]));
   assert.deepEqual(
-    toolchain.typecheck.projects.toSorted(),
+    strings(record(toolchain["typecheck"])["projects"]).toSorted(),
     admittedRoots.map((root) => `${root}/tsconfig.json`).toSorted(),
   );
   const pkg = await readJson(repositoryRoot, "package.json");
+  const scripts = record(pkg["scripts"]);
   assert.equal(
-    pkg.scripts["quality:coverage:scope"],
+    scripts["quality:coverage:scope"],
     "agent-teams-foundation quality check --consumer . --scope-only",
   );
-  assert.equal(pkg.scripts["lint:typed"], "agent-teams-foundation quality check --consumer .");
+  assert.equal(scripts["lint:typed"], "agent-teams-foundation quality check --consumer .");
   assert.equal(
-    pkg.scripts.lint,
+    scripts["lint"],
     "pnpm run lint:fast && pnpm run lint:typed && pnpm run lint:suppressions && pnpm run lint:test",
   );
-  assert.equal(pkg.scripts["lint:type-aware:files"], "node scripts/lint/run-type-aware.mjs");
-  assert.equal(pkg.scripts["lint:type-aware"], "pnpm run lint:typed");
-  assert.deepEqual(profile.scripts, {
+  assert.equal(scripts["lint:type-aware:files"], "node scripts/lint/run-type-aware.mjs");
+  assert.equal(scripts["lint:type-aware"], "pnpm run lint:typed");
+  assert.deepEqual(profile["scripts"], {
     fast: "check:fast",
     full: "check",
     scope: "quality:coverage:scope",
@@ -288,43 +367,51 @@ test("active coverage binds exact tools, authority, scope and a single full type
   });
   for (const name of [".oxlintrc.json", ".oxlintrc.type-aware.json"]) {
     const lint = await readJson(repositoryRoot, name);
-    assert.equal(lint.options.reportUnusedDisableDirectives, "error");
-    assert.equal(lint.options.respectEslintDisableDirectives, false);
+    assert.equal(record(lint["options"])["reportUnusedDisableDirectives"], "error");
+    assert.equal(record(lint["options"])["respectEslintDisableDirectives"], false);
   }
 });
 
 test("adoption pins the installed Foundation and Docs adapter", async () => {
   const pkg = await readJson(repositoryRoot, "package.json");
-  assert.equal(pkg.devDependencies["@agent-teams/engineering-foundation"], "4.0.2");
-  assert.equal(pkg.devDependencies["@agent-teams/feature-module-standard"], "0.4.3");
-  assert.equal(pkg.devDependencies["stack-toolchain"], "0.3.1");
-  assert.equal(foundation.version, pkg.devDependencies["@agent-teams/engineering-foundation"]);
+  const dependencies = record(pkg["devDependencies"]);
+  assert.equal(dependencies["@agent-teams/engineering-foundation"], "4.0.2");
+  assert.equal(dependencies["@agent-teams/feature-module-standard"], "0.4.3");
+  assert.equal(dependencies["stack-toolchain"], "0.3.1");
+  assert.equal(foundation["version"], dependencies["@agent-teams/engineering-foundation"]);
   const stack = await readJson(stackRoot, "package.json");
-  assert.equal(stack.version, pkg.devDependencies["stack-toolchain"]);
+  assert.equal(stack["version"], dependencies["stack-toolchain"]);
   for (const owner of [foundationRoot, stackRoot]) {
     const require = createRequire(join(owner, "package.json"));
-    const compiler = JSON.parse(await readFile(require.resolve("typescript/package.json"), "utf8"));
+    const compiler = record(
+      JSON.parse(await readFile(require.resolve("typescript/package.json"), "utf8")),
+    );
     assert.equal(
-      compiler.version,
+      compiler["version"],
       "7.0.2",
       `${owner}: real compiler resolution must retain the floor`,
     );
   }
   const foundationRequire = createRequire(join(foundationRoot, "package.json"));
-  assert.equal(Object.hasOwn(foundation.dependencies, "@microsoft/api-extractor"), false);
+  assert.equal(
+    Object.hasOwn(record(foundation["dependencies"]), "@microsoft/api-extractor"),
+    false,
+  );
   assert.throws(() => foundationRequire.resolve("@microsoft/api-extractor/package.json"), {
     code: "MODULE_NOT_FOUND",
   });
-  assert.equal(pkg.devDependencies["@agent-teams/docs-protocol-agent-teams"], "0.3.2");
+  assert.equal(dependencies["@agent-teams/docs-protocol-agent-teams"], "0.3.2");
   const managed = await readJson(
     repositoryRoot,
     "architecture/foundation/docs-protocol-managed-state.json",
   );
-  assert.equal(managed.cohortId, "docs-2026-10-03-stable31");
-  assert.equal(managed.packages.engineeringFoundation.version, "1.7.2");
-  assert.equal(managed.packages.docsProtocolAgentTeams.version, "0.3.2");
+  assert.equal(managed["cohortId"], "docs-2026-10-03-stable31");
+  const managedPackages = record(managed["packages"]);
+  const managedFoundation = record(managedPackages["engineeringFoundation"]);
+  assert.equal(managedFoundation["version"], "1.7.2");
+  assert.equal(record(managedPackages["docsProtocolAgentTeams"])["version"], "0.3.2");
   // Compiler/tooling migration does not rewrite a historical managed-admission receipt.
-  assert.notEqual(managed.packages.engineeringFoundation.version, foundation.version);
+  assert.notEqual(managedFoundation["version"], foundation["version"]);
 });
 
 test("published coverage accepts the real consumer profile", async () => {
@@ -337,16 +424,16 @@ test("published coverage accepts the real consumer profile", async () => {
     // closure present while isolating this legacy relaxed test-selector witness
     // from common's independent global TypeScript selector.
     const fixtureCommon = await readJson(root, ".oxlintrc.common.json");
-    const typescriptRules = fixtureCommon.overrides.find((entry) =>
-      entry.files.includes("**/*.{ts,tsx,mts,cts}"),
+    const typescriptRules = records(fixtureCommon["overrides"]).find((entry) =>
+      strings(entry["files"]).includes("**/*.{ts,tsx,mts,cts}"),
     );
     assert.ok(typescriptRules);
-    typescriptRules.files = [...typed.overrides[1].files];
+    typescriptRules["files"] = [...strings(record(records(typed["overrides"])[1])["files"])];
     await writeJson(root, ".oxlintrc.common.json", fixtureCommon);
     // Recreate the pre-remediation test-selector closure without weakening assertions.
     await writeJson(root, ".oxlintrc.type-aware.json", {
       ...typed,
-      extends: ["./.oxlintrc.common.json", ...typed.extends.slice(1)],
+      extends: ["./.oxlintrc.common.json", ...strings(typed["extends"]).slice(1)],
     });
     assert.equal(inspect(root).status, 0, "pre-remediation disposable baseline must pass");
     await mkdir(join(root, "scripts/architecture"), { recursive: true });
@@ -356,7 +443,10 @@ test("published coverage accepts the real consumer profile", async () => {
     );
     let rejected = inspect(root);
     assert.equal(rejected.status, 2, JSON.stringify(rejected.report));
-    assert.equal(rejected.report.capabilities[0].problem.code, "QUALITY_PROFILE_INVALID");
+    assert.equal(
+      record(record(records(rejected.report["capabilities"])[0])["problem"])["code"],
+      "QUALITY_PROFILE_INVALID",
+    );
     await writeFile(join(root, "scripts/architecture/benign.ts"), "export const benign = true;\n");
     rejected = inspect(root);
     assert.equal(rejected.status, 2, JSON.stringify(rejected.report));
@@ -388,7 +478,7 @@ test("published typed closure rejects unclassified selectors and weaker protecti
     ["production weakened", [source], ceiling(501), 1],
     ["production named test", [namedTest], ceiling(800), 1],
     ["excluded correctness", [excluded], { "typescript/no-floating-promises": "error" }, 2],
-  ]) {
+  ] as const) {
     await fixture(async (root) => {
       assert.equal(inspect(root).status, 0, `${label}: original baseline`);
       for (const path of [excluded, unknown, namedTest]) {
@@ -397,31 +487,37 @@ test("published typed closure rejects unclassified selectors and weaker protecti
       }
       assert.equal(inspect(root).status, 0, `${label}: benign-input baseline`);
       const typed = await readJson(root, ".oxlintrc.type-aware.json");
-      typed.overrides.push({ files, rules, ...(excludedFiles ? { excludedFiles } : {}) });
+      records(typed["overrides"]).push({
+        files,
+        rules,
+        ...(excludedFiles === undefined ? {} : { excludedFiles }),
+      });
       await writeJson(root, ".oxlintrc.type-aware.json", typed);
       const result = inspect(root);
       assert.equal(result.status, status, `${label}: ${JSON.stringify(result.report)}`);
-      assert.equal(result.report.outcome, ["passed", "violations", "invalid-input"][status]);
+      assert.equal(result.report["outcome"], ["passed", "violations", "invalid-input"][status]);
       if (label === "path alias") {
-        const diagnostics = result.report.capabilities.flatMap(
-          (capability) => capability.diagnostics ?? [],
+        const diagnostics = records(result.report["capabilities"]).flatMap((capability) =>
+          records(capability["diagnostics"] ?? []),
         );
         const ceilingViolation = diagnostics.find(
           (diagnostic) =>
-            diagnostic.ruleId === "quality.source-coverage.protected-setting" &&
-            diagnostic.subject === "max-lines:ceiling",
+            diagnostic["ruleId"] === "quality.source-coverage.protected-setting" &&
+            diagnostic["subject"] === "max-lines:ceiling",
         );
         assert.ok(
           ceilingViolation,
           "Canonical production aliases must retain their protected ceiling",
         );
         assert.ok(
-          ceilingViolation.evidence.some(
+          records(ceilingViolation["evidence"]).some(
             ({ kind, value }) => kind === "expected" && value === "500",
           ),
         );
         assert.ok(
-          ceilingViolation.evidence.some(({ kind, value }) => kind === "actual" && value === "800"),
+          records(ceilingViolation["evidence"]).some(
+            ({ kind, value }) => kind === "actual" && value === "800",
+          ),
         );
       }
     });
@@ -431,17 +527,20 @@ test("published typed closure rejects unclassified selectors and weaker protecti
     assert.equal(inspect(root).status, 0, "rule-alias baseline");
     await writeJson(root, ".oxlintrc.type-aware.json", {
       ...typed,
-      overrides: [...typed.overrides, { files: [tests], rules: { "eslint/max-lines": "off" } }],
+      overrides: [
+        ...records(typed["overrides"]),
+        { files: [tests], rules: { "eslint/max-lines": "off" } },
+      ],
     });
     const alias = inspect(root);
     assert.notEqual(alias.status, 0, JSON.stringify(alias.report));
-    assert.ok(["violations", "invalid-input"].includes(alias.report.outcome));
+    assert.ok(["violations", "invalid-input"].includes(text(alias.report["outcome"])));
     await writeJson(root, "stronger.json", { rules: ceiling(300) });
-    typed.extends.push("./stronger.json");
-    typed.rules = ceiling(300);
+    strings(typed["extends"]).push("./stronger.json");
+    typed["rules"] = ceiling(300);
     await writeJson(root, ".oxlintrc.type-aware.json", typed);
     assert.equal(inspect(root).status, 0, "stronger inherited ceiling baseline");
-    typed.rules = ceiling(400);
+    typed["rules"] = ceiling(400);
     await writeJson(root, ".oxlintrc.type-aware.json", typed);
     const result = inspect(root);
     assert.equal(result.status, 1, JSON.stringify(result.report));
@@ -462,27 +561,30 @@ test("published coverage rejects a test override that also selects unclassified 
       "excluded tooling must not invalidate the protected baseline",
     );
     const typed = await readJson(root, ".oxlintrc.type-aware.json");
-    typed.overrides[0].files = ["**/*"];
+    record(records(typed["overrides"])[0])["files"] = ["**/*"];
     await writeJson(root, ".oxlintrc.type-aware.json", typed);
     const result = inspect(root);
     assert.equal(result.status, 2, JSON.stringify(result.report));
-    assert.equal(result.report.capabilities[0].problem.code, "QUALITY_PROFILE_INVALID");
+    assert.equal(
+      record(record(records(result.report["capabilities"])[0])["problem"])["code"],
+      "QUALITY_PROFILE_INVALID",
+    );
   });
 });
 
 test("projection rejects omission and source or standard drift", async () => {
   for (const mutate of [
-    (value) => {
-      value.packageRoots = [];
+    (value: JsonRecord) => {
+      value["packageRoots"] = [];
     },
-    (value) => {
-      value.sourceRoots[0] = `${moduleRoot}/missing`;
+    (value: JsonRecord) => {
+      strings(value["sourceRoots"])[0] = `${moduleRoot}/missing`;
     },
-    (value) => {
-      value.derivedFrom[0].sha256 = "0".repeat(64);
+    (value: JsonRecord) => {
+      record(records(value["derivedFrom"])[0])["sha256"] = "0".repeat(64);
     },
-    (value) => {
-      value.censusRoots = ["packages"];
+    (value: JsonRecord) => {
+      value["censusRoots"] = ["packages"];
     },
   ]) {
     await fixture(async (root) => {
@@ -498,31 +600,32 @@ test("neutral quality topology remains bound to the adopted v1.1 authority", asy
   const authorityPath = "architecture/feature-module-standard-profile.json";
   const authority = await readJson(repositoryRoot, authorityPath);
   const projection = await readJson(repositoryRoot, QUALITY_TOPOLOGY_PATH);
-  assert.equal(authority.standard.version, "v1.1");
+  assert.equal(record(authority["standard"])["version"], "v1.1");
   assert.equal(Object.hasOwn(projection, "standard"), false);
-  assert.deepEqual(projection.censusRoots, authority.adoption.scope.production_roots);
-  assert.deepEqual(projection.packageRoots, [".", ...admittedRoots]);
+  const authorityScope = record(record(authority["adoption"])["scope"]);
+  assert.deepEqual(projection["censusRoots"], authorityScope["production_roots"]);
+  assert.deepEqual(projection["packageRoots"], [".", ...admittedRoots]);
   assert.deepEqual(
-    projection.sourceRoots,
+    projection["sourceRoots"],
     admittedRoots.map((root) => `${root}/src`),
   );
   assert.deepEqual(
-    projection.testRoots,
+    projection["testRoots"],
     admittedRoots.map((root) => `${root}/tests`),
   );
-  assert.deepEqual(projection.excludedRoots, authority.adoption.scope.excluded_roots);
+  assert.deepEqual(projection["excludedRoots"], authorityScope["excluded_roots"]);
   assert.equal(
-    projection.derivedFrom.some(({ path }) => path === authorityPath),
+    records(projection["derivedFrom"]).some(({ path }) => path === authorityPath),
     true,
   );
   for (const [key, value] of [
     ["version", "v1"],
     ["path", "docs/architecture/feature-module-standard/unknown.md"],
     ["sha256", "0".repeat(64)],
-  ]) {
+  ] as const) {
     await fixture(async (root) => {
       const changed = await readJson(root, authorityPath);
-      changed.standard[key] = value;
+      record(changed["standard"])[key] = value;
       await writeJson(root, authorityPath, changed);
       await assert.rejects(
         checkQualityTopology(root),
@@ -537,7 +640,7 @@ test("neutral quality topology retains declared and materialized construct guard
     await fixture(async (root) => {
       const authorityPath = "architecture/feature-module-standard-profile.json";
       const authority = await readJson(root, authorityPath);
-      authority.adoption.constructs[name] =
+      record(record(authority["adoption"])["constructs"])[name] =
         name === "activation" ? "active" : [{ feature: "parent/child" }];
       await writeJson(root, authorityPath, authority);
       await assert.rejects(checkQualityTopology(root), /must remain empty|remain blocked/u);
@@ -550,7 +653,7 @@ test("neutral quality topology retains declared and materialized construct guard
     ],
     ["features/host-discovery/composition/host-discovery.contracts.ts", /composition contracts/u],
     ["composition/host.contracts.ts", /composition contracts/u],
-  ]) {
+  ] as const) {
     await fixture(async (root) => {
       const path = join(root, moduleRoot, "src", source);
       await mkdir(dirname(path), { recursive: true });
@@ -585,7 +688,7 @@ test("published coverage rejects missing and non-regular declared inputs", async
       await rm(join(root, target), { recursive: true });
       const missing = inspect(root);
       assert.notEqual(missing.status, 0, JSON.stringify(missing.report));
-      assert.equal(missing.report.outcome, "invalid-input");
+      assert.equal(missing.report["outcome"], "invalid-input");
     });
   }
   await fixture(async (root) => {
@@ -593,7 +696,7 @@ test("published coverage rejects missing and non-regular declared inputs", async
     await mkdir(join(root, ".oxlintrc.type-aware.json"));
     const unreadable = inspect(root);
     assert.notEqual(unreadable.status, 0, JSON.stringify(unreadable.report));
-    assert.equal(unreadable.report.outcome, "invalid-input");
+    assert.equal(unreadable.report["outcome"], "invalid-input");
   });
 });
 
@@ -635,9 +738,9 @@ test("installed typed gate rejects an unknown assertion bridge by default", asyn
     const result = runTyped();
     assert.equal(result.error, undefined, result.stderr);
     assert.equal(result.status, 1, result.stdout);
-    const report = JSON.parse(result.stdout);
+    const report = record(JSON.parse(result.stdout));
     assert.ok(
-      report.capabilities[0].diagnostics.some(
+      records(record(records(report["capabilities"])[0])["diagnostics"]).some(
         ({ ruleId }) => ruleId === "quality.source-coverage.explicit-unknown",
       ),
       JSON.stringify(report),

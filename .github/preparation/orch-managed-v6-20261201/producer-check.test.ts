@@ -90,7 +90,7 @@ void test("physical lifecycle and Host reject producer, missing and unknown mode
   }
 });
 function changedFixture() {
-  const base = "853c4820af50fd5a1e4b12713abf6def8c9d5d1d",
+  const base = "08a29746ab0bf244a1978f3a72713a902a45286c",
     revision = "a".repeat(40);
   const paths = [
     ".github/preparation/orch-managed-v6-20261201/preflight.ts",

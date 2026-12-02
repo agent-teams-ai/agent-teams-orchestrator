@@ -65,10 +65,10 @@ else
   run source-ownership node "$PREP/producer-source-runtime.ts"
   run peers pnpm peers check
   run project-discovery pnpm nx:projects
-  run affected-discovery pnpm nx:affected --base=853c4820af50fd5a1e4b12713abf6def8c9d5d1d --head="$GITHUB_SHA"
+  run affected-discovery pnpm nx:affected --base=08a29746ab0bf244a1978f3a72713a902a45286c --head="$GITHUB_SHA"
   # Official Foundation 4.0.2 escalates this immutable workflow delta to the
   # full check:fast script. Retained JSON must prove exactly that execution.
-  run changed-fast pnpm --silent run check:changed --base 853c4820af50fd5a1e4b12713abf6def8c9d5d1d --format json
+  run changed-fast pnpm --silent run check:changed --base 08a29746ab0bf244a1978f3a72713a902a45286c --format json
   mapfile -t caller_sources < <(git ls-files '.github/preparation/orch-managed-v6-20261201/*.ts')
   test "${#caller_sources[@]}" -ge 8
   run caller-lint pnpm lint:fast:files "${caller_sources[@]}"

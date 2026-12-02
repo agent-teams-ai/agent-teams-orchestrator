@@ -99,4 +99,4 @@ jobs:
       - run: pnpm --filter @agent-teams/local-host-control run check
       - run: pnpm architecture:scaffolding:check
       - name: Verify quality topology filesystem confinement
-        run: node --test --test-name-pattern="^(fixture paths reject traversal, absolute paths, and symlink escapes|quality topology rejects package catalog paths outside the repository|quality topology refuses external projection inputs and production roots)$" scripts/architecture/quality-source-coverage.test.mjs
+        run: node --test --test-name-pattern="^(fixture paths reject traversal, absolute paths, and symlink escapes|quality topology rejects package catalog paths outside the repository|quality topology refuses external projection inputs and production roots)$" scripts/architecture/quality-source-coverage.test.ts

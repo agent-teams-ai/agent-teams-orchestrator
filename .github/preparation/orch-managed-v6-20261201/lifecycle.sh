@@ -32,7 +32,7 @@ SELECTED_LOCK="$(realpath "$E2E_SELECTED_TARGET_LOCKFILE")"
 test "$SELECTED_LOCK" = "$GITHUB_WORKSPACE/harness/.github/preparation/orch-managed-v6-20261201/inputs/selected-target-lock.yaml"
 test "$E2E_SELECTED_TARGET_LOCK_SHA256" = "sha256:bd660f782de0d4fa0c17d1943433e1de11f403531bab405c29651bded81a406c"
 test "$(realpath "$E2E_HARNESS_INPUT_BINDING")" = "$GITHUB_WORKSPACE/harness/.github/preparation/orch-managed-v6-20261201/binding.json"
-test "$(sha256sum "$E2E_HARNESS_INPUT_BINDING" | cut -d' ' -f1)" = "e01225863644a842f77976411d1d578d0dc837da23ceabc8f0d31a2eae2a28c4"
+test "$(sha256sum "$E2E_HARNESS_INPUT_BINDING" | cut -d' ' -f1)" = "db5e10d75cc57c01e869061e3d446a00f54e851e7c4b8fc40f07af4fd90d46f9"
 test "$(realpath "$E2E_TARGET_RUNTIME_CLOSURE")" = "$GITHUB_WORKSPACE/harness/.github/preparation/orch-managed-v6-20261201/inputs/target-runtime-closure.json"
 test "$(sha256sum "$E2E_TARGET_RUNTIME_CLOSURE" | cut -d' ' -f1)" = "938fba792075fc24c8f276023107110ef59358a36e16ee16a607ba0fb7589325"
 export SELECTED_LOCK ORIGINAL_MAIN_REV
@@ -54,7 +54,7 @@ cp "$E2E_PRODUCER_PREFLIGHT" "$EVID/authority/producer-preflight.json"
 cp "$E2E_HARNESS_INPUT_BINDING" "$EVID/binding.json"
 cp "$E2E_TARGET_RUNTIME_CLOSURE" "$EVID/target-runtime-closure.json"
 cp "$GITHUB_WORKSPACE/harness/.github/preparation/orch-managed-v6-20261201/inputs/retained-input-manifest.json" "$EVID/retained-input-manifest.json"
-test "$(sha256sum "$EVID/retained-input-manifest.json" | cut -d' ' -f1)" = "d6d8f0d13de888fd064dbe10765a756460fb110ec0d89b8a846e4787c8fdcab7"
+test "$(sha256sum "$EVID/retained-input-manifest.json" | cut -d' ' -f1)" = "51727ef7b58db233fd58281b3f2ea53074e581069a313a8e1cabb23b88efb24d"
 mkdir -m 700 "$EVID/proofs" "$EVID/proofs/A" "$EVID/proofs/B" "$EVID/proofs/C"
 A="$EVID/proofs/A/completion.json"
 B="$EVID/proofs/B/completion.json"
@@ -239,7 +239,7 @@ def selected_lock_check(initial=False):
         device=str(before.st_dev),inode=str(before.st_ino),mode=format(stat.S_IMODE(before.st_mode),"04o"),
         sourceRevision=os.environ["SOURCE_REV"],sourceTree=os.environ["SOURCE_TREE"],
         sourceLockSha256="sha256:0ebee389b33d6ee41beb3f4a3dd28e20f956c177b17a2911d5a812160ea07044",closureDigest="sha256:938fba792075fc24c8f276023107110ef59358a36e16ee16a607ba0fb7589325",
-        retainedInputManifestSha256="sha256:d6d8f0d13de888fd064dbe10765a756460fb110ec0d89b8a846e4787c8fdcab7",harnessInputBindingSha256="sha256:e01225863644a842f77976411d1d578d0dc837da23ceabc8f0d31a2eae2a28c4")
+        retainedInputManifestSha256="sha256:51727ef7b58db233fd58281b3f2ea53074e581069a313a8e1cabb23b88efb24d",harnessInputBindingSha256="sha256:db5e10d75cc57c01e869061e3d446a00f54e851e7c4b8fc40f07af4fd90d46f9")
     assert observed["gitBlob"]=="b52d6411ca40f6fc5decd6c9deb4e8e40c54863c"
     if initial:
         assert not (evidence/"selected-lock-observation.json").exists()

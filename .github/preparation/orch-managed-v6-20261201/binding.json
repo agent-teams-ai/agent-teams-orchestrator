@@ -12,8 +12,8 @@
   },
   "candidate": {
     "pullNumber": 111,
-    "headRevision": "853c4820af50fd5a1e4b12713abf6def8c9d5d1d",
-    "headTree": "65e774c9116b914b90e3e0838c0ad0bd83b7f75d",
+    "headRevision": "08a29746ab0bf244a1978f3a72713a902a45286c",
+    "headTree": "e8f1e49a693f19f364bb0754c607b84fe3415b3d",
     "headRef": "docs/iam-selected-directions-20261126",
     "requiredQualityIdentities": 22,
     "iamDirections": 18,
@@ -54,9 +54,9 @@
         "bytes": 8
       },
       "architecture/foundation/required-quality-tests.json": {
-        "blob": "1bd00f589a97f52b8f5de9c5a3b952fff6e7d9f0",
-        "sha256": "c646bbb57ba731d46774f7d8979d1726079a5a3c0014ca620fd273ac2f210e2a",
-        "bytes": 4669
+        "blob": "dd71e4124388f2027f252dc736b35cf4b7cf56d4",
+        "sha256": "884b23214e93b5bd6d365b0dfc4eb3b18e4747b8aebe47c611de145e0d6a41da",
+        "bytes": 4655
       },
       "docs/open-decisions/OD-012-identity-authorization-tenant-isolation.md": {
         "blob": "6f37981ccfa6305b8ce0955ec27af07bd0d3c105",
@@ -85,9 +85,9 @@
   },
   "inputs": {
     "candidate-required-quality-tests.json": {
-      "bytes": 4669,
-      "sha256": "c646bbb57ba731d46774f7d8979d1726079a5a3c0014ca620fd273ac2f210e2a",
-      "gitBlob": "1bd00f589a97f52b8f5de9c5a3b952fff6e7d9f0"
+      "bytes": 4655,
+      "sha256": "884b23214e93b5bd6d365b0dfc4eb3b18e4747b8aebe47c611de145e0d6a41da",
+      "gitBlob": "dd71e4124388f2027f252dc736b35cf4b7cf56d4"
     },
     "controller-package-lock.json": {
       "bytes": 19726,
@@ -100,14 +100,14 @@
       "gitBlob": "ab88b4ec7885b12909310f62802a2657a95ea6fc"
     },
     "host-change-set.json": {
-      "bytes": 28810,
-      "sha256": "57c066675c6eb33d819956d60db5caa928c64e3b6bb01571e89479b4e2be1414",
-      "gitBlob": "92439c1ee72532732c7c50f27e2fccb17b1157a0"
+      "bytes": 28936,
+      "sha256": "54f250e1bc0c847702a3bcaef10f6bc27e19f465a8e3dee7be5f6a4e1f72dbe1",
+      "gitBlob": "0640d2a559c29037cf1fad6a83e1ac4902f5fd5a"
     },
     "host-retargets.json": {
-      "bytes": 5713,
-      "sha256": "5bf68f60257ff98ff85dd42126410f6cf9ffd5903ff66144168c696df0c00429",
-      "gitBlob": "08c5fb3ec39aaa3da19594884ac9879ed418b596"
+      "bytes": 5679,
+      "sha256": "0e7553044a13c6dd467d91c604cfd62956f6a0794f49d880be7934a0e7771300",
+      "gitBlob": "34f023d10f9d9d6b5a4b619a3f9ce51ffbd95796"
     },
     "physical-lock-construction.json": {
       "bytes": 2996,
@@ -131,8 +131,8 @@
     },
     "retained-input-manifest.json": {
       "bytes": 1129,
-      "sha256": "d6d8f0d13de888fd064dbe10765a756460fb110ec0d89b8a846e4787c8fdcab7",
-      "gitBlob": "56bce13e3d6e292bd7cc87e0af8241d05c71ffae"
+      "sha256": "51727ef7b58db233fd58281b3f2ea53074e581069a313a8e1cabb23b88efb24d",
+      "gitBlob": "7149e845811e76a401f84b59831332f45ca6626e"
     },
     "selected-host-lock.yaml": {
       "bytes": 334725,
@@ -173,14 +173,14 @@
   },
   "sameRootHost": {
     "hostLockSha256": "77a24b55d77260ef73c39eeee692ac4be72155a32967d0696a75c97af16cbe2d",
-    "hostChangeSetSha256": "57c066675c6eb33d819956d60db5caa928c64e3b6bb01571e89479b4e2be1414",
-    "hostRetargetsSha256": "5bf68f60257ff98ff85dd42126410f6cf9ffd5903ff66144168c696df0c00429",
+    "hostChangeSetSha256": "54f250e1bc0c847702a3bcaef10f6bc27e19f465a8e3dee7be5f6a4e1f72dbe1",
+    "hostRetargetsSha256": "0e7553044a13c6dd467d91c604cfd62956f6a0794f49d880be7934a0e7771300",
     "postgresMajor": 16,
     "nodeVersions": [
       "26.12.1",
       "24.22.3"
     ],
-    "sourceDeltaPaths": 60,
+    "sourceDeltaPaths": 61,
     "retargetPaths": 5,
     "fullRepositoryCommand": [
       "pnpm",

@@ -119,12 +119,12 @@ void test("five finite Host retargets preserve test identity and exact expected 
     const before = candidateFile(text(change["path"]));
     const after = retarget(before, change);
     image(after, "100644", change["after"]);
-    if (change["path"] === "scripts/architecture/quality-source-coverage.test.mjs") {
+    if (change["path"] === "scripts/architecture/quality-source-coverage.test.ts") {
       assert.match(
         after.toString("utf8"),
         /test\("adoption pins the installed Foundation and Docs adapter"/u,
       );
-      assert.match(after.toString("utf8"), /assert\.equal\(managed\.schemaVersion, 3\)/u);
+      assert.match(after.toString("utf8"), /assert\.equal\(managed\["schemaVersion"\], 3\)/u);
     }
     assert.throws(() => retarget(Buffer.concat([before, Buffer.from("\n")]), change));
   }

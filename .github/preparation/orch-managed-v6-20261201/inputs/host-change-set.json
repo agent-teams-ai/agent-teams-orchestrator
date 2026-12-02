@@ -3,8 +3,8 @@
   "scope": "INERT_EXACT_CANDIDATE_DELTA",
   "sourceRevision": "1d6a1de8e8ce8767e306077fbf509654177d1eca",
   "sourceTree": "17d79051b5a9aa22d165b716a012f10de0a952da",
-  "candidateRevision": "853c4820af50fd5a1e4b12713abf6def8c9d5d1d",
-  "candidateTree": "65e774c9116b914b90e3e0838c0ad0bd83b7f75d",
+  "candidateRevision": "08a29746ab0bf244a1978f3a72713a902a45286c",
+  "candidateTree": "e8f1e49a693f19f364bb0754c607b84fe3415b3d",
   "changes": [
     {
       "path": ".github/workflows/architecture.yml",
@@ -15,9 +15,9 @@
         "mode": "100644"
       },
       "after": {
-        "bytes": 4217,
-        "sha256": "13754604bb761c62ff88c70cd7bc4f806cd96917a6f302a96c73b474ed427ee5",
-        "gitBlob": "1b425fbaee0af9dd7680135de462c5c3bf312717",
+        "bytes": 4216,
+        "sha256": "35bb0d46b17fe485174fca8d86f095aa50994314b9df6b3f3c311fa2d678e73a",
+        "gitBlob": "e7c71a2f6e66674befec9a435e62ffda53a90dc1",
         "mode": "100644"
       }
     },
@@ -140,9 +140,9 @@
         "mode": "100644"
       },
       "after": {
-        "bytes": 4669,
-        "sha256": "c646bbb57ba731d46774f7d8979d1726079a5a3c0014ca620fd273ac2f210e2a",
-        "gitBlob": "1bd00f589a97f52b8f5de9c5a3b952fff6e7d9f0",
+        "bytes": 4655,
+        "sha256": "884b23214e93b5bd6d365b0dfc4eb3b18e4747b8aebe47c611de145e0d6a41da",
+        "gitBlob": "dd71e4124388f2027f252dc736b35cf4b7cf56d4",
         "mode": "100644"
       }
     },
@@ -534,10 +534,15 @@
         "gitBlob": "2af7f8353427c61400cff2a24b4a9a0b73fd97ab",
         "mode": "100644"
       },
+      "after": null
+    },
+    {
+      "path": "scripts/architecture/quality-source-coverage.test.ts",
+      "before": null,
       "after": {
-        "bytes": 29031,
-        "sha256": "89e84389099641afc835d1bfefccfeec09a12e1b5b92bb2c5c0a20056fe14869",
-        "gitBlob": "ca2c838f8a23cf2f342ca31ce68e1ab898f0b001",
+        "bytes": 31534,
+        "sha256": "34e15770b835576646840a8f736c5d54174f237c0c0c1bc2927bdc3e46ce98c8",
+        "gitBlob": "de33078bf068a827e242752ae29630c85aa250d3",
         "mode": "100644"
       }
     },
@@ -566,8 +571,8 @@
       },
       "after": {
         "bytes": 2402,
-        "sha256": "aa7025c4b0e1dddd0a0fd613229771af679ed304a4e0a2157f84f9c88517d7c5",
-        "gitBlob": "22bbdbfc79b486942210a8caae9fcacf325844b8",
+        "sha256": "38b7569c487f948c291954438cba4445ec9b5f1f11bca4c7f90ff7e623e87ea6",
+        "gitBlob": "feb76290e9bbc01b423fa3c01a919c684c5e6da0",
         "mode": "100644"
       }
     },
@@ -830,9 +835,9 @@
         "mode": "100644"
       },
       "after": {
-        "bytes": 955,
-        "sha256": "7a978c449f35191ad82ab41010a22ba0225295359058fb4416af05b8c4b19dea",
-        "gitBlob": "ff3eb68ca18ddf57389a570b213f700e055c7f36",
+        "bytes": 1015,
+        "sha256": "5939e28a4923a42da3aea6545883dc5938532001a2fddc935ad5f6c37ed4e821",
+        "gitBlob": "caf76fabad1d34d0a1e875c2f9c23e9a7c51f3c8",
         "mode": "100644"
       }
     }

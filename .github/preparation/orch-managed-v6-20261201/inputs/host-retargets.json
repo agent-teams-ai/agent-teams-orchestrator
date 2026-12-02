@@ -1,51 +1,51 @@
 {
   "schemaVersion": 1,
   "scope": "INERT_POST_C_ASSERTION_AND_TOOLCHAIN_RETARGET",
-  "candidateRevision": "853c4820af50fd5a1e4b12713abf6def8c9d5d1d",
+  "candidateRevision": "08a29746ab0bf244a1978f3a72713a902a45286c",
   "changes": [
     {
-      "path": "scripts/architecture/quality-source-coverage.test.mjs",
+      "path": "scripts/architecture/quality-source-coverage.test.ts",
       "before": {
-        "bytes": 29031,
-        "sha256": "89e84389099641afc835d1bfefccfeec09a12e1b5b92bb2c5c0a20056fe14869",
-        "gitBlob": "ca2c838f8a23cf2f342ca31ce68e1ab898f0b001",
+        "bytes": 31534,
+        "sha256": "34e15770b835576646840a8f736c5d54174f237c0c0c1bc2927bdc3e46ce98c8",
+        "gitBlob": "de33078bf068a827e242752ae29630c85aa250d3",
         "mode": "100644"
       },
       "after": {
-        "bytes": 29078,
-        "sha256": "692d27552c072bb82a30118e13a4c2fb64386192df4e9792adc4dad8c2abde9d",
-        "gitBlob": "1bddfad0030647315bb222b96c1fe3e6638be89e",
+        "bytes": 31584,
+        "sha256": "7127a080fd0e06490b301e571c351c2848dea48ee21f2bd56bafa69b81a3bdde",
+        "gitBlob": "d75614c6bbc910c48ec909b6a6a5e12361db5306",
         "mode": "100644"
       },
       "replacements": [
         {
-          "before": "pkg.devDependencies[\"@agent-teams/engineering-foundation\"], \"4.0.2\"",
-          "after": "pkg.devDependencies[\"@agent-teams/engineering-foundation\"], \"4.2.1\"",
+          "before": "dependencies[\"@agent-teams/engineering-foundation\"], \"4.0.2\"",
+          "after": "dependencies[\"@agent-teams/engineering-foundation\"], \"4.2.1\"",
           "count": 1
         },
         {
-          "before": "pkg.devDependencies[\"@agent-teams/docs-protocol-agent-teams\"], \"0.3.2\"",
-          "after": "pkg.devDependencies[\"@agent-teams/docs-protocol-agent-teams\"], \"0.9.0\"",
+          "before": "dependencies[\"@agent-teams/docs-protocol-agent-teams\"], \"0.3.2\"",
+          "after": "dependencies[\"@agent-teams/docs-protocol-agent-teams\"], \"0.9.0\"",
           "count": 1
         },
         {
-          "before": "managed.cohortId, \"docs-2026-10-03-stable31\"",
-          "after": "managed.cohortId, \"docs-2026-11-29-orchestrator-v6\"",
+          "before": "managed[\"cohortId\"], \"docs-2026-10-03-stable31\"",
+          "after": "managed[\"cohortId\"], \"docs-2026-11-29-orchestrator-v6\"",
           "count": 1
         },
         {
-          "before": "managed.packages.engineeringFoundation.version, \"1.7.2\"",
-          "after": "managed.packages.engineeringFoundation.version, \"4.2.1\"",
+          "before": "managedFoundation[\"version\"], \"1.7.2\"",
+          "after": "managedFoundation[\"version\"], \"4.2.1\"",
           "count": 1
         },
         {
-          "before": "managed.packages.docsProtocolAgentTeams.version, \"0.3.2\"",
-          "after": "managed.packages.docsProtocolAgentTeams.version, \"0.9.0\"",
+          "before": "record(managedPackages[\"docsProtocolAgentTeams\"])[\"version\"], \"0.3.2\"",
+          "after": "record(managedPackages[\"docsProtocolAgentTeams\"])[\"version\"], \"0.9.0\"",
           "count": 1
         },
         {
-          "before": "// Compiler/tooling migration does not rewrite a historical managed-admission receipt.\n  assert.notEqual(managed.packages.engineeringFoundation.version, foundation.version);",
-          "after": "// The actual managed C output and installed Host must select the same qualified tuple.\n  assert.equal(managed.schemaVersion, 3);\n  assert.equal(managed.packages.engineeringFoundation.version, foundation.version);",
+          "before": "// Compiler/tooling migration does not rewrite a historical managed-admission receipt.\n  assert.notEqual(managedFoundation[\"version\"], foundation[\"version\"]);",
+          "after": "// The actual managed C output and installed Host must select the same qualified tuple.\n  assert.equal(managed[\"schemaVersion\"], 3);\n  assert.equal(managedFoundation[\"version\"], foundation[\"version\"]);",
           "count": 1
         }
       ]
@@ -85,15 +85,15 @@
     {
       "path": ".github/workflows/architecture.yml",
       "before": {
-        "bytes": 4217,
-        "sha256": "13754604bb761c62ff88c70cd7bc4f806cd96917a6f302a96c73b474ed427ee5",
-        "gitBlob": "1b425fbaee0af9dd7680135de462c5c3bf312717",
+        "bytes": 4216,
+        "sha256": "35bb0d46b17fe485174fca8d86f095aa50994314b9df6b3f3c311fa2d678e73a",
+        "gitBlob": "e7c71a2f6e66674befec9a435e62ffda53a90dc1",
         "mode": "100644"
       },
       "after": {
-        "bytes": 4217,
-        "sha256": "04b06a6437a6d5745d3274728b10f4d5de9d8ca762f1c67b38d50e34b645d0a6",
-        "gitBlob": "bb4cf2a7579b65d15f1b12677a989280ed47f8f5",
+        "bytes": 4216,
+        "sha256": "59c93b80819751371a77d5765ab8fab3033d7f1471e888d2d9290c35cb463ea2",
+        "gitBlob": "a71b93dab36a9fa92f27e28dc58ba783f6fe4658",
         "mode": "100644"
       },
       "replacements": [

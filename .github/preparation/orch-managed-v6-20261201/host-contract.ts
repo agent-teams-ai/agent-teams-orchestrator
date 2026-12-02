@@ -4,7 +4,7 @@ import { row } from "./preflight.ts";
 
 export type Row = Record<string, unknown>;
 export const sourceRevision = "1d6a1de8e8ce8767e306077fbf509654177d1eca";
-export const candidateRevision = "853c4820af50fd5a1e4b12713abf6def8c9d5d1d";
+export const candidateRevision = "08a29746ab0bf244a1978f3a72713a902a45286c";
 export const managedPaths = [
   ".github/workflows/docs-protocol.yml",
   ".node-version",

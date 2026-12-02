@@ -56,7 +56,7 @@ async function physicalCandidate(binding: Row): Promise<void> {
   const git = (...args: string[]): string =>
     execFileSync("git", ["-C", root, ...args], { encoding: "utf8" }).trim();
   assert.equal(git("rev-parse", "HEAD"), candidate);
-  assert.equal(git("rev-parse", "HEAD^{tree}"), "65e774c9116b914b90e3e0838c0ad0bd83b7f75d");
+  assert.equal(git("rev-parse", "HEAD^{tree}"), "e8f1e49a693f19f364bb0754c607b84fe3415b3d");
   assert.equal(git("status", "--porcelain=v1", "--untracked-files=all"), "");
   for (const [path, raw] of Object.entries(row(row(binding["candidate"])["files"]))) {
     assert(

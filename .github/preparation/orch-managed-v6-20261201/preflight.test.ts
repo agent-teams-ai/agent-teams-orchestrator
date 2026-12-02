@@ -138,7 +138,7 @@ function fixture() {
       number: 111,
       state: "open",
       head: {
-        sha: "853c4820af50fd5a1e4b12713abf6def8c9d5d1d",
+        sha: "08a29746ab0bf244a1978f3a72713a902a45286c",
         repo: { full_name: "agent-teams-ai/agent-teams-orchestrator" },
       },
       base: { sha: "88e3d6081055b3d16b0369197729adab2fa2867d" },

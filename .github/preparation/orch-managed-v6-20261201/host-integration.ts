@@ -222,7 +222,7 @@ async function prepareWrites(
   assert.equal(delta["sourceRevision"], sourceRevision);
   assert.equal(delta["candidateRevision"], candidateRevision);
   const changes = rows(delta["changes"]);
-  assert.equal(changes.length, 60);
+  assert.equal(changes.length, 61);
   assert.deepEqual(
     changes.map((change) => text(change["path"])),
     git(

@@ -10,7 +10,7 @@ import { assertFormatReport, callerFormatFiles } from "./producer-format.ts";
 const preparation = fileURLToPath(new URL("./", import.meta.url));
 const workflow = ".github/workflows/orchestrator-v6-producer-20261201.yml";
 const producerRef = "refs/heads/prep/orch-v6-producer-20261201";
-const sourceBase = "853c4820af50fd5a1e4b12713abf6def8c9d5d1d";
+const sourceBase = "08a29746ab0bf244a1978f3a72713a902a45286c";
 const repository = "agent-teams-ai/agent-teams-orchestrator";
 export function producerGuard(binding: Row, environment: Row): void {
   assertBinding(binding);
