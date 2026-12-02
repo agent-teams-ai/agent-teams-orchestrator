@@ -3,7 +3,7 @@ id: ADR-0120
 type: adr
 status: proposed
 owner: platform/observability
-summary: Adopt a baseline OpenTelemetry profile for V1 with transport-only rejection correlation, disabled-by-default export, head sampling and no exemplars.
+summary: Adopt a baseline OpenTelemetry profile for V1 with transport-only rejection correlation, disabled-by-default local export, head sampling and no exemplars.
 related:
   - ADR-0055
   - ADR-0057
@@ -32,8 +32,8 @@ Local Desktop in V1. A local desktop product must not send operational data to
 any destination by default. Hosted profiles need export to an operator-owned
 pipeline whose production topology is not yet qualified.
 
-The 2026-07-25 spike passed 70 of 72 checks through a real OpenTelemetry
-Collector. Both failures were the same assertion: the stable JavaScript metrics
+The [spike evidence recorded in OD-014](../open-decisions/OD-014-observability-and-opentelemetry.md#decision-evidence)
+passed 70 of 72 checks through a real OpenTelemetry Collector. Both failures were the same assertion: the stable JavaScript metrics
 SDK did not export metric exemplars.
 
 ## Decision
@@ -61,7 +61,7 @@ links metrics to traces. Exemplars become eligible only after the upstream
 pipeline supports them and a replacement conformance test passes, through a
 separate decision.
 
-### Export is OTLP and disabled by default
+### OTLP export and profile defaults
 
 The only exporter protocol is OTLP over HTTP. Export behavior per V1 profile:
 
@@ -101,8 +101,8 @@ convention exists; project-specific attributes use one registered namespace.
 Metric attributes come from the ADR-0057 bounded registry.
 
 Exact package and Collector versions are chosen by implementation
-qualification, not by this record. Experimental packages, including the current
-logs SDK, require a pinned version and a passing conformance test.
+qualification, not by this record. Packages that are experimental at the selected
+versions require an exact pin and a passing conformance test.
 
 ### Remaining open scope
 
