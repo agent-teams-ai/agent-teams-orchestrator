@@ -173,6 +173,26 @@ a public provider hostname or mutable factor-enrolled flag is insufficient.
 D8 separately retains the finite scope/bound of native per-session logout with
 lost delivery. D3 selection neither resolves D8 nor accepts a numerical SLO.
 
+### Management and frontend ownership follow-up (2026-12-02)
+
+[Management's authority boundary proposal](https://github.com/agent-teams-ai/agent-teams-management/blob/main/docs/architecture/authority-and-product-boundary.md)
+records a candidate neutral administration/authority implementation using the
+existing Keycloak + OpenFGA direction. Identity retains authentication;
+Management is the candidate owner of common principal binding, membership and
+grant lifecycle, not Orchestrator resource ownership or Runtime enforcement.
+Orchestrator retains its replaceable Authority Provider, consumer-owned ports,
+resource scope and operation acceptance. Product-specific action and resource
+semantics remain owner-defined; the proposal does not freeze a wire contract,
+supersede the selected OD-012 directions or transfer accepted contexts.
+
+[Agent Teams Frontend](https://github.com/agent-teams-ai/agent-teams-frontend)
+owns explicit target selection and presentation, never grants or provider
+administration. [UI Foundation](https://github.com/agent-teams-ai/ui-foundation)
+is neutral and authority-free. Qualify scope/revision/freshness evidence,
+projection lag, revocation/admission races, independent organization membership
+and real cutoff through the existing owner decisions; no fail-open fallback
+or compulsory enterprise IdP for Fully Local.
+
 ### Owner-confirmed replaceable Authority Provider boundary — 2026-12-01
 
 The owner selected **independent products, narrow consumer-owned contracts, and a replaceable Authority Provider**. This is now the architecture direction. It does not select a new concrete identity provider, define a released public SPI, or permit two independent authorities to own the same grant or lifecycle fact. The provisional Keycloak + OpenFGA preference above remains provisional and owner-local.
