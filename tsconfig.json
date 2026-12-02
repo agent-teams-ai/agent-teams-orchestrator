@@ -16,6 +16,7 @@
     "tooling/architecture-conformance-fixtures/valid/**/*.mts",
     "tooling/architecture-conformance-fixtures/valid/**/*.cts",
     "scripts/architecture/validate-quality-topology.ts",
+    "scripts/architecture/quality-source-coverage.test.ts",
     "tooling/architecture-conformance/scripts/run-advisory-graph.ts",
     "tooling/architecture-conformance/scripts/run-advisory-graph.test.ts",
     "tooling/architecture-conformance/scripts/check-conformance.ts"
