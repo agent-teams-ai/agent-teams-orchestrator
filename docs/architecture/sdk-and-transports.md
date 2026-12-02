@@ -587,8 +587,15 @@ therefore remain deployment diagnostics, not stable SDK error contracts.
 
 ## Client-specific adapters
 
-Desktop and web applications translate their local DTOs into SDK contracts. Their
-IPC, state stores, and UI models remain outside this repository.
+[Agent Teams Frontend](https://github.com/agent-teams-ai/agent-teams-frontend)
+owns Web/Desktop/Mobile product clients and their shared presentation. Clients
+translate local DTOs into public SDK contracts; IPC, state stores, UI models,
+renderer selection and native privilege adapters remain outside this repository.
+[UI Foundation](https://github.com/agent-teams-ai/ui-foundation) owns neutral UI
+mechanisms and [Management](https://github.com/agent-teams-ai/agent-teams-management)
+owns candidate common administration and optional functional admin UI. These
+are consumer boundaries, not Orchestrator runtime dependencies. SaaS/self-hosted
+reuse the same applicable frontend; no backend API or CLI ownership changes.
 
 This prevents `TeamCreateRequest` or another current frontend DTO from becoming a
 permanent domain boundary by accident.
