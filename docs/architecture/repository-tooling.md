@@ -177,7 +177,7 @@ also rejects assertion chains through `unknown` by default. There are no bridge
 admissions in this consumer; an unsafe production assertion must be fixed at its
 owner rather than hidden by a wildcard exception.
 
-The default root tooling lane uses Node `26.11.1`; pnpm remains `11.18.0`.
+The default root tooling lane uses Node `26.11.1` and pnpm `11.28.10`.
 Node `24.21.0` retains an explicit compatibility lane. Foundation's public
 `agent-teams-node-test` contract remains required. Product runtime qualification
 remains separate.
@@ -545,10 +545,11 @@ Run the real Docs path before the final quality check so cache recreation cannot
 hide this regression.
 
 A frozen installation, installed registry assertion and Stack doctor passed on
-the initial compatible Node 24 check; the exact default Node `26.11.1` and pnpm
-`11.18.0` lane now exercises the migrated checks. The final PR evidence must state
-actual results and unresolved failures; this paragraph does not certify every
-native/managed gate or a target's production behavior.
+the initial compatible Node 24 check. The retained Node `26.11.1` and pnpm
+`11.18.0` evidence belongs to that original tuple. The patched pnpm `11.28.10`
+lane requires fresh results; existing receipts are not rewritten. The final PR
+evidence must state actual results and unresolved failures; this paragraph does
+not certify every native/managed gate or a target's production behavior.
 
 Trusted managed Docs remains blocked by its independent central controller and
 cohort transition. Portable Docs `0.6.2` has no Foundation runtime edge and keeps

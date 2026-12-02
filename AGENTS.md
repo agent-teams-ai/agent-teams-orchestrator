@@ -215,7 +215,7 @@ before a high-cost boundary violation.
   exclusions, and estimate uncertainty. Scores and line ranges are engineering
   judgments, not measured uptime or delivery commitments.
 
-The root quality tooling lane defaults to Node `26.11.1` and pnpm `11.18.0`
+The root quality tooling lane defaults to Node `26.11.1` and pnpm `11.28.10`
 under the product owner's explicit Node default migration. Node `24.21.0`
 remains an explicit compatibility lane. Historical Node staging evidence and
 accepted ADRs retain their original values; earlier guidance to keep Node 26

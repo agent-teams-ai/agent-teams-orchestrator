@@ -9,10 +9,10 @@
     "url": "git+https://github.com/agent-teams-ai/agent-teams-orchestrator.git"
   },
   "type": "module",
-  "packageManager": "pnpm@11.18.0",
+  "packageManager": "pnpm@11.28.10",
   "engines": {
     "node": ">=24.21.0 <25 || >=26.0.0 <27",
-    "pnpm": "11.18.0"
+    "pnpm": "11.28.10"
   },
   "scripts": {
     "architecture:check": "pnpm run architecture:feature-module-profile && pnpm run architecture:feature-module-profile:test && pnpm run specs:check && pnpm run specs:test && pnpm run architecture:topology && pnpm run architecture:topology:test && pnpm run architecture:nx:check && pnpm run architecture:model:check && pnpm run architecture:model:test && pnpm run security:check && pnpm run reliability:check && pnpm run architecture:dependencies && pnpm run lint && pnpm run architecture:conformance && pnpm run architecture:graph:advisory",
