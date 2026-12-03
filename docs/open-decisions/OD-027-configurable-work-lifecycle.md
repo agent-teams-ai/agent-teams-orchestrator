@@ -209,18 +209,27 @@ The decision must define:
 - **ordering**: whether parallel candidates for one target are integrated in a
   defined order, and how a waiting candidate learns that its basis changed.
 
-| Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Estimated production TS LOC |
-|---|---|---|---|---|
-| Record target and base in the candidate; target advance re-runs registered verification gates and invalidates on conflict; integration is a separate typed effect under OD-032 | 6 | 7 | 8 | 1,500–3,500 |
-| Ignore drift in completion; integration fails later and reopens Work | 5 | 3 | 5 | 400–1,000 |
-| Serialize all integration for one target through a queue that rebases and re-verifies each candidate before it can complete | 6 | 8 | 8 | 2,500–5,000 |
+| Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Production/integration TS LOC (P) | Test/fixture TS LOC (T) | Engineer-days |
+|---|---|---|---|---|---|---|
+| Record target and base in the candidate; target advance re-runs registered verification gates and invalidates on conflict; integration is a separate typed effect under OD-032 | 6 | 7 | 8 | 1,500–3,500 | 1,000–2,000 | 10–20 |
+| Complete against a verified artifact only, explicitly excluding integration; a later integration operation has its own result and selected follow-up policy | 7 | 3 | 8 for artifact verification only | 400–1,000 | 300–800 | 4–8 |
+| Serialize all integration for one target through a queue that rebases and re-verifies each candidate before it can complete | 6 | 8 | 8 | 2,500–5,000 | 1,500–3,000 | 15–30 |
+
+P and T are separate incremental estimates. Days assume one experienced
+engineer, existing qualified dependencies and focused review; confidence in
+these estimates is low before a bounded spike. UI, deployment and unlisted
+adapter/platform work remain excluded. These estimates authorize no work.
 
 These planning judgments cover candidate basis fields, drift detection,
 invalidation and the integration effect boundary over existing Work
 Coordination and completion evaluation ports. They exclude SCM adapters,
 continuous-integration providers, UI and tests, and are not measured
-reliability. The second option makes terminal Work unreliable whenever
-parallel work is normal.
+reliability. The second option is credible when completion promises a verified
+artifact, not integration. Its later integration failure does not implicitly
+reopen terminal Work. The selected lifecycle may create follow-up Work or an
+explicit authorized reopening under ADR-0072. Invalidate only a guarantee the
+completion plan actually promises; none of these options may label an
+unintegrated artifact as successfully integrated.
 
 ## Transition and automation draft
 
@@ -283,10 +292,11 @@ Useful mechanisms, without copying their full administrative models:
   never silently mutates existing Work.
 - Automation recursion, mass-update blast radius, and stale external-board mapping
   have explicit limits, evidence, and recovery paths.
-- Two Work items complete from the same base for the same target; after the
-  first integrates, the second candidate's outcome follows the selected drift
-  rule, and a candidate that no longer applies cleanly cannot complete Work
-  silently.
+- Two Work items verify artifacts from the same base for the same target.
+  After the first integrates, the second follows the selected drift rule. A
+  plan requiring integration cannot report completion before that guarantee is
+  proved; an artifact-only plan may complete but must show integration as a
+  separate pending or failed result. No failure silently reopens terminal Work.
 
 ## Resolution
 
