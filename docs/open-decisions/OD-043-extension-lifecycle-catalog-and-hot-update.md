@@ -9,6 +9,9 @@ related:
   - ADR-0096
   - architecture.extensions
   - architecture.security
+  - domain.contexts.agent-context
+  - domain.contexts.policy-risk
+  - OD-012
   - OD-037
   - OD-042
 ---
@@ -139,6 +142,70 @@ select a dynamic Host, release or adopt a private lifecycle-kernel candidate, or
 The stricter product requirement for two independent integrations and its
 distribution/trust/lifecycle evidence remains in force. Research cannot lower
 that floor or publish the deferred public connector SPI.
+
+## Skills and external MCP tool sets (2026-12-03)
+
+Two kinds of agent-affecting material can enter a Run without being signed
+OCI extension artifacts, so ADR-0096 alone does not govern them:
+
+- **skills**: instruction bundles imported from a repository or registry and
+  applied to agents. Agent Context already owns managed instruction modules
+  with exact version and provenance;
+- **external MCP tool sets**: the tools, descriptions and input schemas a
+  third-party MCP server advertises. The server can change them at any time
+  without a new artifact. Policy and Risk owns tool policy, Approval Management
+  owns the approval lifecycle, and `ar` executes and enforces tools.
+
+A comparable product shows both failure modes
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/b505eae/docs/competitors/multica-targeted-source-audit-2026-12-03.md#defects-and-risks)).
+It imports skills from the default branch of third-party repositories, records
+no commit or digest, and pulls the current head on refresh. An upstream
+force-push or account takeover reaches every bound agent with no record of
+what changed. Its plugin MCP integration, by contrast, approves tool sets by
+name and schema digest and keeps changed tools inert until a human approves
+again.
+
+The decision must define, for both kinds:
+
+- the pinned identity: source, exact commit or version, and content digest for
+  a skill; server identity plus each tool's name and a digest over its
+  description and input schema for an MCP tool set;
+- update: an explicit, reviewable change from one pinned identity to the next,
+  showing the content diff or the tool-set delta; no silent refresh;
+- who approves adoption and updates. These are human-only governance actions
+  under OD-012;
+- runtime behavior when the live source no longer matches the approved pin:
+  a changed or new MCP tool is not callable until approved; a skill keeps its
+  pinned bytes;
+- revocation and its effect on Runs that already composed the material;
+- provenance retained with each Run's context manifest.
+
+| Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Estimated production TS LOC |
+|---|---|---|---|---|
+| Pin skills by source, commit and digest as managed instruction modules; approve MCP tool sets by name and schema digest; explicit diff-based updates; mismatch is inert until re-approval | 7 | 6 | 8 | 1,500–3,500 |
+| Package skills and MCP configuration as signed OCI extensions under ADR-0096 and reuse the extension lifecycle | 6 | 7 | 8 | 1,000–3,000 beyond the extension lifecycle |
+| Track a moving source and rely on the human who added it, as in the comparable product | 4 | 2 | 3 | 300–800 |
+
+These planning judgments cover pinning, approval records, update and drift
+detection over the existing Agent Context, Policy and Risk and Approval
+Management ports, plus the `ar` enforcement hook. They exclude UI, catalog
+service work, tests and provider adapters. They are not measured
+reliability. The second alternative suits first-party material; third-party
+skills and live MCP servers usually have no publisher signature, so it does not
+remove the need for the first.
+
+Acceptance scenarios:
+
+1. An upstream skill repository is force-pushed. Agents keep the approved
+   bytes until a human approves the diff; the Run manifest names the exact
+   commit and digest used.
+2. An approved MCP server changes one tool's description under the same name.
+   The next call to that tool is refused as unapproved; other tools still work.
+3. An MCP server adds a tool. It is not callable until approved.
+4. An agent turn tries to approve its own skill update or tool set. It is
+   refused under OD-012.
+5. A skill is revoked while a Run that composed it is active. The outcome for
+   that Run is defined and recorded, and new Runs cannot compose it.
 
 ## Resolution
 
