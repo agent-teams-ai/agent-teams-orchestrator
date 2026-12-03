@@ -57,6 +57,14 @@ coordination. The decision must define:
   person directed them, per-item author provenance through queued and coalesced
   input, reauthorization at delivery, and whether a refused delivery is final;
 - the audit record and the user-visible explanation of a containment decision.
+- tools that run outside the provider sandbox on a Run's behalf (preview,
+  fetch, render or delegation tools served by the Orchestrator or the runtime
+  host): whether they inherit the Run's network and egress restrictions, and
+  that a read-only annotation never means "no egress";
+- content a principal forwards or approves on behalf of an outside author
+  (guest, external collaborator, connector sender): whether forwarding keeps the
+  outside source class, and how the author reaches the provider as structured
+  provenance rather than an in-band text label.
 
 ## Constraints
 
@@ -130,6 +138,14 @@ refusal as final
 Paperclip applies containment at origin only; ingestion taint is not
 established there.
 
+A second product, T3 Code, shows both forwarding and host-tool gaps. Its
+preview tool is marked read-only and allowed in read-only and plan modes, yet
+fetches pages through the server's own browser, which blocks only local
+networks, so a turn with no network in its provider sandbox can still reach
+public hosts. A guest's message that the owner sends reaches the agent as an
+in-band "sent by the owner" label in the thread's current permission mode
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/b815a14/docs/competitors/t3code-capability-audit-2026-12-03.md#defects-and-risks)).
+
 Open choices where a containment profile is selected:
 
 - **Containment profile contents:** at least no credential or grant widening, no
@@ -178,6 +194,14 @@ The decision passes when each scenario has an exact expected result:
 10. Agents exchange ordinary authorized messages and review external material
     within a bounded policy without requesting a human approval for each item.
     Sensitive authority widening is still refused or follows its explicit policy.
+11. A contained Run with an egress restriction calls a host-served preview or
+    fetch tool. The tool's network access is the intersection of the Run's
+    restriction and the tool's own policy; a read-only annotation does not
+    exempt it.
+12. A member forwards a guest's text into a Run. The forwarded item keeps the
+    guest's source class for any selected containment, the forwarding is
+    recorded as approval rather than authorship, and the provider receives the
+    author as structured provenance, not as a prefix the guest could imitate.
 
 ## Resolution
 
