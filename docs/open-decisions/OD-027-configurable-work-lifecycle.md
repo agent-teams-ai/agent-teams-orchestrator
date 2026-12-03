@@ -12,6 +12,7 @@ related:
   - OD-006
   - OD-015
   - OD-019
+  - OD-032
   - OD-048
 ---
 
@@ -175,6 +176,52 @@ The exact configurable workflow language, material-change rules, review outcome
 taxonomy, gates that can be waived, retention, and lifecycle migration remain
 open here.
 
+### Completion candidates against a moving integration target (2026-12-03)
+
+A code-producing candidate is a change relative to a base, intended for an
+integration target such as a branch. ADR-0072 pins the candidate's artifact
+revision or digest, which stays constant while the target moves. When two Work
+items start from the same base and the first one integrates, the second
+candidate can still pass every gate evaluated against its own artifact although
+it no longer applies cleanly or its verification no longer holds. ADR-0072
+lists gate invalidation as an implementation cost without defining the rule;
+this is one of the material-change rules that remain open here.
+
+A comparable product, Conductor, runs many agents in parallel worktrees and
+hands merge conflicts to an agent after the fact; it documents no detection
+of conflicts between parallel workspaces
+([documentation audit](https://github.com/agent-teams-ai/engineering-research/blob/fdb0b96/docs/competitors/conductor-documentation-audit-2026-12-03.md#review-integration-and-failures)).
+
+The decision must define:
+
+- **integration basis**: whether a candidate records its integration target and
+  base revision next to the artifact digest, and whether gates are evaluated
+  against that basis;
+- **drift**: when the target advances past the base, which outcome applies:
+  invalidate the evaluation, re-run only verification gates against the new
+  target, invalidate only on conflict or overlapping changes, or leave it valid
+  and check at integration time;
+- **integration step**: whether integration is part of completion, a later
+  typed effect under OD-032, or outside the product; who performs it and what a
+  failed integration does to terminal Work;
+- **conflict resolution**: a conflict produces rework and a new candidate, not
+  an edit of the evaluated one;
+- **ordering**: whether parallel candidates for one target are integrated in a
+  defined order, and how a waiting candidate learns that its basis changed.
+
+| Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Estimated production TS LOC |
+|---|---|---|---|---|
+| Record target and base in the candidate; target advance re-runs registered verification gates and invalidates on conflict; integration is a separate typed effect under OD-032 | 6 | 7 | 8 | 1,500–3,500 |
+| Ignore drift in completion; integration fails later and reopens Work | 5 | 3 | 5 | 400–1,000 |
+| Serialize all integration for one target through a queue that rebases and re-verifies each candidate before it can complete | 6 | 8 | 8 | 2,500–5,000 |
+
+These planning judgments cover candidate basis fields, drift detection,
+invalidation and the integration effect boundary over existing Work
+Coordination and completion evaluation ports. They exclude SCM adapters,
+continuous-integration providers, UI and tests, and are not measured
+reliability. The second option makes terminal Work unreliable whenever
+parallel work is normal.
+
 ## Transition and automation draft
 
 ```text
@@ -236,6 +283,10 @@ Useful mechanisms, without copying their full administrative models:
   never silently mutates existing Work.
 - Automation recursion, mass-update blast radius, and stale external-board mapping
   have explicit limits, evidence, and recovery paths.
+- Two Work items complete from the same base for the same target; after the
+  first integrates, the second candidate's outcome follows the selected drift
+  rule, and a candidate that no longer applies cleanly cannot complete Work
+  silently.
 
 ## Resolution
 
