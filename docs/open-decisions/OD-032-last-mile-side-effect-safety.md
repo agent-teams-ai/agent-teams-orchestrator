@@ -313,8 +313,8 @@ adapter/platform work remain excluded. These estimates authorize no work.
 
 These planning judgments cover request identity derivation, fingerprint rules
 and the already-applied outcome across the tool bridge and the coordination
-adapter. They exclude feature receipts, UI and tests, and are not measured
-reliability. Fingerprint-only deduplication across a generation or lineage can
+adapter. P excludes feature receipts and UI; T separately estimates scoped
+tests. These are not measured reliability. Fingerprint-only deduplication across a generation or lineage can
 suppress legitimate repeats; provider-call-only keys can duplicate re-issued
 calls. Neither is a general solution for additive commands. ADR-0063 makes a
 successor activation a new product attempt that sees prior effects in its
