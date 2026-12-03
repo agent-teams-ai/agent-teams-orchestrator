@@ -11,17 +11,17 @@ export async function ownedPostgres() {
   const socket = join(root, "socket");
   await mkdir(socket, { mode: 0o700 });
   const bin = process.env.TEST_POSTGRES_BIN ?? "/opt/homebrew/bin";
-  const connectionEnds = new Map<Pool, Set<Promise<void>>>();
+  const connectionEnds = new Map<Pool, Set<Promise<null>>>();
   const createPool = (options: PoolConfig) => {
     const pool = new Pool(options);
-    const ends = new Set<Promise<void>>();
+    const ends = new Set<Promise<null>>();
     connectionEnds.set(pool, ends);
     pool.on("connect", (client) => {
-      const ended = Promise.withResolvers<void>();
+      const ended = Promise.withResolvers<null>();
       ends.add(ended.promise);
       client.once("end", () => {
         ends.delete(ended.promise);
-        ended.resolve();
+        ended.resolve(null);
       });
     });
     return pool;
