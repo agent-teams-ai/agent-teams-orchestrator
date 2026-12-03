@@ -222,9 +222,9 @@ adapter/platform work remain excluded. These estimates authorize no work.
 
 These planning judgments cover candidate basis fields, drift detection,
 invalidation and the integration effect boundary over existing Work
-Coordination and completion evaluation ports. They exclude SCM adapters,
-continuous-integration providers, UI and tests, and are not measured
-reliability. The second option is credible when completion promises a verified
+Coordination and completion evaluation ports. P excludes SCM adapters,
+continuous-integration providers and UI; T separately estimates scoped tests.
+These are not measured reliability. The second option is credible when completion promises a verified
 artifact, not integration. Its later integration failure does not implicitly
 reopen terminal Work. The selected lifecycle may create follow-up Work or an
 explicit authorized reopening under ADR-0072. Invalidate only a guarantee the
