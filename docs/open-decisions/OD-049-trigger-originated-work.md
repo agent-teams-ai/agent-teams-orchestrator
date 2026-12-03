@@ -102,9 +102,9 @@ these estimates is low before a bounded spike. UI, deployment and unlisted
 adapter/platform work remain excluded. These estimates authorize no work.
 
 These planning judgments cover trigger definition, occurrence admission and
-recording over existing persistence and authority ports. They exclude UI,
-tests, connector intake and calendar libraries; the open policy choices below
-make the ranges uncertain. They are not measured capacity or reliability.
+recording over existing persistence and authority ports. P excludes UI,
+connector intake and calendar libraries; T separately estimates scoped tests.
+The open policy choices below make the ranges uncertain. They are not measured capacity or reliability.
 This document changes no code.
 
 The first two options preserve ordinary Work and compare the smallest product
