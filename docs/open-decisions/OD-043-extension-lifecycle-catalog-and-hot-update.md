@@ -207,6 +207,25 @@ Acceptance scenarios:
 5. A skill is revoked while a Run that composed it is active. The outcome for
    that Run is defined and recorded, and new Runs cannot compose it.
 
+### Install scope and activation consent
+
+ADR-0095 and ADR-0096 make manifest permissions requests and pin immutable
+digests, but two cases have no executable scenario yet. A comparable product,
+Paperclip, installs an upgrade in place before checking for added capabilities,
+and its next activation stores the new manifest without approval; it also
+limits hosted installs to a bundled catalog rather than deciding who may
+install code per tenant
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/1a42829/docs/competitors/paperclip-capability-audit-2026-12-03.md#implications-and-limits)).
+
+1. An extension update requests more permissions than the consented version.
+   It stays inactive, and no restart or re-activation adopts a manifest
+   or digest without consent; the previous consented version keeps running or the
+   extension is inactive, as decided.
+2. In a multi-tenant deployment, a tenant administrator tries to activate
+   extension code that runs in a host process shared with other tenants. It is
+   refused unless its isolation tier is qualified for hostile code; who may
+   install shared code is decided with OD-012.
+
 ## Resolution
 
 Open. Implementation must not invent these semantics implicitly.
