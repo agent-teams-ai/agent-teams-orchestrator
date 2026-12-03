@@ -162,6 +162,23 @@ The decision passes when each scenario has an exact expected result:
 11. A minute schedule returns after a year offline: missed-range evidence and
     catch-up work are bounded, and the independent start-lateness policy applies.
 
+## Approvals needed by unattended occurrences (2026-12-04)
+
+A trigger is not an approval, but an occurrence may reach an action whose
+selected OD-032 policy needs one while nobody is present. Scenario: a nightly
+dependency update reaches a dangerous action at 03:00. Waiting holds the Agent
+under ADR-0101 and blocks later occurrences under the overlap policy; silent
+refusal loses the work; reusing an earlier approval after the trigger was
+edited approves something nobody reviewed. The decision must choose, per
+trigger, wait with a deadline or refuse and record the occurrence as skipped
+with the missing approval named, and bind any reusable approval to the trigger
+revision and the exact action arguments so that any substantive edit voids it.
+
+A comparable gateway, OpenClaw, turns "always allow" from an automation into a
+grant bound to the job's configuration revision and the exact command, working
+directory and environment, and refuses at once when no approver is connected
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#orchestrator)).
+
 ## Resolution
 
 Open. When resolved, set `status: resolved`, add `resolved_by: ADR-NNNN`, and
