@@ -204,6 +204,24 @@ operation remain release gates. The complete evidence is in the
 - qualification distinguishes process liveness, authenticated SQL readiness,
   storage compatibility, and controlled recovery.
 
+## Runtime security-posture audit (2026-12-04)
+
+Scenario: a self-hosted operator exposes the control API beyond loopback,
+enables a debug flag or opens a Team to an unverified identity source, and
+nothing reports the drift until an incident. The decision should define a
+read-only posture command beside `host doctor` with stable check identifiers
+and severities, dangerous settings declared by modules and extensions
+(ADR-0095), suppressions that stay visible and that only a human governance
+action under OD-012 can change (never an Agent Run), and a fix mode limited to
+safe repairs. Lower priority: the host exposes the saved and the applied
+configuration revision separately, and an invalid change keeps the last
+accepted configuration.
+
+A comparable gateway, OpenClaw, ships such an audit with stable check IDs and
+safe-only fixes, but its suppressions live in configuration that agent shell
+commands can change under ordinary exec approval
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#defects-and-risks)).
+
 ## Resolution
 
 Open.
