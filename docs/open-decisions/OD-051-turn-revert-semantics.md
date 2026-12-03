@@ -1,0 +1,102 @@
+---
+id: OD-051
+type: open-decision
+status: open
+owner: run-orchestration
+summary: "Define what reverting an agent turn restores: conversation, Execution Directory files, or both, and how effects a revert cannot undo are shown."
+related:
+  - ADR-0062
+  - ADR-0072
+  - ADR-0101
+  - domain.contexts.run-orchestration
+  - domain.contexts.workspace-registry
+  - OD-032
+---
+
+# OD-051: Turn Revert Semantics
+
+## Decision required
+
+Users of coding agents expect to undo an agent turn: go back to the state
+before turn 3 and continue from there. No accepted decision defines that
+product action. Decide:
+
+- what a revert restores: the conversation, the Execution Directory files, or
+  both together;
+- which turns can be reverted and when: only while the participant is idle,
+  only in a change-isolated allocation, only the latest turns or any earlier
+  one;
+- what happens to the reverted turns: deleted, or retained and marked as
+  reverted;
+- how effects that a revert cannot undo are shown: comments, messages, Work
+  transitions, pushed commits, pull requests and external side effects;
+- what a revert does to completion candidates and approvals that referenced
+  the reverted state.
+
+## Constraints
+
+- Agent Runtime restore is explicit and creates a new generation. It "restores
+  conversation only, not filesystem state or effect truth", restores no old
+  callback authority, and admits no silent fresh fallback (agent-runtime
+  ADR-0091). Any file revert therefore needs a separate owner.
+- Workspace Registry owns the Execution Directory allocation, its
+  materialization and cleanup (ADR-0062). A file snapshot or restore is an
+  allocation capability, not a Run Orchestration mechanism, and it never
+  records raw paths as authority.
+- A shared-allowed allocation can hold changes from several participants.
+  Agent occupancy is per Agent, not per directory (ADR-0101).
+- External and product effects are not undone by a revert. OD-032 owns their
+  outcome, compensation and reconciliation; a revert must not imply they did
+  not happen.
+- Completion evaluation binds exact artifacts (ADR-0072); a candidate built
+  from reverted state must not silently remain valid.
+- Release without silent loss is proposed as OD-050
+  (agent-teams-ai/agent-teams-orchestrator#126); a revert must not become a
+  path that loses work without a durable copy.
+
+## Evidence
+
+A comparable product, Conductor, snapshots the branch as a private git ref
+before each turn. Reverting a turn "permanently" deletes later messages and
+code changes, and its documentation warns about several chats in one
+workspace
+([documentation audit](https://github.com/agent-teams-ai/engineering-research/blob/fdb0b96/docs/competitors/conductor-documentation-audit-2026-12-03.md#agent-execution)).
+That shows the expected user model (code and conversation together), and two
+risks: destructive history and unsafe concurrent writers.
+
+## Options
+
+| Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Estimated production TS LOC |
+|---|---|---|---|---|
+| Joint revert: Workspace Registry keeps a per-turn snapshot of a change-isolated allocation; revert restores files and creates a new runtime generation from the matching conversation checkpoint; reverted turns stay retained and marked; effects it cannot undo are listed | 6 | 7 | 7 | 2,000–4,500 |
+| Conversation-only revert, as Agent Runtime restore does today, with every surface stating that files and effects are unchanged | 7 | 3 | 7 | 500–1,200 |
+| No product revert; users rely on version control in the directory and start a new turn | 6 | 1 | 6 | 0–200 |
+
+These planning judgments cover the product command, snapshot references,
+retained turn history and the listing of effects a revert cannot undo across Run
+Orchestration, Workspace Registry and the runtime restore port. They exclude
+snapshot adapter mechanics, UI and tests, and are not measured reliability.
+The second option is consistent with ADR-0091 but leaves code and conversation
+out of step, which users are likely to misread as a full undo.
+
+## Acceptance criteria
+
+1. Revert turn 3 of 5 in a change-isolated allocation: files and conversation
+   match the state before turn 3, turns 3–5 remain readable and marked as reverted, and
+   the participant continues from a new generation.
+2. The same request in a shared-allowed allocation where another participant
+   also wrote files: the outcome is defined; it is refused or limited, never a
+   silent overwrite of the other participant's changes.
+3. Turn 4 posted a comment, moved a Work item and pushed a commit: the revert
+   lists each as not undone; nothing reports them as reverted.
+4. A completion candidate was built from turn 5: after the revert it is no
+   longer valid for completion.
+5. Revert is requested while the participant is running: it is refused or
+   waits for the defined safe point; it never races the active turn.
+6. Revert after a crash where the runtime checkpoint is missing or
+   incompatible: a typed failure, no fresh session silently substituted.
+
+## Resolution
+
+Open. When resolved, set `status: resolved`, add `resolved_by: ADR-NNNN`, and
+retain the deciding ADR in `related`.
