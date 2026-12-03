@@ -73,6 +73,7 @@ work for V1, without becoming resolved merely from that target selection.
 | OD-048 | [Mixed Human and AI Team Participation](OD-048-mixed-human-and-ai-team-participation.md) | architecture/domain | Open |
 | OD-049 | [OD-049: Trigger-Originated Work](OD-049-trigger-originated-work.md) | work-coordination | Open |
 | OD-050 | [OD-050: Execution Directory Allocation Envelope and Release](OD-050-execution-directory-allocation-envelope-and-release.md) | workspace-registry | Open |
+| OD-051 | [OD-051: Turn Revert Semantics](OD-051-turn-revert-semantics.md) | run-orchestration | Open |
 
 Use the [open-decision template](../templates/open-decision.md) for new entries.
 CI verifies that every record is listed and that table owner and status match its
