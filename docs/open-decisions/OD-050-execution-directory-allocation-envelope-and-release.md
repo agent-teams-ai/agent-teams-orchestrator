@@ -114,8 +114,8 @@ Within the leading option, open choices include:
    uses the authorized version or waits for the required approval, as selected.
 5. Release applies an owner-authorized retention/disposal policy bound to the
    allocation and lifecycle generation. Required output, including dirty files
-   or unpushed commits classified for retention, remains discoverable or release
-   is refused. Explicitly disposable output may be removed under that policy;
+   or commits not yet pushed that are classified for retention, remains
+   discoverable or release is refused. Explicitly disposable output may be removed under that policy;
    unknown classification refuses destructive cleanup. Retention stays within
    authorized custody and does not require copying secrets into a backup.
 6. Release with an unknown cleanup outcome keeps the allocation out of reuse
