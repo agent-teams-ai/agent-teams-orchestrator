@@ -79,8 +79,9 @@ adapter/platform work remain excluded. These estimates authorize no work.
 
 These planning judgments cover the product command, snapshot references,
 retained turn history and the listing of effects a revert cannot undo across Run
-Orchestration, Workspace Registry and the runtime restore port. They exclude
-snapshot adapter mechanics, UI and tests, and are not measured reliability.
+Orchestration, Workspace Registry and the runtime restore port. P excludes
+snapshot adapter mechanics and UI; T separately estimates scoped tests.
+These are not measured reliability.
 The second option is consistent with ADR-0091 but leaves code and conversation
 out of step, which users are likely to misread as a full undo.
 
