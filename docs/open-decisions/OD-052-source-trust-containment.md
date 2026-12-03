@@ -25,15 +25,21 @@ related:
 ## Decision required
 
 Decide how untrusted input changes what a Run may do, not only how its content
-is ranked. Today two rules cover untrusted input:
+is ranked. Two accepted boundaries constrain this decision:
 
 - [ADR-0055](../decisions/0055-security-boundaries-and-data-classification.md)
   and the [security architecture](../architecture/security-architecture.md#authority-and-untrusted-content):
   untrusted content never becomes a command without a typed authenticated
   boundary;
-- the [OD-028 instruction draft](OD-028-agent-context-lifecycle.md#manifest-and-instruction-draft):
-  untrusted content is ranked below every instruction source, cannot promote
-  itself, and summaries cannot lower its taint.
+- [ADR-0073](../decisions/0073-separate-agent-context-bounded-context.md)
+  assigns provenance, source basis and precedence to Agent Context and keeps
+  hard invariants in executable domain/application rules, independent of
+  model obedience.
+
+The retained [OD-028 instruction draft](OD-028-agent-context-lifecycle.md#manifest-and-instruction-draft)
+proposes concrete ranking, taint and derivation rules. Those details remain
+design and qualification input; resolving Agent Context ownership did not
+accept every draft mechanism.
 
 Content ranking alone does not establish technical authority reduction. First
 compare the existing bounded grants and last-mile enforcement with a concrete
@@ -59,12 +65,14 @@ coordination. The decision must define:
 - the audit record and the user-visible explanation of a containment decision.
 - tools that run outside the provider sandbox on a Run's behalf (preview,
   fetch, render or delegation tools served by the Orchestrator or the runtime
-  host): whether they inherit the Run's network and egress restrictions, and
-  that a read-only annotation never means "no egress";
-- content a principal forwards or approves on behalf of an outside author
-  (guest, external collaborator, connector sender): whether forwarding keeps the
-  outside source class, and how the author reaches the provider as structured
-  provenance rather than an in-band text label.
+  host): how their existing capability boundaries enforce current grants and
+  any selected network and egress restrictions, or refuse unsupported requests;
+  a read-only annotation does not prove egress enforcement;
+- content a principal forwards from an outside author (guest, external
+  collaborator, connector sender): preserve source class and derivation,
+  distinguish authenticated forwarding from authorship and any separate
+  approval, and qualify the delivery and provider mapping without trusting
+  content-controlled labels.
 
 ## Constraints
 
@@ -138,12 +146,13 @@ refusal as final
 Paperclip applies containment at origin only; ingestion taint is not
 established there.
 
-A second product, T3 Code, shows both forwarding and host-tool gaps. Its
-preview tool is marked read-only and allowed in read-only and plan modes, yet
-fetches pages through the server's own browser, which blocks only local
-networks, so a turn with no network in its provider sandbox can still reach
-public hosts. A guest's message that the owner sends reaches the agent as an
-in-band "sent by the owner" label in the thread's current permission mode
+A pinned source audit of T3 Code identifies a host-tool qualification risk.
+Its read-only preview tool uses a server browser outside the provider sandbox,
+so that sandbox's egress restriction alone does not establish host-tool
+enforcement. The audit also traces member-forwarded guest text into an
+owner-attributed in-band label under the thread's current permission mode.
+These are source-derived findings for the cited paths, not executed behavior;
+authorized forwarding still needs distinct source provenance
 ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/b815a14/docs/competitors/t3code-capability-audit-2026-12-03.md#defects-and-risks)).
 
 Open choices where a containment profile is selected:
@@ -194,14 +203,18 @@ The decision passes when each scenario has an exact expected result:
 10. Agents exchange ordinary authorized messages and review external material
     within a bounded policy without requesting a human approval for each item.
     Sensitive authority widening is still refused or follows its explicit policy.
-11. A contained Run with an egress restriction calls a host-served preview or
-    fetch tool. The tool's network access is the intersection of the Run's
-    restriction and the tool's own policy; a read-only annotation does not
-    exempt it.
-12. A member forwards a guest's text into a Run. The forwarded item keeps the
-    guest's source class for any selected containment, the forwarding is
-    recorded as approval rather than authorship, and the provider receives the
-    author as structured provenance, not as a prefix the guest could imitate.
+11. Under a selected profile that restricts egress, a host-served preview or
+    fetch tool applies current grants and the intersection of the Run's
+    restriction with its own policy at its existing capability boundary.
+    Unsupported enforcement refuses the request before network dispatch; a
+    read-only annotation does not exempt it.
+12. A member forwards a guest's text into a Run. The item retains the guest's
+    source class for any selected containment. Original authorship,
+    authenticated forwarding and any separately required approval remain
+    distinct. Trusted delivery metadata and a qualified provider mapping retain
+    provenance; guest-controlled labels cannot alter it or grant authority.
+    If a required attribution guarantee is unsupported, refuse the affected
+    delivery; an in-band label does not supply that guarantee.
 
 ## Resolution
 
