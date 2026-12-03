@@ -277,9 +277,9 @@ these estimates is low before a bounded spike. UI, deployment and unlisted
 adapter/platform work remain excluded. These estimates authorize no work.
 
 These planning judgments cover classification, the governance action list and
-proof verification inside the Orchestrator authorization ports. They exclude
-UI, provider-side session features, AR containment work and tests. They are not
-measured reliability. The first alternative depends on the browser session
+proof verification inside the Orchestrator authorization ports. P excludes UI,
+provider-side session features and AR containment work; T separately estimates
+scoped tests. These are not measured reliability. The first alternative depends on the browser session
 custody direction (Q12); its exact proof mechanism, validity, action binding,
 single-use consumption and replay handling are open. Token lifetime alone is
 not proof of human presence. A Desktop or UI
