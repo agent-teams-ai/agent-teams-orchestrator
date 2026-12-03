@@ -204,9 +204,10 @@ These planning judgments cover pinning, approval records, update and drift
 detection over the existing Agent Context, Policy and Risk and Approval
 Management ports, plus the `ar` enforcement hook. P excludes UI, catalog
 service work and provider adapters; T separately estimates scoped tests.
-These are not measured reliability. The second alternative suits first-party material; third-party
-skills and live MCP servers usually have no publisher signature, so it does not
-remove the need for the first.
+These are not measured reliability. If dynamic third-party admission is selected,
+signed packaging alone does not replace the pinning and drift checks in the
+first alternative. The deferral option admits no new dynamic surface and does
+not require implementing that first alternative.
 
 Acceptance scenarios:
 
@@ -216,8 +217,9 @@ Acceptance scenarios:
 2. An approved MCP server changes one tool's description under the same name.
    The next call to that tool is refused as unapproved; other tools still work.
 3. An MCP server adds a tool. It is not callable until approved.
-4. An agent turn tries to approve its own skill update or tool set. It is
-   refused under OD-012.
+4. An agent tries to authorize new authority or bypass the selected skill or
+   tool-set update policy. It is refused under OD-012. An already-authorized
+   routine update may proceed within that policy without widening authority.
 5. A skill is revoked while a Run that composed it is active. The outcome for
    that Run is defined and recorded, and new Runs cannot compose it.
 
