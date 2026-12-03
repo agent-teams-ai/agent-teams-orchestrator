@@ -65,6 +65,8 @@ The retained `Cross-context process manager` fingerprint is in the
 - timeout, retry-budget, unknown-outcome, and operator-escalation rules;
 - replan after stale Work revision and active-Run topology changes;
 - terminal Run reopening versus successor Run.
+- what a successor Run's Agent is told about uncertain prior effects (see
+  below).
 
 OD-032 owns the general last-mile safety and ambiguous external-effect model.
 This decision remains responsible for Run-specific continuation, compensation,
@@ -85,6 +87,27 @@ The current leading rules are:
 
 The remaining rules follow accepted authority and failure-isolation constraints
 unless a future product requirement reopens them through a new decision.
+
+### Uncertain prior effects in successor context (2026-12-04)
+
+Scenario: a host restart cuts off an Agent while it pushes a branch, and
+reconciliation leaves the push ambiguous. A person approves a successor Run. If
+its Agent Context does not say that the previous attempt may already have
+pushed, the Agent may push or migrate twice. The decision must define a typed
+notice that Run Orchestration hands to Agent Context (ADR-0073) for a successor
+Run: built from reconciliation evidence for each uncertain effect, naming what
+may have happened and what to confirm before repeating it, carrying no raw
+provider content, and creating no automatic continuation.
+
+A comparable client, T3 Code, sends a fixed continuation text after a server
+restart telling the agent that earlier commands may or may not have finished
+and to confirm before repeating state-changing actions; it continues
+automatically, which this product does not
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/b815a14/docs/competitors/t3code-capability-audit-2026-12-03.md#orchestrator)).
+
+Acceptance: a successor Run after an ambiguous push receives a notice naming
+the push and its reconciliation state; a successor after a fully reconciled
+attempt receives none; no notice starts a Run by itself.
 
 ## Resolution
 
