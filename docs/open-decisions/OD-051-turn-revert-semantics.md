@@ -64,15 +64,15 @@ workspace
 That shows the expected user model (code and conversation together), and two
 risks: destructive history and unsafe concurrent writers.
 
-A second product, T3 Code, separates "conversation only" from "files too" and
-restores files with a per-folder snapshot that compensates in reverse when one
-folder fails. Its ordering is the opposite risk: it asks the provider to roll
-back the conversation first, which for Codex is destructive, and restores files
-second. When the file step fails, for example on a held Git index lock, the
-provider has lost the later turns while the product still shows them and the
-files keep their edits. Its safety check also sees only writers it tracks, so
-an editor or terminal agent in the same directory is overwritten without a
-recoverable copy
+A second product, T3 Code, separates "conversation only" from "files too".
+A pinned source audit describes per-folder snapshots with reverse compensation,
+but identifies a path where destructive Codex conversation rollback precedes
+a failed file restore, leaving the two states inconsistent. This is a
+source-derived risk, not an observed execution; reversing the order alone does
+not make joint restore atomic. The audit also finds that the writer check
+covers product-tracked writers only, so an editor or terminal agent sharing
+the directory may have edits overwritten without a product-retained recovery
+copy
 ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/b815a14/docs/competitors/t3code-capability-audit-2026-12-03.md#defects-and-risks)).
 
 ## Options
@@ -121,14 +121,21 @@ listing joint restore does not select it over the smaller alternatives.
    no generation resumes against mismatched state. Existing owner-local intent
    and reconciliation retain the recoverable result; no cross-context atomic
    transaction or deletion of the prior evidence is assumed.
-8. In the joint option, the provider's conversation step is destructive and the
-   file step then fails: the order of steps, or a non-destructive conversation
-   step, leaves the participant able to continue on matching state; a profile
-   offering only destructive conversation revert declares it before revert is
-   offered.
-9. A writer the product does not track (an editor or a terminal agent) changed
-   files in the allocation after the target turn: the revert refuses, or keeps
-   a durable copy of those changes, never overwrites them silently.
+8. In the joint option, the profile declares destructive conversation rollback
+   before offering the capability. Test failure and unknown outcomes after
+   either step; changing the order or using a non-destructive step alone does
+   not prove joint completion. Unsupported guarantees are refused before
+   destructive dispatch. Partial or unknown results retain recovery evidence
+   and remain in reconciliation; no generation resumes until matching state
+   is proved.
+9. An editor or terminal agent outside product tracking changed files after the
+   target turn. Tracked-writer absence is not evidence of exclusive access.
+   Refuse joint restore if the selected profile cannot protect those writes;
+   otherwise required changes remain recoverable under the owner-authorized
+   policy bound to the allocation generation. Explicitly disposable output
+   follows that policy; unknown disposition blocks destructive restore.
+   Retention stays within authorized custody and does not require copying
+   secrets into a backup.
 
 ## Resolution
 
