@@ -293,6 +293,20 @@ Related choices remain with [OD-027](OD-027-configurable-work-lifecycle.md),
   Run Orchestration;
 - exact downgrade and recovery behavior for unsupported safe-point or wake
   capabilities.
+- whether a teammate's result reaches a running turn as a steer, at the next
+  safe point, or only after the turn. Runtime ADR-0093 refuses steering from
+  any principal other than the operation's owner, so a mid-turn delivery needs
+  a product rule under which the Orchestrator re-issues it as the owner, and a
+  fair order between automatic deliveries and the person's own queued input;
+- the payload classification of each human notification channel (mobile push,
+  email, chat), and whether any channel may carry an actionable decision.
+
+A comparable client, T3 Code, steers delegated-task results into a running
+parent turn only when the provider can steer without cancelling pending tools,
+queues them otherwise, and orders automatic deliveries and human input by
+request time so neither starves the other. Its push payloads carry only fixed
+headlines and titles, and a notification offers no approve action
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/b815a14/docs/competitors/t3code-capability-audit-2026-12-03.md#orchestrator)).
 
 ## Acceptance criteria
 
@@ -314,6 +328,13 @@ Related choices remain with [OD-027](OD-027-configurable-work-lifecycle.md),
   decide, AR and tools act, and typed outcomes begin the next observation cycle.
 - Shared infrastructure reuse is limited to technical outbox, idempotency,
   connection, serialization, and transport primitives.
+- A reviewer Agent finishes while the implementer is 40 minutes into a turn:
+  the result is delivered at the selected point, never as the human owner's own
+  steer without a recorded product rule, and never overtakes earlier human input.
+- An approval request reaches a person through a third-party push channel: the
+  payload stays within the channel's declared classification, and the decision
+  is answered only inside an authenticated session, under the human-presence
+  rule of OD-012.
 
 ## Resolution
 
