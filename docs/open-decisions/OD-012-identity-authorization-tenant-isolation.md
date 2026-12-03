@@ -363,6 +363,25 @@ The owning ADR must record which cases passed, source/configuration revisions,
 custom code and operator work, accepted scope, and remaining gaps. A source
 review or passing token exchange alone is not acceptance evidence.
 
+## External sender identity strength and absent authority data (2026-12-04)
+
+When connectors are admitted (ADR-0074, OD-034), an external sender is mapped
+to a principal. Scenario: a chat connector maps "alice" to a member by display
+name, or through a relay that does not authenticate senders; anyone who takes
+the name gains the member's authority. The decision must define that each
+mapping keys on installation, account and the immutable native identifier,
+records how strongly the transport authenticated it and how the link was
+proven (administrator attestation or a code sent from that account), that
+authorization can require a minimum strength, and that mutable attributes never
+select authority. Separately, missing authorization data on a request never
+defaults to full authority, and a shared deployment secret is not an owner.
+
+A comparable gateway, OpenClaw, ranks sender identifiers by strength and proves
+links by attestation or code, yet lets per-sender tool grants and its
+host-escape allowlist match display names, and gives full operator scope to a
+proxied request without a scopes header
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#defects-and-risks)).
+
 ## Resolution
 
 Open.
