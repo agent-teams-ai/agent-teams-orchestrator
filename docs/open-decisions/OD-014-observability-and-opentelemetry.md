@@ -80,6 +80,20 @@ sampling, tenant-aware exporter authorization, long-outage memory pressure,
 browser trust boundaries, real Temporal interceptors, TLS rotation, and legal
 deletion remain open.
 
+## Redaction that configuration cannot weaken (2026-12-04)
+
+Scenario: an operator adds a redaction rule for internal hostnames, and the
+built-in credential detectors silently stop applying to exported telemetry and
+support bundles. The decision must define that operator rules only add to the
+built-in redaction profile, that a diagnostic export lists every destination
+and each third-party upload needs its own consent, and that raw local logs are
+classified at the level of the data they may contain.
+
+A comparable gateway, OpenClaw, replaces its built-in patterns when a valid
+custom list is set (an invalid list keeps them), and one diagnostics approval
+also uploads agent threads to a provider without listing them
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#defects-and-risks)).
+
 ## Resolution
 
 Open. [ADR-0120](../decisions/0120-baseline-opentelemetry-profile.md) proposes
