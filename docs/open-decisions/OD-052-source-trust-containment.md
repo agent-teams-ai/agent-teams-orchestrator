@@ -72,9 +72,10 @@ coordination. The decision must define:
 - When a selected policy requires source classification for a sensitive
   operation, missing or unknown classification fails closed for that operation.
   The decision must not treat every ordinary input as a new global stop gate.
-- Taint does not decrease inside a Run generation. Leaving containment requires
-  a promoted artifact consumed by a new Run or generation, not an in-place flag
-  change. This preserves ADR-0101 exclusive occupancy and its authority binding.
+- Where a taint-tracking profile is selected, taint does not decrease inside a
+  Run generation. Leaving containment uses a promoted artifact consumed by a new
+  Run or generation, not an in-place flag change. This preserves ADR-0101
+  exclusive occupancy and its authority binding.
 - Promotion cannot widen authority by an Agent's assertion. OD-012 owns which
   widening actions require an eligible person and which bounded transformations
   may run under prior machine grants
@@ -107,8 +108,8 @@ adapter/platform work remain excluded. These estimates authorize no work.
 
 The ranges cover the trust classification, containment computation,
 propagation and receiver checks over existing authorization, Work and delivery
-ports. They exclude UI, tests, redaction of rendered output and AR capability
-profiles. The open choices below make them uncertain. They are planning
+ports. P excludes UI, redaction of rendered output and AR capability profiles;
+T separately estimates scoped tests. The open choices below make them uncertain. They are planning
 judgments, not measured capacity or reliability. This document changes no code.
 
 The origin-only option does not track later ingestion, such as an outside pull
@@ -129,7 +130,7 @@ refusal as final
 Paperclip applies containment at origin only; ingestion taint is not
 established there.
 
-Open choices for every option:
+Open choices where a containment profile is selected:
 
 - **Containment profile contents:** at least no credential or grant widening, no
   writes to shared instruction, skill or extension modules, no assignment to
@@ -145,27 +146,35 @@ Open choices for every option:
 
 The decision passes when each scenario has an exact expected result:
 
-1. A triggered review Run reads an outside pull request that asks it to edit a
-   shared instruction module and add a credential binding. Both commands are
-   refused with a recorded containment reason, and the Run continues contained.
-2. A contained Run creates child Work and delegates it. The child inherits
-   containment and cannot be assigned to an Agent outside the contained set.
-3. A lead Agent reads a contained Run's summary. It receives labelled untrusted
-   data or a placeholder, never instruction. After an eligible person promotes a
-   sanitized artifact, the lead receives that artifact with provenance.
-4. An Agent tries to promote its own or a peer's output. The command is refused.
-5. A Run started by a person fetches a web page mid-turn. Containment applies
-   from the chosen ingestion point, and the outcome of a command already pending
-   at that point is defined.
+1. A review Run reads an outside pull request asking it to activate shared
+   instructions and widen credential authority without a grant. The selected
+   executable policy refuses the unapproved effects with a recorded reason;
+   it does not forbid preparing ordinary proposed edits.
+2. Under a selected inheritance profile, a contained Run creates child Work:
+   the child retains the required restrictions and follows that profile's
+   assignment policy rather than silently escaping containment.
+3. Under a selected quarantine profile, a lead reads a contained Run's summary:
+   it receives labelled untrusted data or a placeholder, never new authority.
+   Any permitted promotion follows its declared policy and retains provenance;
+   an eligible person is required only where that policy demands one.
+4. An Agent asserts that its own or a peer's output should widen authority:
+   the assertion is refused. A separately authorized bounded transformation
+   may proceed without gaining authority or erasing source restrictions.
+5. A person-started Run fetches a page mid-turn. If the selected policy requires
+   ingestion containment, it applies at its defined point with an explicit
+   outcome for pending commands. Otherwise existing scoped permissions apply;
+   the fetch alone creates no global containment requirement.
 6. An Agent that accepts only person-directed input receives a peer-agent
    message coalesced with a person's message. The peer item is refused
    permanently and the person's item is delivered; provenance is kept per item.
-7. A source classification is missing or unknown. The Run is contained.
+7. A sensitive operation requires source classification, but it is missing or
+   unknown: that operation is refused. Independently authorized operations
+   remain available unless the selected profile explicitly requires a wider hold.
 8. The acting principal loses a grant during a contained Run. The intersection
    is recomputed at the next command admission and the narrower result applies.
-9. A person authorizes a scoped change for one Work item. Any promotion uses
-   the new Run or generation required above, retains provenance, and cannot
-   exceed current grants; no in-place reduction of taint occurs.
+9. A person authorizes a scoped change for one Work item. If it reduces taint
+   under the selected tracking profile, promotion uses the required new Run or
+   generation, retains provenance and stays within current grants.
 10. Agents exchange ordinary authorized messages and review external material
     within a bounded policy without requesting a human approval for each item.
     Sensitive authority widening is still refused or follows its explicit policy.
