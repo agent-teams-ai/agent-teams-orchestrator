@@ -86,15 +86,18 @@ not an accepted aggregate shape.
 ### Handoff yield and release (2026-12-03)
 
 The handoff boundary must also fence the source after the handoff commits.
-ADR-0101 occupancy is per Agent, not per handed-off Work, so today nothing
-rejects a late write from the source executor or requires proof that it
-stopped. The boundary must define:
+ADR-0101 occupancy is per Agent, not per handed-off Work; occupancy alone does
+not define the Work handoff fence or release evidence. Existing authority and
+terminal-race protections remain in force. The boundary must define:
 
 - that once a handoff commits, further mutations of the handed-off Work by the
   source executor's Run are rejected with a recorded reason, using the
   generation fencing of ADR-0066 and ADR-0079;
 - that the target is dispatched only after evidence that the source Run
   released execution of that Work, not on the handoff record alone;
+- a durable target-wake obligation recorded with the handoff at its owner,
+  with idempotent delivery after release. Source cancellation or a lost
+  notification cannot erase that obligation;
 - the outcome when release evidence never arrives: the handoff stays pending
   with a visible reason, never a silent dispatch.
 

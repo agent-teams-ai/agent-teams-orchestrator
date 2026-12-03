@@ -20,12 +20,13 @@ related:
 
 ## Decision required
 
-ADR-0100 makes Agents persistent, but nothing an Agent learns survives its Run.
-Restore after an interruption is conversation-only in AR, execution directories
-are released after a Run (proposed OD-050,
-[#126](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/126)),
-and the [extension points](../architecture/extension-points.md#memory) defer
-memory as a future supporting subdomain while forbidding a global mutable store.
+ADR-0100 makes Agents persistent, but a dedicated Agent-writable working-memory
+contract across Runs is not defined. Existing durable Work, conversation and
+source records are not absent or replaced by this proposal. AR conversation
+restore does not itself define a memory store, and an allocation's independent
+release lifecycle does not guarantee retention of Agent notes. The
+[extension points](../architecture/extension-points.md#memory) defer memory as
+a future supporting subdomain while forbidding a global mutable store.
 
 Scenario: a reviewer Agent records a project's conventions during Run 1, and
 Run 2 starts without them. Today users either edit the Agent definition, which
@@ -61,21 +62,30 @@ and if so define:
   (ADR-0073). Summaries and retrieval keep derivation edges and taint (OD-028).
 - Curated Agent definitions stay immutable versions (ADR-0100). Working memory
   never changes a definition version.
-- Exclusive occupancy (ADR-0101) means one active Run per Agent, so memory
-  sync-back has no concurrent writer from the same Agent; the decision must keep
-  that property rather than add merge rules for parallel Runs.
+- Exclusive occupancy (ADR-0101) permits one active Run per Agent, but does not
+  fence delayed sync-back, human edits or restored state. A save must carry its
+  source generation and expected memory revision; stale writes are rejected or
+  reconciled by the memory owner before a successor consumes them. This is not
+  permission to add parallel Agent Runs or a universal merge engine.
 - AR materializes and returns bytes but owns no product memory semantics.
   Raw secrets never enter memory; only `SecretRef` values may be recorded.
-- Memory is tenant-scoped. It is never shared across Agents or tenants without a
-  separate decision.
+- Memory is tenant-scoped and preserves each contribution's source access
+  restrictions. Per-Agent identity alone cannot authorize disclosure into a
+  different Project; Agent Context rechecks current source grants at retrieval.
+  It is never shared across Agents or tenants without a separate decision.
 
 ## Options
 
-| Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Estimated production TS LOC |
-|---|---|---|---|---|
-| Per-Agent memory owned by an Agent Memory capability, mounted by AR outside the workspace, synced back at proven stop | 6 | 6 | 7 | 2,000–4,500 |
-| Memory as an Agent Context source only: Agents propose notes, a person curates them into versioned instructions | 7 | 3 | 8 | 600–1,500 |
-| No working memory; Agents rely on repository files and conversation restore | 6 | 1 | 5 | 0–200 |
+| Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Production/integration TS LOC (P) | Test/fixture TS LOC (T) | Engineer-days |
+|---|---|---|---|---|---|---|
+| Per-Agent memory owned by an Agent Memory capability, mounted by AR outside the workspace, synced back at proven stop | 6 | 6 | 7 | 2,000–4,500 | 1,200–2,500 | 12–25 |
+| Memory as an Agent Context source only: Agents propose notes, a person curates them into versioned instructions | 7 | 3 | 8 | 600–1,500 | 400–1,000 | 5–10 |
+| No working memory; Agents rely on repository files and conversation restore | 6 | 1 | 5 | 0–200 | 0–150 | 1–2 |
+
+P and T are separate incremental estimates. Days assume one experienced
+engineer, existing qualified dependencies and focused review; confidence in
+these estimates is low before a bounded spike. UI, deployment and unlisted
+adapter/platform work remain excluded. These estimates authorize no work.
 
 The ranges cover the memory store, materialization contract and sync-back over
 existing persistence, blob and AR ports. They exclude UI, tests, retrieval or
@@ -108,6 +118,10 @@ The decision passes when each scenario has an exact expected result:
 5. An erasure request for a person removes their content from Agent memory
    under OD-029 and leaves a provenance record without the content.
 6. Editing memory never creates a new Agent definition or Team version.
+7. A delayed save from a predecessor arrives after successor memory exists:
+   the old generation cannot overwrite the newer revision.
+8. One Agent moves from Project A to Project B or loses source access:
+   restricted notes from A are not disclosed in B or after revocation.
 
 ## Resolution
 

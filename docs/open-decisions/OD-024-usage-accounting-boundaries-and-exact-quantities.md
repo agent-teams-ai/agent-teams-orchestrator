@@ -121,10 +121,11 @@ also define:
   turn, or allowed to finish within the policy's declared overshoot;
 - who may override or raise the limit; an override is a recorded governance
   action by an eligible person, not an Agent capability;
-- the resume obligation after an override: one keyed continuation per stopped
-  Run, created only while its Work is still open and assigned and the stopped
-  Run is still the latest for that Work, so repeated resume commands never
-  duplicate work and completed work is never repeated;
+- the resume obligation after an override: at most one keyed successor for an
+  eligible stopped Run, only while its Work is still open and assigned and the
+  stopped Run is still current. Cancellation alone does not prove effects did
+  not occur; uncertain outcomes remain in reconciliation before any retry.
+  Recheck current grants, all hold sources and runtime release evidence;
 - how the hold, the stopped Runs and the resume appear to the user (OD-026).
 
 A comparable product, Paperclip, implements this loop: a hard stop holds the
@@ -148,9 +149,9 @@ manual and company holds are independent
 - Drizzle codec and representative workload spikes validate the accepted
   arithmetic baseline before production schema materialization.
 - a Team hard-limit breach with three Runs mid-turn, followed by an owner
-  raising the limit, yields exactly one continuation per stopped Run, none for
-  Runs that completed, and a manual hold on one Agent still applies after the
-  budget hold clears.
+  raising the limit, yields one continuation per eligible reconciled Run, none
+  for completed or uncertain Runs, and a manual hold still applies after the
+  budget hold clears. Duplicate override delivery creates no second successor.
 
 ## Resolution
 

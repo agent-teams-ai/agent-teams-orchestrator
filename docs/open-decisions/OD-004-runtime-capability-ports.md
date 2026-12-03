@@ -75,11 +75,14 @@ The matrix must therefore also define:
   dependency and model refusal, each with whether provider work provably did
   not start; accounts stay AR-private;
 - an Agent- or binding-level run-eligibility hold owned by Run Orchestration that
-  defers new activations while a person-actionable class is active, releases at
-  the not-before time or after re-verification, and is a restriction source
-  separate from budget and manual holds;
+  defers affected new activations while a person-actionable class is active and
+  is separate from budget and manual holds. A not-before time only permits
+  re-verification; it does not prove restored allowance or clear another hold.
+  Release uses current evidence bound to the same execution configuration;
 - re-verification of an Agent's execution configuration after it changes,
-  before the Agent is shown as available.
+  before the Agent is shown as available. A late result for an old binding or
+  configuration cannot clear the current hold, and an unknown work-start
+  outcome cannot be converted into an automatic retry.
 
 AR still never retries; a product retry stays a successor ParticipantActivation
 decided by the Orchestrator. This is separate from the turn liveness budgets

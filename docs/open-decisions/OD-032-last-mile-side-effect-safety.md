@@ -238,20 +238,25 @@ approval and technical runtime permission state. The later research must resolve
    approval at dispatch admission, which technical checks the outbound capability
    performs, what AR independently enforces for runtime actions, and how stale,
    conflicting, or unknown outcomes are handled.
-5. **Terminal outcomes and continuation:** every terminal outcome (approve,
-   reject, request revision, expire, cancel, target gone) owes a durable
-   continuation to the requesting Run or Work, so no requester waits on a
-   decision that will never wake it. A pending approval lapses when its target
-   Work completes or is cancelled. Every transition, including revision and
-   resubmission, is guarded by the expected current state.
+5. **Outcome delivery and continuation:** every outcome that settles or
+   changes the request (approve, reject, request revision, expire, cancel,
+   target gone) owes durable delivery to its owner. Revision is not necessarily
+   terminal. A continuation is created only if the current requester and target
+   remain eligible; a completed or reassigned target is settled without a new
+   activation. A pending approval lapses when its target Work closes. Every
+   transition, including revision and resubmission, checks expected state.
 6. **Agent capability and credential requests:** an Agent may ask for a tool
    profile, credential binding or, once OD-034 allows it, a connection it lacks.
    The request is addressed to an eligible person, never approved by the
    requester, deduplicated per Work, requester and capability, and expires when
-   the Work closes or is reassigned. The grant and the continuation commit
-   together, and a decline is remembered so the Agent does not ask again.
-   [OD-012](OD-012-identity-authorization-tenant-isolation.md) owns the grant
-   semantics.
+   the Work closes or is reassigned. The configured authority provider owns
+   the grant. Each owner commits its local state and durable delivery obligation;
+   idempotent handoff and reconciliation join grant evidence to a guarded
+   continuation, with no cross-context transaction. Recheck the current request,
+   assignment and grant before activation. Retain a decline for its request
+   scope so retries do not repeatedly prompt; later changed requirements use an
+   explicit new request. [OD-012](OD-012-identity-authorization-tenant-isolation.md)
+   owns the grant semantics.
 
 A comparable product, Paperclip, shows both failure modes: revision and
 resubmission update an approval without checking its current state, a rejected
@@ -306,9 +311,10 @@ a universal approval engine or a completed runtime permission contract.
   safety;
 - reconciliation and manual recovery are authorized, durable, observable
   operations rather than database edits.
-- a rejected, revised, expired or target-invalidated approval resumes its
-  requester exactly once, and a concurrent approve and revision request on the
-  same approval leave one recorded outcome;
+- a rejected, revised, expired or target-invalidated approval produces one
+  durable settlement and at most one eligible continuation; a closed target is
+  never reactivated. Concurrent approval and revision preserve one valid
+  state-checked transition;
 - an Agent's request for a missing capability, granted after the Work was
   reassigned, widens no one's authority and resumes nothing.
 
