@@ -79,8 +79,8 @@ adapter/platform work remain excluded. These estimates authorize no work.
 These planning judgments cover allocation records, envelope assignment and
 release, command versioning and approval references, and release checks over
 existing Workspace Registry, Policy and Risk and Approval Management ports.
-They exclude adapter mechanics, AR enforcement, UI and tests, and are not
-measured reliability. A disjoint port range or database name prevents some
+P excludes adapter mechanics, AR enforcement and UI; T separately estimates
+scoped tests. These are not measured reliability. A disjoint port range or database name prevents some
 accidental clashes; it does not prove data isolation. Required access isolation
 needs qualified adapter/runtime enforcement under ADR-0062 or refusal before
 activation. No option creates a second process-custody owner or a universal
@@ -112,11 +112,15 @@ Within the leading option, open choices include:
    authoring the edit alone grants no new authority.
 4. A repository update changes the preparation command: the next allocation
    uses the authorized version or waits for the required approval, as selected.
-5. An allocation with a dirty tree and a commit not yet pushed is released: either
-   release is refused with a typed reason, or a durable, discoverable copy
-   exists afterwards. Nothing is silently deleted.
-6. Release of an allocation whose cleanup outcome is unknown keeps it out of
-   reuse and preserves its content until reconciliation.
+5. Release applies an owner-authorized retention/disposal policy bound to the
+   allocation and lifecycle generation. Required output, including dirty files
+   or unpushed commits classified for retention, remains discoverable or release
+   is refused. Explicitly disposable output may be removed under that policy;
+   unknown classification refuses destructive cleanup. Retention stays within
+   authorized custody and does not require copying secrets into a backup.
+6. Release with an unknown cleanup outcome keeps the allocation out of reuse
+   and preserves required output until reconciliation. A stale disposition
+   cannot delete a successor generation's data.
 
 ## Resolution
 
