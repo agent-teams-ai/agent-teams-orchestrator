@@ -169,6 +169,21 @@ independent durability boundary. Before that point this draft defines constraint
 only and does not justify creating a package, aggregate, or generic workflow
 engine.
 
+## Restore never revives revoked authority (2026-12-04)
+
+Erasure already must survive restore. Authority needs the same rule. Scenario:
+an operator revokes a stolen device and rotates a provider credential, then
+restores last night's backup after a disk failure; the restored state holds the
+old enrollment and credential generation. The decision must define that
+revocation and rotation epochs live outside the restorable snapshot or are
+re-applied before the host reports ready, and that restored grants,
+enrollments, approvals and credential generations are checked against them.
+
+A comparable gateway, OpenClaw, warns that a restore rolls back approvals and
+delivery state, but its backups contain device records and tokens and the
+warning does not mention revocations
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#defects-and-risks)).
+
 ## Resolution
 
 Open for policy source selection, concrete retention classes and durations,
