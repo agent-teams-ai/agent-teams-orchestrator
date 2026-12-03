@@ -72,6 +72,7 @@ work for V1, without becoming resolved merely from that target selection.
 | OD-047 | [Team coordination model](OD-047-team-coordination-model.md)                                                             | architecture/domain      | Resolved by ADR-0101 |
 | OD-048 | [Mixed Human and AI Team Participation](OD-048-mixed-human-and-ai-team-participation.md) | architecture/domain | Open |
 | OD-049 | [OD-049: Trigger-Originated Work](OD-049-trigger-originated-work.md) | work-coordination | Open |
+| OD-050 | [OD-050: Execution Directory Allocation Envelope and Release](OD-050-execution-directory-allocation-envelope-and-release.md) | workspace-registry | Open |
 
 Use the [open-decision template](../templates/open-decision.md) for new entries.
 CI verifies that every record is listed and that table owner and status match its
