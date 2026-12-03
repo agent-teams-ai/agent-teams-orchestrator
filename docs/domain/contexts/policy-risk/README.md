@@ -27,6 +27,10 @@ owns the deferred approval and dispatch research; this dossier does not select
 approvers, mandate human approval for every action, or accept an enforcement
 mechanism.
 
+[OD-052](../../../open-decisions/OD-052-source-trust-containment.md) owns how
+untrusted input narrows a Run's effective authority and how contained output
+and agent-originated input are handled.
+
 Discovery artifacts are not yet complete. Use the
 [bounded-context template](../../../templates/bounded-context.md) before changing
 this dossier to accepted.
