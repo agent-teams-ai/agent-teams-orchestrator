@@ -65,6 +65,14 @@ This evidence selects no new enrollment model or transport qualification.
 - protocol N/N-1 negotiation and capability downgrade behavior;
 - proof that a local runtime cannot attach to another Target or tenant;
 - proof that Desktop closure does not silently terminate durable accepted work.
+- proof that signing in to a product or relay account alone never enrolls a
+  device into execution-capable scope, and that each deployment profile states
+  whether a hosted relay or tunnel can read channel traffic in plaintext.
+
+A comparable client, T3 Code, lets any device signed in to the same relay
+account receive full scope, including terminal access, unless device approval
+is turned on; its relay carries TLS per hop, not end-to-end encryption
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/b815a14/docs/competitors/t3code-capability-audit-2026-12-03.md#defects-and-risks)).
 
 ## Candidate Directions
 
