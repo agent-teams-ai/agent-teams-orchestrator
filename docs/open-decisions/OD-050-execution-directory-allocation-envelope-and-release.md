@@ -45,9 +45,9 @@ reconciliation. Three questions about that allocation remain undecided:
 - A possibly live writable allocation is not reused until reconciliation proves
   it safe (ADR-0062). Agent occupancy is per Agent, not per directory
   (ADR-0101).
-- Changing a command that later allocations run automatically is a governance
-  action; it follows the human-only rules proposed for OD-012 and the
-  last-mile rules of OD-032 when it runs.
+- Separate proposing a preparation-command edit from activating it for later
+  automatic runs. Activation authority and any human-only requirement remain
+  open in OD-012; execution follows OD-032. This record accepts neither rule.
 - Raw secrets stay behind secret adapters; environment files reach a directory
   only through an explicit, scoped materialization step.
 
@@ -65,19 +65,26 @@ yet pushed when a workspace is archived.
 
 ## Options
 
-| Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Estimated production TS LOC |
-|---|---|---|---|---|
-| Allocation envelope: disjoint port range, scoped environment and named local resources recorded with the allocation; preparation commands as versioned, approved configuration; release refuses or preserves unsaved work | 7 | 7 | 8 | 2,500–5,500 |
-| Directory only: leave ports and resources to project conventions; run repository commands as found; release deletes after a warning | 5 | 3 | 4 | 600–1,500 |
-| Delegate everything to a per-allocation container or VM adapter and require stronger isolation for every Run | 5 | 8 | 8 | 1,500–3,500 beyond adapter work |
+| Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Production/integration TS LOC (P) | Test/fixture TS LOC (T) | Engineer-days |
+|---|---|---|---|---|---|---|
+| Allocation envelope: adapter-confirmed resource scope behind opaque references; versioned, approved preparation commands; release refuses or preserves unsaved work | 7 | 7 | 8 for declared capabilities | 2,500–5,500 | 1,500–3,000 | 15–30 |
+| Directory-only capability with explicit resource limits, approved preparation commands and retained unsaved work; refuse requests requiring resource isolation | 7 | 3 | 8 for directory-only scope | 600–1,500 | 400–1,000 | 5–10 |
+| Select a qualified container or VM adapter only for allocations requiring its declared isolation capabilities | 6 | 8 | 8 for qualified isolation scope | 1,500–3,500 beyond adapter work | 1,000–2,500 | 12–25 |
+
+P and T are separate incremental estimates. Days assume one experienced
+engineer, existing qualified dependencies and focused review; confidence in
+these estimates is low before a bounded spike. UI, deployment and unlisted
+adapter/platform work remain excluded. These estimates authorize no work.
 
 These planning judgments cover allocation records, envelope assignment and
 release, command versioning and approval references, and release checks over
 existing Workspace Registry, Policy and Risk and Approval Management ports.
 They exclude adapter mechanics, AR enforcement, UI and tests, and are not
-measured reliability. The third option solves port and resource clashes by
-isolation, but it makes every local Run pay container cost and does not by
-itself answer command trust or unsaved work.
+measured reliability. A disjoint port range or database name prevents some
+accidental clashes; it does not prove data isolation. Required access isolation
+needs qualified adapter/runtime enforcement under ADR-0062 or refusal before
+activation. No option creates a second process-custody owner or a universal
+resource manager. Containers alone do not settle command trust or unsaved work.
 
 Within the leading option, open choices include:
 
@@ -93,16 +100,18 @@ Within the leading option, open choices include:
 
 ## Acceptance criteria
 
-1. Two allocations of the same project both start a dev server on the
-   project's default port and use its default local database: each gets a
-   disjoint port and database, and neither sees the other's data.
-2. A crashed allocation leaves a process holding its port: reconciliation
-   detects it, and the port is not handed to a new allocation until freed.
+1. Two allocations request disjoint dev-server and database resources. The
+   selected adapter proves its declared allocation guarantees or refuses the
+   unsupported request. If data isolation is required, test actual enforcement;
+   different names or ports alone do not establish it.
+2. A crashed allocation may still own a process or resource: owner evidence
+   settles release before reuse. Missing evidence keeps cleanup uncertain;
+   Workspace Registry does not independently take over AR process custody.
 3. An agent in allocation A edits the preparation command. Allocation B does
-   not run the changed command until a human approves it; the change is
-   recorded with its author.
+   not run it until the selected activation policy authorizes the change;
+   authoring the edit alone grants no new authority.
 4. A repository update changes the preparation command: the next allocation
-   uses the approved version or waits for approval, as the decision selects.
+   uses the authorized version or waits for the required approval, as selected.
 5. An allocation with a dirty tree and a commit not yet pushed is released: either
    release is refused with a typed reason, or a durable, discoverable copy
    exists afterwards. Nothing is silently deleted.
