@@ -228,8 +228,8 @@ These are not measured reliability. The second option is credible when completio
 artifact, not integration. Its later integration failure does not implicitly
 reopen terminal Work. The selected lifecycle may create follow-up Work or an
 explicit authorized reopening under ADR-0072. Invalidate only a guarantee the
-completion plan actually promises; none of these options may label an
-unintegrated artifact as successfully integrated.
+completion plan actually promises; none of these options may report successful
+integration for an artifact that has not been integrated.
 
 ## Transition and automation draft
 
