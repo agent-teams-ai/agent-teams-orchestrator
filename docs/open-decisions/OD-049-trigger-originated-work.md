@@ -49,16 +49,26 @@ occurrence.
 
 - Work Coordination remains the only Work lifecycle authority. An occurrence
   creates ordinary Work through the same create command and idempotency
-  receipt as a person; it has no second Work store or private status.
-- Occurrence identity is deterministic and recorded before Work creation. For a
-  schedule it derives from the trigger and its planned instant. For an
-  admitted external event it uses the source identity rules of ADR-0074
-  (installation, source incarnation, feed). An engine retry, a replica race or
-  a redelivered event must not create a second Work item.
+  receipt as a person; it has no second Work store or private status. Waking or
+  reorienting existing Work is a different operation with its existing Run and
+  Attention owners; a heartbeat need not create another Work item.
+- Keep trigger identity, definition revision, planned occurrence and intentional
+  manual invocation distinct. The chosen schedule key binds the applied
+  definition and calendar policy; edits and time-zone changes must not alias
+  retries or create duplicate occurrences. Admitted events use ADR-0074 source
+  identity plus the source occurrence identity. The exact key remains open.
+- Cursor advancement commits either a terminal occurrence disposition or a
+  recoverable Work-creation intent in the owning transaction. A recorded key
+  alone is insufficient. Reuse ordinary receipts and outbox reconciliation;
+  a crash or lost create response must neither lose nor duplicate Work.
+- The overlap decision and Work admission require a serialized owner-local
+  transition or an equivalent proven reservation. Two distinct occurrences
+  and simultaneous manual starts must not both claim an absent predecessor.
 - Workflow engine timers are an implementation detail behind owned ports
-  (ADR-0116). The trigger definition and occurrence ledger are product state;
-  no engine type appears in contracts, and losing an engine schedule must not
-  lose the record of planned occurrences.
+  (ADR-0116). Product occurrence dispositions and recovery obligations remain
+  product state; the smallest sufficient representation is still open. Engine
+  types do not enter contracts, and an engine schedule loss cannot erase an
+  already admitted occurrence's recovery obligation.
 - External connector ingress stays deferred under ADR-0074 and OD-034. This
   decision defines only how an observation already admitted by its semantic
   owner may originate Work. Intake follows the owner-local deterministic gate
@@ -71,18 +81,25 @@ occurrence.
   automation and downgrade rules.
 - Agent occupancy is exclusive (ADR-0101). A trigger never preempts running
   work; new Work waits for normal assignment and claim.
-- Budget and quota reservation follow OD-024. Exhaustion produces a recorded
-  deferred or skipped occurrence, never a silent drop.
+- Budget and quota reservation follow OD-024 through the existing owner's
+  contract, with defined admission and consumption timing; this is not a
+  cross-context transaction. Exhaustion produces a recorded deferred or skipped
+  occurrence, never a silent drop.
 - Runtime success is not completion (ADR-0072). Overlap decisions use Work
   state, not runtime activity.
 
 ## Options
 
-| Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Estimated production TS LOC |
-|---|---|---|---|---|
-| Trigger definitions and an occurrence ledger in Work Coordination; engine timers only wake evaluation; occurrences create ordinary Work | 7 | 6 | 8 | 2,000–4,500 |
-| Engine-native schedules as the system of record with a thin product projection | 5 | 4 | 5 | 800–2,000 |
-| Triggers start Runs directly in Run Orchestration, with Work optional | 4 | 5 | 5 | 1,500–3,500 |
+| Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Production/integration TS LOC (P) | Test/fixture TS LOC (T) | Engineer-days |
+|---|---|---|---|---|---|---|
+| Trigger definitions and an occurrence ledger in Work Coordination; engine timers only wake evaluation; occurrences create ordinary Work | 7 | 6 | 8 | 2,000–4,500 | 1,000–2,500 | 12–25 |
+| Engine-native schedules as wake producers, with a minimal product-owned disposition and recoverable Work-creation intent | 7 | 4 | 7 | 1,200–2,500 | 800–1,800 | 8–18 |
+| Defer automatic triggers; keep the existing ordinary manual Work command | 8 | 1 | 8 for manual scope only | 0–200 | 0–150 | 1–2 |
+
+P and T are separate incremental estimates. Days assume one experienced
+engineer, existing qualified dependencies and focused review; confidence in
+these estimates is low before a bounded spike. UI, deployment and unlisted
+adapter/platform work remain excluded. These estimates authorize no work.
 
 These planning judgments cover trigger definition, occurrence admission and
 recording over existing persistence and authority ports. They exclude UI,
@@ -90,16 +107,20 @@ tests, connector intake and calendar libraries; the open policy choices below
 make the ranges uncertain. They are not measured capacity or reliability.
 This document changes no code.
 
-The second option keeps occurrence history in engine state, which ADR-0116
-keeps behind ports, and makes deduplication and refusal records
-engine-specific. The third bypasses Work Coordination, so triggered work would
-have no Work identity, assignment or review.
+The first two options preserve ordinary Work and compare the smallest product
+record needed when engine schedules supply wake delivery. The third does not
+provide automatic work. Engine-only business authority and direct Run creation
+that bypasses Work are rejected boundary violations, not viable alternatives.
+No option or storage table is selected by this record.
 
 Whichever option is chosen, these policies need explicit, per-trigger choices
 with a safe default:
 
 - **Missed fires:** skip to the latest occurrence, catch up a bounded number,
-  or none. Every skipped occurrence is still recorded.
+  or none. Non-admitted missed ranges may have bounded, revision-bound coverage
+  records; do not require one row per missed tick after a long outage. Admitted
+  occurrences retain their individual receipts. Define allowed start lateness
+  separately from recurrence frequency.
 - **Overlap with an open predecessor:** skip and record, coalesce into the
   existing Work, or allow parallel Work. Replacing (cancelling) the predecessor
   depends on cancellation semantics that are not defined yet, so it should not
@@ -134,6 +155,12 @@ The decision passes when each scenario has an exact expected result:
    fenced and the outcome recorded.
 8. An admitted external event arrives twice without a provider event id: the
    declared key or labelled duplicates, as chosen.
+9. A crash follows cursor advancement, and Work creation later loses its
+   response: the durable disposition or intent recovers exactly one result.
+10. Distinct simultaneous occurrences and a manual start race for one trigger:
+    the selected overlap policy still holds at Work admission.
+11. A minute schedule returns after a year offline: missed-range evidence and
+    catch-up work are bounded, and the independent start-lateness policy applies.
 
 ## Resolution
 
