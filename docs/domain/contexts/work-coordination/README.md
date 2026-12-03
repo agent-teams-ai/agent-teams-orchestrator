@@ -17,6 +17,7 @@ related:
   - OD-027
   - OD-032
   - OD-048
+  - OD-049
 ---
 
 # Work Coordination
@@ -107,7 +108,7 @@ change. No other feature is authorized by this dossier status.
 
 ## Excluded model and unresolved questions
 
-OD-006, OD-015, OD-026 and OD-027 retain broader lifecycle, board, discussion and completion questions.
+OD-006, OD-015, OD-026 and OD-027 retain broader lifecycle, board, discussion and completion questions. OD-049 retains Work originated by schedules and admitted external triggers.
 
 The following retained material describes broader context discovery and accepted
 product policy. Capabilities outside the accepted feature remain excluded from
