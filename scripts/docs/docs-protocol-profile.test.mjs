@@ -23,7 +23,11 @@ test("retains the adopted v2 qualification contract while release pins advance",
     readJson("architecture/foundation/docs-protocol-qualification.json"),
   ]);
 
-  assert.equal(integration.schemaVersion, 3);
+  assert.ok(
+    [2, 3].includes(integration.cohort.schemaVersion),
+    "Managed cohort generation must be explicit and supported.",
+  );
+  assert.equal(integration.schemaVersion, integration.cohort.schemaVersion === 3 ? 4 : 3);
   assert.deepEqual(integration.qualification, {
     contractPath: "architecture/foundation/docs-protocol-qualification.json",
     gateCommand: "pnpm docs:protocol:check",
@@ -162,16 +166,22 @@ test("declares explicit reachability for every Orchestrator authoring type", asy
   });
   assert.equal(artifacts.research.initialStatus, "active");
   assert.deepEqual(artifacts.research.identity.grammar, {
-    prefixSegments: ["research"], minSuffixSegments: 1, maxSuffixSegments: 1,
+    prefixSegments: ["research"],
+    minSuffixSegments: 1,
+    maxSuffixSegments: 1,
   });
   assert.deepEqual(artifacts.research.placement, {
-    kind: "collection", directory: "docs/research", filename: "slug",
+    kind: "collection",
+    directory: "docs/research",
+    filename: "slug",
   });
   assert.deepEqual(artifacts.research.template, {
-    kind: "fenced-markdown-body", path: "docs/templates/research.md",
+    kind: "fenced-markdown-body",
+    path: "docs/templates/research.md",
   });
   assert.deepEqual(artifacts.research.reachability, {
-    kind: "manual-fixed-index", indexPath: "docs/research/README.md",
+    kind: "manual-fixed-index",
+    indexPath: "docs/research/README.md",
   });
 });
 
@@ -213,10 +223,11 @@ test("routes the canonical protocol commands without weakening repository docume
 test("pins current direct roots while package release-age waiting stays disabled", async () => {
   const { devDependencies } = await readJson("package.json");
   const workspace = await readYaml("pnpm-workspace.yaml");
+  const { cohort } = await readJson("architecture/foundation/docs-consumer-integration.json");
   const roots = {
-    "@agent-teams/docs-protocol": "0.6.2",
-    "@agent-teams/docs-protocol-agent-teams": "0.3.2",
-    "@agent-teams/engineering-foundation": "1.7.2",
+    "@agent-teams/docs-protocol": cohort.packages.docsProtocol.version,
+    "@agent-teams/docs-protocol-agent-teams": cohort.packages.docsProtocolAgentTeams.version,
+    "@agent-teams/engineering-foundation": cohort.packages.engineeringFoundation.version,
   };
   assert.deepEqual(
     Object.fromEntries(

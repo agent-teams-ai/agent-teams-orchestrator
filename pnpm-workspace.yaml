@@ -47,16 +47,6 @@ catalog:
   xstate: 5.32.5
   yaml: 2.9.0
 
-catalogs:
-  tooling-ts6:
-    dependency-cruiser: 18.1.0
-    typescript: 6.0.3
-
-packageExtensions:
-  "dependency-cruiser@18.1.0":
-    peerDependencies:
-      "typescript": ">=2.0.0 <7.0.0"
-
 minimumReleaseAge: 0
 
 overrides:

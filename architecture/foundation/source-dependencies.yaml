@@ -417,6 +417,7 @@ boundaries:
         - node:fs/promises
         - node:module
         - node:os
+        - node:test
         - node:path
         - node:url
         - node:util

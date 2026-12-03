@@ -1,0 +1,16 @@
+{
+  "extends": "stack-toolchain/presets/typescript/node.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "include": [
+    "scripts/architecture/validate-quality-topology.ts",
+    "tooling/architecture-conformance/scripts/check-conformance.ts",
+    "tooling/architecture-conformance/scripts/run-advisory-graph.ts",
+    "tooling/architecture-conformance/scripts/run-advisory-graph.test.ts"
+  ]
+}

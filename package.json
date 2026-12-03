@@ -88,13 +88,14 @@
     "skills:test": "node --test --test-concurrency=1 scripts/skills/validate-skills.test.mjs",
     "skills:validate": "node scripts/skills/validate-skills.mjs",
     "typecheck": "pnpm run typecheck:root && pnpm run packages:typecheck",
-    "typecheck:root": "tsc --project tsconfig.json --noEmit --pretty false && pnpm research:od035:check",
+    "typecheck:root": "tsc --project tsconfig.json --noEmit --pretty false && pnpm research:od035:check && pnpm typecheck:tooling",
     "research:od035": "node --import tsx scripts/research/od035/bootstrap/run-native.ts",
     "research:od035:check": "pnpm research:od035:typecheck && oxlint --config .oxlintrc.research.json --deny-warnings --disable-nested-config scripts/research/od035",
     "research:od035:typecheck": "tsc --project scripts/research/od035/tsconfig.json --noEmit --pretty false",
     "quality:coverage:scope": "agent-teams-foundation quality check --consumer . --scope-only",
     "lint:typed": "agent-teams-foundation quality check --consumer .",
-    "quality:coverage:test": "node scripts/architecture/run-required-quality-tests.mjs"
+    "quality:coverage:test": "node scripts/architecture/run-required-quality-tests.mjs",
+    "typecheck:tooling": "tsc --project tsconfig.tooling.json --noEmit --pretty false"
   },
   "devDependencies": {
     "@agent-teams/docs-protocol": "0.6.2",
@@ -137,6 +138,7 @@
     "unified": "catalog:",
     "unist-util-visit": "catalog:",
     "xstate": "catalog:",
-    "yaml": "catalog:"
+    "yaml": "catalog:",
+    "stack-toolchain": "0.4.0"
   }
 }
