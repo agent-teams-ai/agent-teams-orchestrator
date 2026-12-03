@@ -296,6 +296,39 @@ qualified custody; ordinary scoped machine coordination remains possible.
 The proposed [AR qualification plan](https://github.com/agent-teams-ai/agent-runtime/pull/277)
 records this dependency and is not passing conformance evidence.
 
+### Permission modes and delegation ceilings (2026-12-04)
+
+The OD-004 capability matrix lists "runtime permissions" but no decision names
+a provider-neutral vocabulary of permission modes, such as read-only, plan,
+supervised (every effect asks) and full access, or how modes combine with the
+delegation and autonomy grants above.
+
+Scenario: a lead Agent runs supervised and delegates to an Agent whose provider
+has no supervised equivalent, or a person raises the lead's mode while it runs.
+Without a rule, the child may run above its parent, a missing mode may be
+emulated by answering approvals automatically, or a running session may keep
+its old mode.
+
+The decision must define:
+
+- the mode vocabulary and its mapping to each runtime profile, with fallback
+  only toward a stricter mode and never emulation by automatic answers;
+- that a delegated or spawned Run never exceeds the mode of the Run that
+  started it, including Runs started through a command-line or API path that
+  carries no lineage;
+- an administrative ceiling per tenant or Team, rechecked at command admission;
+- whether changing the mode of a running session takes effect at the next
+  operation or requires a new runtime session;
+- how a profile whose approvals are enforced only at the client boundary
+  (proposed runtime ADR-0094 enforcement strength) is offered under each mode.
+
+A comparable client, T3 Code, ranks interaction modes, caps delegated subagents
+at the parent's mode, rechecks caller limits under its command lock, and
+forbids adapters to emulate a mode. It also shows two escapes: a host CLI
+mints a full-access session for new threads with no lineage, and a declared
+client-boundary enforcement level has no reader
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/b815a14/docs/competitors/t3code-capability-audit-2026-12-03.md#defects-and-risks)).
+
 ### Proposed acceptance experiment
 
 Use disposable installations and A/B/neutral organizations, one shared human,
