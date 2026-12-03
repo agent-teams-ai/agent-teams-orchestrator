@@ -3,7 +3,7 @@ id: OD-052
 type: open-decision
 status: open
 owner: policy-risk
-summary: Define how untrusted input narrows a Run's effective authority, propagates to derived Work and output, and how receivers refuse or reauthorize agent-originated input.
+summary: Decide whether source-trust containment is needed beyond existing scoped grants, and define its authority, propagation and receiving boundaries.
 related:
   - ADR-0055
   - ADR-0073
@@ -35,9 +35,11 @@ is ranked. Today two rules cover untrusted input:
   untrusted content is ranked below every instruction source, cannot promote
   itself, and summaries cannot lower its taint.
 
-Neither changes authority. A Run that reads hostile content still holds every
-grant of its acting principal, and its output reaches other agents' context as
-ordinary material. The decision must define:
+Content ranking alone does not establish technical authority reduction. First
+compare the existing bounded grants and last-mile enforcement with a concrete
+failure case before adding dynamic taint or quarantine. Reading external data
+must not automatically disable ordinary authorized research or peer-agent
+coordination. The decision must define:
 
 - source-trust classes for Work origins and for content ingested during a Run:
   principal-directed, agent-originated, admitted external event, and untrusted
@@ -62,25 +64,28 @@ ordinary material. The decision must define:
   the [ADR-0095](../decisions/0095-extension-safety-and-ownership-invariants.md)
   pattern; no trust class, promotion or override can grant more than the acting
   principal currently holds (OD-012).
-- Policy and Risk computes the containment decision. Access Control owns grants
-  (OD-012), Agent Context owns ranking and redaction of context (ADR-0073), and
-  Work Coordination stores the source-trust attribute of Work. AR enforces the
-  narrower technical capability profile it receives and learns no product trust
-  semantics.
-- Unknown or missing source classification fails closed as contained.
+- Policy and Risk computes any selected containment decision. The configured
+  product authority provider owns grant facts; feature-owned authorization ports
+  consume them (OD-012). Agent Context owns ranking and redaction (ADR-0073),
+  and Work Coordination owns admitted Work-origin facts. AR enforces supported
+  technical capabilities and learns no product trust semantics.
+- When a selected policy requires source classification for a sensitive
+  operation, missing or unknown classification fails closed for that operation.
+  The decision must not treat every ordinary input as a new global stop gate.
 - Taint does not decrease inside a Run generation. Leaving containment requires
   a promoted artifact consumed by a new Run or generation, not an in-place flag
   change. This preserves ADR-0101 exclusive occupancy and its authority binding.
-- Promotion is a governed action by an eligible person; an Agent cannot promote
-  its own or a peer's output. The pending OD-012 addition on human-only
-  governance actions
-  ([#123](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/123))
-  is the expected home for that eligibility.
+- Promotion cannot widen authority by an Agent's assertion. OD-012 owns which
+  widening actions require an eligible person and which bounded transformations
+  may run under prior machine grants
+  ([#123](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/123)).
+  Preserve ordinary authorized peer-agent delivery; copying or summarizing
+  content never erases its provenance or creates authority.
 - Dangerous actions still follow OD-032. Containment is not an approval and an
   approval does not lift containment.
-- External connectors stay deferred under ADR-0074 and OD-034. This decision
-  applies to inputs already admitted today: Work created by a trigger (proposed
-  in [#122](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/122)),
+- External connectors stay deferred under ADR-0074 and OD-034. Candidate inputs
+  include Work from triggers, themselves still proposed
+  in [#122](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/122),
   attachments, content fetched during a Run and peer-agent messages. When OD-034
   is lifted, unlinked external senders are denied or contained under this rule.
 - Extension and MCP tool output is untrusted content; the OD-043 trust tiers
@@ -89,11 +94,16 @@ ordinary material. The decision must define:
 
 ## Options
 
-| Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Estimated production TS LOC |
-|---|---|---|---|---|
-| Containment per Run generation from origin and ingestion taint; intersection with grants; output quarantine; receiver policy in Agent Communication | 6 | 7 | 8 | 2,500–5,500 |
-| Origin-only: a trust class set on Work at creation and inherited by descendants; no ingestion taint | 7 | 4 | 6 | 1,000–2,500 |
-| Context-only status quo: OD-028 ranking plus OD-032 approval of dangerous actions | 5 | 2 | 4 | 0–300 |
+| Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Production/integration TS LOC (P) | Test/fixture TS LOC (T) | Engineer-days |
+|---|---|---|---|---|---|---|
+| Containment per Run generation from origin and ingestion taint; intersection with grants; output quarantine; receiver policy in Agent Communication | 6 | 7 | 8 | 2,500–5,500 | 1,500–3,500 | 15–35 |
+| Origin-only: a trust class set on Work at creation and inherited by descendants; no ingestion taint | 7 | 4 | 6 | 1,000–2,500 | 800–1,800 | 8–18 |
+| Existing scoped grants, source provenance, context ranking and executable last-mile policy; add containment only for a demonstrated uncovered operation | 7 | 3 | 7 within the declared threat model | 300–1,000 | 400–1,000 | 4–9 |
+
+P and T are separate incremental estimates. Days assume one experienced
+engineer, existing qualified dependencies and focused review; confidence in
+these estimates is low before a bounded spike. UI, deployment and unlisted
+adapter/platform work remain excluded. These estimates authorize no work.
 
 The ranges cover the trust classification, containment computation,
 propagation and receiver checks over existing authorization, Work and delivery
@@ -101,10 +111,12 @@ ports. They exclude UI, tests, redaction of rendered output and AR capability
 profiles. The open choices below make them uncertain. They are planning
 judgments, not measured capacity or reliability. This document changes no code.
 
-The origin-only option misses the common case: a trusted trigger or person
-starts a Run that later reads hostile content, such as a review of an outside
-pull request. The context-only option relies on the model obeying the ranking,
-which is the failure prompt injection exploits.
+The origin-only option does not track later ingestion, such as an outside pull
+request read by a person-started Run. Dynamic containment is justified only if
+its scoped benefit exceeds its effect on authorized autonomous work. The third
+option still enforces real permissions and last-mile policy, not model obedience.
+No ranking rule alone proves resistance to prompt injection. The choice remains
+open; do not mandate quarantine or human approval for every agent message.
 
 A comparable product, Paperclip, contains Work from unlinked chat senders as
 `low_trust_review`: the effective preset is the intersection of agent, project
@@ -151,8 +163,12 @@ The decision passes when each scenario has an exact expected result:
 7. A source classification is missing or unknown. The Run is contained.
 8. The acting principal loses a grant during a contained Run. The intersection
    is recomputed at the next command admission and the narrower result applies.
-9. A person overrides containment for one Work item. The override is recorded,
-   scoped to that Work, and cannot exceed the acting principal's grants.
+9. A person authorizes a scoped change for one Work item. Any promotion uses
+   the new Run or generation required above, retains provenance, and cannot
+   exceed current grants; no in-place reduction of taint occurs.
+10. Agents exchange ordinary authorized messages and review external material
+    within a bounded policy without requesting a human approval for each item.
+    Sensitive authority widening is still refused or follows its explicit policy.
 
 ## Resolution
 
