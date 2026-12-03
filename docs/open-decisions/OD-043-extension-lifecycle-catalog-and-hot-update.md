@@ -202,9 +202,9 @@ adapter/platform work remain excluded. These estimates authorize no work.
 
 These planning judgments cover pinning, approval records, update and drift
 detection over the existing Agent Context, Policy and Risk and Approval
-Management ports, plus the `ar` enforcement hook. They exclude UI, catalog
-service work, tests and provider adapters. They are not measured
-reliability. The second alternative suits first-party material; third-party
+Management ports, plus the `ar` enforcement hook. P excludes UI, catalog
+service work and provider adapters; T separately estimates scoped tests.
+These are not measured reliability. The second alternative suits first-party material; third-party
 skills and live MCP servers usually have no publisher signature, so it does not
 remove the need for the first.
 
