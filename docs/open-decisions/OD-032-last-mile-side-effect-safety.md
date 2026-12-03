@@ -10,9 +10,12 @@ blocked_by:
   - OD-031
 related:
   - ADR-0028
+  - ADR-0063
   - ADR-0079
   - ADR-0080
   - architecture.eventing
+  - architecture.extensions
+  - architecture.public-control-contracts
   - architecture.security
   - domain.contexts.access-control
   - domain.contexts.approval-management
@@ -255,6 +258,78 @@ must distinguish a mediated operation from explicitly bounded whole-turn
 authority. A final check or signed permit also does not close the external
 check/send race. These are research and qualification inputs, not adoption of
 a universal approval engine or a completed runtime permission contract.
+
+## Agent-originated commands and request identity (2026-12-03)
+
+The [public control contract](../architecture/public-control-contracts.md)
+makes `requestId` the one caller-supplied idempotency identity and expects a
+crash-safe caller to persist it before sending. Coordination tools map to the
+same application commands
+([extension points](../architecture/extension-points.md)). When the caller is
+an agent, the model cannot persist anything. After a provider crash, resume or
+retry it typically issues the same tool call again with a new provider call ID.
+So a trusted component must derive the request identity, and the decision is
+which facts it derives from.
+
+This applies to internal product commands an agent issues, such as posting a
+comment, requesting a Work transition or sending a message, and to external
+intents an agent proposes under this decision. It is distinct from orchestrator
+activities, which already carry a stable command ID (ADR-0063 and the extension
+points).
+
+A comparable product derives a comment key from the run, the target, the
+content and attachments. A rerun inside the same run returns the saved comment,
+but a retry runs as a new task with a new key and posts the comment again
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/b505eae/docs/competitors/multica-targeted-source-audit-2026-12-03.md#defects-and-risks)).
+
+The decision must define:
+
+- which trusted component assigns the request identity for an agent tool call:
+  the runtime tool bridge, the coordination tool adapter, or both;
+- the facts it is derived from: the authenticated participant binding (Run,
+  `RunParticipant`, runtime-binding generation, `ParticipantActivation`), the
+  provider tool-call identity, and the command's semantic fingerprint;
+- the deduplication scope: one provider turn, one runtime-binding generation
+  (survives reattach and resume), or the participant lineage across successor
+  activations;
+- how a deliberately repeated identical action differs from a replay. Each
+  command owner decides whether its command is naturally idempotent (a
+  transition to a target state) or additive (a comment or message);
+- what the agent sees when a call is deduplicated: the retained outcome marked
+  as already applied, so it does not retry with different text to get past the
+  check.
+
+| Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Estimated production TS LOC |
+|---|---|---|---|---|
+| The tool bridge derives `requestId` from the participant binding and runtime-binding generation plus the provider tool-call identity; additive commands also check a semantic fingerprint within the generation; outcomes return as already applied | 6 | 6 | 7 | 800–2,000 |
+| Key on the semantic fingerprint across the whole participant lineage, including successor activations | 5 | 5 | 6 | 600–1,500 |
+| Key on the provider tool-call identity only | 4 | 2 | 3 | 200–500 |
+
+These planning judgments cover request identity derivation, fingerprint rules
+and the already-applied outcome across the tool bridge and the coordination
+adapter. They exclude feature receipts, UI and tests, and are not measured
+reliability. The second alternative suppresses legitimate repeats and hides a
+successor activation's own decisions; ADR-0063 makes a successor activation a
+new product attempt that should see the predecessor's effects in its
+orientation rather than be silently deduplicated. The third duplicates on
+every re-issued call.
+
+Acceptance scenarios:
+
+1. The agent posts a comment, the provider crashes before acknowledging the
+   tool result, and the session resumes and repeats the call: one comment, and
+   the agent receives it as already applied.
+2. The agent intentionally posts two identical status comments an hour apart in
+   the same generation: the owner's rule for additive commands decides, and the
+   result is defined, not accidental.
+3. A product retry creates a successor `ParticipantActivation` that repeats the
+   predecessor's comment: the outcome follows the selected scope, and the
+   successor's orientation shows the predecessor's comment.
+4. A tool call requests a Work transition already applied by the same
+   generation: the retained outcome returns; a conflicting fingerprint under
+   the same identity is a typed conflict.
+5. A model-supplied `requestId` in tool arguments is ignored; only the trusted
+   derivation is used.
 
 ## Options
 
