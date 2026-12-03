@@ -66,11 +66,16 @@ risks: destructive history and unsafe concurrent writers.
 
 ## Options
 
-| Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Estimated production TS LOC |
-|---|---|---|---|---|
-| Joint revert: Workspace Registry keeps a per-turn snapshot of a change-isolated allocation; revert restores files and creates a new runtime generation from the matching conversation checkpoint; reverted turns stay retained and marked; effects it cannot undo are listed | 6 | 7 | 7 | 2,000–4,500 |
-| Conversation-only revert, as Agent Runtime restore does today, with every surface stating that files and effects are unchanged | 7 | 3 | 7 | 500–1,200 |
-| No product revert; users rely on version control in the directory and start a new turn | 6 | 1 | 6 | 0–200 |
+| Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Production/integration TS LOC (P) | Test/fixture TS LOC (T) | Engineer-days |
+|---|---|---|---|---|---|---|
+| Joint revert: Workspace Registry keeps a per-turn snapshot of a change-isolated allocation; revert restores files and creates a new runtime generation from the matching conversation checkpoint; reverted turns stay retained and marked; effects it cannot undo are listed | 6 | 7 | 7 | 2,000–4,500 | 1,200–2,500 | 12–25 |
+| Conversation-only revert, as Agent Runtime restore does today, with every surface stating that files and effects are unchanged | 7 | 3 | 7 | 500–1,200 | 400–1,000 | 5–10 |
+| No product revert; users rely on version control in the directory and start a new turn | 6 | 1 | 6 | 0–200 | 0–150 | 1–2 |
+
+P and T are separate incremental estimates. Days assume one experienced
+engineer, existing qualified dependencies and focused review; confidence in
+these estimates is low before a bounded spike. UI, deployment and unlisted
+adapter/platform work remain excluded. These estimates authorize no work.
 
 These planning judgments cover the product command, snapshot references,
 retained turn history and the listing of effects a revert cannot undo across Run
@@ -81,9 +86,14 @@ out of step, which users are likely to misread as a full undo.
 
 ## Acceptance criteria
 
-1. Revert turn 3 of 5 in a change-isolated allocation: files and conversation
-   match the state before turn 3, turns 3–5 remain readable and marked as reverted, and
-   the participant continues from a new generation.
+These scenarios qualify only the capability selected by the owning decision;
+listing joint restore does not select it over the smaller alternatives.
+
+1. For joint revert, reverting turn 3 of 5 in a change-isolated allocation
+   restores the matching files and conversation, retains turns 3–5 marked as
+   reverted, and continues in a new generation. For conversation-only revert,
+   files remain unchanged and that limit is explicit. If product revert is
+   deferred, the operation reports unsupported rather than emulating it.
 2. The same request in a shared-allowed allocation where another participant
    also wrote files: the outcome is defined; it is refused or limited, never a
    silent overwrite of the other participant's changes.
@@ -95,6 +105,10 @@ out of step, which users are likely to misread as a full undo.
    waits for the defined safe point; it never races the active turn.
 6. Revert after a crash where the runtime checkpoint is missing or
    incompatible: a typed failure, no fresh session silently substituted.
+7. In the joint option, one owner restores successfully while the other fails:
+   no generation resumes against mismatched state. Existing owner-local intent
+   and reconciliation retain the recoverable result; no cross-context atomic
+   transaction or deletion of the prior evidence is assumed.
 
 ## Resolution
 
