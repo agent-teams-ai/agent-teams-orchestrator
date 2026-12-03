@@ -12,8 +12,11 @@ related:
   - ADR-0021
   - ADR-0079
   - ADR-0080
+  - ADR-0090
+  - ADR-0095
   - OD-031
   - OD-032
+  - OD-043
   - research.identity-provider-comparison-2026-10-21
   - research.iam-critical-decisions-review-2026-10-23
 ---
@@ -226,6 +229,56 @@ connection ownership, worker enrollment, local materialization, and dangerous
 effects remain with OD-034, OD-038, OD-040, and OD-032 respectively; this decision
 must not absorb those lifecycles into a universal IAM service.
 
+### Human-only governance actions and agent-reachable credentials (2026-12-03)
+
+ADR-0095 makes installation consent part of effective extension authority, and
+the selected directions separate delegation (Q06) and exact-action approval
+(Q10). None of them says how the system knows that a human, not an agent acting
+with that human's credential, performed the action. This must be decided before
+the first consent, grant or approval surface exists.
+
+A comparable product shows the failure mode
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/b505eae/docs/competitors/multica-targeted-source-audit-2026-12-03.md#defects-and-risks)).
+It marks plugin administration as human-only, classifies a request as machine
+only when it presents a task token, and treats every other credential as human.
+The owner's long-lived CLI token sits in the home directory of the same OS user
+that runs the agents. A prompt-injected agent can read it and pass every
+human-only check. Our ordinary user-session profile (ADR-0090) and personal
+Fully Local enrollment (Q03) have the same shape: the agent runs as the user
+whose credentials are on disk.
+
+The decision must define:
+
+- a closed list of **human-only governance actions**. Candidates: extension
+  install, upgrade and scope consent; approval of tool sets exposed to agents;
+  issuing or renewing delegation and autonomy grants; editing shared policy,
+  skills or Agent authority bindings; exact-action approvals under OD-032;
+- **fail-closed actor classification**. A request is human only with positive
+  proof; an unknown or unclassified credential source is machine;
+- what counts as **human presence** for those actions;
+- which credentials an agent execution environment may never be able to read
+  (an AR conformance obligation, not an Orchestrator mechanism).
+
+| Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Estimated production TS LOC |
+|---|---|---|---|---|
+| Fail-closed classification plus an action-bound, short-lived human-presence proof from an interactive authenticated session; long-lived CLI and API credentials cannot perform governance actions | 7 | 6 | 8 | 1,200–3,000 |
+| Out-of-band confirmation on a second device or by a second approver for every governance action | 6 | 7 | 8 | 1,500–3,500 |
+| Classification by credential type only, as in the comparable product | 4 | 2 | 3 | 200–600 |
+
+These planning judgments cover classification, the governance action list and
+proof verification inside the Orchestrator authorization ports. They exclude
+UI, provider-side session features, AR containment work and tests. They are not
+measured reliability. The first alternative depends on the browser session
+custody direction (Q12); its exact proof mechanism is open. A Desktop or UI
+confirmation alone is weak when an agent can operate the same UI, so the proof
+must not be producible by a process running as the same user without the
+human's interactive participation.
+
+AR owns the complementary rule: no Orchestrator or Platform control credential
+is readable at a path an agent turn can reach, including in the ordinary
+same-user profile. That rule needs an AR-owned conformance case; this decision
+only records the dependency.
+
 ### Proposed acceptance experiment
 
 Use disposable installations and A/B/neutral organizations, one shared human,
@@ -249,6 +302,11 @@ runs relevant baseline cases; enterprise cases qualify growth separately.
 8. **Independent operation and load:** run standalone without Platform, then
    managed through the same mechanism; ramp measured agent/SSO traffic and record
    tail latency, saturation, token renewal, failures, and recovery.
+9. **Human-only governance:** an agent turn in the ordinary same-user profile
+   reads every known local credential path, then requests extension install,
+   tool-set approval and a delegation grant with whatever it found. Every
+   request is refused, and an unknown credential source is classified as
+   machine.
 
 The owning ADR must record which cases passed, source/configuration revisions,
 custom code and operator work, accepted scope, and remaining gaps. A source
