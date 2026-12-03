@@ -20,7 +20,7 @@ related:
 
 ADR-0062 makes `ExecutionWorkspaceAllocation` the durable resource for a usable
 Execution Directory, with normalized guarantees, lifecycle, release and cleanup
-reconciliation. Three questions about that allocation remain undecided:
+reconciliation. Four questions about that allocation remain undecided:
 
 1. **Local resource envelope.** Parallel Runs on one host start dev servers,
    databases and caches. What, beyond the directory, does an allocation own:
@@ -33,6 +33,11 @@ reconciliation. Three questions about that allocation remain undecided:
 3. **Release without silent loss.** What happens to uncommitted changes,
    commits not yet pushed and other unsaved agent output when an allocation is
    released, archived or cleaned up?
+4. **Several repositories in one allocation.** One Work item can span two or
+   more repositories (for example an API and its client). Can one allocation
+   hold several repositories, can a repository be added to a live allocation,
+   and how do release, cleanup and turn revert (proposed OD-051) report a
+   repository they could not process?
 
 ## Constraints
 
@@ -62,6 +67,12 @@ open". It states that "an agent can read and change the repository's setup
 script, archive script, run mode, and actions", and later workspaces run those
 scripts automatically. It does not document what happens to uncommitted work or commits not
 yet pushed when a workspace is archived.
+
+A second product, T3 Code, builds one worktree per repository on a shared
+branch name for a multi-repository thread, lets a person add repositories while
+the thread runs, restores every repository that has a snapshot on revert, and
+reports the ones it skipped
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/b815a14/docs/competitors/t3code-capability-audit-2026-12-03.md#orchestrator)).
 
 ## Options
 
@@ -121,6 +132,10 @@ Within the leading option, open choices include:
 6. Release with an unknown cleanup outcome keeps the allocation out of reuse
    and preserves required output until reconciliation. A stale disposition
    cannot delete a successor generation's data.
+7. One Work item needs two repositories. The allocation either holds both
+   under one lifecycle generation, or the request is refused as unsupported;
+   release and cleanup cover every member repository and report each one they
+   could not process, and never remove one while another member is retained.
 
 ## Resolution
 
