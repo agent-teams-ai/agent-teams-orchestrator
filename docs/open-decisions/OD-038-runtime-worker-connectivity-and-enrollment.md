@@ -83,6 +83,22 @@ is turned on; its relay carries TLS per hop, not end-to-end encryption
 3. Direct server-to-AR networking, allowed only for explicitly managed networks
    and never as the universal desktop path.
 
+## Approval of each offered capability (2026-12-04)
+
+Enrollment proves a worker's identity, not what it may be asked to do.
+Scenario: an enrolled worker on a laptop upgrades and starts offering host
+command execution, a signed-in browser profile and a home directory. The
+decision must define that each offered capability surface is approved
+separately, that a widening is a pending request priced by risk (host
+execution needs a human governance action under OD-012), that queued dispatch
+rechecks the approved surface and enrollment generation when it is selected,
+and that revocation also withdraws authority already held by admitted work.
+
+A comparable gateway, OpenClaw, separates device pairing from approval of each
+node's declared commands, prices approvals by the scopes they need, rechecks
+the pairing generation for queued work, and has revocation reach running work
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#orchestrator)).
+
 ## Resolution
 
 Open. Until this decision is accepted and its conformance passes, server profiles
