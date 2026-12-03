@@ -336,6 +336,30 @@ headlines and titles, and a notification offers no approve action
   is answered only inside an authenticated session, under the human-presence
   rule of OD-012.
 
+## Several Agents in one conversation (2026-12-04)
+
+A message can reach a Conversation that holds several Agents, or people and
+Agents together under OD-048. Scenario: a person writes "@reviewer @writer
+check this"; each answer names the other Agent and wakes it again, and the
+exchange continues at any rate below an attention budget. The decision must
+define:
+
+- which Agents a message addresses: an explicit mention, a reply to an Agent's
+  message, or the coordinator by default (ADR-0101);
+- whether "no reply" is a valid, recorded outcome;
+- a causal-root identity carried on every message, and a budget of Agent
+  turns per root message across follow-ups and peer replies, reserved
+  atomically and either surviving restart or ending with a visible notice;
+- that sibling output reaches other Agents as attributed data, not as
+  instructions.
+
+Adding causation to an immutable message log later is expensive, because
+committed history has none. A comparable gateway, OpenClaw, reserves turn slots
+per root message before launch, shows sibling replies as a labelled, size-capped
+digest, lets an agent pass, and stops when all pass; its budget lives in memory,
+and its bot-to-bot guard bounds rate per pair rather than total work
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#orchestrator)).
+
 ## Resolution
 
 Open for tactical decisions. ADR-0068 resolves the strategic context split.
