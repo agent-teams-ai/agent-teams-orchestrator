@@ -169,22 +169,36 @@ The decision must define, for both kinds:
 
 - the pinned identity: source, exact commit or version, and content digest for
   a skill; server identity plus each tool's name and a digest over its
-  description and input schema for an MCP tool set;
+  description, schemas and other security-relevant advertised metadata for an
+  MCP tool set;
 - update: an explicit, reviewable change from one pinned identity to the next,
   showing the content diff or the tool-set delta; no silent refresh;
-- who approves adoption and updates. These are human-only governance actions
-  under OD-012;
+- who may approve adoption, authority expansion and routine updates under
+  OD-012. Any human-only requirement remains proposed; existing automation
+  grants do not allow an Agent to widen its own authority;
 - runtime behavior when the live source no longer matches the approved pin:
   a changed or new MCP tool is not callable until approved; a skill keeps its
   pinned bytes;
 - revocation and its effect on Runs that already composed the material;
 - provenance retained with each Run's context manifest.
 
-| Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Estimated production TS LOC |
-|---|---|---|---|---|
-| Pin skills by source, commit and digest as managed instruction modules; approve MCP tool sets by name and schema digest; explicit diff-based updates; mismatch is inert until re-approval | 7 | 6 | 8 | 1,500–3,500 |
-| Package skills and MCP configuration as signed OCI extensions under ADR-0096 and reuse the extension lifecycle | 6 | 7 | 8 | 1,000–3,000 beyond the extension lifecycle |
-| Track a moving source and rely on the human who added it, as in the comparable product | 4 | 2 | 3 | 300–800 |
+A catalog digest identifies approved metadata, not the live server's behavior.
+An unchanged catalog does not prove unchanged implementation or safe effects.
+Existing scoped grants and last-mile checks still apply at execution; define
+what happens to an in-flight call when its catalog or authority changes.
+Landing this proposal does not select a universal manual review requirement
+for updates that stay within an already accepted bounded automation policy.
+
+| Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Production/integration TS LOC (P) | Test/fixture TS LOC (T) | Engineer-days |
+|---|---|---|---|---|---|---|
+| Pin skills by source, commit and digest as managed instruction modules; approve MCP tool sets by name and catalog digest; explicit diff-based updates; mismatch is inert until re-approval | 7 | 6 | 8 | 1,500–3,500 | 1,000–2,500 | 10–22 |
+| Package skills and MCP configuration as signed OCI extensions under ADR-0096 and reuse the extension lifecycle | 6 | 7 | 8 | 1,000–3,000 beyond the extension lifecycle | 800–1,800 | 8–18 |
+| Retain existing pinned managed instructions and defer third-party dynamic catalog admission | 8 | 2 | 8 for that limited scope | 300–800 | 200–600 | 3–6 |
+
+P and T are separate incremental estimates. Days assume one experienced
+engineer, existing qualified dependencies and focused review; confidence in
+these estimates is low before a bounded spike. UI, deployment and unlisted
+adapter/platform work remain excluded. These estimates authorize no work.
 
 These planning judgments cover pinning, approval records, update and drift
 detection over the existing Agent Context, Policy and Risk and Approval
@@ -197,7 +211,7 @@ remove the need for the first.
 Acceptance scenarios:
 
 1. An upstream skill repository is force-pushed. Agents keep the approved
-   bytes until a human approves the diff; the Run manifest names the exact
+   bytes until the selected update policy authorizes the diff; the manifest names the exact
    commit and digest used.
 2. An approved MCP server changes one tool's description under the same name.
    The next call to that tool is refused as unapproved; other tools still work.
