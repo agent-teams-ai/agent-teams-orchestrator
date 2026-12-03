@@ -5,6 +5,7 @@ status: open
 owner: platform/observability
 summary: Define OpenTelemetry conventions, privacy, export, sampling, and retention.
 related:
+  - ADR-0120
   - architecture.eventing
   - architecture.extensions
 ---
@@ -81,4 +82,8 @@ deletion remain open.
 
 ## Resolution
 
-Open.
+Open. [ADR-0120](../decisions/0120-baseline-opentelemetry-profile.md) proposes
+the baseline profile: transport-only rejection correlation, no metric exemplars,
+OTLP export disabled by default in local and self-hosted profiles, and head
+sampling. The hosted production topology listed above stays open after that
+record is accepted.
