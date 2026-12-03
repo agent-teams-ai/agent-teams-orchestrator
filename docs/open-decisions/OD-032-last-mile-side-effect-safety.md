@@ -266,10 +266,10 @@ makes `requestId` the one caller-supplied idempotency identity and expects a
 crash-safe caller to persist it before sending. Coordination tools map to the
 same application commands
 ([extension points](../architecture/extension-points.md)). When the caller is
-an agent, the model cannot persist anything. After a provider crash, resume or
-retry it typically issues the same tool call again with a new provider call ID.
-So a trusted component must derive the request identity, and the decision is
-which facts it derives from.
+an agent, model output alone is not a trusted durable command receipt. After a
+provider crash, resume or retry, a repeated call may carry a new provider call
+ID. A trusted component must assign and durably retain operation identity before
+dispatch, and the decision is how it reuses that identity on verified recovery.
 
 This applies to internal product commands an agent issues, such as posting a
 comment, requesting a Work transition or sending a message, and to external
@@ -286,9 +286,10 @@ The decision must define:
 
 - which trusted component assigns the request identity for an agent tool call:
   the runtime tool bridge, the coordination tool adapter, or both;
-- the facts it is derived from: the authenticated participant binding (Run,
-  `RunParticipant`, runtime-binding generation, `ParticipantActivation`), the
-  provider tool-call identity, and the command's semantic fingerprint;
+- the authenticated participant binding (Run, `RunParticipant`, runtime-binding
+  generation, `ParticipantActivation`) and the durable operation record to
+  which provider call identities map. A semantic fingerprint detects payload
+  conflict under one operation identity; equal text does not establish replay;
 - the deduplication scope: one provider turn, one runtime-binding generation
   (survives reattach and resume), or the participant lineage across successor
   activations;
@@ -299,29 +300,37 @@ The decision must define:
   as already applied, so it does not retry with different text to get past the
   check.
 
-| Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Estimated production TS LOC |
-|---|---|---|---|---|
-| The tool bridge derives `requestId` from the participant binding and runtime-binding generation plus the provider tool-call identity; additive commands also check a semantic fingerprint within the generation; outcomes return as already applied | 6 | 6 | 7 | 800–2,000 |
-| Key on the semantic fingerprint across the whole participant lineage, including successor activations | 5 | 5 | 6 | 600–1,500 |
-| Key on the provider tool-call identity only | 4 | 2 | 3 | 200–500 |
+| Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Production/integration TS LOC (P) | Test/fixture TS LOC (T) | Engineer-days |
+|---|---|---|---|---|---|---|
+| Trusted bridge persists an operation identity before dispatch and reuses it through an explicit recovery binding; command receipts return retained outcomes | 7 | 6 | 8 | 800–2,000 | 600–1,500 | 6–12 |
+| Owner-specific naturally idempotent commands use a declared semantic key; additive commands retain distinct operation identities | 7 | 5 | 8 within those declared commands | 600–1,500 | 500–1,200 | 5–10 |
+| Keep ambiguous additive actions pending for reconciliation or an explicitly authorized new attempt when no recovery binding exists | 8 | 3 | 8 for preventing blind replay | 300–800 | 300–800 | 3–7 |
+
+P and T are separate incremental estimates. Days assume one experienced
+engineer, existing qualified dependencies and focused review; confidence in
+these estimates is low before a bounded spike. UI, deployment and unlisted
+adapter/platform work remain excluded. These estimates authorize no work.
 
 These planning judgments cover request identity derivation, fingerprint rules
 and the already-applied outcome across the tool bridge and the coordination
 adapter. They exclude feature receipts, UI and tests, and are not measured
-reliability. The second alternative suppresses legitimate repeats and hides a
-successor activation's own decisions; ADR-0063 makes a successor activation a
-new product attempt that should see the predecessor's effects in its
-orientation rather than be silently deduplicated. The third duplicates on
-every re-issued call.
+reliability. Fingerprint-only deduplication across a generation or lineage can
+suppress legitimate repeats; provider-call-only keys can duplicate re-issued
+calls. Neither is a general solution for additive commands. ADR-0063 makes a
+successor activation a new product attempt that sees prior effects in its
+orientation. Without an authoritative recovery binding, the bridge cannot infer
+intent from equal text: retain uncertainty and reconcile rather than invent a
+replay key or blindly resend.
 
 Acceptance scenarios:
 
 1. The agent posts a comment, the provider crashes before acknowledging the
-   tool result, and the session resumes and repeats the call: one comment, and
-   the agent receives it as already applied.
+   result, and recovery reuses the durable operation: one comment and the
+   retained outcome. A new call without that recovery binding remains ambiguous
+   until reconciled; equal text alone does not authorize a resend or suppression.
 2. The agent intentionally posts two identical status comments an hour apart in
-   the same generation: the owner's rule for additive commands decides, and the
-   result is defined, not accidental.
+   the same generation as distinct admitted operations: both comments exist;
+   a content fingerprint cannot silently suppress the second.
 3. A product retry creates a successor `ParticipantActivation` that repeats the
    predecessor's comment: the outcome follows the selected scope, and the
    successor's orientation shows the predecessor's comment.
