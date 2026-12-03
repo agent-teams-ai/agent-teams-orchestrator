@@ -88,8 +88,8 @@ these estimates is low before a bounded spike. UI, deployment and unlisted
 adapter/platform work remain excluded. These estimates authorize no work.
 
 The ranges cover the memory store, materialization contract and sync-back over
-existing persistence, blob and AR ports. They exclude UI, tests, retrieval or
-search and AR mount implementation. They are planning judgments, not measured
+existing persistence, blob and AR ports. P excludes UI, retrieval/search and
+AR mount implementation; T separately estimates scoped tests. They are planning judgments, not measured
 capacity or reliability. This document changes no code.
 
 The curated option is safer but loses everything an Agent learns until a person
