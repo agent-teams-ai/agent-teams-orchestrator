@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "kind": "common-five-selected-lock-draft",
+  "mode": "construct",
+  "outcome": "constructed-unadmitted",
+  "qualificationAuthority": false,
+  "publicAdmission": "not-run",
+  "ownerSource": "https://github.com/agent-teams-ai/engineering-foundation/blob/36679c681f4864e3e75e5502a45acacc26ccd52e/packages/docs-protocol-agent-teams/src/consumer-integration/adapters/node-consumer-restoration-lock.ts",
+  "physicalManagerObserved": false,
+  "physicalLifecycleExecuted": false,
+  "targetSelection": {
+    "centralRevision": "4c83c7027499226cbc4607232c90b64c24f1414b",
+    "centralTree": "3ed5388f15819e099757c352e009706e7423e5d7",
+    "cohortId": "docs-2026-12-03-managed-recovery-v3",
+    "recordDigest": "sha256:dfcfdfb372460ef30c42a817eb7a3b16a0d0e7fcb13084744dbb839663d07c72",
+    "qualificationEventDigest": "sha256:2a75dde946ddb535814b92f71ae046965c773d05193a68b74418d1963d5ca77f",
+    "adapterVersion": "0.11.0",
+    "closureDigest": "sha256:ce5c20deb8ae1e6072bbb63c6f1771e3cdf040878ceb61479501abdf39e46d5e",
+    "closurePackageManager": "pnpm@11.20.0",
+    "physicalNode": "26.12.1",
+    "physicalPnpm": "11.28.10",
+    "producerRevision": "36679c681f4864e3e75e5502a45acacc26ccd52e",
+    "adapterArchiveSha256": "f8e2fa320b8734f937ebf75f8c53cde12baf1dbcf9092ddaa04906c2429c3556"
+  },
+  "sourceSelection": {
+    "sourceRevision": "6e9e2a305d620b4029ac99449cdd3e024114861f",
+    "sourceTree": "48fa0800364a85b02f70aef6d054d9512617df40",
+    "repository": "agent-teams-ai/agent-teams-orchestrator",
+    "lockSha256": "sha256:7a7814f9cf81b3238c0c4bdb163b07b1e84e52b30ef622127831696b98687620"
+  },
+  "sourceLock": {
+    "path": "/Volumes/Transcend/dev/TEST-docs-recovery-20261203-1xgJ0Z/orch-source/pnpm-lock.yaml",
+    "sha256": "sha256:7a7814f9cf81b3238c0c4bdb163b07b1e84e52b30ef622127831696b98687620",
+    "gitBlob": "070156d8741cf3b87fd966b87300f24f56d47f49",
+    "bytes": 337107,
+    "git": {
+      "repository": "/Volumes/Transcend/dev/TEST-docs-recovery-20261203-1xgJ0Z/orch-source",
+      "revision": "6e9e2a305d620b4029ac99449cdd3e024114861f",
+      "tree": "48fa0800364a85b02f70aef6d054d9512617df40",
+      "mode": "100644"
+    }
+  },
+  "targetClosure": {
+    "sha256": "sha256:ce5c20deb8ae1e6072bbb63c6f1771e3cdf040878ceb61479501abdf39e46d5e",
+    "gitBlob": "fe7bab566e0dcd0a82d19700f3a81b6bf82a0965",
+    "bytes": 29193,
+    "adapterVersion": "0.11.0",
+    "packageManager": "pnpm@11.20.0",
+    "packageCount": 90,
+    "coordinates": [
+      {
+        "integrity": "sha512-eK/HsE/1qt+TXzrrbggXykZJXloFZfZD0ZlwdGbm2Jc9O6lAlhu7+w9BdSeryX/vCyMYWeRLv38S/7V717RPMg==",
+        "name": "@agent-teams/repository-mutation",
+        "role": "transitive",
+        "version": "0.5.2"
+      },
+      {
+        "integrity": "sha512-a6SOuytNOoKJVW+pp51AUMhrjzTvbYvro6nUuAFqmu0l0G63xkSAnhpwlaPJbHSbSBvoIawm8z+nL8OVMFIY3A==",
+        "name": "@agent-teams/document-authoring",
+        "role": "transitive",
+        "version": "0.3.9"
+      },
+      {
+        "integrity": "sha512-0cMXTDO1zUS4wQOurTbm/Nun9fEF6lVHQ8Rk/RQBSncm79UosUpUBdQhGggwmcljRU+5z/9MfQZs7OWuR7gHqg==",
+        "name": "@agent-teams/docs-protocol",
+        "role": "direct",
+        "version": "0.7.1"
+      },
+      {
+        "integrity": "sha512-5y086eLb4/a+QBdcB/Bb3hloWfC5xszTUEjQOrSgeQ9mg6LgHx47iZVAw6J/uTyhpnNZjpFM4RYqEq0JZUdBaA==",
+        "name": "@agent-teams/docs-protocol-agent-teams",
+        "role": "direct",
+        "version": "0.11.0"
+      },
+      {
+        "integrity": "sha512-9kn3vOqPyiENER+ymrJjhcMhDo5PhpA/FZ3s5+iBvhaR2IREzj0isRsQESvMVPO9YqldJ6mHek+tQvlCMglbuA==",
+        "name": "@agent-teams/engineering-foundation",
+        "role": "direct",
+        "version": "4.2.2"
+      }
+    ],
+    "path": "/Users/belief/dev/projects/agent-teams-ai/.artifacts/docs-reader-recovery-20261203/TEST-source-tools/governance/docs-runtime-closures/sha256-ce5c20deb8ae1e6072bbb63c6f1771e3cdf040878ceb61479501abdf39e46d5e.json"
+  },
+  "selectedLock": {
+    "sha256": "sha256:a970c8b4845d92e122e11b71d60d83ae39f4aa9d453ce6826adfac55fb2c39a8",
+    "gitBlob": "6d81651cbb9b931134684097684c1ebb581d6e81",
+    "bytes": 339329,
+    "path": "/Volumes/Transcend/dev/TEST-docs-recovery-20261203-1xgJ0Z/selected-lock-current-source-preparation/merged-sources-refresh-20261204/construct-orch-6e9e2a3/selected-target-lock.yaml"
+  },
+  "counts": {
+    "sourceManagedSnapshots": 84,
+    "sourceForeignSnapshots": 1063,
+    "sourcePreservedSnapshots": 1063,
+    "sourcePreservedPackages": 1062,
+    "targetManagedSnapshots": 90,
+    "sourceComments": 0
+  },
+  "collisions": [],
+  "inspection": {
+    "commentsPreserved": true,
+    "nonOwnedProjectionPreserved": true,
+    "managedGraphMatchesSelectedInput": true
+  },
+  "parser": {
+    "path": "/Users/belief/dev/projects/agent-teams-ai/.artifacts/docs-reader-recovery-20261203/TEST-v18-installer/node_modules/.pnpm/yaml@2.9.0/node_modules/yaml/dist/index.js",
+    "sha256": "sha256:2d58984e0ae80de4acbd8f009fab332f5ce77d9e1a5f138a3058a0ada6567fb9",
+    "gitBlob": "18c0cb61220c1a945286176b3f178acb31a5d123",
+    "bytes": 1769
+  },
+  "constructionRuntime": {
+    "node": "26.12.1",
+    "platform": "darwin",
+    "architecture": "arm64"
+  }
+}
