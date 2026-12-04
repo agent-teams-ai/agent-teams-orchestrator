@@ -108,6 +108,19 @@ after it yields and dispatches the target only after the source run is terminal
 with cleanup recorded
 ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/1a42829/docs/competitors/paperclip-capability-audit-2026-12-03.md#implications-and-limits)).
 
+### Effects from the handoff turn (2026-12-04)
+
+Release evidence also covers the turn that requested the handoff: each tool
+call issued in that turn has a recorded terminal or `unknown` outcome before
+the target is dispatched, and the target never inherits an unresolved call
+silently. Competing handoff requests for the same Work from one turn yield
+exactly one committed handoff and a recorded conflict for the others.
+
+In LangGraph's swarm package, the first handoff in a turn aborts the node:
+a second handoff is dropped and a sibling tool's effect happens without a
+recorded result (inferred from source, not executed;
+[L-5 source audit](https://github.com/agent-teams-ai/engineering-research/blob/6aff0d7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-5)).
+
 ## Current leading Run matrix
 
 | Model                          | Leading tactical role                                                                       |
