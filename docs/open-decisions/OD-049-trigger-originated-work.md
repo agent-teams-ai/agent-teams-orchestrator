@@ -244,6 +244,20 @@ The window can dampen short outages but does not categorically exclude provider
 outages
 ([H-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c9db68c774ed54763c0aea1d5933996ee4ffee65/docs/competitors/openhands-capability-audit-2026-12-03.md#openhands-h-3)).
 
+## Agent definition version per occurrence (2026-12-04)
+
+Each occurrence records the exact Agent and Team definition versions it ran
+with. A trigger either pins a version or follows the current one, by explicit
+choice recorded on the trigger. A new version that widens tools, credentials or
+effect scope does not reach an existing unattended trigger until an authorized
+principal accepts it for that trigger, under the editor and acting-principal
+rule above. A narrowing version may apply directly.
+
+Scenario: a nightly trigger was created while its Agent had read-only tools; a
+later version adds a write tool and the next occurrence silently uses it.
+LangGraph crons resolve the assistant's latest version on each fire
+([L-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/6aff0d7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-3)).
+
 ## Resolution
 
 Open. When resolved, set `status: resolved`, add `resolved_by: ADR-NNNN`, and
