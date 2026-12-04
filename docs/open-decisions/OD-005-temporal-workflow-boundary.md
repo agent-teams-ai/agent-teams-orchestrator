@@ -121,4 +121,9 @@ shared backend reference.
 
 ## Resolution
 
-Open.
+Open. [ADR-0119](../decisions/0119-manual-after-turn-portable-continuation-design.md)
+selects bounded Run-owned continuation process state, original child identities,
+outbox/reconciliation and the selected Temporal production route in the existing
+Coordination role. It does not prioritize continuity as the first production
+workflow, admit an implementation, or close the remaining workflow contracts,
+worker qualification and rollout choices.
