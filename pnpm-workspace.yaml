@@ -64,6 +64,7 @@ allowBuilds:
   "@embedded-postgres/windows-x64": true
   # Frozen native bindings are exercised by the spike; do not fetch a SWC fallback.
   "@swc/core": false
+  bun: false
   esbuild: true
   nx: true
   # This optional postinstall only prints a version-scheme advisory.
