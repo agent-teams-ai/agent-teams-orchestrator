@@ -366,6 +366,25 @@ sibling digests and pass outcome, with in-memory budgets and a separate
 per-pair bot rate limit
 ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#orchestrator)).
 
+## Outbound completion callbacks (2026-12-04)
+
+If the product offers completion callbacks to external endpoints, they follow
+these rules:
+
+- the payload is a minimal typed outcome projection (ids, status, evidence
+  reference) and never carries acting-principal identity, permissions,
+  forwarded headers or configuration;
+- each delivery has a stable delivery id and a signature from a rotatable key
+  held as a `SecretRef`;
+- delivery goes through the owner's durable outbox with bounded retries and a
+  recorded final failure, never an in-process best effort;
+- an authorized principal registers each destination under ADR-0055 egress
+  policy; a request cannot supply one.
+
+LangGraph's Agent Server posts the whole run record, including user identity
+and forwarded headers, in-process and unsigned, to a request-supplied URL
+([L-4 source audit](https://github.com/agent-teams-ai/engineering-research/blob/6aff0d7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-4)).
+
 ## Resolution
 
 Open for tactical decisions. ADR-0068 resolves the strategic context split.
