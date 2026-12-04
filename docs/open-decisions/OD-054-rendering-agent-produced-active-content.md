@@ -53,11 +53,15 @@ Decide:
   boundary ([ADR-0055](../decisions/0055-security-boundaries-and-data-classification.md)).
   Rendering grants the artifact no product authority.
 - Client targets are explicit profiles
-  ([ADR-0088](../decisions/0088-explicit-client-target-profiles.md)); each
-  qualifies supported formats and refuses unsupported guarantees.
-- Artifact bytes and derived output remain protected payloads with current
-  source access, classification and retention (ADR-0085). Bundling assets or
-  converting a format does not declassify them.
+  ([ADR-0088](../decisions/0088-explicit-client-target-profiles.md)). This
+  decision requires each target to qualify its supported formats and refuse
+  unsupported guarantees; ADR-0088 does not state that rule.
+- Artifact bytes and derived output keep current source access,
+  classification and retention. ADR-0085 governs protected observation
+  payloads, and its strict Markdown rule covers runtime text; whether produced
+  artifacts are ADR-0085 payloads or need their own classification owner
+  remains open here. Bundling assets or converting a format does not
+  declassify them.
 - Extension previews retain OD-042 and ADR-0095 constraints. Reuse those
   boundaries where sufficient; this record creates no second grant owner.
 - Artifact content cannot itself answer approvals, send messages or change
