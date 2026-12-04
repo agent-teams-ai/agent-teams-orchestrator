@@ -227,6 +227,25 @@ The pinned Microsoft Agent Framework .NET hooks proposal defers history writes
 behind the verdict, but its sensitive telemetry spans still see pre-transform
 content ([M-7 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c6abd691f5eacd1b04ef5b95cea662c48cfda2e7/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-7)).
 
+## Derived model calls name their provider binding (2026-12-04)
+
+Some model calls are made by the product rather than inside an Agent's runtime
+turn: a compaction narrative (OD-028), memory extraction or consolidation
+(OD-053), retrieval query rewriting, plan generation and index embeddings. Each
+names its provider binding and credential generation and passes the same
+egress and source-restriction checks as the content it carries. It never falls
+back to a built-in default provider or to another participant's provider. An
+unavailable binding is a typed refusal, not a silent substitute.
+
+Scenario: a Project restricted to a self-hosted model enables memory or a
+compaction narrative. The extractor or summarizer has no admitted binding for
+that content: it refuses, and no Work text or restricted excerpt leaves the
+allowed boundary.
+
+The pinned CrewAI planner, memory analysis and embedder fall back to built-in
+hosted defaults or the first agent's model, and the planner receives agent
+knowledge content ([CR-4 source audit](https://github.com/agent-teams-ai/engineering-research/blob/4a897c4311333a82a86e845601662b4f5843f932/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-4)).
+
 ## Resolution
 
 Open. When resolved, set `status: resolved`, add `resolved_by: ADR-NNNN`, and
