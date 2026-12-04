@@ -219,6 +219,19 @@ automation while it keeps running as the member, and lets anyone with write
 access to a synced repository define automations that run as the configuration
 owner ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/49aefff/docs/competitors/openhands-capability-audit-2026-12-03.md#defects-and-risks)).
 
+## Suspension after repeated permanent failures (2026-12-04)
+
+Scenario: a trigger's credential was revoked, and every nightly occurrence
+fails the same way for weeks. The decision should define that after a
+configured number of consecutive occurrences fail with the same
+person-actionable class (OD-004), the trigger is suspended and only a person
+resumes it; failures during a declared provider outage do not count. This is a
+suspension, not a retry, and it is recorded with its cause.
+
+A comparable product, OpenHands, disables automations that keep failing, with a
+window that ignores provider outages, and audits every change with its actor
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/49aefff/docs/competitors/openhands-capability-audit-2026-12-03.md#evidence-and-counterevidence)).
+
 ## Resolution
 
 Open. When resolved, set `status: resolved`, add `resolved_by: ADR-NNNN`, and
