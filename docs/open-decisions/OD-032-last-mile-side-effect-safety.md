@@ -518,12 +518,13 @@ The pinned Microsoft Agent Framework CodeAct proposal grants one approval to
 the whole execution, and its sandbox budget, network allow-list and labels do
 not reach nested host-tool calls ([M-6 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c6abd691f5eacd1b04ef5b95cea662c48cfda2e7/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-6)).
 
-## A grant is an explicit choice (2026-12-04)
+## An approval decision is an explicit choice (2026-12-04)
 
-Items 2 and 5 name the outcome kinds; this states how a reply becomes one. Only
-an explicit, enumerated choice by an eligible decider, bound to the request,
-records a grant. An empty reply, a timeout, a default option or text that does
-not match exactly records no grant: the request stays pending under its expiry,
+Research item 5 names the outcome kinds; this states how a reply becomes one.
+Only an explicit, enumerated choice by an eligible decider, bound to the
+request, records an approval decision. An approval decision is not an authority
+grant (ADR-0028). An empty reply, a timeout, a default option or text that does
+not match exactly records no approval: the request stays pending under its expiry,
 records a non-granting outcome, or asks for an explicit choice. A model or
 parser may suggest how to read free text, but the decider confirms the
 suggested choice before it counts; the text is kept as the decider's comment.
@@ -541,7 +542,7 @@ approval instead accepts only the exact token and defaults to reject
 
 ## Policy fixes the approver set (2026-12-04)
 
-Refines item 1. The eligible approver set comes from the request's policy and
+Refines research item 1. The eligible approver set comes from the request's policy and
 the approvers' current grants. Run data, an event payload, a template or Agent
 output may select among eligible approvers or narrow the set; it never adds
 one. An address or handle that appears in content is not an identity, and
