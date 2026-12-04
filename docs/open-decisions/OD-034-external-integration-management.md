@@ -105,7 +105,7 @@ inspected document model has no dedicated source-audience field. Its dataset
 defaults to `ONLY_ME`, and documents retain arbitrary metadata; those source
 observations alone do not prove that ingestion discards source access
 ([original DF-5 source audit](https://github.com/agent-teams-ai/engineering-research/blob/5ba73e1910f8fa63a18587634a8a9b00457656af/docs/competitors/dify-capability-audit-2026-12-04.md#dify-df-5);
-[reviewed knowledge and connector counterevidence](https://github.com/agent-teams-ai/engineering-research/blob/096b65dd1475712b6fa0350b51d80d72f570f546/docs/competitors/dify-capability-audit-2026-12-04.md#knowledge-connectors-and-telemetry)).
+[reviewed knowledge and connector evidence](https://github.com/agent-teams-ai/engineering-research/blob/096b65dd1475712b6fa0350b51d80d72f570f546/docs/competitors/dify-capability-audit-2026-12-04.md#knowledge-connectors-and-telemetry)).
 
 ## Resolution
 

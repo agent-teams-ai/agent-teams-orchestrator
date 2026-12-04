@@ -703,7 +703,7 @@ to a write effect. Explicit operation-effect overrides exist, and the route
 still requires applicable workspace-write and credential-management authority;
 a personal token alone does not bypass those checks
 ([original DF-4 source audit](https://github.com/agent-teams-ai/engineering-research/blob/5ba73e1910f8fa63a18587634a8a9b00457656af/docs/competitors/dify-capability-audit-2026-12-04.md#dify-df-4);
-[reviewed defaults and authority counterevidence](https://github.com/agent-teams-ai/engineering-research/blob/096b65dd1475712b6fa0350b51d80d72f570f546/docs/competitors/dify-capability-audit-2026-12-04.md#tenancy-tokens-and-the-agent-facing-surface)).
+[reviewed defaults and authority checks](https://github.com/agent-teams-ai/engineering-research/blob/096b65dd1475712b6fa0350b51d80d72f570f546/docs/competitors/dify-capability-audit-2026-12-04.md#tenancy-tokens-and-the-agent-facing-surface)).
 
 ## Resolution
 
