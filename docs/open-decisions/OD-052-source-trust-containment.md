@@ -101,8 +101,8 @@ coordination. The decision must define:
 - Dangerous actions still follow OD-032. Containment is not an approval and an
   approval does not lift containment.
 - External connectors stay deferred under ADR-0074 and OD-034. Candidate inputs
-  include Work from triggers, themselves still proposed
-  in [#122](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/122),
+  include Work from triggers (open OD-049, opened
+  in [#122](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/122)),
   attachments, content fetched during a Run and peer-agent messages. When OD-034
   is lifted, unlinked external senders are denied or contained under this rule.
 - Extension and MCP tool output is untrusted content; the OD-043 trust tiers

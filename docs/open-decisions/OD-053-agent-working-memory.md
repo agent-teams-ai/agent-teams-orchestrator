@@ -50,7 +50,7 @@ and if so define:
 - provenance of each change (Run, Work and acting principal) and erasure under
   OD-029;
 - the line between curated, versioned instructions and mutable working memory;
-- whether memory written by a contained Run (proposed OD-052,
+- whether memory written by a contained Run (open OD-052, opened in
   [#129](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/129))
   is kept, quarantined or discarded.
 
