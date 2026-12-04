@@ -12,12 +12,14 @@ related:
   - ADR-0021
   - ADR-0079
   - ADR-0080
+  - ADR-0095
   - OD-031
   - OD-032
   - OD-011
   - ADR-0103
   - architecture.implementation-readiness-gates
   - contract.migration.desktop-first-slice.v1
+  - OD-043
   - research.identity-provider-comparison-2026-10-21
   - research.iam-critical-decisions-review-2026-10-23
 ---
@@ -491,6 +493,114 @@ connection ownership, worker enrollment, local materialization, and dangerous
 effects remain with OD-034, OD-038, OD-040, and OD-032 respectively; this decision
 must not absorb those lifecycles into a universal IAM service.
 
+### Human-only governance actions and agent-reachable credentials (2026-12-03)
+
+ADR-0095 makes installation consent part of effective extension authority, and
+the selected directions separate delegation (Q06) and exact-action approval
+(Q10). None of them says how the system knows that a human, not an agent acting
+with that human's credential, performed the action. This must be decided before
+the first consent, grant or approval surface exists.
+
+A comparable product shows the failure mode
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/b505eae/docs/competitors/multica-targeted-source-audit-2026-12-03.md#defects-and-risks)).
+It marks plugin administration as human-only, classifies a request as machine
+only when it presents a task token, and treats every other credential as human.
+The owner's long-lived CLI token sits in the home directory of the same OS user
+that runs the agents. A prompt-injected agent can read it and pass every
+human-only check. The ordinary profile in
+[Agent Runtime ADR-0090](https://github.com/agent-teams-ai/agent-runtime/blob/2e4d132ada51aaaf6a8e6c62e7b9f29408d88acb/docs/decisions/0090-ordinary-user-session-codex-execution-profile.md)
+explicitly promises cooperative cleanup, not hostile same-user containment.
+Personal Fully Local enrollment (Q03) must account for that threat model rather
+than infer credential isolation from a separate directory or process.
+
+The decision must define:
+
+- a closed list of **human-only governance actions**. Candidates: extension
+  activation and widened scope consent; approval of expanded tool authority;
+  issuing or renewing delegation and autonomy grants; activating changes to
+  shared policy, skills or Agent authority bindings; exact-action approvals
+  whose selected OD-032 policy requires a human. Preparing an edit is distinct
+  from activating it. Revocation and protective authority reduction need
+  explicit eligibility, including any bounded automated policy;
+- **fail-closed actor classification**. A request is human only with positive
+  proof; an unknown credential source cannot obtain human-only authority.
+  Ordinary authenticated machine operations retain their explicit grants;
+- what counts as **human presence** for those actions;
+- which human-governance or administrative credentials must remain outside
+  agent execution reach (an AR conformance obligation, not an Orchestrator
+  mechanism), without banning explicitly scoped machine credentials.
+
+| Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Production/integration TS LOC (P) | Test/fixture TS LOC (T) | Engineer-days |
+|---|---|---|---|---|---|---|
+| Fail-closed classification plus an action-bound, short-lived human-presence proof from an interactive authenticated session; long-lived CLI and API credentials cannot perform governance actions | 7 | 6 | 8 | 1,200–3,000 | 800–1,800 | 8–18 |
+| Out-of-band confirmation on a second device or by a second approver for every governance action | 6 | 7 | 8 | 1,500–3,500 | 1,000–2,000 | 10–22 |
+| Keep bounded machine operations available but defer human-only actions until human presence and custody are independently qualified | 8 | 2 | 8 for the refusal scope | 200–600 | 150–400 | 2–4 |
+
+P and T are separate incremental estimates. Days assume one experienced
+engineer, existing qualified dependencies and focused review; confidence in
+these estimates is low before a bounded spike. UI, deployment and unlisted
+adapter/platform work remain excluded. These estimates authorize no work.
+
+These planning judgments cover classification, the governance action list and
+proof verification inside the Orchestrator authorization ports. P excludes UI,
+provider-side session features and AR containment work; T separately estimates
+scoped tests. These are not measured reliability. The first alternative depends on the browser session
+custody direction (Q12); its exact proof mechanism, validity, action binding,
+single-use consumption and replay handling are open. Token lifetime alone is
+not proof of human presence. A Desktop or UI
+confirmation alone is weak when an agent can operate the same UI, so the proof
+must not be producible by a process running as the same user without the
+human's interactive participation.
+
+AR owns qualification of the selected execution profile against access to
+human-governance and administrative credentials, including files, environment,
+IPC and interactive surfaces. An ordinary same-user process cannot claim
+hostile isolation from that user. If a required guarantee is unsupported, the
+human-only operation remains unavailable in that profile or uses separately
+qualified custody; ordinary scoped machine coordination remains possible.
+The proposed [AR qualification plan](https://github.com/agent-teams-ai/agent-runtime/pull/277)
+records this dependency and is not passing conformance evidence.
+
+### Permission modes and delegation ceilings (2026-12-04)
+
+OD-004 owns the runtime capability matrix. Decide whether product permission
+presets, such as read-only planning or review of selected effects, add value
+over existing scoped grants, and how they map to qualified runtime profiles.
+A mode name is neither a grant nor evidence of enforcement; capability sets
+need not form one scalar order across providers.
+
+Scenario: a lead delegates under a restricted policy to a provider that lacks
+the required mediation capability, or an authorized policy change occurs while
+a Run is active. Neither a familiar mode label nor a missing lineage field
+may silently widen effective authority.
+
+The decision must define:
+
+- any preset vocabulary and its capability mapping through OD-004. Fallback
+  must be a compatible, authorized subset with the required guarantees, or
+  the request is refused. Automatically answering prompts cannot emulate an
+  unsupported mediation guarantee; existing bounded automation remains valid;
+- how verified delegation limits and applicable parent restrictions constrain
+  delegated authority. A direct CLI/API start uses its own authenticated
+  admission and current grants, not an invented parent or unlimited host
+  authority. A missing required delegation binding grants no authority;
+- which existing authority or policy scope owns any administrative ceiling.
+  Feature-owned ports consume that decision at admission; no second grant
+  store is introduced;
+- how an authorized change applies at a supported boundary or requires a new
+  runtime binding. A stale change cannot affect a successor binding, and a
+  mode edit does not itself authorize wider effects;
+- how qualification evidence for the selected enforcement boundary supports
+  each promised guarantee. A client-boundary label alone proves none, and
+  provider-native approvals are not the only possible qualified mechanism.
+
+A pinned source audit describes T3 Code's ranked interaction modes, delegated
+subagent limits and caller-limit checks. It also identifies a CLI path that
+creates root sessions in full-access mode and a declared enforcement level
+without a consumer in the reviewed paths. These are source-read qualification
+inputs for our grant model, not executed bypass evidence
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/b815a14/docs/competitors/t3code-capability-audit-2026-12-03.md#defects-and-risks)).
+
 ### Proposed acceptance experiment
 
 Use disposable installations and A/B/neutral organizations, one shared human,
@@ -514,10 +624,39 @@ runs relevant baseline cases; enterprise cases qualify growth separately.
 8. **Independent operation and load:** run standalone without Platform, then
    managed through the same mechanism; ramp measured agent/SSO traffic and record
    tail latency, saturation, token renewal, failures, and recovery.
+9. **Human-only governance:** a disposable fixture exposes representative
+   files, environment and IPC with synthetic credentials. Agent attempts cannot
+   perform human-only activation, scope consent or delegation with those
+   credentials. Unsupported same-user isolation is reported, not certified;
+   ordinary explicitly granted machine commands still work. Unknown credential
+   sources receive no human-only authority, and proofs cannot be replayed.
 
 The owning ADR must record which cases passed, source/configuration revisions,
 custom code and operator work, accepted scope, and remaining gaps. A source
 review or passing token exchange alone is not acceptance evidence.
+
+## External sender identity strength and absent authority data (2026-12-04)
+
+If connectors are admitted under ADR-0074/OD-034, qualify external identities
+through the existing identity and authority ports. Scenario: a display label
+or weak relay assertion is mistaken for a verified member binding. Define the
+source namespace, stable native identity and lifecycle, authentication evidence
+and authorized linking proof needed for the selected operation. Display names
+and provenance labels alone cannot establish authority; unsupported identity
+guarantees refuse the affected operation.
+
+Missing required authorization evidence cannot imply wider authority. An
+authenticated service or shared deployment credential may retain its explicit
+scoped grant, but does not establish human presence or unspecified owner rights.
+This refines existing admission; it neither creates a second identity registry
+nor brings deferred connectors into scope.
+
+A pinned source audit identifies mutable-identifier matching and broad default
+scope paths in OpenClaw. Its [documented trusted-operator model](https://github.com/openclaw/openclaw/blob/485353819af52f29785bbbd964618bf8f56f217d/SECURITY.md)
+does not promise adversarial-user isolation within one gateway. These are
+qualification inputs for our different grant boundary, not executed bypass
+evidence
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#defects-and-risks)).
 
 ## Resolution
 

@@ -3,37 +3,6 @@ import { mkdtemp, mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { Pool, type PoolConfig } from "pg";
-
-const nativeClientEnds = new WeakMap<Pool, Set<Promise<void>>>();
-
-function fixturePool(config: PoolConfig): Pool {
-  const pool = new Pool(config);
-  const pending = new Set<Promise<void>>();
-  nativeClientEnds.set(pool, pending);
-  pool.on("connect", (client) => {
-    const ended = new Promise<void>((resolve) => {
-      client.once("end", () => {
-        pending.delete(ended);
-        resolve();
-      });
-    });
-    pending.add(ended);
-  });
-  return pool;
-}
-
-async function closeFixturePool(pool: Pool): Promise<void> {
-  const pending = nativeClientEnds.get(pool);
-  if (pending === undefined) {
-    throw new Error("TEST cannot close an unowned PostgreSQL pool");
-  }
-  if (!pool.ended) {
-    await pool.end();
-  }
-  // Pool.end() can settle before the removed clients' native sockets close.
-  await Promise.all(pending);
-}
-
 export async function ownedPostgres() {
   const root = await mkdtemp(
     join(process.platform === "darwin" ? "/private/tmp" : tmpdir(), "TEST-co-pg-"),
@@ -42,6 +11,32 @@ export async function ownedPostgres() {
   const socket = join(root, "socket");
   await mkdir(socket, { mode: 0o700 });
   const bin = process.env.TEST_POSTGRES_BIN ?? "/opt/homebrew/bin";
+  const connectionEnds = new Map<Pool, Set<Promise<null>>>();
+  const createPool = (options: PoolConfig) => {
+    const pool = new Pool(options);
+    const ends = new Set<Promise<null>>();
+    connectionEnds.set(pool, ends);
+    pool.on("connect", (client) => {
+      const ended = Promise.withResolvers<null>();
+      ends.add(ended.promise);
+      client.once("end", () => {
+        ends.delete(ended.promise);
+        ended.resolve(null);
+      });
+    });
+    return pool;
+  };
+  const drain = async (pool: Pool) => {
+    const ends = connectionEnds.get(pool);
+    if (!ends) {
+      throw new Error("TEST pool is not owned by this PostgreSQL fixture");
+    }
+    if (!pool.ended) {
+      await pool.end();
+    }
+    // Pool.end() can resolve before its clients finish disconnecting.
+    await Promise.all(ends);
+  };
   const control = (...args: string[]) =>
     execFileSync(join(bin, "pg_ctl"), ["-D", data, ...args], {
       encoding: "utf8",
@@ -64,30 +59,30 @@ export async function ownedPostgres() {
       "start",
     );
     started = true;
-    const owner = fixturePool({ host: socket, user: "TEST_owner", database: "postgres", max: 5 });
+    let owner = createPool({ host: socket, user: "TEST_owner", database: "postgres", max: 5 });
     await owner.query("CREATE ROLE test_runtime LOGIN NOSUPERUSER NOBYPASSRLS NOINHERIT");
-    const runtime = fixturePool({ host: socket, user: "test_runtime", database: "postgres", max: 5 });
+    let runtime = createPool({ host: socket, user: "test_runtime", database: "postgres", max: 5 });
     return {
       root,
       owner,
       runtime,
       async restart() {
-        await closeFixturePool(runtime);
-        await closeFixturePool(owner);
+        await drain(runtime);
+        await drain(owner);
         control("-l", join(root, "postgres.log"), "-m", "fast", "-w", "restart");
-        return {
-          owner: fixturePool({ host: socket, user: "TEST_owner", database: "postgres" }),
-          runtime: fixturePool({ host: socket, user: "test_runtime", database: "postgres" }),
-        };
+        owner = createPool({ host: socket, user: "TEST_owner", database: "postgres" });
+        runtime = createPool({ host: socket, user: "test_runtime", database: "postgres" });
+        return { owner, runtime };
       },
       async stop(pools: readonly Pool[]) {
-        await Promise.all(pools.map(closeFixturePool));
+        await Promise.all(pools.map(drain));
         control("-m", "fast", "-w", "stop");
         started = false;
         await rm(root, { recursive: true, force: true });
       },
     };
   } catch (error) {
+    await Promise.all([...connectionEnds.keys()].map(drain));
     if (started) {
       control("-m", "fast", "-w", "stop");
     }
