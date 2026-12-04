@@ -306,16 +306,16 @@ The `exactRegistryDevelopmentOnlyPackages` list in
 `architecture/foundation/dependency-declarations.yaml` is the single authority
 for external engineering tooling allowed as root-only exact registry development
 dependencies instead of catalog declarations, including exceptions to the
-reserved `@agent-teams/` scope. The current compiler/tooling candidate uses
-`@agent-teams/engineering-foundation` `4.0.2` for repository engineering gates,
-`@agent-teams/feature-module-standard` `0.4.3` for the shared neutral quality
-topology mapper, and `stack-toolchain` `0.3.1` for technical compiler,
+reserved `@agent-teams/` scope. The exact root versions live in
+[`package.json`](../../package.json): `@agent-teams/engineering-foundation` owns
+repository engineering gates, `@agent-teams/feature-module-standard` supplies
+the shared neutral quality topology mapper, and `stack-toolchain` owns compiler,
 lint, and format tooling and presets. Stack is an explicit unscoped tooling
 exception; it does not become a production dependency or a catalog entry.
 The list also retains `@agent-teams/docs-protocol` for portable documentation
 tooling and `@agent-teams/docs-protocol-agent-teams` for managed documentation
 integration. The [tooling adoption record](repository-tooling.md#source-coverage-adoption)
-owns the candidate's validation and separate pending managed admission;
+owns the actual Host validation and separate remaining main/admission checks;
 `@agent-teams/document-authoring` and `@agent-teams/repository-mutation` remain
 transitive tooling dependencies. Nested workspace packages must not redeclare
 them: they load the root install. Catalog entries for reusable externals must

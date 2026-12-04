@@ -335,17 +335,17 @@ assembly, republication, and both cycle policies. Only then may it replace the
 blocked activation state and declare actual constructs. Existing package,
 dependency, readiness, and materialization gates remain required.
 
-The owner-authorized Foundation `4.0.2` tooling candidate replaces the historical
-flat v1 quality reader with neutral
+The selected Foundation and FMS tooling in [`package.json`](../../package.json)
+replace the historical flat v1 quality reader with neutral
 `architecture/foundation/quality-source-topology.json`, generated through the
-public FMS `0.4.3` mapper from this exact v1.1 primary authority and the
-materialized catalog. Its input hashes and required adapter preserve the same
+public FMS mapper from this exact v1.1 primary authority and the materialized
+catalog. Its input hashes and required adapter preserve the same
 production, excluded, source and test scope. Empty construct inventories,
 blocked activation and physical source restrictions remain until full nested
 semantic enforcement is implemented; a newer quality reader does not implement
 that separate gate. The
 [repository-tooling architecture](repository-tooling.md#source-coverage-adoption)
-owns the migration, installed evidence and pending managed admission.
+owns the selected pins, actual Host evidence and remaining main/admission checks.
 
 ## Local extensions
 
