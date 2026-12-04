@@ -232,12 +232,17 @@ The [compiler-closure migration](docs/architecture/repository-tooling.md#current
 uses the exact packages in `package.json` and `pnpm-lock.yaml`; the retired TS 5.9/6
 closure must never be executed. Inspect installed compiler owners before running
 new or updated tooling, including embedded parsers, and retain the ordinary gates.
-The [consumer integration](architecture/foundation/docs-consumer-integration.json)
-and [managed state](architecture/foundation/docs-protocol-managed-state.json) own
-the selected Docs cohort. Read the scoped [managed observations](docs/architecture/repository-tooling.md#source-coverage-adoption)
-and CI for the selected commit separately; compiler or archive success cannot replace managed
-admission, default-branch observation, or CANARY qualification. Never rewrite old
-evidence to fit current pins.
+The canonical [Docs caller](.github/workflows/docs-protocol.yml) selects ordinary
+validation of the exact registry package in the manifest and lockfile, using the
+inert [authoring profile](architecture/foundation/docs-protocol.yaml). Run the
+actual Docs and repository gates for the current revision. The former
+[consumer integration](scripts/docs/fixtures/managed-recovery-v3/docs-consumer-integration.json)
+and [managed state](scripts/docs/fixtures/managed-recovery-v3/docs-protocol-managed-state.json)
+are historical recovery fixtures; they do not select current package versions.
+Read the scoped [managed observations](docs/architecture/repository-tooling.md#source-coverage-adoption)
+with their original source bindings. A future managed install, migration or restore
+uses its separately qualified owner route. Never rewrite old evidence to fit
+current pins.
 
 Foundation `architecture.source-dependencies` is schema v3: `rootPackage: true`
 and `packageRoots` for every workspace package. Required CI runs

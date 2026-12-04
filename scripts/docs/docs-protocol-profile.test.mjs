@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { lstat, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
@@ -19,7 +19,7 @@ async function readJson(repositoryPath) {
 
 test("retains the adopted v2 qualification contract while release pins advance", async () => {
   const [integration, qualification] = await Promise.all([
-    readJson("architecture/foundation/docs-consumer-integration.json"),
+    readJson("scripts/docs/fixtures/managed-recovery-v3/docs-consumer-integration.json"),
     readJson("architecture/foundation/docs-protocol-qualification.json"),
   ]);
 
@@ -30,6 +30,23 @@ test("retains the adopted v2 qualification contract while release pins advance",
   });
   assert.equal(qualification.schemaVersion, 2);
   assert.equal(qualification.scenarios.length, 6);
+  // The archived integration still explains the six retained authoring cases;
+  // it no longer declares the current consumer to be a managed Cohort member.
+  for (const historical of ["docs-consumer-integration.json", "docs-protocol-managed-state.json"]) {
+    await assert.rejects(lstat(path.join(repositoryRoot, "architecture/foundation", historical)), {
+      code: "ENOENT",
+    });
+  }
+  const caller = await readFile(path.join(repositoryRoot, ".github/workflows/docs-protocol.yml"), "utf8");
+  const revision = caller.match(/docs-protocol-authoring\.yml@([a-f0-9]{40})\n$/u)?.[1];
+  assert.ok(
+    revision && revision !== "0".repeat(40),
+    "The ordinary caller must pin an immutable source.",
+  );
+  assert.equal(
+    caller,
+    `name: Documentation Protocol\n\non:\n  pull_request:\n  merge_group:\n  push:\n\npermissions:\n  contents: read\n  id-token: write\n\njobs:\n  docs-protocol:\n    uses: agent-teams-ai/.github/.github/workflows/docs-protocol-authoring.yml@${revision}\n`,
+  );
 });
 
 test("retains the historical portable profile separately for old-artifact parity", async () => {

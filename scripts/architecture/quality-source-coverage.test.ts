@@ -401,17 +401,22 @@ test("adoption pins the installed Foundation and Docs adapter", async () => {
     code: "MODULE_NOT_FOUND",
   });
   assert.equal(dependencies["@agent-teams/docs-protocol-agent-teams"], "0.11.0");
+  const adapterRoot = dirname(
+    fileURLToPath(import.meta.resolve("@agent-teams/docs-protocol-agent-teams/package.json")),
+  );
+  const adapter = await readJson(adapterRoot, "package.json");
+  assert.equal(adapter["version"], dependencies["@agent-teams/docs-protocol-agent-teams"]);
   const managed = await readJson(
     repositoryRoot,
-    "architecture/foundation/docs-protocol-managed-state.json",
+    "scripts/docs/fixtures/managed-recovery-v3/docs-protocol-managed-state.json",
   );
   assert.equal(managed["cohortId"], "docs-2026-12-03-managed-recovery-v3");
   const managedPackages = record(managed["packages"]);
   const managedFoundation = record(managedPackages["engineeringFoundation"]);
   assert.equal(managedFoundation["version"], "4.2.2");
   assert.equal(record(managedPackages["docsProtocolAgentTeams"])["version"], "0.11.0");
-  // Managed Docs and the installed Host Foundation must share the admitted current tuple.
-  assert.equal(managedFoundation["version"], foundation["version"]);
+  // Preserve the original recovery tuple as historical evidence. Ordinary Docs
+  // validation uses the current installed artifacts, not this former managed state.
 });
 
 test("published coverage accepts the real consumer profile", async () => {
