@@ -216,6 +216,17 @@ The decision passes when each scenario has an exact expected result:
     If a required attribution guarantee is unsupported, refuse the affected
     delivery; an in-band label does not supply that guarantee.
 
+## Verdict before durability and egress (2026-12-04)
+
+Only if a content-policy check is selected. Content the policy denies or
+transforms is not written to history, memory or content-bearing telemetry, and
+is not streamed, before the verdict. Redaction applies to the content as the verdict left it.
+OD-014 keeps telemetry export policy.
+
+The pinned Microsoft Agent Framework .NET hooks proposal defers history writes
+behind the verdict, but its sensitive telemetry spans still see pre-transform
+content ([M-7 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c6abd691f5eacd1b04ef5b95cea662c48cfda2e7/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-7)).
+
 ## Resolution
 
 Open. When resolved, set `status: resolved`, add `resolved_by: ADR-NNNN`, and
