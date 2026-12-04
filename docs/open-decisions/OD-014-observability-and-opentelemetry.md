@@ -105,7 +105,7 @@ measured leakage from every export surface
 An existing bounded export policy may authorize automation, but creating or
 widening one is the OD-012 disclosure-consent governance action. Automation
 cannot create the policy that then authorizes it
-([CR-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/b335053c8a63ccff9693ae35d9ce814d4a775f3c/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-3)).
+([CR-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/392a45bcf090b198688a569bfd18f8a69c0e0dff/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-3)).
 
 ## Durable buffers hold only the redacted signal (2026-12-04)
 
