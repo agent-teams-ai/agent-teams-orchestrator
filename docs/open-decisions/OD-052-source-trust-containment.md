@@ -229,13 +229,18 @@ content ([M-7 source audit](https://github.com/agent-teams-ai/engineering-resear
 
 ## Derived model calls name their provider binding (2026-12-04)
 
-Some model calls are made by the product rather than inside an Agent's runtime
-turn: a compaction narrative (OD-028), memory extraction or consolidation
-(OD-053), retrieval query rewriting, plan generation and index embeddings. Each
-names its provider binding and credential generation and passes the same
-egress and source-restriction checks as the content it carries. It never falls
-back to a built-in default provider or to another participant's provider. An
-unavailable binding is a typed refusal, not a silent substitute.
+Some derived calls are made by a product context rather than inside an
+Agent's runtime turn: an Agent Context compaction narrative (OD-028/ADR-0073),
+memory extraction or consolidation (OD-053), retrieval query rewriting, plan
+generation and index embeddings. Each call resolves an explicit provider
+binding authorized for that call by the existing provider or authority owner,
+plus its credential generation where credentialed, and passes the same egress
+and source-restriction checks as the content it carries. A deployment may
+explicitly select a default binding; it is not an implicit fallback. An
+unavailable or expired binding is a typed refusal, never a silent switch to a
+built-in or another participant's provider. This decision governs
+Orchestrator-initiated product calls and does not transfer provider, credential
+or runtime ownership from their existing owners.
 
 Scenario: a Project restricted to a self-hosted model enables memory or a
 compaction narrative. The extractor or summarizer has no admitted binding for
@@ -244,7 +249,7 @@ allowed boundary.
 
 The pinned CrewAI planner, memory analysis and embedder fall back to built-in
 hosted defaults or the first agent's model, and the planner receives agent
-knowledge content ([CR-4 source audit](https://github.com/agent-teams-ai/engineering-research/blob/4a897c4311333a82a86e845601662b4f5843f932/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-4)).
+knowledge content ([CR-4 source audit](https://github.com/agent-teams-ai/engineering-research/blob/2bf05031aa4b178443645e6e02098e5ddd8e0a7e/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-4)).
 
 ## Resolution
 
