@@ -197,6 +197,22 @@ The pinned CrewAI consolidation deletes any record id the model names and
 rebuilds updated records without their source and privacy flag
 ([CR-5 source audit](https://github.com/agent-teams-ai/engineering-research/blob/4a897c4311333a82a86e845601662b4f5843f932/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-5)).
 
+## The store enforces the owner boundary (2026-12-04)
+
+A qualification case for the acceptance list above. Model-proposed scopes or
+filters are hints intersected with the owner's boundary. Owner identity matches
+exactly, never by string prefix. Resetting or deleting one Agent's memory,
+including its derived indexes, leaves every other Agent's entries intact, even
+when their identifiers share a prefix.
+
+Scenario: a retrieval model proposes the root scope, or Agents named
+`research` and `research-team` share a store. Retrieval returns only the
+caller's entries, and resetting `research` leaves `research-team` unchanged.
+
+The pinned CrewAI memory matches scopes by prefix without a separator, uses
+model-suggested scopes as given, and drops the whole table on a crew reset
+([CR-6 source audit](https://github.com/agent-teams-ai/engineering-research/blob/4a897c4311333a82a86e845601662b4f5843f932/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-6)).
+
 ## Resolution
 
 Open. When resolved, set `status: resolved`, add `resolved_by: ADR-NNNN`, and
