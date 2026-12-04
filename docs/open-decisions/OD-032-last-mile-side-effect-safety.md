@@ -537,7 +537,7 @@ this is the product-side mirror for a person's reply.
 The pinned CrewAI generic review maps an empty reply to its default or first
 option and has a model choose an option for free text; CrewAI's own tool
 approval instead accepts only the exact token and defaults to reject
-([CR-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/b335053c8a63ccff9693ae35d9ce814d4a775f3c/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-1)).
+([CR-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/392a45bcf090b198688a569bfd18f8a69c0e0dff/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-1)).
 
 ## Policy fixes the approver set (2026-12-04)
 
