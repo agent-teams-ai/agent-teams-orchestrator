@@ -361,10 +361,11 @@ elif action=="fault":
     assert not proof.exists() and not pathlib.Path(str(proof)+".receipt").exists()
     assert sha(pathlib.Path(str(proof)+".prepared").read_bytes())==output("A-prepare")["preparation"]["digest"]
     assert read(evidence/"commands/A-fault.meta.json")["exitCode"]==3
-    text=(evidence/"commands/A-fault.stdout.json").read_text()+(evidence/"commands/A-fault.stderr.log").read_text()
     result=output("A-fault")
-    assert result["outcome"]=="blocked" and result["command"]=="consumer.finalize"
-    assert "EACCES" in text and "permission denied" in text and "open" in text and "completion.json.receipt" in text,text
+    assert result["schemaVersion"]==1 and result["outcome"]=="blocked" and result["command"]=="consumer.finalize"
+    # The public controller redacts paths; the physical checks above bind the fault location.
+    assert result["issues"]==[dict(code="DOCS_CONSUMER_EXECUTION_FAILURE",severity="error",
+        subject="finalize",message="EACCES: permission denied, open '<local-path>'")],result
 elif action=="completed": completed(*sys.argv[2:])
 elif action=="restored":
     phase,label=sys.argv[2:]; source_check(); image_check(phase,True)
