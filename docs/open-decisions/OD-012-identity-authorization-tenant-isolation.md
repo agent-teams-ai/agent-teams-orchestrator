@@ -675,7 +675,7 @@ later Run exports under it. OD-014 keeps payload classification and redaction.
 
 The pinned CrewAI CLI prints a trace-enable command to a detected coding agent
 when no terminal is present, and running it stores upload consent for all
-future runs ([CR-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/4a897c4311333a82a86e845601662b4f5843f932/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-3)).
+future runs ([CR-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/b335053c8a63ccff9693ae35d9ce814d4a775f3c/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-3)).
 
 ## Shared credential bindings are governance actions (2026-12-04)
 
