@@ -19,8 +19,9 @@ await test("graph adapter retains layer and cycle rejection without executing a 
     ["domain/a.ts", "application/b.ts", "domain-must-not-depend-on-outer-layers"],
     ["application/a.ts", "adapters/b.ts", "application-must-not-depend-on-adapters"],
     ["contracts/a.ts", "domain/b.ts", "contracts-must-not-depend-on-core-or-adapters"],
-  ] as const)
+  ] as const) {
     assert.ok(graphViolations({ ...empty, edges: [{ from, to }] }, []).includes(expected));
+  }
   assert.ok(
     graphViolations({ ...empty, edges: [{ from: "a.ts", to: "a.ts" }] }, []).includes(
       "no-circular-dependencies",
@@ -33,6 +34,7 @@ await test("incomplete parsing or resolution cannot qualify a conformance graph"
     { ...empty, unresolved: [{ from: "a.ts", specifier: "./missing.js" }] },
     { ...empty, parseFailures: ["broken.ts"] },
     { ...empty, unresolvedRuntimeReferences: [{ from: "a.ts", line: 1 }] },
-  ])
+  ]) {
     assert.ok(graphViolations(graph, []).includes("no-unresolvable-dependencies"));
+  }
 });

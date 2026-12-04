@@ -304,8 +304,9 @@ packages are the explicit exception to runtime role direction.
 
 The `exactRegistryDevelopmentOnlyPackages` list in
 `architecture/foundation/dependency-declarations.yaml` is the single authority
-for external engineering tooling allowed in the reserved scope. It currently
-contains `@agent-teams/engineering-foundation` for repository engineering gates,
+for root engineering tooling that uses exact registry development pins. It currently
+contains `stack-toolchain@0.4.0` for compiler and lint presets,
+`@agent-teams/engineering-foundation` for repository engineering gates,
 `@agent-teams/docs-protocol` for portable documentation tooling, and
 `@agent-teams/docs-protocol-agent-teams` for managed documentation integration.
 These packages are root-only exact registry development dependencies;
@@ -368,7 +369,9 @@ The consuming application declares a narrow capability:
 
 ```ts
 interface RuntimeSessionLifecyclePort {
-  readonly startSession: (command: StartRuntimeSessionCommand) => Promise<StartRuntimeSessionResult>;
+  readonly startSession: (
+    command: StartRuntimeSessionCommand,
+  ) => Promise<StartRuntimeSessionResult>;
 }
 ```
 

@@ -21,8 +21,9 @@ function isConformanceConfiguration(value: unknown): value is ConformanceConfigu
     typeof value.createConformanceOxlintConfig === "function"
   );
 }
-if (!isConformanceConfiguration(configuration))
+if (!isConformanceConfiguration(configuration)) {
   throw new Error("Missing root conformance configuration factory.");
+}
 const generatedOxlintConfig = configuration.createConformanceOxlintConfig(repositoryRoot);
 const conformanceOxlintConfig = generatedOxlintConfig.filePath;
 process.once("exit", generatedOxlintConfig.dispose);
@@ -117,8 +118,9 @@ const invalidGraph = await observeAdvisoryGraph(repositoryRoot, [
   path.relative(repositoryRoot, path.join(fixtureRoot, "cycles")),
 ]);
 for (const rule of ["domain-must-not-depend-on-outer-layers", "no-circular-dependencies"]) {
-  if (!invalidGraph.violations.includes(rule))
+  if (!invalidGraph.violations.includes(rule)) {
     throw new Error(`Graph fixture did not reject ${rule}`);
+  }
 }
 
 console.log("Architecture tooling conformance passed.");

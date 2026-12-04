@@ -89,17 +89,21 @@ export function graphViolations(
   if (
     components.some((members) => members.length > 1) ||
     graph.edges.some(({ from, to }) => from === to)
-  )
+  ) {
     violations.push("no-circular-dependencies");
+  }
   if (
     graph.unresolved.length ||
     graph.parseFailures.length ||
     graph.unresolvedRuntimeReferences.length
-  )
+  ) {
     violations.push("no-unresolvable-dependencies");
-  for (const rule of layerRules)
-    if (graph.edges.some(({ from, to }) => rule.from.test(from) && rule.to.test(to)))
+  }
+  for (const rule of layerRules) {
+    if (graph.edges.some(({ from, to }) => rule.from.test(from) && rule.to.test(to))) {
       violations.push(rule.name);
+    }
+  }
   return violations;
 }
 export async function observeAdvisoryGraph(
