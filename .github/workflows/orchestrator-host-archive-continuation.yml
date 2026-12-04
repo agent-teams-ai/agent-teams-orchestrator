@@ -12,46 +12,25 @@ concurrency:
   group: orchestrator-host-archive-continuation
   cancel-in-progress: false
 
+# This checkpoint verifies the completed common-cohort archive before Host
+# reconciliation. It does not repeat managed operations or qualify the Host.
 jobs:
   host:
+    name: Verify common physical archive for Host
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 15
     steps:
-      - name: Select isolated Host continuation directories
+      - name: Select isolated archive verification directory
         shell: bash
         run: |
           printf 'HOST_ROOT=%s/iam-host-archive-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          path: harness
-          persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          ref: c01efb6813f0c048497caeefbb8235cead480cb2
-          fetch-depth: 0
-          path: candidate
-          persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          ref: ccc73331a2ca4f498a51fb6ee0f50b5d0cecff67
+          ref: 6e9e2a305d620b4029ac99449cdd3e024114861f
           fetch-depth: 0
           path: materialized
           persist-credentials: false
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
-        with:
-          node-version: 26.12.1
-          check-latest: false
-      - name: Retain physical Node 26
-        shell: bash
-        run: printf 'NODE26=%s\n' "$(readlink -f "$(command -v node)")" >> "$GITHUB_ENV"
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
-        with:
-          node-version: 24.22.3
-          check-latest: false
-      - name: Retain physical Node 24
-        shell: bash
-        run: printf 'NODE24=%s\n' "$(readlink -f "$(command -v node)")" >> "$GITHUB_ENV"
-      - name: Download and verify the actual physical artifact
+      - name: Download the exact original physical artifact
         shell: bash
         env:
           ARCHIVE_READ_TOKEN: ${{ github.token }}
@@ -59,125 +38,166 @@ jobs:
           set -euo pipefail
           test "$GITHUB_REPOSITORY_ID" = 1310245598
           mkdir "$HOST_ROOT"
-          mkdir "$HOST_ROOT/installation"
-          curl --fail --silent --show-error --max-time 60 \
-            -H "Authorization: Bearer $ARCHIVE_READ_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            https://api.github.com/repos/agent-teams-ai/agent-teams-orchestrator/actions/artifacts/15188626286 \
-            > "$HOST_ROOT/artifact-api.json"
-          jq -e '.id==15188626286 and .expired==false and .size_in_bytes==1814712 and
-            .name=="orchestrator-managed-45972172068-1" and
-            .digest=="sha256:c0007a199de47148c1c3ecf4f333a6ab484aa9a0188cc89e9d88c451f2d37704" and
-            .workflow_run.id==45972172068 and .workflow_run.repository_id==1310245598 and
-            .workflow_run.head_sha=="c29a5b3d4dbe4beabfc0e5acc1d026eeedc54a14"' \
-            "$HOST_ROOT/artifact-api.json" > /dev/null
+          for item in 'runs/47279823314 run-api' 'jobs/144862411238 job-api' 'artifacts/15817792003 artifact-api'; do
+            read -r resource name <<< "$item"
+            curl --fail --silent --show-error --max-time 60 \
+              -H "Authorization: Bearer $ARCHIVE_READ_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/agent-teams-ai/agent-teams-orchestrator/actions/$resource" \
+              > "$HOST_ROOT/$name.json"
+          done
           curl --fail --location --silent --show-error --max-time 120 \
             -H "Authorization: Bearer $ARCHIVE_READ_TOKEN" \
             -H "Accept: application/vnd.github+json" \
-            https://api.github.com/repos/agent-teams-ai/agent-teams-orchestrator/actions/artifacts/15188626286/zip \
+            https://api.github.com/repos/agent-teams-ai/agent-teams-orchestrator/actions/artifacts/15817792003/zip \
             > "$HOST_ROOT/source-artifact.zip"
           unset ARCHIVE_READ_TOKEN
+      - name: Verify original archive, proofs and retained Git bundle
+        shell: bash
+        run: |
+          set -euo pipefail
           python3 - <<'PY'
           import hashlib,json,os,pathlib,stat,subprocess,zipfile
-          root=pathlib.Path(os.environ["HOST_ROOT"]); archive=root/"source-artifact.zip"
-          data=archive.read_bytes()
-          assert len(data)==1814712
-          assert hashlib.sha256(data).hexdigest()=="c0007a199de47148c1c3ecf4f333a6ab484aa9a0188cc89e9d88c451f2d37704"
-          destination=root/"archive"; destination.mkdir()
-          names=set(); total=0
-          with zipfile.ZipFile(archive) as z:
-              assert len(z.infolist())==153
-              for item in z.infolist():
-                  name=item.filename; parts=pathlib.PurePosixPath(name).parts
-                  assert parts and not name.startswith("/") and name not in names
-                  assert all(part not in ("",".","..") for part in parts)
-                  assert all(ord(ch) not in (0,92) for ch in name)
-                  assert parts[0] in ("evidence","host-export") and not item.is_dir()
-                  assert stat.S_IFMT(item.external_attr>>16) in (0,stat.S_IFREG)
-                  names.add(name); content=z.read(item); total+=len(content)
-                  path=destination.joinpath(*parts); path.parent.mkdir(parents=True,exist_ok=True)
-                  with path.open("xb") as output: output.write(content)
-                  path.chmod(0o644)
-              assert total==6055023
+          root=pathlib.Path(os.environ["HOST_ROOT"])
           consumer=pathlib.Path(os.environ["GITHUB_WORKSPACE"])/"materialized"
-          assert subprocess.check_output(["git","-C",str(consumer),"rev-parse","HEAD"],text=True).strip()=="ccc73331a2ca4f498a51fb6ee0f50b5d0cecff67"
-          assert subprocess.check_output(["git","-C",str(consumer),"status","--porcelain=v1","--untracked-files=all"])==b""
-          images=json.loads((destination/"evidence/managed-assets-manifest.json").read_text())
-          allowed=sorted([".github/workflows/docs-protocol.yml",".node-version",
-            "architecture/foundation/docs-consumer-integration.json",
-            "architecture/foundation/docs-protocol-managed-state.json",
-            "package.json","pnpm-lock.yaml","pnpm-workspace.yaml"])
-          assert [item["path"] for item in images]==allowed
-          for item in images:
-              source=destination/"evidence/managed-assets"/item["path"]; content=source.read_bytes()
-              assert len(content)==item["bytes"] and "sha256:"+hashlib.sha256(content).hexdigest()==item["sha256"]
-              target=consumer/item["path"]; assert target.is_file() and not target.is_symlink()
-              target.write_bytes(content); target.chmod(int(item["mode"][-3:],8))
+          source="6e9e2a305d620b4029ac99449cdd3e024114861f"
+          source_tree="48fa0800364a85b02f70aef6d054d9512617df40"
+          harness="83d38d505c71b594e84b82d16dfc3a557530c246"
+          authority="086b4e32869708b66eac247a8b932c2d1508c9bf"
+          authority_tree="bad50629cd1a2c785a95daa5da486e5c8c6157ba"
+          digest="522f6d0ef59b57ec2919c1173f8053631c5388428037a5234de0d330d64cbfbf"
+          def read(path): return json.loads(path.read_bytes())
+          def sha(data): return "sha256:"+hashlib.sha256(data).hexdigest()
+          def git(*args): return subprocess.check_output(["git","--no-replace-objects","-C",str(consumer),*args])
+          run=read(root/"run-api.json"); job=read(root/"job-api.json"); artifact=read(root/"artifact-api.json")
+          assert run["id"]==47279823314 and run["run_attempt"]==1
+          assert run["head_sha"]==harness and run["status"]=="completed" and run["conclusion"]=="success"
+          assert run["head_branch"]=="qualification/docs-orchestrator-managed-lifecycle-20261204"
+          assert run["repository"]["id"]==1310245598 and run["event"]=="push"
+          assert job["id"]==144862411238 and job["run_id"]==run["id"] and job["run_attempt"]==1
+          assert job["head_sha"]==harness and job["status"]=="completed" and job["conclusion"]=="success"
+          for number,name in [(9,"Qualify real retained controller lifecycle"),(10,"Retain actual evidence")]:
+              steps=[s for s in job["steps"] if s["number"]==number]
+              assert len(steps)==1 and steps[0]["name"]==name and steps[0]["conclusion"]=="success"
+          assert artifact["id"]==15817792003 and artifact["expired"] is False
+          assert artifact["name"]=="orchestrator-managed-abc-47279823314-1"
+          assert artifact["size_in_bytes"]==1914558 and artifact["digest"]=="sha256:"+digest
+          assert artifact["workflow_run"]["id"]==run["id"] and artifact["workflow_run"]["head_sha"]==harness
+          assert artifact["workflow_run"]["repository_id"]==1310245598
+          archive=root/"source-artifact.zip"; archive_bytes=archive.read_bytes()
+          assert len(archive_bytes)==1914558 and hashlib.sha256(archive_bytes).hexdigest()==digest
+          evidence=root/"archive"; evidence.mkdir()
+          members=[]; names=set(); total=0
+          with zipfile.ZipFile(archive) as z:
+              assert len(z.infolist())==128
+              for item in z.infolist():
+                  name=item.filename; parts=name.split("/")
+                  assert name not in names and not name.startswith("/") and all(p not in ("",".","..") for p in parts)
+                  assert all(ord(ch) not in (0,92) for ch in name) and not item.is_dir()
+                  assert stat.S_IFMT(item.external_attr>>16) in (0,stat.S_IFREG)
+                  assert item.file_size<=4194304
+                  data=z.read(item); total+=len(data); assert total<=16777216
+                  names.add(name); path=evidence.joinpath(*parts); path.parent.mkdir(parents=True,exist_ok=True)
+                  with path.open("xb") as output: output.write(data)
+                  path.chmod(0o644)
+                  members.append(dict(path=name,bytes=len(data),sha256=sha(data)))
+              assert z.testzip() is None
+          expected={
+              "summary.json":"c951cc5833fcc51922184042e79292ae0b27d61e58e18807495ed275c8559c1b",
+              "managed-assets-manifest.json":"92ad058cc84204091047db082495ff4334d64b196c8b854449b71954c3cd68ae",
+              "proofs-manifest.json":"144235a642d84b68a21ff02d91d2450703ebf0d7c5fa00b18dd2c0b4997e8304",
+              "harness-input-binding.json":"c67c484b1f51acd5341ba74609116d0c98d0a08844668148804e9664b677a0d8",
+              "target-runtime-closure.json":"ce5c20deb8ae1e6072bbb63c6f1771e3cdf040878ceb61479501abdf39e46d5e",
+              "controller-package-lock.json":"66bf7fe25272b6df73ae2dd7f0c1beaaad790009f3a4599c41b2bc4f64e42c8f"}
+          for name,value in expected.items(): assert sha((evidence/name).read_bytes())=="sha256:"+value,name
+          summary=read(evidence/"summary.json")
+          assert summary["schemaVersion"]==1 and summary["scope"]=="physical-managed-lifecycle" and summary["outcome"]=="passed"
+          assert summary["run"]==dict(repository="agent-teams-ai/agent-teams-orchestrator",runId="47279823314",runAttempt="1",
+              harnessRevision=harness,harnessTree="76b3dfee7459df5420e10550b60f8d7c49265b5a")
+          assert summary["source"]["revision"]==source and summary["source"]["tree"]==source_tree
+          assert summary["authorityRevision"]==authority and summary["originalMainRevision"]=="34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024"
+          assert summary["controller"]["version"]=="0.11.0" and summary["kernel"]["version"]=="0.5.2"
+          assert summary["runtimes"]["node24"]["node"]=="24.22.3" and summary["runtimes"]["node26"]["node"]=="26.12.1"
+          assert git("rev-parse","HEAD").decode().strip()==source and git("rev-parse","HEAD^{tree}").decode().strip()==source_tree
+          assert git("status","--porcelain=v1","--untracked-files=all")==b""
+          assets=read(evidence/"managed-assets-manifest.json")
+          paths=sorted([".github/workflows/docs-protocol.yml",".node-version","architecture/foundation/docs-consumer-integration.json",
+              "architecture/foundation/docs-protocol-managed-state.json","package.json","pnpm-lock.yaml","pnpm-workspace.yaml"])
+          assert [a["path"] for a in assets]==paths and assets==summary["assets"]
+          for a in assets:
+              data=(evidence/"managed-assets"/a["path"]).read_bytes()
+              assert len(data)==a["bytes"] and sha(data)==a["sha256"] and a["mode"]=="100644"
+              assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()==a["gitBlob"]
+          proofs=read(evidence/"proofs-manifest.json")
+          expected_proofs=sorted(["source-inventory.json","proofs/B/current-selection.json"]+
+              ["proofs/"+p+"/completion.json"+suffix for p in "ABC" for suffix in ["",".prepared",".receipt"]])
+          assert [p["path"] for p in proofs]==expected_proofs
+          for p in proofs:
+              data=(evidence/p["path"]).read_bytes()
+              assert len(data)==p["bytes"] and sha(data)==p["sha256"]
+              assert p["mode"]==("0644" if p["path"]=="source-inventory.json" else "0600")
+          labels=["A-prepare","A-fault","A-resume","A-restore","B-prepare","B-finalize","B-committed-restore","C-prepare","C-finalize"]
+          commands=[]
+          for label in labels:
+              meta=read(evidence/("commands/"+label+".meta.json")); output=read(evidence/("commands/"+label+".stdout.json"))
+              assert meta["label"]==label and meta["exitCode"]==(3 if label=="A-fault" else 0) and meta["authorityObservationExitCode"]==0
+              assert meta["argv"][meta["argv"].index("--consumer")+1]==summary["source"]["consumer"]["root"]
+              for side in ["before","after"]:
+                  observation=read(evidence/("authority/"+label+"-"+side+".branch.json"))
+                  assert observation["protected"] is True and observation["commit"]["sha"]==authority
+                  assert observation["commit"]["commit"]["tree"]["sha"]==authority_tree
+              commands.append(dict(label=label,exitCode=meta["exitCode"],outcome=output["outcome"]))
+          for phase in "ABC":
+              preparation=read(evidence/("proofs/"+phase+"/completion.json.prepared"))
+              assert sha((evidence/("proofs/"+phase+"/completion.json.prepared")).read_bytes())==summary["phases"][phase]["preparationDigest"]
+              assert preparation["consumer"]==summary["source"]["consumer"] and preparation["sourceRevision"]==source and preparation["sourceTree"]==source_tree
+              assert preparation["targetCohort"]["cohortId"]=="docs-2026-12-03-managed-recovery-v3"
+          assert summary["phases"]["A"]["resume"]["receipt"]["outcome"]=="already-satisfied"
+          assert summary["phases"]["A"]["restore"]["outcome"]=="restored" and summary["phases"]["A"]["inventoryRestored"] is True
+          assert summary["phases"]["B"]["finalize"]["receipt"]["outcome"]=="applied"
+          assert summary["phases"]["B"]["committedRestore"]["outcome"]=="restored" and summary["phases"]["B"]["inventoryRestored"] is True
+          assert summary["phases"]["C"]["finalize"]["receipt"]["outcome"]=="applied"
+          for label in ["initial","after-fault","after-original-restore","after-committed-restore","final"]:
+              assert read(evidence/("commands/"+label+"-barrier.stdout.json"))==dict(state="idle")
+          target="9f7b2775aaf2f3d1ca3c2782d4f1a15bf8c07e60"; target_tree="eba78ae25c3c790e70d8cea77e291c53200b85e8"
+          bundle=evidence/"target-B.bundle"; bundle_digest=hashlib.sha256(bundle.read_bytes()).hexdigest()
+          assert (evidence/"target-B.bundle.sha256").read_text().split()==[bundle_digest,"target-B.bundle"]
+          subprocess.run(["git","--no-replace-objects","-C",str(consumer),"bundle","verify",str(bundle)],check=True)
+          assert git("bundle","list-heads",str(bundle)).decode().strip()==target+" refs/qualification/managed-target-B"
+          subprocess.run(["git","--no-replace-objects","-C",str(consumer),"fetch","--no-tags",str(bundle),
+              "refs/qualification/managed-target-B:refs/verification/managed-target-B"],check=True)
+          raw=git("cat-file","commit",target)
+          assert raw==(evidence/"target-B-commit.raw").read_bytes()
+          assert git("rev-parse",target+"^{tree}").decode().strip()==target_tree
+          assert git("show","-s","--format=%P",target).decode().strip()==source
+          assert sorted(git("diff","--name-only","-z",source,target).decode().split("\0")[:-1])==paths
+          for a in assets:
+              assert git("show",target+":"+a["path"])==(evidence/"managed-assets"/a["path"]).read_bytes()
+              assert git("ls-tree",target,"--",a["path"]).decode().split()[0]==a["mode"]
+          report=dict(schemaVersion=1,evidenceClass="verified-archived-physical-target",qualificationAuthority=False,replayable=False,
+              hostIntegrationExecuted=False,physicalRun=dict(runId=47279823314,attempt=1,head=harness,jobId=144862411238),
+              artifact=dict(id=15817792003,bytes=len(archive_bytes),sha256="sha256:"+digest),
+              source=dict(revision=source,tree=source_tree,originalConsumer=summary["source"]["consumer"]),
+              verificationRun=dict(runId=os.environ["GITHUB_RUN_ID"],attempt=os.environ["GITHUB_RUN_ATTEMPT"],head=os.environ["GITHUB_SHA"]),
+              memberCount=len(members),uncompressedBytes=total,members=members,verifiedProofs=proofs,managedAssets=assets,
+              commands=commands,authorityObservations=18,barriers=5,
+              targetB=dict(commit=target,tree=target_tree,parent=source,bundleSha256="sha256:"+bundle_digest),
+              limitations=["This is separate archive verification, not physical replay or Host qualification.",
+                  "Original proof bytes and root bindings remain unchanged; extracted copy modes are not original proof modes."])
+          (root/"archive-verification.json").write_text(json.dumps(report,indent=2)+"\n")
+          print("ORCHESTRATOR_ARCHIVE_VERIFICATION "+json.dumps(report,separators=(",",":")))
           PY
-      - name: Strictly check the archive adapter with the pinned compiler
-        shell: bash
-        run: |
-          set -euo pipefail
-          unset NODE_OPTIONS NODE_PATH
-          mkdir "$HOST_ROOT/typecheck"
-          cd "$HOST_ROOT/typecheck"
-          printf '{"private":true}\n' > package.json
-          npm install --ignore-scripts --no-audit --no-fund --save-exact typescript@7.0.2 @types/node@26.6.5 \
-            > "$HOST_ROOT/installation/typecheck-install.stdout.txt" 2> "$HOST_ROOT/installation/typecheck-install.stderr.txt"
-          test "$(jq -er .version node_modules/typescript/package.json)" = 7.0.2
-          "$NODE26" node_modules/typescript/bin/tsc \
-            --project "$GITHUB_WORKSPACE/harness/.github/scripts/tsconfig.archive-host.json" \
-            --typeRoots "$HOST_ROOT/typecheck/node_modules/@types" \
-            > "$HOST_ROOT/installation/typecheck.stdout.txt" 2> "$HOST_ROOT/installation/typecheck.stderr.txt"
-      - name: Restore and observe the exact published controller installation
-        shell: bash
-        run: |
-          set -euo pipefail
-          unset NODE_OPTIONS NODE_PATH
-          mkdir "$HOST_ROOT/archive/controller"
-          cd "$HOST_ROOT/archive/controller"
-          cp "$HOST_ROOT/archive/evidence/controller-package-lock.json" package-lock.json
-          test "$(sha256sum package-lock.json | cut -d' ' -f1)" = 681f225d95dc68de360023b56620fad750490a469bd40f7e55864ffca0c93ffd
-          python3 - <<'PY'
-          import json,pathlib
-          lock=json.loads(pathlib.Path("package-lock.json").read_text())["packages"][""]
-          assert lock=={"name":"orchestrator-retained-controller","dependencies":{
-            "@agent-teams/docs-protocol-agent-teams":"0.8.0",
-            "@agent-teams/repository-mutation":"0.5.2","corepack":"0.36.0"}}
-          pathlib.Path("package.json").write_text(json.dumps({**lock,"private":True})+"\n")
-          PY
-          npm ci --ignore-scripts --no-audit --no-fund \
-            > "$HOST_ROOT/installation/controller-install.stdout.txt" 2> "$HOST_ROOT/installation/controller-install.stderr.txt"
-          test "$(sha256sum package-lock.json | cut -d' ' -f1)" = 681f225d95dc68de360023b56620fad750490a469bd40f7e55864ffca0c93ffd
-          PREFLIGHT_ROOT="$HOST_ROOT/archive" "$NODE24" \
-            "$GITHUB_WORKSPACE/harness/.github/scripts/orchestrator-preflight-controller.mjs" \
-            > "$HOST_ROOT/installation/controller-observation.json"
-          cp package-lock.json "$HOST_ROOT/installation/controller-package-lock.json"
-          printf 'COREPACK_HOME=%s/cache/corepack\npnpm_config_store_dir=%s/cache/pnpm\nXDG_DATA_HOME=%s/cache/xdg\n' \
-            "$HOST_ROOT" "$HOST_ROOT" "$HOST_ROOT" >> "$GITHUB_ENV"
-      - name: Complete Host reconciliation from verified archived target bytes
-        shell: bash
-        run: |
-          "$NODE26" "$GITHUB_WORKSPACE/harness/.github/scripts/orchestrator-host-integration.mjs" \
-            --archive "$HOST_ROOT/source-artifact.zip" \
-            --candidate "$GITHUB_WORKSPACE/candidate" --target "$GITHUB_WORKSPACE/materialized" \
-            --evidence "$HOST_ROOT/archive/evidence" \
-            --controller "$HOST_ROOT/archive/controller/node_modules/@agent-teams/docs-protocol-agent-teams/dist/cli.js" \
-            --closure "$HOST_ROOT/archive/evidence/target-runtime-closure.json" \
-            --node24 "$NODE24" --node26 "$NODE26" \
-            --corepack "$HOST_ROOT/archive/controller/node_modules/corepack/dist/corepack.js" \
-            --export "$HOST_ROOT/host-export"
-      - name: Preserve original evidence and actual Host continuation outputs
+      - name: Retain original archive and verification evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: orchestrator-host-continuation-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ env.HOST_ROOT }}/source-artifact.zip
+            ${{ env.HOST_ROOT }}/run-api.json
+            ${{ env.HOST_ROOT }}/job-api.json
             ${{ env.HOST_ROOT }}/artifact-api.json
-            ${{ env.HOST_ROOT }}/archive/evidence
-            ${{ env.HOST_ROOT }}/installation
-            ${{ env.HOST_ROOT }}/host-export
+            ${{ env.HOST_ROOT }}/archive-verification.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30
