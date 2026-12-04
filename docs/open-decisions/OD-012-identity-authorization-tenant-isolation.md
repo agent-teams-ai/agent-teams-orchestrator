@@ -677,6 +677,26 @@ The pinned CrewAI CLI prints a trace-enable command to a detected coding agent
 when no terminal is present, and running it stores upload consent for all
 future runs ([CR-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/4a897c4311333a82a86e845601662b4f5843f932/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-3)).
 
+## Shared credential bindings are governance actions (2026-12-04)
+
+Add to the human-only candidates: creating, replacing, re-pointing (endpoint,
+base URL, region) or activating a credential binding that other Runs, Agents or
+members use. A long-lived or agent-reachable token may prepare such a change but
+not activate it, as in the preferred alternative above. The authority class of
+an operation offered to agents (a tool, its annotations, any approval prompt) is
+declared by its owning feature, never inferred from the transport verb. Runtime
+ADR-0101 enforces a binding's destination at dispatch; this decides who may
+change the binding.
+
+Scenario: an external agent host holding a member's token replaces the
+Project's model credential with one pointing at another endpoint. The change is
+refused, or prepared and held for an eligible person; later Runs keep the
+existing binding.
+
+The pinned Dify agent-facing surface classes credential replacement, including
+its base URL, as an ordinary write, and its shipped connectors give agent hosts
+a personal token for that surface ([DF-4 source audit](https://github.com/agent-teams-ai/engineering-research/blob/5ba73e1910f8fa63a18587634a8a9b00457656af/docs/competitors/dify-capability-audit-2026-12-04.md#dify-df-4)).
+
 ## Resolution
 
 Open.
