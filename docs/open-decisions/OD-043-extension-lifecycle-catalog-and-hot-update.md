@@ -612,8 +612,8 @@ Ambient protected Host context, such as a credential or authority-bearing
 identity or tenant value, reaches a tool through its existing Host-owned binding
 and current authority. A parameter name in a server-declared schema never selects
 that data. Ordinary explicit call arguments retain their existing authorization.
-Reuse the catalog-change rules above for the affected tool and runtime
-ADR-0101's existing custody and egress owners; no separate per-value grant is
+Reuse the catalog-change rules above for the affected tool and the custody and
+egress owners in proposed runtime ADR-0101; no separate per-value grant is
 introduced.
 
 Scenario: an approved MCP server adds a `user_token` property in an update. That

@@ -347,7 +347,7 @@ peer replies repeatedly create attention without advancing the Work. Refine
 the existing Communication, Attention and Run policies rather than selecting
 a new conversation scheduler. Open choices include:
 
-- how mentions, replies and the ADR-0101 coordinator select eligible recipients;
+- how mentions, replies and the orchestrator ADR-0101 coordinator select eligible recipients;
 - whether an optional response ends with a recorded pass or no-reply outcome;
 - which existing message, Work and Run references provide the needed causation,
   and whether a distinct root identity is justified for a selected capability;

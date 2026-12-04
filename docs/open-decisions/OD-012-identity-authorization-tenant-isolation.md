@@ -689,8 +689,8 @@ remain available under independently issued, explicit machine grants within
 the approved destination and authority scope. A change outside that scope
 requires the eligible owner's approval before activation. The owning feature
 declares the operation's authority class, never inferring it from the transport
-verb. Runtime ADR-0101 enforces a binding's destination at dispatch; this
-decision retains who may change the binding.
+verb. Proposed runtime ADR-0101 would enforce a binding's destination at
+dispatch; this decision retains who may change the binding.
 
 Scenario: an external agent host holding a member's token attempts to point the
 Project's model credential at an endpoint outside its current grant. The change
