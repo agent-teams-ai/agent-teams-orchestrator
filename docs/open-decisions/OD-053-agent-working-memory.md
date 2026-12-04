@@ -178,6 +178,62 @@ The pinned Microsoft Agent Framework Mem0 provider stores turn text after every
 run, and its Cosmos memory runs background extraction keyed by user that can
 finish after the run ([M-10 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c6abd691f5eacd1b04ef5b95cea662c48cfda2e7/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-10)).
 
+## Consolidation edits existing entries (2026-12-04)
+
+Only if this decision admits model-assisted consolidation. Merging, rewriting
+or deleting an existing entry is a write to that entry under the memory owner,
+with its expected revision and provenance; it is not a side effect of a new
+save. Candidates are limited to entries the writing Run may currently read. A
+merged entry keeps the derivation edges of all its inputs and the most
+restrictive access and retention among them. An entry id the model names
+outside the candidate set is refused. Removal is supersession with a
+provenance record; erasure stays under OD-029.
+
+Scenario: a note saved in Project B leads the consolidator to merge a
+restricted note from Project A. The merge is refused, or the merged entry keeps
+A's restriction; no unrelated entry is deleted by a model-named id.
+
+The pinned CrewAI consolidation deletes any record id the model names and
+rebuilds updated records without their source and privacy flag
+([CR-5 source audit](https://github.com/agent-teams-ai/engineering-research/blob/392a45bcf090b198688a569bfd18f8a69c0e0dff/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-5)).
+
+## The store enforces the owner boundary (2026-12-04)
+
+For any admitted working-memory store, this is a baseline qualification
+case. Model-proposed scopes and
+record IDs are hints, never authority. Every recall, update and delete is
+checked at the store boundary against a stable owner identity; hierarchical
+scopes use segment-aware containment rather than raw string-prefix. An
+ID-based delete rechecks each ID against that boundary. Scoped deletion applies
+all requested predicates conjunctively and does not include root-scope entries
+implicitly. Resetting one Agent's memory and derived indexes leaves every other
+Agent's entries intact. Retention and erasure policy remains under OD-029.
+
+Scenario: a retrieval model proposes the root scope or a foreign record ID, or
+Agents named `research` and `research-team` share a store. Retrieval returns
+only the caller's entries; deleting a foreign ID or applying an age filter
+cannot cross the owner boundary or bypass the filter; resetting `research`
+leaves `research-team` unchanged.
+
+The pinned CrewAI memory matches scopes by raw prefix, uses model-suggested
+scopes as given, and its ID-based `forget` fast path ignores effective
+scope/age filters; the non-ID path can widen scoped deletion to root entries
+and bypass the age predicate [inference]. A crew reset drops the whole table
+([CR-6 source audit](https://github.com/agent-teams-ai/engineering-research/blob/392a45bcf090b198688a569bfd18f8a69c0e0dff/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-6)).
+
+## Extraction knows whether its source was accepted (2026-12-04)
+
+Only if automatic extraction is admitted. Extraction reads outputs that Work
+completion evaluation (ADR-0072) did not reject, or labels rejected attempts so
+they are never recalled as fact. A later rejection or supersession of the
+source output follows the source-revision path above.
+
+Scenario: a reviewer rejects an Agent's answer, which made a false API claim,
+three times. None of the rejected attempts is recalled as fact in Run 2.
+
+In the pinned CrewAI executor the memory save runs before task guardrails, and
+each guardrail retry saves again ([CR-7 source audit](https://github.com/agent-teams-ai/engineering-research/blob/392a45bcf090b198688a569bfd18f8a69c0e0dff/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-7)).
+
 ## Resolution
 
 Open. When resolved, set `status: resolved`, add `resolved_by: ADR-NNNN`, and

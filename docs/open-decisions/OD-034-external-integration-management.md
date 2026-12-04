@@ -81,6 +81,25 @@ The pinned Microsoft Agent Framework Foundry hosting turns a missing OAuth
 grant into a consent request and an incomplete response, with the token held
 by the platform proxy ([M-8 source audit](https://github.com/agent-teams-ai/engineering-research/blob/3ce85845dc95505870d3150f328dcf170c06116e/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-8)).
 
+## Imported content keeps its source audience (2026-12-04)
+
+For when the deferral lifts. A connector that copies or indexes source content
+names how source access maps into product disclosure: imported per-item access
+intersected with the Project audience, disclosure only to principals proven to
+hold source access, or an explicitly organization-scoped connection with a
+declared audience. Refresh uses only the recorded connection and generation.
+The connection owner's departure, a narrowed visibility or a source-side access
+change stops refresh and re-evaluates existing copies through Agent Context
+invalidation (OD-028) and memory (OD-053).
+
+Scenario: a member imports a document only they and HR can see into a Project
+knowledge source. Other Project members and Agents cannot retrieve it, and after
+the member leaves, background refresh stops.
+
+The pinned Dify datasource credentials default to team visibility and imported
+documents carry no access field of their own
+([DF-5 source audit](https://github.com/agent-teams-ai/engineering-research/blob/5ba73e1910f8fa63a18587634a8a9b00457656af/docs/competitors/dify-capability-audit-2026-12-04.md#dify-df-5)).
+
 ## Resolution
 
 Deferred until a concrete external connector enters product scope. No package or

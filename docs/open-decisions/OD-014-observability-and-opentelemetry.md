@@ -100,6 +100,29 @@ in inspected OpenClaw paths. That is a source-level composition risk, not
 measured leakage from every export surface
 ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#defects-and-risks)).
 
+## Who may widen an export policy (2026-12-04)
+
+An existing bounded export policy may authorize automation, but creating or
+widening one is the OD-012 disclosure-consent governance action. Automation
+cannot create the policy that then authorizes it
+([CR-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/392a45bcf090b198688a569bfd18f8a69c0e0dff/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-3)).
+
+## Durable buffers hold only the redacted signal (2026-12-04)
+
+Only if a persistent queue, spill or retry store is admitted (open above).
+Content exclusion and redaction apply before the first durable write, including
+a broker message. The buffer carries the signal's classification and retention
+class and is purged after delivery or expiry under OD-029. An event too large
+for the pipeline is truncated or refused, never stored raw.
+
+Scenario: content export is off and a large event exceeds the inline limit. No
+raw prompt or output is written to storage, and an erasure request leaves no
+buffered copy behind.
+
+The pinned Dify enterprise telemetry gateway spills large payloads to object
+storage before its content filter runs, and no deletion of them was found
+([DF-6 source audit](https://github.com/agent-teams-ai/engineering-research/blob/5ba73e1910f8fa63a18587634a8a9b00457656af/docs/competitors/dify-capability-audit-2026-12-04.md#dify-df-6)).
+
 ## Resolution
 
 Open. [ADR-0120](../decisions/0120-baseline-opentelemetry-profile.md) proposes

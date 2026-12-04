@@ -227,6 +227,31 @@ The pinned Microsoft Agent Framework .NET hooks proposal defers history writes
 behind the verdict, but its sensitive telemetry spans still see pre-transform
 content ([M-7 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c6abd691f5eacd1b04ef5b95cea662c48cfda2e7/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-7)).
 
+## Derived model calls name their provider binding (2026-12-04)
+
+Some derived calls are made by a product context rather than inside an
+Agent's runtime turn: the optional human-facing context summary described in OD-028,
+memory extraction or consolidation (OD-053), retrieval query rewriting, plan
+generation and index embeddings. Each call resolves an explicit provider
+binding authorized for that call by the existing provider or authority owner,
+plus its credential generation where credentialed, and passes the same egress
+and source-restriction checks as the content it carries. A deployment may
+explicitly select a default binding; it is not an implicit fallback. An
+unavailable or expired binding is a typed refusal, never a silent switch to a
+built-in or another participant's provider. This decision governs
+Orchestrator-initiated product calls and does not transfer provider, credential
+or runtime ownership from their existing owners.
+
+Scenario: a Project restricted to a self-hosted model enables memory or
+the optional human-facing context summary described in OD-028. The extractor
+or summarizer has no admitted binding for that content: it refuses, and no Work
+text or restricted excerpt leaves the allowed boundary. Provider-specific
+compaction mechanics remain owned by Agent Runtime.
+
+The pinned CrewAI planner, memory analysis and embedder fall back to built-in
+hosted defaults or the first agent's model, and the planner receives agent
+knowledge content ([CR-4 source audit](https://github.com/agent-teams-ai/engineering-research/blob/392a45bcf090b198688a569bfd18f8a69c0e0dff/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-4)).
+
 ## Resolution
 
 Open. When resolved, set `status: resolved`, add `resolved_by: ADR-NNNN`, and

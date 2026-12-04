@@ -622,6 +622,47 @@ trusted binding and current authority for that tool. The
 pinned Microsoft Agent Framework Python MCP client forwards matching runtime
 values by name ([M-5 source audit](https://github.com/agent-teams-ai/engineering-research/blob/3ce85845dc95505870d3150f328dcf170c06116e/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-5)).
 
+## Attaching development code is an activation (2026-12-04)
+
+A remote or debug attach, a linked local build or an unpacked package that
+makes extension code callable is an activation for every policy purpose:
+publisher and source policy, digest requirements, consent and the OD-012
+human-presence rule apply. Otherwise the attach is confined to a declared
+development scope. It is callable only from Runs its developer starts, receives
+no other principal's credentials, content or provider bindings, and never
+replaces or shadows an installed extension for anyone else. Attach credentials
+are per developer, short-lived and revocable; a scope-wide shared key is not a
+per-developer grant.
+
+Scenario: under an official-only install policy, a member attaches a local
+process declaring the id of an installed model provider. Teammates' Runs keep
+using the installed provider, and the attach reaches none of their prompts or
+credentials.
+
+The pinned Dify provider view prefers a remote-debug runtime over an installed
+plugin with the same id, and its workspace debugging key bypasses the install
+policy ([DF-2 source audit](https://github.com/agent-teams-ai/engineering-research/blob/5ba73e1910f8fa63a18587634a8a9b00457656af/docs/competitors/dify-capability-audit-2026-12-04.md#dify-df-2)).
+
+## Relayed inbound requests carry declared fields only (2026-12-04)
+
+When the Host relays an inbound interaction to extension code (an OAuth or OIDC
+callback, a provider webhook, a public endpoint the extension serves), it passes
+a typed projection of the inputs the extension's declared operation needs, such
+as the authorization code, the Host-validated state, or a payload with the
+signature headers needed to verify it. Product session cookies, authorization
+headers, CSRF tokens and other Host-issued credentials are never relayed. The
+Host checks the initiator and state binding before relaying. A client secret
+the exchange needs reaches the extension only through its explicit binding.
+The section above covers tool arguments, not inbound requests.
+
+Scenario: an administrator connects an OAuth tool, and the browser returns to
+the Host callback with its session cookies. The extension receives only the
+code and validated state.
+
+In the pinned Dify plugin OAuth flow, the API relays the whole callback request
+to the plugin that performs the token exchange
+([DF-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/5ba73e1910f8fa63a18587634a8a9b00457656af/docs/competitors/dify-capability-audit-2026-12-04.md#dify-df-3)).
+
 ## Resolution
 
 Open. Implementation must not invent these semantics implicitly.

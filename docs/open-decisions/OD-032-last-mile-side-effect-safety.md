@@ -518,6 +518,48 @@ The pinned Microsoft Agent Framework CodeAct proposal grants one approval to
 the whole execution, and its sandbox budget, network allow-list and labels do
 not reach nested host-tool calls ([M-6 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c6abd691f5eacd1b04ef5b95cea662c48cfda2e7/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-6)).
 
+## A grant is an explicit choice (2026-12-04)
+
+Items 2 and 5 name the outcome kinds; this states how a reply becomes one. Only
+an explicit, enumerated choice by an eligible decider, bound to the request,
+records a grant. An empty reply, a timeout, a default option or text that does
+not match exactly records no grant: the request stays pending under its expiry,
+records a non-granting outcome, or asks for an explicit choice. A model or
+parser may suggest how to read free text, but the decider confirms the
+suggested choice before it counts; the text is kept as the decider's comment.
+
+Scenario: an approval reaches a person through the OD-026 push channel. The
+reply is empty, or reads "approve once the legal line is removed". Neither
+records an approval, and the unchanged action does not dispatch. Runtime
+ADR-0102 already refuses authority from a provider option's position or label;
+this is the product-side mirror for a person's reply.
+
+The pinned CrewAI generic review maps an empty reply to its default or first
+option and has a model choose an option for free text; CrewAI's own tool
+approval instead accepts only the exact token and defaults to reject
+([CR-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/392a45bcf090b198688a569bfd18f8a69c0e0dff/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-1)).
+
+## Policy fixes the approver set (2026-12-04)
+
+Refines item 1. The eligible approver set comes from the request's policy and
+the approvers' current grants. Run data, an event payload, a template or Agent
+output may select among eligible approvers or narrow the set; it never adds
+one. An address or handle that appears in content is not an identity, and
+control of a mailbox or chat account is not eligibility. When a required
+approver cannot be resolved, the request is held or refused with a visible
+reason; the remaining recipients cannot settle it. Each request kind states
+whether the requester may approve it and how many decisions settle it. OD-049
+unattended approvals use the same rule.
+
+Scenarios: a trigger payload names `manager_email` as the approver; that
+address is not added to the set. The configured approver's access is revoked
+while the request is pending; the request is held, and the requester alone
+cannot approve it.
+
+The pinned Dify human-input node accepts any valid address from run variables
+as a recipient and skips unresolvable recipients with a warning
+([DF-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/5ba73e1910f8fa63a18587634a8a9b00457656af/docs/competitors/dify-capability-audit-2026-12-04.md#dify-df-1)).
+
 ## Resolution
 
 Open. The first accepted ADR must be based on one complete reversible adapter
