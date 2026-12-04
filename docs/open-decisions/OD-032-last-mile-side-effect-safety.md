@@ -503,6 +503,19 @@ The two pinned Microsoft Agent Framework stacks disagree here: .NET turns a
 stale auto-allow into a rejection, while Python keeps it
 ([M-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c6abd691f5eacd1b04ef5b95cea662c48cfda2e7/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-3)).
 
+## Code execution does not pool authority (2026-12-04)
+
+Only for a profile that offers a code-execution tool with host-tool callbacks.
+Each nested call passes the same grant, source-trust and approval checks as a
+direct call. The execution budget counts host-tool time. Approving a program
+names its effective nested tool set and does not cover tools added later.
+OD-052 keeps egress and containment; runtime ADR-0098 keeps host resource
+limits.
+
+The pinned Microsoft Agent Framework CodeAct proposal grants one approval to
+the whole execution, and its sandbox budget, network allow-list and labels do
+not reach nested host-tool calls ([M-6 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c6abd691f5eacd1b04ef5b95cea662c48cfda2e7/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-6)).
+
 ## Resolution
 
 Open. The first accepted ADR must be based on one complete reversible adapter
