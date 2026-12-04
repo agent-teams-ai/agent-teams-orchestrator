@@ -296,6 +296,46 @@ qualified custody; ordinary scoped machine coordination remains possible.
 The proposed [AR qualification plan](https://github.com/agent-teams-ai/agent-runtime/pull/277)
 records this dependency and is not passing conformance evidence.
 
+### Permission modes and delegation ceilings (2026-12-04)
+
+OD-004 owns the runtime capability matrix. Decide whether product permission
+presets, such as read-only planning or review of selected effects, add value
+over existing scoped grants, and how they map to qualified runtime profiles.
+A mode name is neither a grant nor evidence of enforcement; capability sets
+need not form one scalar order across providers.
+
+Scenario: a lead delegates under a restricted policy to a provider that lacks
+the required mediation capability, or an authorized policy change occurs while
+a Run is active. Neither a familiar mode label nor a missing lineage field
+may silently widen effective authority.
+
+The decision must define:
+
+- any preset vocabulary and its capability mapping through OD-004. Fallback
+  must be a compatible, authorized subset with the required guarantees, or
+  the request is refused. Automatically answering prompts cannot emulate an
+  unsupported mediation guarantee; existing bounded automation remains valid;
+- how verified delegation limits and applicable parent restrictions constrain
+  delegated authority. A direct CLI/API start uses its own authenticated
+  admission and current grants, not an invented parent or unlimited host
+  authority. A missing required delegation binding grants no authority;
+- which existing authority or policy scope owns any administrative ceiling.
+  Feature-owned ports consume that decision at admission; no second grant
+  store is introduced;
+- how an authorized change applies at a supported boundary or requires a new
+  runtime binding. A stale change cannot affect a successor binding, and a
+  mode edit does not itself authorize wider effects;
+- how qualification evidence for the selected enforcement boundary supports
+  each promised guarantee. A client-boundary label alone proves none, and
+  provider-native approvals are not the only possible qualified mechanism.
+
+A pinned source audit describes T3 Code's ranked interaction modes, delegated
+subagent limits and caller-limit checks. It also identifies a CLI path that
+creates root sessions in full-access mode and a declared enforcement level
+without a consumer in the reviewed paths. These are source-read qualification
+inputs for our grant model, not executed bypass evidence
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/b815a14/docs/competitors/t3code-capability-audit-2026-12-03.md#defects-and-risks)).
+
 ### Proposed acceptance experiment
 
 Use disposable installations and A/B/neutral organizations, one shared human,
@@ -329,6 +369,29 @@ runs relevant baseline cases; enterprise cases qualify growth separately.
 The owning ADR must record which cases passed, source/configuration revisions,
 custom code and operator work, accepted scope, and remaining gaps. A source
 review or passing token exchange alone is not acceptance evidence.
+
+## External sender identity strength and absent authority data (2026-12-04)
+
+If connectors are admitted under ADR-0074/OD-034, qualify external identities
+through the existing identity and authority ports. Scenario: a display label
+or weak relay assertion is mistaken for a verified member binding. Define the
+source namespace, stable native identity and lifecycle, authentication evidence
+and authorized linking proof needed for the selected operation. Display names
+and provenance labels alone cannot establish authority; unsupported identity
+guarantees refuse the affected operation.
+
+Missing required authorization evidence cannot imply wider authority. An
+authenticated service or shared deployment credential may retain its explicit
+scoped grant, but does not establish human presence or unspecified owner rights.
+This refines existing admission; it neither creates a second identity registry
+nor brings deferred connectors into scope.
+
+A pinned source audit identifies mutable-identifier matching and broad default
+scope paths in OpenClaw. Its [documented trusted-operator model](https://github.com/openclaw/openclaw/blob/485353819af52f29785bbbd964618bf8f56f217d/SECURITY.md)
+does not promise adversarial-user isolation within one gateway. These are
+qualification inputs for our different grant boundary, not executed bypass
+evidence
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#defects-and-risks)).
 
 ## Resolution
 

@@ -293,6 +293,23 @@ Related choices remain with [OD-027](OD-027-configurable-work-lifecycle.md),
   Run Orchestration;
 - exact downgrade and recovery behavior for unsupported safe-point or wake
   capabilities.
+- whether a teammate's result reaches a running turn through an explicitly
+  authorized command bound to the current operation, at a supported safe
+  point, or only after the turn. Preserve the actual author, source class and
+  causation through the qualified runtime mapping; a product rule cannot
+  impersonate the owner or create authority. Select bounded ordering with
+  existing attention priority, expiry and coalescing, including human input;
+- the payload classification of each human notification channel (mobile push,
+  email, chat), and how any actionable decision returns through an authenticated,
+  authorized product command boundary. Channel delivery or a click alone does
+  not supply any human-presence proof required by the selected OD-012 policy.
+
+A pinned source audit describes T3 Code steering delegated-task results only
+when the provider can do so without cancelling pending tools, queueing them
+otherwise, and ordering automatic deliveries with human input by request time.
+That ordering is one candidate, not the selected product policy. Its push
+payloads use fixed headlines and titles without an approve action
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/b815a14/docs/competitors/t3code-capability-audit-2026-12-03.md#orchestrator)).
 
 ## Acceptance criteria
 
@@ -314,6 +331,40 @@ Related choices remain with [OD-027](OD-027-configurable-work-lifecycle.md),
   decide, AR and tools act, and typed outcomes begin the next observation cycle.
 - Shared infrastructure reuse is limited to technical outbox, idempotency,
   connection, serialization, and transport primitives.
+- A reviewer Agent finishes during an implementer's turn: authorized delivery
+  follows the selected supported point and ordering policy, retains original
+  authorship and source restrictions, and cannot silently become a human steer.
+- An approval request reaches a person through a third-party push channel:
+  payload classification and current recipient access are enforced. Any reply
+  uses the normal current-target authorization boundary; human presence is
+  proved where the selected OD-012 policy requires it, not by notification
+  delivery alone.
+
+## Several Agents in one conversation (2026-12-04)
+
+A Conversation may contain several Agents and people under OD-048. Scenario:
+peer replies repeatedly create attention without advancing the Work. Refine
+the existing Communication, Attention and Run policies rather than selecting
+a new conversation scheduler. Open choices include:
+
+- how mentions, replies and the ADR-0101 coordinator select eligible recipients;
+- whether an optional response ends with a recorded pass or no-reply outcome;
+- which existing message, Work and Run references provide the needed causation,
+  and whether a distinct root identity is justified for a selected capability;
+- the bounded work scope, admission and restart behavior under existing
+  Attention/Usage/Run owners. Any reservation is owner-local or uses existing
+  inter-owner protocols; no global registry or cross-owner atomic budget is
+  implied. Runtime capacity and physical custody remain separate;
+- how sibling output retains authorship, source restrictions and causation.
+  A digest label alone neither enforces those restrictions nor creates a command.
+
+Qualify duplicate delivery, restart and exhausted or unknown budgets without
+false completion or unbounded replay. A rate limit alone does not prove a
+total-work bound, while repeated replies alone do not prove an infinite loop.
+A pinned source audit describes OpenClaw's per-root room turn slots, bounded
+sibling digests and pass outcome, with in-memory budgets and a separate
+per-pair bot rate limit
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#orchestrator)).
 
 ## Resolution
 

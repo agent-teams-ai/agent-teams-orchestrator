@@ -162,6 +162,31 @@ The decision passes when each scenario has an exact expected result:
 11. A minute schedule returns after a year offline: missed-range evidence and
     catch-up work are bounded, and the independent start-lateness policy applies.
 
+## Approvals needed by unattended occurrences (2026-12-04)
+
+A trigger is not an approval. If an action needs additional authorization
+under the selected OD-032 policy while no eligible approver is available,
+use existing Approval, Work, Run and Attention owners to choose bounded waiting,
+refusal or another authorized outcome. Already-granted automation remains
+eligible, and independent permitted work may continue under the existing
+waiting and occupancy contracts.
+
+Distinguish an occurrence refused before Work creation from an approval-blocked
+action in already-created Work. The latter retains its ordinary lifecycle and
+evidence; it is not rewritten as a skipped occurrence. A wait or refusal is
+not proof that earlier effects stopped; unknown outcomes still reconcile.
+
+Any reusable approval or automation grant binds the applicable operation,
+target, scope and relevant definition revision through existing owners. Check
+expiry, revocation and changes that invalidate its guarantee at use; a trigger
+edit neither silently widens authorization nor automatically invalidates an
+unaffected operation solely because unrelated text changed.
+
+A pinned source audit describes OpenClaw job-revision and command-context
+bindings and a refusal path with no connected approver. Those are comparison
+inputs, not the selected waiting or reusable-grant contract here
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#orchestrator)).
+
 ## Resolution
 
 Open. When resolved, set `status: resolved`, add `resolved_by: ADR-NNNN`, and

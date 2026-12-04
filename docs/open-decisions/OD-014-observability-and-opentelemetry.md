@@ -80,6 +80,26 @@ sampling, tenant-aware exporter authorization, long-outage memory pressure,
 browser trust boundaries, real Temporal interceptors, TLS rotation, and legal
 deletion remain open.
 
+## Redaction that configuration cannot weaken (2026-12-04)
+
+Scenario: adding a custom redaction rule unintentionally removes the selected
+credential protections from an export. Qualify composition and any authorized
+replacement of the versioned redaction profile before export; customization
+must not silently weaken its promised guarantees. Pattern matching alone is
+not proof that secret-bearing content is safe to disclose.
+
+Use existing observability and ADR-0085 diagnostic-export boundaries to declare
+payloads, destinations, classification and current disclosure authority.
+Existing bounded export policy may authorize automation; require separate
+human consent only where the selected policy requires it. Local logs retain
+the classification of their possible contents. This selects no new exporter
+or compulsory upload workflow.
+
+A pinned source audit describes custom patterns replacing built-in patterns
+in inspected OpenClaw paths. That is a source-level composition risk, not
+measured leakage from every export surface
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#defects-and-risks)).
+
 ## Resolution
 
 Open. [ADR-0120](../decisions/0120-baseline-opentelemetry-profile.md) proposes
