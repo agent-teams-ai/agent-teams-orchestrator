@@ -100,9 +100,9 @@ proposed ADR-0102 retain their historical wording and evidence.
 
 The earlier PR candidate `dc76b6f09bed96c95ff8d9c004072c089125116f`
 recorded qualification against earlier inputs. Those results remain historical;
-they do not qualify this integration. Current-main managed profiles, state and
-caller remain unchanged. Node.js package compatibility does not establish managed Docs execution
-support or product runtime qualification.
+they do not qualify later tooling or the current ordinary Docs caller. Node.js
+package compatibility does not establish managed Docs execution support or
+product runtime qualification.
 
 ## Cross-repository engineering foundation
 
@@ -215,12 +215,20 @@ That historical correction remains in the new published runner. The new tooling
 candidate needs its own installed/native evidence; older successful runs do not
 qualify the new lock or profile. Historical rejecting evidence remains retained.
 
-The [consumer integration](../../architecture/foundation/docs-consumer-integration.json)
-and [managed state](../../architecture/foundation/docs-protocol-managed-state.json)
-own the current Docs cohort, policy and caller selection. The exact installed
-packages and runtime remain in the manifest and lockfile. Historical stable24 and
-stable31 receipts retain their original tuples and evidence; they are not current
-configuration or permission to reuse a different transition.
+Current Docs validation uses the canonical
+[ordinary caller](../../.github/workflows/docs-protocol.yml) without inputs, the
+exact registry package in the manifest and native lockfile, and the inert
+[Docs profile](../../architecture/foundation/docs-protocol.yaml). It reuses the
+producer's qualified release evidence and runs the actual installed Docs check
+plus the full existing consumer gate. A compatible package update follows a
+normal reviewed manifest/lock change; it does not require a fleet Cohort rollout.
+
+The former [consumer integration](../../scripts/docs/fixtures/managed-recovery-v3/docs-consumer-integration.json)
+and [managed state](../../scripts/docs/fixtures/managed-recovery-v3/docs-protocol-managed-state.json)
+are retained byte-for-byte as historical recovery fixtures. Their v3 tuple and
+earlier stable24/stable31 receipts are not current package selection or permission
+to reuse a different transition. The six real portable authoring cases and their
+qualification contract remain active.
 
 The [4 December managed observations](../research/evidence/managed-docs-orchestrator-common-2026-12-04/manifest.json)
 retain the physical A/B/C recovery and separate Host reconciliation bindings.
@@ -228,9 +236,11 @@ The [Host run](https://github.com/agent-teams-ai/agent-teams-orchestrator/action
 verified frozen installation, installed peers, the public managed check and both
 Docs gates. Its FMS version is unchanged; its observed peer now uses the one
 cohort Foundation. These observations do not certify a later published commit.
-Native CI for the published commit, default-branch observation and Central CANARY remain
-separate requirements of the existing adoption route. Never rewrite an archived
-receipt, repoint its source revision, or infer those outcomes from portable checks.
+These managed observations remain bound to their recorded revisions. Current
+ordinary authoring requires its own native and trusted Docs results; a future
+managed migration still requires its applicable lifecycle, default observation
+and qualification. Never rewrite an archived receipt, repoint its source revision,
+or infer those managed outcomes from portable checks.
 
 ### Advisory quality diagnostics
 
@@ -484,13 +494,14 @@ deep-import/no-op/omission/lifecycle refusal controls. A process/RPC profile als
 needs its separate Dapr role evidence. Rollback: refuse the new scope; no second
 handwritten assembly path or same-process substitute for an adopted service.
 
-**T5 — Managed Docs migration.** Engineering/tooling owns the existing
-`architecture/foundation/docs-*` files, authoring profile, skill and caller with no
-inputs. Coordinate exact desired/observed state with Central; inventory recovery
-artifacts and qualify actual managed plan/apply/after-check/rollback in TEST.
-Exit: admitted lifecycle, coherent installed tuple and genuine required consumer
-run at the same revision. Rollback: admitted old tuple and retained exact-build
-recovery; never copy target versions into an unobserved historical record.
+**T5 — Docs authoring and managed transitions.** Engineering/tooling owns the
+inert authoring profile, skill, canonical caller without inputs and exact installed
+package. Ordinary authoring requires the actual Docs check and full consumer gate
+at the same revision. The completed managed recovery remains historical evidence.
+A future managed install, migration or restore separately coordinates applicable
+desired/observed state with Central and qualifies plan/apply/after-check/rollback
+in TEST. Retain the admitted old tuple and exact-build recovery for that operation;
+never copy target versions into an unobserved historical record.
 
 **T6 — Later capability activation.** Engineering/tooling and each actual
 contract/release owner bind the remaining matrix rows to first real contracts,
@@ -556,11 +567,11 @@ lane requires fresh results; existing receipts are not rewritten. The final PR
 evidence must state actual results and unresolved failures; this paragraph does
 not certify every native/managed gate or a target's production behavior.
 
-Managed Docs follows its independent controller and cohort admission route;
-the [current state and scoped observations](#source-coverage-adoption) identify
-its inputs. Preserve the portable semantic route and historical receipts. A green
-portable check or `assert-registry` result is not a managed Cohort qualification,
-native result for the published commit, or Central default-branch observation.
+Ordinary Docs follows the [current caller and artifact route](#source-coverage-adoption).
+Preserve the real portable semantics and full consumer gate. Historical managed
+receipts and physical observations keep their original bindings; a green portable
+check or `assert-registry` result does not qualify a later managed transition or
+replace native results for the current revision.
 
 ## Sources of truth
 

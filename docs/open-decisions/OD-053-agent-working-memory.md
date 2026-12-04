@@ -166,10 +166,13 @@ not establish a universal storage contract or a completed erasure guarantee
 
 ## Automatic memory extraction (2026-12-04)
 
-Only if this decision admits automatic extraction. The extractor is a separate
-derived writer: it runs after the source Run's proof of stop, writes per Agent
-and never per user across Agents, records source Run, source class and access
-restrictions, and its output is erased with its sources.
+Only if this decision admits automatic extraction. Extraction is a derived
+write under the existing memory owner, with the same generation and revision
+checks. It runs after the source Run's proof of stop, writes per Agent and never
+per user across Agents, and records source Run, source class and access
+restrictions. Its output follows the source-access, retention and erasure rules
+above, including asynchronous physical purge with pending/completed evidence.
+This selects no separate service or store.
 
 The pinned Microsoft Agent Framework Mem0 provider stores turn text after every
 run, and its Cosmos memory runs background extraction keyed by user that can

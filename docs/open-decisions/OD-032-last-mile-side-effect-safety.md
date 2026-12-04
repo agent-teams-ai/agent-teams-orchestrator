@@ -482,14 +482,16 @@ requirement to support editing or to copy either middleware design
 An approval covers the exact canonical input it was shown. If a hook, repair or
 normalization step, provider callback or template re-evaluation changes that
 input after the decision, the changed action needs a new request identity and
-its own current checks. It never runs under the earlier decision. Reviewer
-edits remain governed by the previous section.
+its own current checks. It never runs under the earlier decision. A representation
+change that preserves the approved canonical input and its bound scope does not
+itself require another approval. Reviewer edits remain governed by the previous
+section.
 
 Scenario: a person approves a deploy to `staging`. A later normalization step
-rewrites the target. The rewritten action is held as a new request, not
-dispatched under the recorded approval. The pinned Microsoft Agent Framework
-Python function loop issues a replacement approval in this case
-([M-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c6abd691f5eacd1b04ef5b95cea662c48cfda2e7/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-1)).
+rewrites the canonical target to `production`. The rewritten action is held as
+a new request, not dispatched under the recorded approval. The pinned Microsoft
+Agent Framework Python function loop issues a replacement approval in this case
+([M-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/3ce85845dc95505870d3150f328dcf170c06116e/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-1)).
 
 ## Deferred implicit allowances (2026-12-04)
 
@@ -499,9 +501,9 @@ tighten: an action that now needs approval becomes a recorded refusal or a new
 request; it does not run on the earlier implicit allowance. This mirrors the
 terminal-rejection rule above for the allow side.
 
-The two pinned Microsoft Agent Framework stacks disagree here: .NET turns a
-stale auto-allow into a rejection, while Python keeps it
-([M-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c6abd691f5eacd1b04ef5b95cea662c48cfda2e7/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-3)).
+The pinned Microsoft Agent Framework .NET path re-checks recorded mixed-batch
+approval-mode allowances; Python retains them but still applies its current
+function and security middleware ([M-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/3ce85845dc95505870d3150f328dcf170c06116e/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-3)).
 
 ## Code execution does not pool authority (2026-12-04)
 
