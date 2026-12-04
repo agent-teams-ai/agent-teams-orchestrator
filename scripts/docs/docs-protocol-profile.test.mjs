@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { lstat, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
@@ -19,17 +19,34 @@ async function readJson(repositoryPath) {
 
 test("retains the adopted v2 qualification contract while release pins advance", async () => {
   const [integration, qualification] = await Promise.all([
-    readJson("architecture/foundation/docs-consumer-integration.json"),
+    readJson("scripts/docs/fixtures/managed-recovery-v3/docs-consumer-integration.json"),
     readJson("architecture/foundation/docs-protocol-qualification.json"),
   ]);
 
-  assert.equal(integration.schemaVersion, 3);
+  assert.equal(integration.schemaVersion, 4);
   assert.deepEqual(integration.qualification, {
     contractPath: "architecture/foundation/docs-protocol-qualification.json",
     gateCommand: "pnpm docs:protocol:check",
   });
   assert.equal(qualification.schemaVersion, 2);
   assert.equal(qualification.scenarios.length, 6);
+  // The archived integration still explains the six retained authoring cases;
+  // it no longer declares the current consumer to be a managed Cohort member.
+  for (const historical of ["docs-consumer-integration.json", "docs-protocol-managed-state.json"]) {
+    await assert.rejects(lstat(path.join(repositoryRoot, "architecture/foundation", historical)), {
+      code: "ENOENT",
+    });
+  }
+  const caller = await readFile(path.join(repositoryRoot, ".github/workflows/docs-protocol.yml"), "utf8");
+  const revision = caller.match(/docs-protocol-authoring\.yml@([a-f0-9]{40})\n$/u)?.[1];
+  assert.ok(
+    revision && revision !== "0".repeat(40),
+    "The ordinary caller must pin an immutable source.",
+  );
+  assert.equal(
+    caller,
+    `name: Documentation Protocol\n\non:\n  pull_request:\n  merge_group:\n  push:\n\npermissions:\n  contents: read\n  id-token: write\n\njobs:\n  docs-protocol:\n    uses: agent-teams-ai/.github/.github/workflows/docs-protocol-authoring.yml@${revision}\n`,
+  );
 });
 
 test("retains the historical portable profile separately for old-artifact parity", async () => {
@@ -84,21 +101,19 @@ test("keeps the portable v3 profile thin and routes one Authoring v3 authority",
 });
 
 test("declares explicit reachability for every Orchestrator authoring type", async () => {
-  const profile = await readYaml(
-    "architecture/foundation/document-authoring.yaml",
-  );
+  const profile = await readYaml("architecture/foundation/document-authoring.yaml");
   const artifacts = Object.fromEntries(
     profile.authoring.artifactTypes.map((artifact) => [artifact.type, artifact]),
   );
-  const owners = Object.keys((await readYaml("docs/owners.yaml")).owners).toSorted(
-    (left, right) => Buffer.compare(Buffer.from(left), Buffer.from(right)),
+  const owners = Object.keys((await readYaml("docs/owners.yaml")).owners).toSorted((left, right) =>
+    Buffer.compare(Buffer.from(left), Buffer.from(right)),
   );
 
   assert.equal(profile.schemaVersion, 3);
   assert.equal(profile.authoring.ownerSets.schemaVersion, 1);
   assert.deepEqual(
-    profile.authoring.ownerSets.sets["registered-owners"].toSorted(
-      (left, right) => Buffer.compare(Buffer.from(left), Buffer.from(right)),
+    profile.authoring.ownerSets.sets["registered-owners"].toSorted((left, right) =>
+      Buffer.compare(Buffer.from(left), Buffer.from(right)),
     ),
     owners,
   );
@@ -107,7 +122,9 @@ test("declares explicit reachability for every Orchestrator authoring type", asy
     "bounded-context",
     "contract",
     "feature",
+    "index",
     "open-decision",
+    "research",
     "runbook",
   ]);
   for (const artifact of Object.values(artifacts)) {
@@ -115,12 +132,26 @@ test("declares explicit reachability for every Orchestrator authoring type", asy
     assert.equal(artifact.allowedOwnerIds, undefined);
   }
   assert.equal(
-    profile.authoring.artifactTypes.filter((artifact) =>
-      artifact.ownerSetId === "registered-owners",
+    profile.authoring.artifactTypes.filter(
+      (artifact) => artifact.ownerSetId === "registered-owners",
     ).length,
-    6,
-    "all six types must preserve the registered-owner authoring boundary",
+    8,
+    "all eight types must preserve the registered-owner authoring boundary",
   );
+  assert.deepEqual(artifacts.index.placement, {
+    kind: "qualified-leaf-index",
+    root: "packages",
+    requiredBasename: "README.md",
+  });
+  assert.deepEqual(artifacts.index.identity.grammar, {
+    prefixSegments: ["package"],
+    minSuffixSegments: 1,
+    maxSuffixSegments: 4,
+  });
+  assert.deepEqual(artifacts.index.reachability, {
+    kind: "manual-fixed-index",
+    indexPath: "docs/README.md",
+  });
   assert.deepEqual(artifacts.adr.reachability, {
     kind: "manual-fixed-index",
     indexPath: "docs/decisions/README.md",
@@ -145,6 +176,19 @@ test("declares explicit reachability for every Orchestrator authoring type", asy
   assert.deepEqual(artifacts.runbook.reachability, {
     kind: "manual-fixed-index",
     indexPath: "docs/README.md",
+  });
+  assert.equal(artifacts.research.initialStatus, "active");
+  assert.deepEqual(artifacts.research.identity.grammar, {
+    prefixSegments: ["research"], minSuffixSegments: 1, maxSuffixSegments: 1,
+  });
+  assert.deepEqual(artifacts.research.placement, {
+    kind: "collection", directory: "docs/research", filename: "slug",
+  });
+  assert.deepEqual(artifacts.research.template, {
+    kind: "fenced-markdown-body", path: "docs/templates/research.md",
+  });
+  assert.deepEqual(artifacts.research.reachability, {
+    kind: "manual-fixed-index", indexPath: "docs/research/README.md",
   });
 });
 
@@ -187,12 +231,15 @@ test("pins current direct roots while package release-age waiting stays disabled
   const { devDependencies } = await readJson("package.json");
   const workspace = await readYaml("pnpm-workspace.yaml");
   const roots = {
-    "@agent-teams/docs-protocol": "0.6.2",
-    "@agent-teams/docs-protocol-agent-teams": "0.3.2",
-    "@agent-teams/engineering-foundation": "1.7.2",
+    "@agent-teams/docs-protocol": "0.7.1",
+    "@agent-teams/docs-protocol-agent-teams": "0.11.0",
+    "@agent-teams/engineering-foundation": "4.2.2",
+    "@agent-teams/feature-module-standard": "0.4.3",
   };
   assert.deepEqual(
-    Object.fromEntries(Object.entries(devDependencies).filter(([name]) => name.startsWith("@agent-teams/"))),
+    Object.fromEntries(
+      Object.entries(devDependencies).filter(([name]) => name.startsWith("@agent-teams/")),
+    ),
     roots,
   );
   assert.equal(workspace.minimumReleaseAge, 0);

@@ -16,6 +16,10 @@ related:
   - ADR-0059
   - ADR-0078
   - ADR-0102
+  - ADR-0103
+  - ADR-0113
+  - ADR-0114
+  - architecture.deployment-profiles
   - architecture.dependency-rules
   - architecture.feature-module-standard
   - architecture.machine-readable-model
@@ -65,37 +69,40 @@ DDD boundaries, or source dependency rules.
 An accepted tooling decision is target architecture, not proof that its rollout
 is complete.
 
-| Capability | Decision state | Implementation state |
-|---|---|---|
-| Repository-local Stage 0 validators, lint, docs, security, and reliability gates | Accepted | Implemented and blocking |
-| Repository-local documentation authoring workflow | Accepted in ADR-0053 | Implemented with metadata discovery, template-backed guarded creation, code-impact routing, and blocking validation |
-| Versioned engineering foundation distribution | Accepted in ADR-0059 | Implemented with exact public npm dependency, explicit local lifecycle, consumer E2E proof, and fail-closed CI registry checks |
-| Nx package graph and affected foundation | Accepted in ADR-0039 | Implemented with pinned Nx Core and blocking pnpm-workspace discovery validation |
-| Nx task pipelines and local cache | Accepted in ADR-0039 | Planned; no task is cacheable until its complete inputs and outputs are proven |
-| Structural AST rules | Accepted in ADR-0041 | Planned for the first matching production source and invariant fixture |
-| Dead-code analysis | Accepted in ADR-0041 | Planned after the first production vertical slice |
-| Publishable API and package validation | Accepted in ADR-0041 | Planned before the first publishable package release |
-| Production package graph | Catalog reservations accepted | Not materialized; validators currently exercise conformance fixtures |
-| Federated Consistency Evidence Gate | Accepted in ADR-0078 | Planned; Phase 1 starts with the first real durable mutation and remains build-time only |
+| Capability                                                                       | Decision state                                | Implementation state                                                                                                           |
+| -------------------------------------------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Repository-local Stage 0 validators, lint, docs, security, and reliability gates | Accepted                                      | Implemented and blocking                                                                                                       |
+| Repository-local documentation authoring workflow                                | Accepted in ADR-0053                          | Implemented with metadata discovery, template-backed guarded creation, code-impact routing, and blocking validation            |
+| Versioned engineering foundation distribution                                    | Accepted in ADR-0059                          | Implemented with exact public npm dependency, explicit local lifecycle, consumer E2E proof, and fail-closed CI registry checks |
+| Nx package graph and affected foundation                                         | Accepted in ADR-0039                          | Implemented with pinned Nx Core and blocking pnpm-workspace discovery validation                                               |
+| Nx task pipelines and local cache                                                | Accepted in ADR-0039                          | Planned; no task is cacheable until its complete inputs and outputs are proven                                                 |
+| Structural AST rules                                                             | Accepted in ADR-0041                          | Planned for the first matching production source and invariant fixture                                                         |
+| Dead-code analysis                                                               | Accepted in ADR-0041                          | Planned after the first production vertical slice                                                                              |
+| Publishable API and package validation                                           | Accepted in ADR-0041                          | Planned before the first publishable package release                                                                           |
+| Production package graph                                                         | Scoped sandbox admission accepted in ADR-0103 | Agent Context sandbox manifests and Local Host Control materialized; broader reservations remain deferred                      |
+| Federated Consistency Evidence Gate                                              | Accepted in ADR-0078                          | Planned; Phase 1 starts with the first real durable mutation and remains build-time only                                       |
 
 The implementation state changes only with executable evidence in this
 repository. Documentation must not describe a planned dependency, wrapper, or
-gate as active.
+gate as active. These are configured routes; the compiler blockers and migration
+below prevent treating their historical success as current toolchain qualification.
 
 ## Node.js compatibility qualification
 
-The product owner's current migration selects Node.js `26.11.1` as the
-root tooling default. Node.js `24.21.0` remains an explicit compatibility lane.
+The root tooling default is selected by [`.node-version`](../../.node-version);
+[Architecture CI](../../.github/workflows/architecture.yml) pins the explicit Node 24
+compatibility lane.
 Both lanes retain strict frozen engine and peer checks, the installed-lock
 peer check, the disposable incompatible-peer rejection fixture, and the full
-repository gate. The package engine ranges remain unchanged. ADR-0025 and
+repository gate. [`package.json`](../../package.json) owns the supported engine
+ranges and exact pnpm selection. ADR-0025 and
 proposed ADR-0102 retain their historical wording and evidence.
 
 The earlier PR candidate `dc76b6f09bed96c95ff8d9c004072c089125116f`
 recorded qualification against earlier inputs. Those results remain historical;
-they do not qualify this integration. Current-main managed profiles, state and
-caller remain unchanged. Node.js package compatibility does not establish managed Docs execution
-support or product runtime qualification.
+they do not qualify later tooling or the current ordinary Docs caller. Node.js
+package compatibility does not establish managed Docs execution support or
+product runtime qualification.
 
 ## Cross-repository engineering foundation
 
@@ -121,31 +128,43 @@ rejected by CI.
 
 ### Source coverage adoption
 
-Engineering Foundation `1.7.2` is the source target for `quality.source-coverage`
-capability through `architecture/foundation/quality-source-coverage.yaml` and
-Foundation configuration schema v2. `quality:coverage:scope` runs the shared
-scope check in `check:fast`; `lint:typed` runs shared selection, compiler context,
-and typed lint once in the full `lint` and `check` chain. The public adapter
-requires Oxlint `1.83.0`, oxlint-tsgolint `7.0.2001`, and TypeScript `7.0.2`.
-The consumer catalog and lockfile now pin Oxlint `1.83.0`, matching that adapter.
-These source pins do not replace a fresh frozen install and native qualification.
+The published Engineering Foundation, Stack Toolchain and FMS selections are
+exact root development dependencies in [`package.json`](../../package.json).
+`quality.source-coverage` uses schema v5 while the
+root Foundation configuration remains v2. `quality:coverage:scope` still runs in
+`check:fast`; `lint:typed` still runs the full shared typed route once through
+`lint` and `check`. Stack owns the technical presets and exact TypeScript
+`7.0.2`, Oxlint `1.83.0` and oxlint-tsgolint `7.0.2001` tool identities.
 
-`architecture/foundation/quality-feature-topology.json` is a checked adapter for
-Foundation's flat FMS v1 reader. The accepted organization authority remains
-`architecture/feature-module-standard-profile.json`; it is unchanged. The adapter
-maps its production and excluded roots and the materialized package catalog to
-`packages/platform/local-host-control`, its `src` tree, and its `tests` tree.
-There are no materialized applications. `validate-quality-topology.mjs` rejects
-projection drift, missing source or test directories, and unreviewed application
-materialization. Foundation independently rejects unclassified workspace packages,
-including packages omitted from the projection or source policy. Catalog
-reservations alone do not create production modules.
+`toolchain.config.json` is the sole production compiler-project list for that
+capability. The separate root `tsconfig.json` strictly checks repository tooling
+and the existing architecture fixtures; package reference/typecheck routes remain
+required. Legacy imported JavaScript helpers retain their existing checking
+status; new maintained tooling is ordinary `.ts` in the strict root program.
+Both emitting production projects explicitly retain `allowJs: false`; the root
+tooling accommodation cannot admit unchecked JavaScript into production.
+
+`architecture/foundation/quality-source-topology.json` replaces the old flat v1
+reader projection. `scripts/architecture/validate-quality-topology.ts` derives it
+through the public FMS `projectQualitySourceTopology` mapper from the exact
+accepted v1.1 authority and materialized package catalog. Its `derivedFrom`
+bindings cover that authority, catalog, quality profile and adapter bytes.
+The ordinary Foundation route checks projection freshness; the standalone v5
+check also rejects stale source bindings.
+
+The projection retains the same broad production census, excluded tooling,
+materialized `agent-context` and `local-host-control` source/test roots. It does
+not activate nested constructs. The existing exact authority, empty-construct,
+`blocked-until-enforced`, physical source and application-materialization guards
+remain. Full v1.1 visibility, assembly and dependency enforcement is still the
+separate T3 task. Foundation independently rejects an unclassified new workspace
+package; a catalog reservation does not create production code.
 
 Shared global categories, plugins, rules, and preset references live in
 `.oxlintrc.base.json`. `.oxlintrc.common.json` extends that base and retains normal
 tooling, test, and fixture overrides; the fast config adds executable boundary
 rules and the existing generated/vendor budget exemption. The typed config
-extends the base and Foundation's protected typed preset without executable
+extends the base and Stack's protected typed preset without executable
 plugins. Its existing override rule payloads map to the accepted module's source
 and test roots, including `ts`, `tsx`, `mts`, and `cts` and the pure core layers.
 Generated/vendor exemptions do not enter the production typed route.
@@ -153,25 +172,27 @@ All 36 stricter TypeScript rules, explicit root suppression options, and the loc
 suppression validator remain required. The architecture, FMS, and immutable
 history gates remain blocking.
 
-Foundation `1.7.2` supports production TypeScript extensions through the shared
-selection and compiler route. The existing local typed runner remains available
+Production TypeScript extensions use Foundation's shared selection and compiler
+route. The existing local typed runner remains available
 through `lint:type-aware:files` for explicit file feedback. Full typed execution
 also rejects assertion chains through `unknown` by default. There are no bridge
 admissions in this consumer; an unsafe production assertion must be fixed at its
 owner rather than hidden by a wildcard exception.
 
-The default root tooling lane uses Node `26.11.1`; pnpm remains `11.18.0`.
-Node `24.21.0` retains an explicit compatibility lane. Foundation's public
+The root tooling and compatibility selections follow the
+[Node.js qualification route](#nodejs-compatibility-qualification). Foundation's public
 `agent-teams-node-test` contract remains required. Product runtime qualification
 remains separate.
 `quality:coverage:test` invokes the installed runner with
 `architecture/foundation/required-quality-tests.json`. Its narrow consumer
-adapter authenticates the reviewed 16-identity contract with an exact SHA-256
+adapter authenticates the reviewed 22-identity contract with an exact SHA-256
 and binds the complete selected file list before execution. Removing a critical
 identity fails admission even when all three protected files remain selected.
 Required source
 boundary, coverage, and runner regression identities must complete; the live
-contract has no OS exceptions. Other test runners retain their existing routes.
+contract has no OS exceptions. The macOS and Windows host jobs also execute the
+three focused filesystem-confinement regressions, including Windows directory
+junctions. Other test runners retain their existing routes.
 `foundation:boundaries:negative` aliases this combined critical gate, and
 `foundation:check` runs it once in both fast and full checks.
 
@@ -190,19 +211,36 @@ Foundation issue
 public Node CLI failure when launched from a Node test parent, was fixed and
 released in `1.7.2` through
 [#365](https://github.com/agent-teams-ai/engineering-foundation/pull/365).
-Release status follows supplied operator evidence. This consumer's final installed
-qualification still requires fresh native and full gates; earlier `1.7.1` source
-checks do not qualify `1.7.2`. Historical rejecting evidence remains retained.
+That historical correction remains in the new published runner. The new tooling
+candidate needs its own installed/native evidence; older successful runs do not
+qualify the new lock or profile. Historical rejecting evidence remains retained.
 
-Managed Docs adoption retains its historical qualification boundary. The old
-`docs-2026-09-15-stable24` receipt authenticates Foundation `1.3.3` and adapter
-`0.2.8`; it does not qualify the current upgrade. The public adapter has now
-migrated the authentic stable24 origin to `docs-2026-10-03-stable31` against
-protected Central revision `9625c6e6a73555d747cc4b0ba99a29549a75f107`, and its
-after-check returned current. The current manifest and regenerated frozen lock
-select Foundation `1.7.2`, Docs `0.6.2` and adapter `0.3.2`; frozen install passes.
-The old receipts remain historical. Final installed/full consumer qualification,
-independent review, delivery and observed admission still require their own proof.
+Current Docs validation uses the canonical
+[ordinary caller](../../.github/workflows/docs-protocol.yml) without inputs, the
+exact registry package in the manifest and native lockfile, and the inert
+[Docs profile](../../architecture/foundation/docs-protocol.yaml). It reuses the
+producer's qualified release evidence and runs the actual installed Docs check
+plus the full existing consumer gate. A compatible package update follows a
+normal reviewed manifest/lock change; it does not require a fleet Cohort rollout.
+
+The former [consumer integration](../../scripts/docs/fixtures/managed-recovery-v3/docs-consumer-integration.json)
+and [managed state](../../scripts/docs/fixtures/managed-recovery-v3/docs-protocol-managed-state.json)
+are retained byte-for-byte as historical recovery fixtures. Their v3 tuple and
+earlier stable24/stable31 receipts are not current package selection or permission
+to reuse a different transition. The six real portable authoring cases and their
+qualification contract remain active.
+
+The [4 December managed observations](../research/evidence/managed-docs-orchestrator-common-2026-12-04/manifest.json)
+retain the physical A/B/C recovery and separate Host reconciliation bindings.
+The [Host run](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47299445977)
+verified frozen installation, installed peers, the public managed check and both
+Docs gates. Its FMS version is unchanged; its observed peer now uses the one
+cohort Foundation. These observations do not certify a later published commit.
+These managed observations remain bound to their recorded revisions. Current
+ordinary authoring requires its own native and trusted Docs results; a future
+managed migration still requires its applicable lifecycle, default observation
+and qualification. Never rewrite an archived receipt, repoint its source revision,
+or infer those managed outcomes from portable checks.
 
 ### Advisory quality diagnostics
 
@@ -277,20 +315,276 @@ Mermaid, index policy, relation lifecycle, and content-impact routing.
 
 The pnpm release-age delay is disabled for all dependencies. Exact manifest
 versions, registry integrity, reviewed upgrades, and npm Trusted Publisher remain
-mandatory for first-party packages.
+mandatory for first-party registry releases. The candidate qualification lane
+below does not claim registry adoption or change the current manifests.
+
+## Full foundation tooling adoption
+
+Planning baseline: 2026-11-26. This section owns the tooling part of the
+[full module foundation](composition-and-dependency-injection.md), including
+source candidates that are not published. It does not activate capabilities,
+upgrade dependencies, accept production contracts, or qualify a deployment.
+Engineering Foundation remains development-only; Orchestrator owns its source
+classes, package catalog, allowed edges, business semantics and evidence.
+
+### Source, artifact and consumer state
+
+The following is the retained 26–27 November planning snapshot. Package versions,
+PR status and admission blockers below describe those inspected inputs. Use the
+[current consumer sources and observations](#source-coverage-adoption) for active
+configuration; re-read an upstream owner before adopting a later result.
+
+The inspected inputs are [Engineering Foundation `8432a973`](https://github.com/agent-teams-ai/engineering-foundation/tree/8432a9737486384f894436bfd9242500e422fa5a),
+[Central `89b5d7c5`](https://github.com/agent-teams-ai/.github/tree/89b5d7c512d9c4b5ae63709857a0d71cb2e6d178),
+Orchestrator main `3dccf2c53bf11f3939a19734a58f5e64d96673d0`, and the
+seven-document PR #111 checkpoint `8c908d6303d761e5d51016922d2eaedf1a362ef8`.
+Re-read the actual head and each owner plan before implementation; a source
+snapshot is not permission to overwrite another agent's active work.
+
+| Subject | Observed source or artifact | Orchestrator state and next proof |
+| --- | --- | --- |
+| Foundation / FMS | Main manifests `4.0.2` / `0.4.3`; releases from `da1868240b96113582b508b0c15341c477d6334b` | Candidate pins `4.0.2` / `0.4.3`; installed compiler closure is TS `7.0.2`. FMS v1.1 constructs remain blocked until their separate source enforcement |
+| Stack Toolchain | Main manifest `0.3.1`; published source `fac03920e50ebde038ae415edeb7aa9e3d610ada` | Candidate direct pin `0.3.1`; presets and v5 project authority migrated, ordinary reference builds retained |
+| Portable Docs / managed adapter / MCP | Main manifests `0.6.9` / `0.7.1` / `0.2.12`; releases from `da186824…` | Docs `0.6.2` / adapter `0.3.2` remain installed. Stable31 records are the previous admission, not a matching new Foundation tuple; successor admission is pending |
+| Document Authoring / Repository Mutation | `0.3.9` / `0.5.2`, released from `da186824…` | Portable Docs retains its old transitive pair; Foundation 4 uses the new pair. This candidate is not a completed managed five-package transition; preserve exact-build recovery evidence |
+| CI Input Proof / Release Checks | Main manifests `0.1.3` / `0.1.0` | No O adoption or check-omission/publication authority inferred |
+| Later main implementation | Effect diagnostics and findings-baseline lease correction follow the release source | [Draft #482](https://github.com/agent-teams-ai/engineering-foundation/pull/482) prepares Stack `0.4.0`, Foundation `4.0.3`, FMS `0.4.4`; delivery remains pending |
+
+Current main contains later bytes under unchanged manifest versions. Never
+identify its rebuilt archive as the already published archive of that version.
+The [package manifests](https://github.com/agent-teams-ai/engineering-foundation/tree/8432a9737486384f894436bfd9242500e422fa5a/packages)
+and [release records](https://github.com/agent-teams-ai/engineering-foundation/releases)
+bound these observations; older guide status paragraphs and Central's October
+tool catalog are navigation, not a ceiling on current source evaluation.
+
+Keep source implementation, reviewed archive, installed qualification, immutable
+publication, central Cohort lifecycle and actual consumer adoption separate.
+Central's [inspected registry](https://github.com/agent-teams-ai/.github/blob/89b5d7c512d9c4b5ae63709857a0d71cb2e6d178/governance/docs-qualified-cohorts.json)
+has stable33 generation 3 VERIFIED/QUALIFIED at event 189, while stable31 remains
+RECOMMENDED at event 186. Only the declared Extension Foundation canary may take
+the narrower candidate route; Orchestrator is not that canary.
+
+PR #111's [trusted Docs run](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/45908886931)
+loads validator `b30455e32cf5d54ade6d8301637701347e4ce57c` and rejects the
+current registry's generation 3 row at `/cohorts/44` before consumer execution.
+This controller/schema incompatibility is an upstream operational blocker, not
+failed IAM or module behavior. Its repair must retain authenticated workflow,
+current controller and managed adoption boundaries; a new package pin alone
+cannot repair it. Central [#434](https://github.com/agent-teams-ai/.github/pull/434)
+selects the Extension Foundation canary; [#441](https://github.com/agent-teams-ai/.github/pull/441)
+handles finite Runtime retirement recovery. Neither implements Orchestrator's
+eligible controller/Cohort transition. The central governance owner must qualify
+that transition and its consumer-specific desired selection; these existing PRs
+and their source qualification do not constitute Orchestrator migration evidence.
+
+### Complete capability disposition
+
+The [current closed root schema](https://github.com/agent-teams-ai/engineering-foundation/blob/8432a9737486384f894436bfd9242500e422fa5a/packages/engineering-foundation/schemas/foundation-config/v3.schema.json)
+and [capability contracts](https://github.com/agent-teams-ai/engineering-foundation/blob/8432a9737486384f894436bfd9242500e422fa5a/docs/architecture/executable-capabilities.md)
+define fourteen executable capabilities. Presence enables one; installation
+does not. Every row has a disposition now; activation follows its actual inputs
+and evidence rather than inventing publishing or domain facts.
+
+| Capability | Current O declaration; planned activation and acceptance |
+| --- | --- |
+| `workspace.dependency-declarations` | Enabled; preserve exact catalog, workspace protocol and root-only managed development dependencies; qualify any manager/schema change |
+| `architecture.source-dependencies` | Enabled v3 with root authority; every materialized source/package has one owner, explicit public entrypoints and runtime/development edges; reject hidden packages, deep imports and both cycle kinds |
+| `quality.source-coverage` | Candidate enabled v5 with Foundation 4, neutral topology and Stack project authority; retain real defect/refusal evidence and the separate pending managed admission |
+| `quality.format-coverage` | Not enabled; evaluate current source, complete physical census, literal formatter negotiation and real alternate validators; no unsupported suffix, ignored input or successful no-op may disappear |
+| `quality.suppression-governance` | Enabled; preserve protected rules, expiring consumer waivers and rejection of blanket exceptions |
+| `quality.executable-specifications` | Enabled; retain consumer schema/model ownership and distinct real property, mutation and model gates; connectivity does not prove their execution |
+| `documentation.local-references` | Enabled; shared reference checks retain O metadata, prose, diagram and reachability semantics |
+| `governance.architecture-decisions` | Enabled; preserve immutable accepted history and reviewed lifecycle/baseline promotion |
+| `repository.agent-workflow` | Enabled; qualify changed-file routes and effective instruction scopes without replacing complete required CI |
+| `quality.gate-runner` | Enabled for advisory diagnostics only; broader blocking use requires a reviewed existing-script DAG, deadlines, cancellation and preserved complete routes |
+| `contract.protobuf-evolution` | Activate with a genuine released Protobuf boundary: exact Buf producer/configuration, descriptor, immutable evidence and breaking-change authority |
+| `contract.json-schema-releases` | Activate for a real supported released family: closed references, positive/negative corpus, immutable release digests and actual consumers |
+| `package.public-api-compatibility` | Activate before a real public package release; qualify every entrypoint and compiler, with release-owned baselines and hostile installed consumers |
+| `repository.security-baseline` | Activate for an applicable publishing profile with genuine package, SBOM, provenance and tarball evidence; no fabricated publishing evidence |
+
+| Separate mechanism or tool | Planned use and boundary |
+| --- | --- |
+| Source graph / ratchet / findings baseline | Reuse neutral observation, cycles and growth mechanisms; preserve consumer classification. A shrink-only baseline cannot admit forbidden production imports or missing source ownership |
+| Docs / Document Authoring / Repository Mutation | Keep canonical Markdown/YAML and inert profiles, disposable projections, explicit authoring intent, exact-preimage mutation and exact-build journal recovery; Foundation `check` does not run authoring |
+| Scaffolding | Retain the qualified library envelope and Plan/Apply/Receipt boundary; feature, Host, service and Nx recipes require their own qualification, not invented kernel support |
+| Stack Toolchain | Qualify exact checker/preset/lint/format/compile/doctor scope; read-only standalone checking does not replace reference-graph builds. Cleanup remains explicit-file only |
+| FMS package | Reuse shared v1.1 kernel/fixtures, optional Node runner and neutral topology projection; preserve O ownership and source-resolution evidence |
+| Nx / CI Input Proof | Derived graph and later bounded selection/reuse only; complete input collection, independent successful evidence and executable FULL fallback remain O-owned; start in shadow |
+| Release Checks | Adopt at a real publishing Host seam with complete independent observations and official release plan; pure comparison supplies no merge/publication authority |
+| Consistency evidence / structural checks / Knip | Plan now; implement shared consistency mechanisms with the first durable mutation, source patterns with the first matching construct and dead-code checks after a real slice |
+| Optional MCP / Effect / Landmines | Evaluate the actual selected profile and installed adverse cases; no mandatory fleet dependency, browser claim or E2E completeness follows from availability |
+
+### Coherent migration and unpublished candidates
+
+The [quality v5 migration](https://github.com/agent-teams-ai/engineering-foundation/blob/8432a9737486384f894436bfd9242500e422fa5a/docs/development/quality-v5-migration.md)
+replaces the old quality runtime in Foundation 4; unchanged exported v1–v4 schema
+bytes do not mean the new major executes those profiles. The migration must:
+
+1. Preserve source policy, suppression rules, unknown-assertion protection,
+   native/assets, test identities and complete ordinary gates.
+2. Put the production compiler-project list in `toolchain.config.json` and add
+   Stack as an exact direct development dependency; keep explicit reference builds.
+3. Replace `featureProfilePath` with neutral topology and a v5 profile, including
+   one measured budget. If derived from FMS, bind all source inputs with
+   `derivedFrom` hashes and run freshness on an existing required route.
+4. Qualify current FMS public entries and strict peers. Its Node runner accepts
+   Foundation `^1.8.0 || ^2.0.0 || ^3.0.0 || ^4.0.0`, including the candidate `4.0.2`;
+   its pure kernel/fixtures can be evaluated independently without forcing peers.
+5. Run static, scope and full installed checks, a real failing/corrected source,
+   complete unclassified-source/package rejection and consumer native gates.
+   Scope-only success does not establish lint or semantic conformance.
+6. Retain the previous exact package/profile pair as a coherent rollback; do
+   not rewrite accepted ADRs, historical receipts or persisted transactions.
+
+Unpublished implementation may be qualified now through exact reviewed source
+archives in disposable consumers. Bind source/tree, build/toolchain, public
+exports, archive digests, installed closure, independent outcomes and refusing
+controls. Use strict peers and frozen resolution; workspace imports and an
+in-place rebuild of an existing version are not installed artifact evidence.
+
+Prepare the actual consumer migration and rollback while qualifying that
+candidate. For current registry/managed adoption, deliver the immutable qualified
+artifact and applicable central lifecycle, then change the coupled pins, lock,
+profiles and observed evidence through their ordinary route. A source-based
+production distribution is also a possible explicit successor profile: it must
+own immutable custody, content identity, complete resolution, installed/native
+qualification and recovery. Define and review that real profile before use;
+do not label `file:`, a local link or rebuilt bytes as a passing registry check.
+Neither path requires an artificial npm-only research wait or a repeated generic
+owner confirmation for work already assigned. It does not waive production
+contract, source authority or managed admission requirements.
+
+### Owned tooling tasks and exits
+
+These tasks are the tooling contribution to foundation task F1. Each names
+Orchestrator-owned work; upstream shared implementation stays with its owner.
+New maintained tooling/tests use ordinary `.ts`, effective strict checking and
+TypeScript/compiler/parser implementations at least `7.0.2`.
+
+**T1 — Artifact and execution inventory.** Engineering/tooling owns the exact
+manifest/lock, `foundation.config.yaml`, `.oxlintrc*.json`, root `tsconfig.json`
+and actual executable closure census. Record candidate and published bytes
+separately, every compiler initialization and supported Node/platform profile.
+Exit: complete reproducible installed inventory and source archive descriptor;
+unknown input or older initialized compiler blocks the affected command.
+Rollback: retain current files and historical evidence; no local store patch.
+
+**T2 — Foundation/Stack migration.** Engineering/tooling owns `package.json`,
+`pnpm-workspace.yaml`, lock, `toolchain.config.json`, quality profile and
+neutral projection under `architecture/foundation/`. Integrate the six migration
+steps above, with no duplicate compiler list. Exit: installed scope/full and
+rejecting/corrected-source evidence on the same candidate, all required native
+routes preserved. Rollback: previous package/profile/lock pair together.
+
+**T3 — FMS v1.1 activation.** Architecture/tooling owns the primary
+`architecture/feature-module-standard-profile.json`, quality projection and
+`scripts/architecture/` adapter. Consume shared kernel/fixtures; qualify actual
+source resolution, parent-only assembly, visibility, republication, type/runtime
+cycles and deepest test ownership with first declared constructs. Exit: real
+nested accepted/refusing cases and no flat-reader escape. Rollback: retain
+`blocked-until-enforced`; never hide physical sources or keep duplicate rules.
+
+**T4 — GM source and required evidence integration.** Architecture/composition
+and engineering/tooling own the existing source policy, materialization/catalog
+validators, `tooling/architecture-conformance`, lint fixtures and
+`architecture/foundation/required-quality-tests.json`. Connect first-scope GM
+containment, one Host graph, public surfaces and independent installed consumers
+to actual required identities. Exit: useful two-profile operations and real
+deep-import/no-op/omission/lifecycle refusal controls. A process/RPC profile also
+needs its separate Dapr role evidence. Rollback: refuse the new scope; no second
+handwritten assembly path or same-process substitute for an adopted service.
+
+**T5 — Docs authoring and managed transitions.** Engineering/tooling owns the
+inert authoring profile, skill, canonical caller without inputs and exact installed
+package. Ordinary authoring requires the actual Docs check and full consumer gate
+at the same revision. The completed managed recovery remains historical evidence.
+A future managed install, migration or restore separately coordinates applicable
+desired/observed state with Central and qualifies plan/apply/after-check/rollback
+in TEST. Retain the admitted old tuple and exact-build recovery for that operation;
+never copy target versions into an unobserved historical record.
+
+**T6 — Later capability activation.** Engineering/tooling and each actual
+contract/release owner bind the remaining matrix rows to first real contracts,
+publishing, durable mutation or measured execution cost. Extend existing gates
+and inventories; do not create placeholder schemas, fake SBOMs, source evidence
+or competing engines. Exit: each selected row has its own positive/refusing
+artifact and consumer evidence. Rollback: preserve the complete previous gate
+and report the unsupported capability; affected omission falls back to FULL.
+Each future row keeps its real activation trigger; no unused publishing or
+affected-execution claim is required to complete the common foundation. The
+full capability design remains required now.
+
+**Test volume is not an acceptance target.** The 27 November owner instruction
+requires the smallest meaningful regression at the appropriate layer. Reuse
+upstream contracts and the existing 18-identity consumer suite; add tests for new
+joins, authority or credible failure only. The ranges below are early capacity
+estimates for all T1–T6, not instructions to write that many lines. The immediate
+compiler correction is a small subset: expected P 200–450, T 200–500 changed
+adapter/test/setup lines before actual diff accounting, confidence 7/10. Existing
+fixtures are updated, not duplicated; unchanged upstream tests count as zero new
+consumer lines. Report actual final scope instead of filling a numerical quota.
+
+O-only conditional estimate: T1–T6's applicable initial tooling integration is
+1,250–2,800 maintained integration/tooling lines and 2,200–4,900 test lines,
+plus 500–1,100 configuration/declaration lines. The P/T figures are a subset of
+the common foundation P 3–6k / T 6–11k allowance, not an additional budget:
+F1 includes T1/T2/T5, F2 includes T3/T4, and shared growth/source witnesses with
+F7 are counted once. This excludes shared library
+implementations, GM Host/consumer construction counted in the composition plan,
+broad business features, real provider/service deployments, central recovery,
+generated/vendor code and future activations. Missing upstream contracts are
+explicit dependencies, not an instruction to duplicate them in O.
+
+### Current validation limits
+
+The previous closure initialized dependency-cruiser/TS `6.0.3` and Foundation
+`1.7.2` → API Extractor `7.58.12` → TS `5.9.3`. The 27 November candidate removes
+both dependency chains through normal package/lock migration. Published
+Foundation `4.0.2` uses the native TS `7.0.2` SDK and the compiler-free API
+Extractor Model; the installed root and Stack compilers are both `7.0.2`.
+Metadata and CLI checks are permitted on this corrected closure. Never execute
+the historical closure as a regression negative control.
+
+The existing graph command uses Foundation's public source graph, preserving
+useful cycle/unresolved/unsupported diagnostics. It is still advisory for product
+source. Bare imports and aliases may be external observations in that API;
+the blocking source-policy and Oxlint boundary gates retain layer/package
+resolution authority. Existing valid, adverse boundary and cycle fixtures remain
+on the required conformance route. No replacement parser or graph engine exists.
+
+The native Vale executable is cached under the user's
+`.cache/agent-teams-orchestrator/docs-tools`, outside the consumer source tree.
+Its 40 MB binary exceeded v5's 16 MiB per-input witness limit when the old runner
+put it in repository `.cache`. The cache move preserves version/platform and
+archive checksum verification; no source exclusion or quality limit is weakened.
+Run the real Docs path before the final quality check so cache recreation cannot
+hide this regression.
+
+A frozen installation, installed registry assertion and Stack doctor passed on
+the initial compatible Node 24 check. The retained Node `26.11.1` and pnpm
+`11.18.0` evidence belongs to that original tuple. The patched pnpm `11.28.10`
+lane requires fresh results; existing receipts are not rewritten. The final PR
+evidence must state actual results and unresolved failures; this paragraph does
+not certify every native/managed gate or a target's production behavior.
+
+Ordinary Docs follows the [current caller and artifact route](#source-coverage-adoption).
+Preserve the real portable semantics and full consumer gate. Historical managed
+receipts and physical observations keep their original bindings; a green portable
+check or `assert-registry` result does not qualify a later managed transition or
+replace native results for the current revision.
 
 ## Sources of truth
 
-| Concern | Authoritative source |
-|---|---|
-| Workspace membership | `pnpm-workspace.yaml` and package manifests |
-| Allowed package identity and role | `architecture/package-catalog.yaml` |
-| Context acceptance and domain ownership | Owning bounded-context dossier and ADR |
-| Source dependency direction | Dependency rules and architecture conformance gates |
-| Compiler behavior | Package and root TypeScript configurations |
-| Portable task command | Package manifest script |
-| Task and project execution graph | Nx derived view |
-| Strategic relationship graph | LikeC4 source model |
+| Concern                                 | Authoritative source                                |
+| --------------------------------------- | --------------------------------------------------- |
+| Workspace membership                    | `pnpm-workspace.yaml` and package manifests         |
+| Allowed package identity and role       | `architecture/package-catalog.yaml`                 |
+| Context acceptance and domain ownership | Owning bounded-context dossier and ADR              |
+| Source dependency direction             | Dependency rules and architecture conformance gates |
+| Compiler behavior                       | Package and root TypeScript configurations          |
+| Portable task command                   | Package manifest script                             |
+| Task and project execution graph        | Nx derived view                                     |
+| Strategic relationship graph            | LikeC4 source model                                 |
 
 Nx consumes or validates the standard sources. Nx metadata never becomes a
 parallel hand-maintained architecture catalog.
@@ -310,8 +604,9 @@ The baseline consists of:
 - blocking materialized-library typecheck, test, build, declaration-consumer,
   and built-export gates;
 - Oxlint with boundary rules as a blocking source gate;
-- dependency-cruiser in the isolated TypeScript 6 tooling package as an advisory
-  complete-graph gate;
+- the Foundation public source-graph advisory report, with explicit local-edge
+  limits and required valid/cycle/uncertainty controls; blocking source-policy
+  and Oxlint gates retain package and layer authority;
 - fixture-based architecture conformance tests;
 - LikeC4 semantic validation and package-catalog consistency checks;
 - repository-local documentation Skill, template-backed `docs:new` scaffolding,
@@ -321,13 +616,15 @@ The baseline consists of:
 
 Status: active.
 
-Oxlint is the only lint runtime. The repository does not install or invoke ESLint.
+Oxlint is the lint runtime used by the repository commands.
 The JavaScript boundary plugin executes inside Oxlint and is covered by the
 architecture conformance corpus.
 
-The root `.oxlintrc.json` is the single policy for CLI, CI, and editor use.
-Type-aware commands enable that capability on the same config rather than
-maintaining a second rule copy. Nested Oxlint configs are disabled so a package
+The fast CLI/editor route uses root `.oxlintrc.json`. Shared policy lives in
+`.oxlintrc.base.json`; common tooling/fixture overrides and the protected
+production typed configuration extend that base. The Foundation typed gate uses
+`.oxlintrc.type-aware.json` and Stack's technical preset on the declared source
+closure; it does not load the fast boundary plugin into typed execution. Nested Oxlint configs are disabled so a package
 cannot weaken repository policy. Package-specific differences use reviewed root
 overrides or a separate explicit capability gate. The conformance config inherits
 that policy by deriving a temporary root-level config that clears only ignore
@@ -342,14 +639,15 @@ remain provable.
 
 The quality lanes are deliberately different:
 
-| Lane | Command | Policy |
-|---|---|---|
-| Focused fast feedback | `pnpm lint:fast:files -- <paths>` | Blocking rules for files being edited |
-| Focused typed feedback | `pnpm lint:type-aware:files -- <paths>` | Blocking typed safety for one or more explicit TypeScript files or directories |
-| Repository fast gate | `pnpm lint:fast` | Blocking correctness, suspicious-code, runtime, test, and boundary rules |
-| Type-aware gate | `pnpm lint:type-aware` | Blocking typed safety over production TypeScript roots |
-| Full lint gate | `pnpm lint` | Fast, type-aware, suppression-policy, and lint-configuration conformance |
-| Evaluation lane | `pnpm lint:advisory` | Non-blocking bounded complexity and modernization findings |
+| Lane                   | Command                              | Policy                                                                         |
+| ---------------------- | ------------------------------------ | ------------------------------------------------------------------------------ |
+| Focused fast feedback  | `pnpm lint:fast:files -- <paths>`    | Blocking rules for files being edited                                          |
+| Focused typed feedback | `pnpm lint:type-aware:files <paths>` | Blocking typed safety for one or more explicit TypeScript files or directories |
+| Repository fast gate   | `pnpm lint:fast`                     | Blocking correctness, suspicious-code, runtime, test, and boundary rules       |
+| Type-aware gate        | `pnpm lint:type-aware`               | Blocking typed safety over production TypeScript roots                         |
+| Full lint gate         | `pnpm lint`                          | Fast, type-aware, suppression-policy, and lint-configuration conformance       |
+| Durable workflow research | `pnpm research:od035:check` | Strict TypeScript and protected typed lint for the disposable engine fixtures |
+| Evaluation lane        | `pnpm lint:advisory`                 | Non-blocking bounded complexity and modernization findings                     |
 
 The advisory lane runs fast repository-wide analysis first, then limits its
 type-aware pass to materialized paths from the package catalog. Invalid fixtures
@@ -362,11 +660,13 @@ Capability-specific plugins such as React, JSX accessibility, Next.js, Vue, or
 Jest are activated only when a real package needs them. Every promotion requires
 valid and invalid fixtures and a clean baseline review.
 
-The root policy explicitly extends the Foundation Node and production
+The root policy explicitly extends the Stack Node and production
 maintainability presets. Handwritten product and repository-tooling source is
 limited to 500 effective lines per file, 150 per function, complexity 20,
-nesting depth 4, and 5 parameters. Package tests, `*.test.mjs`, intentional
-fixtures, and architecture-conformance harnesses use the Foundation test profile:
+nesting depth 4, and 5 parameters. Package tests, script `*.test.mjs` and
+`*.test.ts` files, intentional fixtures, architecture-conformance harnesses,
+and the disposable `scripts/research/od035` engine harnesses use the Stack
+test profile:
 800, 250, 30, 5, and 6 respectively. Generated and vendored paths disable only
 these five budgets. Agents must split responsibilities before crossing a budget;
 there is no untracked per-file maintainability exception.
@@ -378,6 +678,13 @@ suite proves that representative blocking diagnostics really fire. The
 type-aware runner resolves explicit source roots, reports the number of selected
 TypeScript files, and fails closed when that count is zero. Blocking lanes also
 deny warnings so a newly introduced warning cannot silently weaken CI.
+
+Explicit typed-lint targets must exist and contain TypeScript inputs. The runner
+checks both repository-relative containment and canonical physical containment,
+rejecting parent or symlink escapes. It invokes Oxlint from this repository root
+with repository-relative paths, so the exact consumer override selectors apply
+to focused inputs as they do to the full typed route. There is no implicit
+whole-repository fallback when paths are absent.
 
 Inline suppressions are exceptional evidence, not a local configuration surface.
 `eslint-disable`, file-wide disables, unexplained exceptions, and local
@@ -396,6 +703,40 @@ Source classes remain distinct:
 
 Stage 0 remains active through every later stage. Nx does not replace it.
 
+### Durable workflow research tooling
+
+[OD-035](../open-decisions/OD-035-local-durable-workflow-engine.md) owns the
+comparison of native workflow engines. Its disposable fixtures live under
+`scripts/research/od035`. Their SDKs, PostgreSQL distribution, execution loader,
+and supporting libraries are exact catalog-pinned root development dependencies.
+These research pins do not accept a production engine or qualify a PostgreSQL
+distribution for release.
+
+`research:od035:typecheck` compiles every fixture with the primary TypeScript
+compiler and the Stack Node profile. `research:od035:check` also runs
+`.oxlintrc.research.json`, which inherits the protected Stack typed preset
+and repository common policy, enables type-aware analysis, denies warnings, and
+disables nested configurations. Root `typecheck:root` invokes this explicit gate,
+so both full and fast verification include the research source. The production
+quality topology and its mandatory test identities remain unchanged.
+
+The source graph declares development boundaries for the bootstrap and each
+candidate. A small PostgreSQL binary adapter resolves fixed public optional
+distribution exports relative to the wrapper package. Its reviewed CommonJS
+runtime-reference capability is limited to that file; it accepts no arbitrary
+module name or path. Research sources also remain inside suppression governance
+and the existing conformance-harness maintainability budgets.
+
+`pnpm research:od035 <candidate>` starts an owned disposable native PostgreSQL
+cluster, executes process-failure scenarios, records public JSON evidence, and
+stops its cluster. The native CI matrix uses the explicit Node 24 compatibility
+lane on Linux, macOS, and Windows. A negative control verifies that a bootstrap
+failure returns a nonzero status. Windows uses PostgreSQL's own `pg_ctl`
+restricted-process startup; all platforms initialize UTF-8 data. The results
+distinguish executed assertions, expected negative controls, and unsupported
+process-suspension probes. Successful runtime CI does not qualify signed
+installation, upgrades, restore, or every OS/architecture combination.
+
 ### Dependency catalogs
 
 Status: active.
@@ -404,17 +745,19 @@ The default pnpm catalog owns the exact primary toolchain and reusable external
 dependency versions. Workspace package manifests refer to those dependencies with
 `catalog:` and refer to internal packages with `workspace:`.
 
-Named catalogs exist only for accepted compatibility islands. The initial
-`tooling-ts6` catalog isolates dependency-cruiser and TypeScript 6 from the primary
-TypeScript 7 toolchain. A second version is not added directly to a package
-manifest.
+Named catalogs record accepted dependency ownership. The tooling migration
+removes the retired `tooling-ts6` catalog and its dependency-cruiser peer exception.
+The graph command uses the already owned Foundation mechanism, while the default
+catalog retains TypeScript `7.0.2`. Exact root development exceptions for
+Foundation, Stack, FMS and Docs are declared in the dependency policy; ordinary
+workspace dependencies keep their existing catalog/workspace rules.
 
 Dependabot is limited to security updates, so TypeScript patch and minor updates
 arrive through manually opened reviewed pull requests, and a major transition
-never comes from the updater. A major compiler transition must update the primary compiler and each
-accepted compatibility island through one reviewed toolchain decision. This also
-prevents the updater from mistaking the `tooling-ts6` catalog for an obsolete
-copy of the primary TypeScript 7 dependency.
+never comes from the updater. A major compiler transition must examine the
+primary compiler and every embedded compiler/parser through one reviewed
+toolchain decision. Inspect each effective embedded compiler before execution
+and preserve the previous gate's guarantees through the reviewed replacement.
 
 Strict catalog mode and `pnpm architecture:dependencies` are blocking. The latter
 checks every workspace manifest, including manual edits, and rejects direct
@@ -427,7 +770,7 @@ the repository quality gates.
 
 Adding a dependency requires:
 
-1. verifying its current stable version and maintenance state;
+1. verifying its exact source/release, supported scope and maintenance state;
 2. adding the exact version to the appropriate catalog;
 3. using `catalog:` from the owning package;
 4. committing the resulting lockfile change;
@@ -504,8 +847,8 @@ Evaluate the matching `@nx/js` version in an isolated compatibility spike. Adopt
 `@nx/js/typescript` only after proving:
 
 - the pinned TypeScript 7 CLI remains the primary type-checker;
-- tools requiring a TypeScript programmatic API stay in the isolated TypeScript 6
-  tooling lane;
+- every initialized compiler/parser, including embedded programmatic APIs,
+  satisfies the `7.0.2` floor; isolation is not an exception;
 - inferred build and typecheck tasks match package scripts;
 - `nx sync:check` detects missing and stale TypeScript Project References;
 - sync never adds dependencies prohibited by the package catalog or dependency
@@ -570,7 +913,7 @@ Nx graph checks supplement, rather than replace:
 
 - package exports and workspace dependency checks;
 - Oxlint boundary rules;
-- complete dependency-cruiser analysis;
+- complete dependency analysis through a qualified compiler-compatible route;
 - architecture conformance fixtures.
 
 ### Stage 5: affected CI promotion
@@ -597,6 +940,34 @@ repository isolation, artifact integrity, cache poisoning, outage fallback,
 retention, cost, and vendor exit. SDK publication automation is evaluated only
 when the first publishable package exists.
 
+## Change feedback and dependency locality
+
+With the first materialized product feature, record a baseline for two
+representative changes: a private implementation change preserving its public
+contract, and a public contract change affecting real consumers. Reuse the
+existing package graph and quality commands; do not add a benchmark platform.
+
+Measure time from saving a change to local diagnostics, and from committing to
+the result of required CI checks. Separate cold bootstrap from a warm run, and
+CI queue time from gate execution.
+Record the exact revision, environment, selected commands, changed packages,
+affected consumers, and cache state so later comparisons are meaningful.
+Choose feedback budgets from this baseline with the repository-tooling owner;
+the existing Architecture job timeout is not a measurement of developer feedback.
+
+For the private change, demonstrate that an invalid change is caught by its
+owning checks and explain any unrelated rebuild or gate dependency. For the
+contract change, demonstrate that a genuinely affected consumer cannot be
+omitted. Source, configuration, shared policy, and lockfile dependencies remain
+real inputs; apparent speed obtained by excluding them is not improvement.
+
+Before Stage 5 promotion or a change to graph/cache semantics, rerun the relevant
+pair and compare coverage with the full gate. A missed consumer blocks promotion;
+an unnecessary dependency is corrected at its owner. Preserve existing mandatory
+global gates until their complete dependency inputs are proven. Review measured
+feedback cost when adding a high fan-out dependency, without requiring a new
+record for every private helper or ordinary edit.
+
 ## Agent workflow
 
 Agents working in this repository must:
@@ -611,22 +982,29 @@ Agents working in this repository must:
 6. update a conformance fixture with every new permitted dependency shape or fixed
    false negative.
 
-The ReviewRouter `v1.0.138` baseline at commit
-`75cbecab131d74021677fcd1fb21962994d306b8` uses the canonical V4/T0 review
-workflow and explicit interaction V2 workflow. The review workflow is bound to
-the versioned repository secret namespace and immutable reusable runtime. The
-interaction workflow keeps its event filters, read-only fallback permissions,
-OIDC exchange, immutable checkout actions, and explicit runtime steps local.
-The generated interaction workflow source changes only the interaction-runner
-default from Node.js 24 to Node.js 26.11.1 and updates its exact-source SHA-256 to
-`336a904791d2e84164b44b2342aa5acc6d63cff36aac71cbce80a8c6fc8b8843`; the listed
-controls remain unchanged and inside the same reviewed security boundary.
+The Gateway review wrapper in `.github/workflows/reviewrouter-review.yml` comes
+from the current-main migration in commit `dec970e`. It dispatches an explicit
+review request, PR number and exact review head to
+`777genius/review-router/.github/workflows/reviewrouter-runtime.yml@workflow-v1`.
+The consumer guard checks the dispatch-only boundary, required inputs, input guard,
+request-scoped serialization, read-only repository permissions, OIDC permission,
+bound input forwarding and absence of inherited secrets. It also freezes the
+complete reviewed wrapper bytes with SHA-256
+`d30c359c172a2d2e6ad8af7b5557894ae8d601f5f4957a87153aa93810966cc4`. This verifies the consumer workflow,
+not the remote Gateway service's runtime behavior.
 
-The security gate binds both complete generated workflow sources to their
-reviewed SHA-256 digests. Any trigger, permission, namespace, runtime ref, action
-pin, input, secret mapping, or execution-step drift therefore fails closed. An
-upgrade must regenerate both workflows and update both digests and mutation
-fixtures together.
+The explicit interaction V2 workflow retains the ReviewRouter `v1.0.138` baseline
+at commit `75cbecab131d74021677fcd1fb21962994d306b8`: event filters,
+read-only fallback permissions, OIDC exchange, immutable checkout actions and
+explicit runtime steps remain local. The [interaction workflow](../../.github/workflows/reviewrouter-interaction.yml)
+pins its runner; the [workflow validator](../../scripts/security/validate-reviewrouter-workflow.mjs)
+owns its exact-source SHA-256. Read those files together instead of copying a
+runner version or digest into another status record.
+
+The security gate requires both current workflow files. Targeted Gateway and
+interaction mutation fixtures reject authority drift, and exact-source checks
+reject any other unreviewed changes. An upgrade updates the affected reviewed
+digest, semantic expectations and negative witnesses together.
 
 ## Upgrade policy
 
@@ -653,11 +1031,13 @@ its mutation contracts, invariant identities, enabled deployment profiles,
 bindings, semantic oracles, and evidence fixtures. The initial gate generates
 agent dossiers and build-time indexes, not a production handler registry.
 
-The normal agent entrypoint is `foundation context --changed`, followed by the
-mutation generator and `foundation consistency:check --changed --explain`.
-Release CI still runs complete write-path discovery so an affected-graph omission
-cannot hide an unregistered mutation. ADR-0078 owns the complete policy and
-staged rollout.
+The accepted design proposes `foundation context --changed`, a mutation
+generator and `foundation consistency:check --changed --explain`; these are
+not shipped commands in the inspected Foundation CLI. Qualify the shared
+implementation and actual consumer route before issuing them as instructions.
+The planned release gate must retain complete write-path discovery so an
+affected-graph omission cannot hide an unregistered mutation. ADR-0078 owns the
+policy; T6 owns activation planning, not a claim of implemented coverage.
 
 ## Structural architecture rules
 
@@ -666,8 +1046,12 @@ Status: accepted, implementation begins with the first matching production sourc
 ast-grep owns structural code invariants that are more precise than text search and
 are not import-graph questions. The initial rule families cover:
 
-- Awilix import, container creation, registration, scope, cradle, and resolution
-  containment under `composition/**`;
+- GM imports, descriptors, Assembly entries, static groups, and graph preparation
+  containment inside `composition/**` and composition tests under ADR-0113;
+- one Host-owned assembly graph and application lifecycle per declared role,
+  with gRPC/Dapr invocation mapping confined to adapters behind typed ports
+  under ADR-0114 and the [service role map](deployment-profiles.md#service-role-map);
+  framework handles must not enter application ports or public contracts;
 - prohibited direct clocks, randomness, process APIs, and infrastructure
   constructors in domain code;
 - accepted factory and public-handle shapes where TypeScript types alone cannot
@@ -678,6 +1062,16 @@ blocking only after it reports the intended invalid forms, accepts supported val
 forms, has a remediation message, and produces no unexplained findings against the
 real source tree. Generic style and import direction remain with Oxlint and the
 dependency graph stack.
+
+The first materialization PR for a selected private process boundary must connect
+its source rules and process/RPC conformance to the required quality runner with
+declared test identities and rejecting fixtures. Control Host to Team Topology
+S3 must exercise separate processes through Dapr; a same-process router cannot
+satisfy that boundary. These boundary checks must block production admission;
+an advisory-only rule does not satisfy the materialization requirement. This is
+an implementation obligation, not a claim that the current structural tooling
+verifies Dapr, deployment, or active-agent
+capacity. Deployment and workload qualification retain their own evidence.
 
 ## Dead-code and dependency hygiene
 
@@ -693,11 +1087,14 @@ fixtures for every intentional dynamic or generated entrypoint.
 Status: accepted, implementation begins before the first publishable package
 release.
 
-API Extractor produces a reviewed API report for every publishable TypeScript
-package. The report is committed and a public type-surface change becomes an
-explicit review item. Its TypeScript 7 compatibility is proven in a spike; if it
-requires a legacy compiler API, it runs in an isolated tooling package over emitted
-declarations rather than changing the primary compiler.
+The accepted target requires a reviewed public API report for every publishable
+TypeScript package, committed for explicit type-surface review. The historical
+API Extractor `7.58.12` / TS `5.9.3` chain has been removed from this candidate.
+Foundation `4.0.2` supplies the native TS 7 report mechanism and compiler-free
+model package. Before the first publishing adoption, qualify its actual public
+entrypoints, baselines, packed consumers and release authority through the owning
+capability. A safe CLI/toolchain closure does not by itself activate or qualify
+public API reports for a product package.
 
 API reports do not define wire compatibility. Buf and schema compatibility gates
 remain authoritative for Protobuf and JSON Schema contracts.
@@ -717,21 +1114,21 @@ published artifact is correct.
 
 ## Tool ownership
 
-| Failure class | Owning tool |
-|---|---|
-| Package identity | Package catalog and topology validator |
-| Package materialization | Package materialization policy, topology validator, and scaffolder |
-| Project and task impact | Nx |
-| Structural source import boundaries | Oxlint with boundary rules |
-| Exact package and feature dependency edges | Topology validator and conformance fixtures |
-| Complete dependency graph and cycles | dependency-cruiser |
-| Repository-specific structural patterns | ast-grep |
-| Unused code and dependencies | Knip |
-| TypeScript public API review | API Extractor |
-| Protobuf compatibility | Buf |
-| Packed npm runtime and type resolution | publint and Are The Types Wrong |
-| Strategic context relationship topology | LikeC4 plus repository consistency validator |
-| Documentation workflow and implementation impact | Repository-local Skill and code anchors |
+| Failure class                                    | Owning tool                                                        |
+| ------------------------------------------------ | ------------------------------------------------------------------ |
+| Package identity                                 | Package catalog and topology validator                             |
+| Package materialization                          | Package materialization policy, topology validator, and scaffolder |
+| Project and task impact                          | Nx                                                                 |
+| Structural source import boundaries              | Oxlint with boundary rules                                         |
+| Exact package and feature dependency edges       | Topology validator and conformance fixtures                        |
+| Local source graph and cycles                    | Foundation public source graph; blocking source-policy and Oxlint own package/layer rules |
+| Repository-specific structural patterns          | ast-grep                                                           |
+| Unused code and dependencies                     | Knip                                                               |
+| TypeScript public API review                     | Accepted API report contract; compiler-compatible tooling qualification required |
+| Protobuf compatibility                           | Buf                                                                |
+| Packed npm runtime and type resolution           | publint and Are The Types Wrong                                    |
+| Strategic context relationship topology          | LikeC4 plus repository consistency validator                       |
+| Documentation workflow and implementation impact | Repository-local Skill and code anchors                            |
 
 Do not add overlapping task runners or multiple tools that claim the same
 architectural authority. A new tool needs a distinct failure class, deterministic

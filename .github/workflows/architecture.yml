@@ -10,27 +10,35 @@ permissions:
   contents: read
 
 concurrency:
-  group: architecture-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Cancel stale PR heads only. A new main commit must not erase prior
+  # exact-SHA compatibility evidence while it is queued or in progress.
+  group: architecture-${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   architecture:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9 # v6.0.9
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 11.18.0
+          version: 11.28.10
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version-file: .node-version
           cache: pnpm
       - run: bash scripts/ci/check-frozen-peer-enforcement.sh
       - run: pnpm install --frozen-lockfile --config.engine-strict=true --strict-peer-dependencies && pnpm peers check
+      - name: Prepare isolated PostgreSQL conformance binaries
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-16
+          echo "TEST_POSTGRES_BIN=/usr/lib/postgresql/16/bin" >> "$GITHUB_ENV"
+          echo "RUN_CONTEXT_OBSERVATION_PG=1" >> "$GITHUB_ENV"
       - run: pnpm check
       - name: Run advisory quality diagnostics
         continue-on-error: true
@@ -40,22 +48,28 @@ jobs:
 
   node-24-compatibility:
     name: Node.js 24 compatibility
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9 # v6.0.9
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 11.18.0
+          version: 11.28.10
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: "24.21.0"
+          node-version: "24.22.3"
           cache: pnpm
       - run: bash scripts/ci/check-frozen-peer-enforcement.sh
       - run: pnpm install --frozen-lockfile --config.engine-strict=true --strict-peer-dependencies && pnpm peers check
+      - name: Prepare isolated PostgreSQL conformance binaries
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-16
+          echo "TEST_POSTGRES_BIN=/usr/lib/postgresql/16/bin" >> "$GITHUB_ENV"
+          echo "RUN_CONTEXT_OBSERVATION_PG=1" >> "$GITHUB_ENV"
       - run: pnpm check
 
   local-host-control-cross-platform:
@@ -72,9 +86,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: pnpm/action-setup@008330803749db0355799c700092d9a85fd074e9 # v6.0.9
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 11.18.0
+          version: 11.28.10
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version-file: .node-version
@@ -84,3 +98,5 @@ jobs:
         run: pnpm docs:test
       - run: pnpm --filter @agent-teams/local-host-control run check
       - run: pnpm architecture:scaffolding:check
+      - name: Verify quality topology filesystem confinement
+        run: node --test --test-name-pattern="^(fixture paths reject traversal, absolute paths, and symlink escapes|quality topology rejects package catalog paths outside the repository|quality topology refuses external projection inputs and production roots)$" scripts/architecture/quality-source-coverage.test.ts

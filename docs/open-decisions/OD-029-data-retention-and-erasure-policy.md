@@ -8,6 +8,9 @@ related:
   - ADR-0055
   - ADR-0079
   - ADR-0080
+  - ADR-0085
+  - ADR-0116
+  - ADR-0114
   - architecture.security
   - OD-009
   - OD-012
@@ -31,8 +34,8 @@ legal hold, backup expiry, and externally retained data are represented.
   delivery from resurrecting erased payload.
 - Audit and accounting retention may differ from user-content retention while
   minimizing linkable personal data.
-- Local SQLite and hosted PostgreSQL must expose equivalent product outcomes even
-  when physical backup mechanisms differ.
+- Local and hosted PostgreSQL must expose equivalent product outcomes even when
+  their qualified backup and recovery mechanisms differ.
 
 ## Options
 
@@ -49,6 +52,49 @@ legal hold, backup expiry, and externally retained data are represented.
   tombstones.
 - Backup, feed, blob, telemetry, and external-system behavior are covered.
 - Local and hosted conformance scenarios are defined.
+
+## Project archive and transfer questions
+
+Versioned owner exports are already part of the
+[organization evolution guidance](https://github.com/agent-teams-ai/.github/blob/main/docs/architecture/evolution-readiness.md).
+The remaining product question is how a user preserves a Project across its
+owners. Before freezing a persisted surface that limits export, identify its
+owner representation and classify which of these promises it can support:
+
+| Promise | Required distinction |
+| --- | --- |
+| Readable archive | Retained, authorized Work, artifacts, and history remain intelligible without the original cloud, provider, or optional extension. |
+| Import | Supported owner schemas migrate through their owners; unsupported versions, missing extensions, or excluded data produce explicit incomplete or unsupported results. |
+| Continued execution | A new operation uses current receiver authority and valid provider capabilities; archived grants, receipts, and credentials never authorize it. |
+
+Select the coordinating product surface and declared participants explicitly;
+Orchestration Scope does not gain product export ownership through its deletion
+process. Each owner supplies its version, provenance, disclosure and retention
+rules, integrity evidence, and any readable representation for otherwise opaque
+extension state. An archive reports the scope and omissions that the caller is
+allowed to see. It must not claim a single cross-context atomic snapshot unless
+the selected consistency protocol proves one.
+
+A first qualification scenario exports one completed Work, a retained artifact,
+and permitted history, then reads the result in a clean installation without the
+source provider or optional extension. Supported content remains readable;
+missing or incompatible parts are explicit. If import or continuation is
+advertised, also prove owner migrations and fresh authorization without replaying
+historical external effects. Partial export and interrupted import need
+recoverable, observable outcomes before those capabilities are advertised.
+
+Export repeats current authorization and disclosure checks. Import must respect
+the receiving owners' retention, erasure, and deletion-epoch rules. The policy
+must state the limit of control over previously authorized copies outside the
+system; an erase receipt cannot claim those copies were revoked or destroyed.
+
+[ADR-0085](../decisions/0085-protected-observation-payload-and-rebuildable-search.md)
+owns diagnostic export and remains a separate disclosure surface.
+[ADR-0116](../decisions/0116-native-temporal-for-fully-local-durable-workflows.md)
+does not promise portable Temporal histories or automatic engine failover.
+Provider execution checkpoints likewise require an explicit provider guarantee.
+These questions do not select an archive format, a new bounded context, or a
+universal export store; product coverage and coordination remain open here.
 
 ## Working draft: coordinated erasure
 
@@ -112,14 +158,38 @@ idempotent commands and explicit `unknown` outcomes followed by reconciliation.
 Delayed events and restored backups must check the deletion epoch or durable
 erasure ledger so they cannot recreate erased payload.
 
-Temporal may later execute timers, retries, and waiting, but it does not own the
-business erasure state or participant semantics. The same process-manager
-contract must be executable in the local profile without Temporal.
+Temporal may execute timers, retries, and waiting, but it does not own the
+business erasure state or participant semantics. ADR-0116 selects native Temporal
+for Fully Local V1 as well as the hosted engine family. The process-manager
+contract remains engine-independent behind its owning adapter; this does not
+require a second local engine.
 
 Materialization is deferred until the first real deletion flow crosses an
 independent durability boundary. Before that point this draft defines constraints
 only and does not justify creating a package, aggregate, or generic workflow
 engine.
+
+## Restore never revives revoked authority (2026-12-04)
+
+The archive/continuation rule above already requires current receiving
+authority. Refine its qualification for an installation restored after device
+revocation or credential rotation: historical enrollment, grants, approvals
+and credential references cannot by themselves authorize new effects.
+
+Existing identity, authority, enrollment and credential owners establish
+current applicability before the affected operation is admitted. Compare
+their existing generation/epoch, reconciliation or re-enrollment mechanisms;
+do not mandate one global revocation store or universal backup topology.
+Where fresh evidence cannot be established, refuse the affected authority
+claim while preserving permitted recovery/read-only operation. Unknown prior
+effects still follow OD-032 reconciliation, not blind replay. This record
+does not transfer authority lifecycle ownership into retention policy.
+
+A pinned audit notes that OpenClaw backup documentation discusses rolled-back
+approvals and delivery state without explaining every revocation case. That
+documentation gap motivates a recovery scenario; it does not prove a restored
+device can regain revoked authority
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#defects-and-risks)).
 
 ## Resolution
 

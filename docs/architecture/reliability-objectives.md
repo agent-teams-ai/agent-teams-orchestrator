@@ -10,13 +10,17 @@ related:
   - ADR-0079
   - ADR-0080
   - ADR-0090
+  - ADR-0115
   - ADR-0091
   - ADR-0093
+  - ADR-0114
+  - ADR-0116
   - OD-014
   - OD-030
   - architecture.eventing
   - architecture.security
   - architecture.testing
+  - architecture.deployment-profiles
 code_anchors:
   - pattern: architecture/reliability/**
     enforcement: required
@@ -48,12 +52,12 @@ OpenTelemetry Views, alerts, and OpenSLO documents are derived adapters.
 
 The initial catalog deliberately contains five candidate indicators:
 
-| Indicator | User-visible question |
-|---|---|
-| Command acceptance latency | Did the caller quickly receive a durable acceptance outcome? |
-| Dispatch age | Did accepted work reach the responsible external capability? |
-| Observation freshness | Can a subscriber see recent durable progress? |
-| Recovery duration | Did orchestration return to a known state after continuity loss? |
+| Indicator                  | User-visible question                                                       |
+| -------------------------- | --------------------------------------------------------------------------- |
+| Command acceptance latency | Did the caller quickly receive a durable acceptance outcome?                |
+| Dispatch age               | Did accepted work reach the responsible external capability?                |
+| Observation freshness      | Can a subscriber see recent durable progress?                               |
+| Recovery duration          | Did orchestration return to a known state after continuity loss?            |
 | Scope disposition duration | Did Project retirement reach a truthful outcome across all required owners? |
 
 Candidate means the instrumentation contract is being designed. It is not a
@@ -82,7 +86,7 @@ objective.
 
 ## Deployment profiles
 
-Managed SaaS, Standalone Self-Hosted, future Connected Self-Hosted, and future
+Managed SaaS, Standalone Self-Hosted, future Connected Self-Hosted, and
 Fully Local share indicator meaning but not assumed targets or failure domains.
 The reliability catalog records their release scope, qualification state,
 mandatory capabilities, and blocking decisions in addition to metric
@@ -92,8 +96,23 @@ qualified subject requires evidence bound to its exact identity, adapter set,
 source revision, required suites, environment, result, and trusted issuer. An
 accepted ADR or existing file alone cannot qualify anything.
 
-- Fully Local measurements include Supervisor and Host availability, embedded
-  persistence, machine sleep, disk pressure, and event-loop delay.
+ADR-0116 resolves OD-035's local engine selection with full native Temporal.
+The live Fully Local and local-host runtime blocker lists therefore no longer
+include OD-035. Both subjects remain `blocked`, with their other prerequisites
+and the global OD-039 verifier gate unchanged. Native installation, upgrades,
+restore, history maintenance, and workload evidence remain mandatory under the
+accepted decision and profile qualification rules.
+
+The [service role map](deployment-profiles.md#service-role-map) owns selected
+process placement. Compose and Kubernetes are both server target forms, with
+independent qualification rather than inferred equivalent failure domains.
+Fully Local is a required V1 target under ADR-0115, with implementation-start and
+release qualification still gated. A Desktop using a
+remote Target does not add local authority, infrastructure, or automatic fallback
+to that service profile.
+
+- Fully Local measurements include Supervisor and Host availability, bundled
+  native PostgreSQL, machine sleep, disk pressure, and event-loop delay.
 - Managed and Standalone server measurements include network control traffic,
   PostgreSQL, broker and worker queues, deployment failover, and external
   infrastructure.
@@ -103,7 +122,35 @@ accepted ADR or existing file alone cannot qualify anything.
   profile for service reliability and separate client-experience telemetry where
   needed.
 
-Aggregating both profiles into one objective is prohibited unless an approved SLO
+Host event-loop delay remains a candidate resource budget across these profiles.
+Calibration includes processing results of asynchronous persistence calls and
+concurrent command or event load. A separate PostgreSQL process does not remove
+that Host work; numerical limits still require evidence and owner approval.
+
+Reliability qualification covers the minimum useful deployment and loaded
+server workload in the
+[concurrent execution target](deployment-profiles.md#concurrent-execution-target),
+across independent Runs, including Runs within one team and tenant.
+Per-Run capacity is qualified separately. This target is not an approved SLO,
+a measured capacity, or an instruction to run one process per agent.
+Qualification records the exact admitted execution concurrency
+and its workload, rates, duration, hardware, replica limits, and deployment form. Stored
+Agents, queued work, idle sessions, and open connections do not establish that
+target. Modeled Orchestrator traffic with a fake AR and actual AR/provider
+capacity evidence remain distinct, as specified by the
+[workload qualification rules](testing-strategy.md#concurrent-execution-and-service-role-qualification).
+
+Resource calibration covers the complete selected role set, including sidecars,
+native infrastructure, AR and provider execution, cold start, ready idle,
+durable-wait idle, and first useful execution, as well as
+maximum replicas, rollout surge, database connections, handler queues, broker
+backlog, memory, event-loop delay, and disk headroom. Dapr routing does not start
+or autoscale replicas, allocate AR execution capacity, or establish product
+correctness. The deployment platform owns its declared replica controller; AR
+owns runtime admission and execution capacity. Cancellation, health, and recovery
+remain usable under the tested saturation and failure conditions.
+
+Aggregating different profiles into one objective is prohibited unless an approved SLO
 explicitly defines the weighting and user population.
 
 ## Cardinality and privacy

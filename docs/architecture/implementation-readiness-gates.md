@@ -5,6 +5,9 @@ status: accepted
 owner: architecture
 summary: Mandatory evidence gates that must pass before the first production orchestration vertical slice is implemented.
 related:
+  - ADR-0117
+  - ADR-0103
+  - contract.migration.desktop-first-slice.v1
   - ADR-0071
   - ADR-0073
   - ADR-0074
@@ -19,6 +22,9 @@ related:
   - ADR-0092
   - ADR-0093
   - ADR-0094
+  - ADR-0114
+  - ADR-0115
+  - architecture.deployment-profiles
   - ADR-0062
   - ADR-0063
   - ADR-0064
@@ -45,6 +51,7 @@ related:
   - OD-026
   - OD-033
   - OD-035
+  - ADR-0116
   - OD-036
   - OD-037
   - OD-038
@@ -60,12 +67,14 @@ The first production orchestration package or vertical slice must not be
 implemented until all five gates below pass. Documentation, research, diagrams,
 contract fixtures, deterministic models, and disposable spikes remain allowed.
 
-These gates admit the first V1 orchestration slice and profile advertising. A
-future Fully Local implementation increment follows its separate OD-040
+These gates admit the first V1 orchestration slice and profile advertising. The
+required Fully Local implementation increment follows its separate OD-040
 materialization decision after the relevant lifecycle and workflow boundaries
 are accepted. Package materialization may then start before Fully Local release
 qualification, because the implementation is required to produce that evidence;
-it still grants no availability or shipping claim.
+it still grants no availability or shipping claim. ADR-0115 puts local contract
+resolution, implementation, and qualification on the V1 delivery path. A narrow
+first server slice can precede them; completed V1 cannot omit the local profile.
 
 Passing a gate does not require resolving every future feature. It requires
 enough accepted ownership, invariants, contracts, transition behavior, and
@@ -74,13 +83,13 @@ expensive architecture decision.
 
 ## Gate status
 
-| Gate | Current state | Owning authorities |
-|---|---|---|
-| Run, Work, and topology semantics | In review | Run Orchestration, Work Coordination, Team Topology |
-| Communication, Attention, and Agent Context boundary | In review | Agent Communication, Human Notification Management, Agent Attention, Agent Context, and Run Orchestration |
-| Public SDK and Desktop compatibility boundary | In review | Feature owners, Control API, SDK, Desktop integration |
-| Temporal-ready durable process boundaries | In review | Run Orchestration application and workflow scheduling adapters |
-| Deployment authority, target fencing, and runtime connectivity | In review | Access Control, composition, clients, runtime gateway |
+| Gate                                                           | Current state | Owning authorities                                                                                        |
+| -------------------------------------------------------------- | ------------- | --------------------------------------------------------------------------------------------------------- |
+| Run, Work, and topology semantics                              | In review     | Run Orchestration, Work Coordination, Team Topology                                                       |
+| Communication, Attention, and Agent Context boundary           | In review     | Agent Communication, Human Notification Management, Agent Attention, Agent Context, and Run Orchestration |
+| Public SDK and Desktop compatibility boundary                  | In review     | Feature owners, Control API, SDK, Desktop integration                                                     |
+| Temporal-ready durable process boundaries                      | In review     | Run Orchestration application and workflow scheduling adapters                                            |
+| Deployment authority, target fencing, and runtime connectivity | In review     | Access Control, composition, clients, runtime gateway                                                     |
 
 `In review` is blocking. A gate becomes `passed` only when its exit evidence is
 linked from this document and the owning accepted artifacts. An unresolved
@@ -97,6 +106,130 @@ be declared qualified until Project retirement, owner-local disposition,
 cross-tenant isolation, and anti-resurrection conformance pass. That deployment
 gate does not require every first vertical slice to implement offboarding, but
 no slice may contradict the accepted ownership, epoch, freeze, or receipt model.
+
+## Scoped sandbox implementation admission
+
+ADR-0103 admits only the new server sandbox Team/Run, planned Work metadata and
+direct-message slice under the owner's A-F migration mandate. The
+[scoped contract and evidence matrix](../contracts/desktop-runtime-migration-admission-v1.md#conformance-fixtures)
+provide the five exit proofs for this exact implementation start:
+
+| Gate                         | Scoped exit evidence                                                                                                     | Admission                 |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------- |
+| 1: Run, Work, topology       | Accepted owners, immutable identity/placement contracts, cancellation and stale/unknown models                           | Passed for ADR-0103 scope |
+| 2: Communication and Context | Direct audience/child receipt, separate delivery observations, context evidence rejecting text authority                 | Passed for ADR-0103 scope |
+| 3: SDK/Desktop               | Versioned Protobuf, exact DTO oracles, request/expiry/ETag/clock and target/feed fixtures                                | Passed for ADR-0103 scope |
+| 4: Durable processes         | Feature-owned activation/dispatch/cancel state, stable identities, post-commit dispatch and unknown reconciliation model | Passed for ADR-0103 scope |
+| 5: Deployment/authority      | Existing server boundary and bounded test authority, authenticated scope and target generation rejection                 | Passed for ADR-0103 scope |
+
+ADR-0103 covers only the six named context reservations and retains their
+strategic owner references. The broad gate table above remains in
+review for later capabilities. This admission permits real feature implementation
+against synthetic runtime/authority adapters; it does not assert actual storage,
+Connect/MCP/Desktop conformance, real provider execution, qualified server
+availability, Fully Local materialization or any release qualification. Those
+implementation and deployment proofs follow their owning contracts.
+
+[ADR-0119](../decisions/0119-manual-after-turn-portable-continuation-design.md)
+selects a manual after-turn portable continuation design only. Its additional
+Context, Run and Runtime capabilities have no implementation admission here.
+The current sandbox rows above and the five broader gate statuses are unchanged.
+Scoped implementation-start admission remains pending; an owning implementation
+must also satisfy the existing first-materialization role gate before acceptance.
+
+## Incremental implementation route
+
+The owner's 26 November preparation request uses the
+[existing MVP delivery partition](../research/orchestrator-mvp-research-and-collaboration-2026-11-08.md#delivery-partition-and-agent-handoff--2026-11-26).
+This route assigns the next bounded work to existing owners and evidence gates;
+it does not replace their decisions, create another backlog or change gate status.
+
+| Next task and owner | Entrance | Exit evidence and limit |
+| --- | --- | --- |
+| Scope and authority fixtures — architecture/security, feature owners and migration/desktop | Existing ADR-0103 sandbox contract. Documentation, deterministic fixtures and isolated probes may proceed now. | Every admitted command, protected read/feed and receipt replay has trusted context, exact scope and rejecting revoke/expiry/foreign-target cases in the existing contract fixtures; no implicit permission on remaining handlers. |
+| Complete foundation preparation — architecture/composition and engineering/tooling | ADR-0113/0117, the owner's full-capability direction and proposed ADR-0118. Foundation work may proceed while implementation is pending. | Full design and common foundation evidence below pass, including nested enforcement, Resources/Observation/native Effect and representative 500-entry growth. Every dynamic and target-dependent capability has its mandatory owner and exit. |
+| Retained sandbox handlers — the six ADR-0103 context owners and server/role composition | Scoped ADR-0103 admission plus the common foundation gate and complete qualified dependency closure; record the selected role placement and owned contracts. | Actual owning transactions, receipts/outbox, MCP handlers and synthetic adapters pass restart, lost-response, authority and Target-generation cases. The first role implementation meets its process/transport and source-check gate before acceptance; runtime/provider and deployment qualification remain separate. |
+| First real IAM profile — configured authority, identity-binding and consuming-feature owners | An owning scoped decision from the [OD-012 first IAM increments](../open-decisions/OD-012-identity-authorization-tenant-isolation.md#first-iam-implementation-increments) accepts the exact profile and production contracts before dependent code. | Real principal/grant/session and provider-adapter evidence replaces only the declared synthetic boundary; no blanket closure of OD-012, mandatory cloud dependency or second grant ledger. |
+| Subsequent MVP and V1 increments — owning Work, Run, Communication, Runtime and profile owners | Separate admission for capabilities outside ADR-0103 and their applicable gates. | The integrated target and three required V1 profiles have their own actual evidence; assignment/completion/review and native Fully Local remain tracked requirements. |
+
+An agent handoff names the owning feature, allowed files, exact admitted behavior,
+dependencies, failure cases and check commands. Link its result from the existing
+owner/evidence row. Do not create an empty package, widen a dossier's acceptance,
+or turn a synthetic adapter into a production default merely to finish a task.
+
+The immediate executable work is documentation/contract fixtures, foundation
+seam migration and its qualification. New or expanded business module assembly
+still waits for the module foundation below; retained role implementations also
+satisfy the [first-materialization role gate](#first-materialization-role-gate).
+The complete Keycloak/OpenFGA/shared Identity rollout is not a prerequisite for
+ADR-0103's bounded test authority, and that exception grants no real IAM claim.
+
+## Module foundation before business expansion
+
+ADR-0117 makes Get Modular mandatory and adds a composition prerequisite before
+new or expanded business module assembly. It does not rewrite the five business
+gates or retract ADR-0103's exact sandbox evidence. Existing admission is not
+evidence that the new module foundation has passed.
+
+The current implementation state is **pending**. The owner's 26 November
+clarification requires the [full foundation plan](composition-and-dependency-injection.md#full-foundation-implementation-plan),
+including all module and engineering capabilities, before broad business
+expansion. Foundation work, migration of actual seams, disposable qualification
+and corrections to already admitted behavior may proceed. A small business MVP
+does not reduce foundation design to an isolated static factory example.
+
+Readiness has four explicit meanings:
+
+| State | Required evidence | Present state |
+| --- | --- | --- |
+| Full design ready | Complete capability/owner/profile/identity/state/lifetime/authority matrix, owned implementation cards, exact candidate sources and unresolved dependencies; reviewed adoption transition | Full proposal recorded; design acceptance, exact adoption and runtime evidence remain pending |
+| Common foundation qualified | All common evidence rows below pass on the selected installed cohort, actual source rules and supported compiler | Pending |
+| Profile execution ready | The profile's entire dependency closure is qualified, including needed authority, transport, state, target, facade, installation and update mechanisms | Pending except existing separately scoped historical admissions |
+| Full foundation ready | Every required target and capability in the committed foundation programme has actual implementation and independent evidence | Pending; a static or common pass cannot use this label |
+
+Broad business expansion requires full design and common foundation
+qualification, then the exact execution-ready profile for its dependencies.
+A replaceable entry needs the working shared invocation/facade seam before
+dependent production behavior. Browser, Desktop, isolated execution and live
+updates have mandatory implementation tracks, not unexplained deferrals. Product
+V1 still requires Managed, Standalone and Fully Local under ADR-0115.
+
+| Common evidence | Required result | Current state |
+| --- | --- | --- |
+| Artifact and tool reconciliation | Proposed ADR-0118 cohort, immutable CMS/FMS identities, installed archive/peer/physical identity and complete TS >=7.0.2 closure; coherent tooling migration | Pending; current accepted 0.5.0 pins remain unchanged |
+| Real seam migration | Sandbox Manifest and every applicable materialized seam use one GM path; pure helpers classified explicitly; no Awilix or handwritten fallback graph | Pending |
+| Nested source conformance | Deepest ownership, visibility, direct-parent assembly, one-level republication, composition-only imports, type-use/load cycles and complete descriptor-map parity/conflicts | Construct activation blocked until real rejecting source fixtures pass |
+| Representative installed consumers | Same portable behavior in two independent test Hosts with their own drivers, adapters and lifetime owners; real nesting, meaningful profiles, public packed imports and independent optional/many wiring oracle | Pending |
+| Resources and repeated instances | Invalid wiring starts zero factories; runs isolate state; late setup, cancellation, borrowed inputs, raw work, original close, cleanup debt and retry retain correct ownership | Pending |
+| Observation, commands and hooks | Real latest-state projection and load settlement; owner-defined hook order/failure; durable occurrences and current authorization cannot be lost through coalescing | Pending |
+| Native Effect | Installed native construction, typed failure/defect/interruption, provider sharing, private Layer and borrowed lifetime; dedicated native tests | Pending; Promise smoke/isolation is not native evidence |
+| Representative hundreds of modules | 100- and 500-entry Orchestrator-shaped nested/complete-map source fixtures on the supported compiler, with fixed measured budgets and actual source gates | Pending; 500 is the proposed common-foundation target |
+
+The separate larger-growth target is 1,000 entries, with its own compiler,
+runtime/source envelope and declared limits. Its status is pending. It is outside
+the common acceptance table and does not block that table's 500-entry target;
+support at 1,000 cannot be claimed until its own evidence passes.
+
+The [current source review](../research/orchestrator-full-foundation-review-2026-11-26.md#scale-and-source-enforcement)
+finds new upstream 500-entry team-map and packed 1,000-declaration evidence. It
+does not close the older difficult inherited/nested fixture that timed out at
+500. Re-run that shape with the current complete descriptor-union recipe;
+retain both the original result and the corrected receipt. No private compiler,
+wiring cast, weaker map or silently increased timeout can substitute for proof.
+
+Measure feature, entry, group, package, source depth, graph depth and execution
+counts separately. Reviewed Assembly limits include group depth 16, 4,096 total
+entry/group nodes and 4,096 selected modules plus borrowed inputs. A product
+organization hierarchy is domain data; it does not consume one group level or
+container per department or agent. Runtime throughput and concurrency require
+their own load evidence, independent of compiler fixtures.
+
+The [dependent foundation rows](../open-decisions/OD-043-extension-lifecycle-catalog-and-hot-update.md#full-foundation-integration-handoff)
+retain actual installation/update/Browser/Desktop/isolation exits. EF's
+GHCR/Harbor and two-independent-product floor is not satisfied by LMU's two
+test Hosts. Common conformance uses shared source facts, FMS and GM APIs; it
+does not create another parser, graph or generic lifecycle engine. Missing
+capabilities stay visibly unavailable and refuse before evaluation/effect.
 
 ## Gate 1: Run, Work, and topology semantics
 
@@ -209,17 +342,21 @@ Required evidence:
   queries, versioning, deployment routing, continue-as-new, and divergence
   reconciliation.
 
-The gate does not require deploying Temporal in every profile or implementing a
-Fully Local workflow engine in the first production slice. ADR-0087 defers Fully
-Local implementation from V1, while OD-035 keeps the local engine decision
-explicit for the future profile.
+The gate does not require implementing the full local runtime in the first
+server slice. ADR-0115 requires Fully Local for V1, and ADR-0116 resolves OD-035
+by selecting full native Temporal with PostgreSQL. Local and hosted profiles
+use the same engine family behind an engine-independent port, with separately
+qualified lifecycle and resource limits. Deterministic in-process test schedulers
+remain valid; they do not become an in-memory production local fallback.
+OD-005's concrete workflow boundary and ADR-0116's implementation and release
+qualification conditions remain applicable.
 
 ## Gate 5: Deployment authority, target fencing, and runtime connectivity
 
 Required evidence:
 
 - machine-readable Managed SaaS, Standalone Self-Hosted, Connected Self-Hosted,
-  and Fully Local profile states agree with ADR-0087 and ADR-0090;
+  and Fully Local profile states agree with ADR-0115 and ADR-0093;
 - the OD-039 qualification framework has a blocking trusted-attestation verifier
   before any profile or capability becomes `qualified`;
 - profile qualification is closed over the exact mandatory capability registry
@@ -245,17 +382,63 @@ Required evidence:
   cannot block cancellation, containment, recovery, deletion, or baseline access
   and export of customer-owned data;
 - deferred Fully Local packages retain the exact OD-021, OD-035, and OD-040 gate
-  set and are rejected by scaffolding and topology checks until OD-040 names the
-  accepted materialization decision.
+  set, with OD-035 resolved by ADR-0116; scaffolding and topology checks still
+  reject materialization until the remaining gates are resolved and OD-040
+  names the accepted materialization decision.
 
 The reliability catalog separately blocks profile qualification on OD-003 and
 OD-012. The OD-003 blocker is a qualification gate, not a slice-admission
 criterion of this gate.
 
-This gate does not require implementing Fully Local or a commercial capability,
-and optional commercial capability does not block a baseline profile.
-It does require that a server profile advertise only capabilities whose
-authority and connectivity are qualified.
+For the first server slice, this gate does not require implementing Fully Local
+or an optional commercial capability. Completed V1 requires the local profile
+and its mandatory capability evidence under ADR-0115. Every profile advertises
+only capabilities whose authority and connectivity are qualified; optional
+commercial capability does not block a baseline profile.
+
+## First-materialization role gate
+
+ADR-0114 and the [service role map](deployment-profiles.md#service-role-map)
+add a scoped implementation obligation to the existing five gates. They do not
+mark any current gate passed or require empty services for undelivered features.
+The first PR implementing a selected role, and every PR extending its handler
+set, must satisfy the
+[placement record](deployment-profiles.md#first-materialization-placement-record)
+before that implementation is accepted.
+
+Required evidence is attached to the owning feature and role composition:
+
+- the semantic owner, delivered capabilities, actual consumer, transaction and
+  recovery authority, and local, private RPC, or durable semantics are explicit;
+- the role is a separately runnable OS process from the roles it must isolate;
+  static Host composition cannot register forbidden remote or worker handlers
+  in Control Host as a fallback;
+- first private S3 integration crosses Control Host to Team Topology through
+  standard gRPC and Dapr; all implemented stateful Team methods use the owned
+  role rather than duplicated application graphs;
+- both server Compose and Kubernetes mappings and required integration lanes
+  accompany the role; each advertised form has actual environment evidence;
+- owned contracts, trusted scope, scoped SQL credentials, migration authority,
+  compatible replicas, resource limits, readiness, drain, and uncertainty
+  reconciliation are recorded and exercised at the real boundary;
+- rejecting source and composition fixtures cover forbidden dependencies,
+  transport leakage, cross-context storage access, and production bypasses;
+  their exact test identities and commands are registered in the required
+  repository runner with the first implementation;
+- independent process/sidecar failure, overload, lost reply after commit, and
+  original-outcome recovery pass the applicable
+  [role qualification suite](testing-strategy.md#concurrent-execution-and-service-role-qualification).
+
+A `.proto` file, Dockerfile, manifest, source-check declaration, or in-process
+fixture alone cannot pass this gate. Production claims stay limited to actually
+qualified capabilities and environments. Native Fully Local implementation and
+shipping retain OD-040 and their existing separate gates; an undeclared local
+fallback cannot satisfy a server integration requirement.
+
+Permitted co-location must be re-evaluated before shipping a feature or raising
+its qualified workload when a role-map separation trigger applies. The owning
+change supplies a recorded placement outcome and evidence; leaving extraction
+as an untracked future task is not an admissible outcome.
 
 ## Review rule
 

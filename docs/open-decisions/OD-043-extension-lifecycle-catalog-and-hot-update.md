@@ -9,6 +9,9 @@ related:
   - ADR-0096
   - architecture.extensions
   - architecture.security
+  - domain.contexts.agent-context
+  - domain.contexts.policy-risk
+  - OD-012
   - OD-037
   - OD-042
 ---
@@ -26,6 +29,12 @@ built-in, first-party private, community, and custom extensions?
 - OCI, ORAS, Cosign, immutable digests, and the shared extension foundation are
   fixed by ADR-0096.
 - Artifact storage is separate from catalog and marketplace governance.
+- The shared Foundation has already selected one PostgreSQL canonical store
+  per writable catalog source and explicit deterministic authority routes in
+  [EF ADR-0003](https://github.com/agent-teams-ai/extension-foundation/blob/main/docs/decisions/0003-postgresql-canonical-catalog-state-and-signed-snapshots.md)
+  and [EF ADR-0004](https://github.com/agent-teams-ai/extension-foundation/blob/main/docs/decisions/0004-deterministic-catalog-federation-and-namespace-authority.md).
+  This open decision still needs to select product adoption and placement; it does not introduce
+  Git, a search index or an OCI registry as a co-equal catalog writer.
 - A catalog listing, publisher identity, signature, entitlement, and manifest
   permission request do not grant product authority.
 - Active generations are explicit. Update cannot silently replace in-flight
@@ -36,8 +45,9 @@ built-in, first-party private, community, and custom extensions?
 
 ## Questions that remain open
 
-- whether the first catalog is repository-backed, service-backed, federated, or
-  only a local profile resolver;
+- the first product catalog placement and adoption profile: a writable service,
+  qualified federation or a read-only local/signed-snapshot resolver, under the
+  shared canonical-store and authority rules;
 - trust roots, publisher onboarding, moderation, revocation, transparency, and
   compromised-key recovery;
 - trusted in-process, sandboxed process, Web Worker, iframe, and remote-service
@@ -48,6 +58,569 @@ built-in, first-party private, community, and custom extensions?
   behavior;
 - CLI and UI workflows that hide raw OCI, ORAS, and Cosign mechanics;
 - conformance requirements for publishing the first stable public SPI.
+
+## Required product lifecycle target, 2026-11-27
+
+The owner requires the complete journey: verify/install, activate and obtain a
+useful authorized result, update while admitted old work remains coherent,
+disable/remove, then restart and reconcile without resurrection or loss of
+owner data. A qualified restart fallback retains its explicit scope; it does
+not complete the required live old/new-generation journey.
+
+The [Orchestrator handoff in PR #111](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/c01efb6813f0c048497caeefbb8235cead480cb2/docs/open-decisions/OD-043-extension-lifecycle-catalog-and-hot-update.md#first-orchestrator-adoption-journey)
+reserves the read-only Agent Context inspection candidate and product-owned
+integration cards. It remains a proposal at that source, not an
+accepted public SPI or implemented contribution. Refresh the current handoff
+before implementation. [EF #70](https://github.com/agent-teams-ai/extension-foundation/pull/70)
+and [LMU delivery plan](https://github.com/agent-teams-ai/live-module-updates/blob/77a3ecc4ace12509961bd3ff43e80703b0303c40/docs/plans/first-operation-implementation-plan.md)
+own their shared mechanisms and qualification; product adapters join the actual
+verified artifact and operation through the feature-owned invocation port.
+
+Apply the [consolidated research](https://github.com/agent-teams-ai/engineering-research/blob/e2a5f6c47e008f93094dc88ed39ea9618722f28d/docs/lessons/preimplementation-decisions.md)
+within this decision's existing profile selection:
+
+- Observe useful successor work through the actual product port while held old
+  work remains coherent. Retain the original attempt/receipt across lost
+  acknowledgement, restart and uncertain publication; reject stale effects at
+  the real receiver and prevent a late disposer from removing successor resources.
+- State owners record the compatibility horizon for retained readers/writers,
+  pending effects, cleanup and replay. Returning to old code uses fresh authority
+  against current state and grants; unknown effects remain reconciliation work.
+- Select finite pin/drain, explicit safe-boundary handover, exclusive-resource
+  transfer or a recyclable realm per capability. Streams and callbacks require
+  their actual consumption/finalization lifetime. A separately owned executor
+  handles self-update; the caller cannot wait for its own retirement.
+  Bound cumulative evaluations and retained artifacts; logical
+  retirement alone does not unload Node ESM.
+- For selective replacement, LMU consumes GM's old/new graph and binding facts
+  plus resource ownership and compatibility. Include all affected consumers
+  outside the selected root; retain unchanged shared owners while retained
+  consumers still need them, and preserve unaffected siblings.
+- The chosen trust profile names actual containment and current capability
+  enforcement. A signature, successful import or Worker is not hostile-code
+  isolation. Preserve the existing independent-integration and public SPI gates.
+
+Use existing GM Resources/Observation and the EF/LMU owner contracts. These
+acceptance details introduce no second loader, scheduler, lifecycle engine or
+automatic state migration; the unresolved protocol choices below remain open.
+
+## Full foundation integration handoff
+
+**Current source review: 2026-11-26.** These are Orchestrator-dependent
+implementation cards under OD-043. The
+[full foundation review](../research/orchestrator-full-foundation-review-2026-11-26.md)
+records the common capability inventory and source/adoption comparison;
+[proposed ADR-0118](../decisions/0118-full-foundation-capability-adoption.md)
+records the proposed adoption transition. Neither document accepts this open
+decision, a public SPI or production readiness. Common module migration, nested
+source enforcement and tooling activation remain with the composition/readiness
+owners and are budgeted once outside these dependent cards.
+
+### Current upstream handoffs
+
+| Owner and source | Observed state | Orchestrator handoff |
+| --- | --- | --- |
+| EF main [`a1b5007ae4777bb5b01adab35a9ee83546a62333`](https://github.com/agent-teams-ai/extension-foundation/tree/a1b5007ae4777bb5b01adab35a9ee83546a62333) | Architecture and TEST qualification; the production package catalog is empty | Reuse accepted artifact/trust obligations and qualified evidence; TEST matchers are not a shipping runtime dependency |
+| EF workstream A, [Draft #70](https://github.com/agent-teams-ai/extension-foundation/pull/70), [`d1830b3515f311c1af538b33e15ac5a0e955ade3`](https://github.com/agent-teams-ai/extension-foundation/blob/d1830b3515f311c1af538b33e15ac5a0e955ade3/docs/architecture/plugin-delivery-plan.md#workstream-a-packaged-extension-foundation-2026-11-26) | Open, unmerged, plan-only at inspection | A owns evidence verification, contribution compatibility, the verified artifact path and its package/conformance proof; O supplies its product authority and adoption evidence |
+| LMU main [`a780597acd3fcae2936a2a258241f1da7ce62f94`](https://github.com/agent-teams-ai/live-module-updates/tree/a780597acd3fcae2936a2a258241f1da7ce62f94) | Static authoring and controlled-restart TEST reference; no production LMU package or accepted public API | Reuse installed-root, state and lifetime evidence within its declared scope; it does not prove live A-to-B overlap |
+| LMU workstream B, [Draft #9](https://github.com/agent-teams-ai/live-module-updates/pull/9), [`171b0f56ba359b27cc8649d4686996dedb15090f`](https://github.com/agent-teams-ai/live-module-updates/blob/171b0f56ba359b27cc8649d4686996dedb15090f/docs/plans/first-operation-implementation-plan.md#workstream-b-complete-module-updates-2026-11-26) | Open, unmerged; owner-authorized implementation B0-B7, with B0 and L0/L1 reported in progress; inspected head contains documentation, not completed runtime evidence | B owns the complete operation, invocation/state boundary, independent Hosts and final EF join; O integrates the resulting qualified artifacts through narrow ports |
+| B0 installed consumer, former [Draft #8](https://github.com/agent-teams-ai/live-module-updates/pull/8), [`66da493bd2984b3b871463203102f78613127cee`](https://github.com/agent-teams-ai/live-module-updates/blob/66da493bd2984b3b871463203102f78613127cee/docs/plans/installed-feature-consumer-plan.md) | Closed unmerged as superseded; reviewed plan incorporated into #9 at the inspected head | One dependent-feature proof through installed canonical Export contracts; no separate competing implementation or prerequisite for existing closed static composition |
+
+Refresh exact heads, changed paths and executed receipts before implementation
+or acceptance. A PR title or authorized execution does not establish delivered
+behavior. A/B own their reusable implementations and shared integration files;
+Orchestrator does not edit those concurrently or copy their transition rules.
+The [shared assignment](https://github.com/agent-teams-ai/live-module-updates/blob/171b0f56ba359b27cc8649d4686996dedb15090f/docs/plans/foundation-delivery-plan.md#two-executor-assignment-2026-11-26)
+retains sequencing. Its trusted Node EF-verified-artifact join does not supply
+durable installation, a production Host or Orchestrator's stricter adoption gate.
+
+#### Successor source inspection
+
+Later on 2026-11-26, [LMU #9](https://github.com/agent-teams-ai/live-module-updates/pull/9)
+advanced to [`2f7392f3b1a9541e84ece0a910a14c49cbacb62f`](https://github.com/agent-teams-ai/live-module-updates/tree/2f7392f3b1a9541e84ece0a910a14c49cbacb62f).
+It contains the B0 installed dependent-consumer implementation and
+[L1 invocation/native-authority TEST probes](https://github.com/agent-teams-ai/live-module-updates/blob/2f7392f3b1a9541e84ece0a910a14c49cbacb62f/tests/qualification/update-operation/invocation-profile.md).
+The [selected cooperative fixture](https://github.com/agent-teams-ai/live-module-updates/blob/2f7392f3b1a9541e84ece0a910a14c49cbacb62f/docs/decisions/0001-cooperative-update-profile.md)
+does not yet supply the complete production operation or product adoption.
+Keep the earlier four-Markdown-file checkpoint above as history; current source
+and executed receipts belong to their exact owning PR/run, not its title.
+
+A further source inspection found [LMU #9](https://github.com/agent-teams-ai/live-module-updates/pull/9)
+at [`97e051b73f42e485ca5479ecb06444edd548097c`](https://github.com/agent-teams-ai/live-module-updates/tree/97e051b73f42e485ca5479ecb06444edd548097c).
+This unmerged private source contains the portable invocation and update
+coordinator, preparation/publication/reconciliation/retirement, installed
+public-root consumers and an optional native Resources adapter. The
+[usage and ownership contract](https://github.com/agent-teams-ai/live-module-updates/blob/97e051b73f42e485ca5479ecb06444edd548097c/docs/architecture/cooperative-operation-usage.md)
+keeps the ordinary library independent of GM/EF; `live-module-updates/resources`
+is a separate optional peer integration. Consume these shared mechanisms through
+O2/O5 rather than implement another coordinator or cleanup stack.
+
+Complete B6 qualification of the same packed operation through independently
+wired Node and Chromium Hosts, ordinary delivery and actual-main checks, and
+the B7 EF-verified-artifact join remain pending under the
+[owning phase plan](https://github.com/agent-teams-ai/live-module-updates/blob/97e051b73f42e485ca5479ecb06444edd548097c/docs/plans/first-operation-implementation-plan.md#workstream-b-complete-module-updates-2026-11-26).
+Earlier L1 target evidence does not establish those complete-operation exits.
+The finite cooperative profile requires synchronous inert canonical-head reads;
+it does not qualify O3 durable/multi-replica authority, O4 restart recovery,
+streams or hostile containment. A local cached head cannot stand in for the
+unqualified distributed authority. Those capabilities retain their actual owner
+and profile-specific evidence.
+
+EF #70 now records owner-authorized implementation in its PR assignment, while
+its published source head remains the two-document `d1830b35` checkpoint above.
+The assigned first artifact profile is trusted finite Node with one signed
+self-contained ESM bundle and declared data assets. It supplies no arbitrary
+graph loader, durable installation or hostile containment. Neither shared PR is
+treated as a completed product delivery by this successor observation.
+
+### First Orchestrator adoption journey
+
+The proposed first contribution is a **read-only sandbox-manifest inspection
+summary**, a projection builder for operator inspection of already authorized
+immutable metadata. Its semantic owner is the existing
+[Agent Context sandbox-manifest feature](../../packages/contexts/agent-context/src/features/sandbox-manifest/README.md)
+in `packages/contexts/agent-context`, package `@agent-teams/agent-context`.
+The current `SandboxManifestApi.getManifest` remains the authorized source.
+Placement is the selected
+[Control Host interactive composition](../architecture/deployment-profiles.md#service-role-map)
+in the catalogued server or local application; this introduces no Agent Context
+assembly worker or provider-formatting responsibility.
+
+This is an **implementation reservation for OD-043**, not an existing port,
+implemented plugin or extension of ADR-0103 admission. A narrow owning decision
+must admit the summary use case, contribution contract and lifecycle profile
+before production code. Put its port and adapter beside sandbox-manifest; do
+not materialize another package solely for this example. The adapter receives
+only reduced immutable metadata disclosed by the owning use case after current
+scope checks and returns bounded plain data. The use case validates the result
+and current disclosure authority before exposing it. It receives no SQL,
+seed/migrate method, source
+resolver, credentials, grant authority or aggregate-policy replacement. It
+cannot compile provider prompts or turn manifest text into runtime authority.
+
+Architecture/composition owns the selected Host's O3/O4 installation/publication
+implementation within the existing catalogued app reservations and materialization
+gates. Before code, record its exact source paths, durable repository/schema owner,
+scope and CAS
+transaction. Consume the configured Access Control authority through the owning
+port; do not create another grant ledger. Agent Context keeps its manifest
+schema and canonical data. An absent Host installation/head/attempt store is
+substantive prerequisite work, not an assumed adapter or part of A/B's delivery.
+The role gate places recovery/drain handlers; an interactive handler cannot
+absorb background work that requires a separate coordination or execution role.
+
+The required product acceptance journey is: verify/install contribution A;
+activate and obtain a useful authorized summary; retain one admitted A operation
+while qualified B serves new requests; disable and remove; restart and reconcile
+without resurrecting the disabled contribution or deleting the source manifest.
+The Host fences stale projection publication and revoked disclosure at the real
+receiver. A pure summary contribution need not invent private durable state;
+where a later contribution owns state, its actual custody/migration owner and
+compatibility evidence are additionally required.
+
+This journey joins O2-O5 and O9 using actual shared artifacts. It is not passed
+by the library's Document fixture or by two configurations of one O Host.
+OD-041's GHCR/Harbor and independent-product floor and the Browser/Desktop/
+isolation exits below remain required at their applicable production claims.
+Eligible built-ins follow the same supported operation and retirement rules
+without fabricated OCI artifacts or artifact installations. A package is not
+automatically an installed plugin; unsupported change profiles refuse or use an
+explicitly qualified controlled-restart path.
+
+### Product seams to establish before dependent implementation
+
+Feature-owned application ports remain independent of GM, EF, LMU, transport,
+renderer and provider types. Outer adapters map their actual supported facts;
+neither EF nor GM neutral core imports the other. A replaceable entry exposes a
+stable operation boundary while its raw instance stays within its lifetime
+owner. An ordinary pure or borrow-only module needs no artificial lifecycle.
+
+Keep semantic contract/revision, GM capability/revision, package version,
+artifact and executable-closure digest, installation, candidate/runtime
+generation, update attempt, active-head revision and state baseline distinct.
+Exact listener/resource identity is separate from a stable route or plugin name.
+Owner-defined typed contributions and trusted payload validation replace no
+product grant or receiver check. The
+[EF contract packet](https://github.com/agent-teams-ai/extension-foundation/blob/d1830b3515f311c1af538b33e15ac5a0e955ade3/docs/open-decisions/OD-003-module-runtime-and-public-spi-choices.md#proposed-first-contract-packet)
+remains proposed; its TEST exact-revision carrier is not an accepted universal
+manifest, SPI or permission system. Do not freeze invented API names here.
+
+Atomic selection, admission and retention cover the whole supported operation:
+synchronous reentry, nested calls, awaits and any separately promised stream
+consumption/return/error. Returning a Promise or iterator does not establish that
+all work has settled. Custody precedes candidate evaluation or acquisition and
+survives partial setup, late completion and a caller abandoning its wait.
+Seal new ingress before cancellation callbacks; distinguish cancellation,
+settlement, cleanup and actual physical termination. Preserve borrowed pools and
+canonical state, the original Resources/native close flight, and visible debt.
+
+The inspected LMU L1 profile uses explicit operation-bound continuations: a
+fresh facade call is a new admission; bound nested and post-`await` calls retain
+the admitted generation. Roots and explicitly registered descendants retain
+work, and an escaped settled continuation refuses new work. Unregistered detached
+work and streams are outside that first profile. Ordinary calls within a static
+feature stay ordinary calls; no ambient service bag or wrapper for every helper
+is introduced. Its Node Map and browser session-storage authority are session
+fixtures, not Orchestrator's durable or multi-replica publication implementation.
+
+Publication uses the real authority's expected revision and original
+attempt/payload binding. Relevant current head, schema/state basis and grants
+are enforced at the protected transition; a preliminary check is insufficient.
+Candidate callbacks and external effects run outside database transactions.
+Committed, rejected/conflicting and unknown outcomes stay distinct. A lost
+acknowledgement retains the possibly active candidate until same-attempt
+authoritative reconciliation; a later head does not prove the attempt never won.
+Matching replay follows the owner's receipt; changed payload under one identity
+refuses. Replica conflicts require canonical CAS, not a process-local mutex.
+
+Canonical state and migrations remain with their feature/schema/custody owners.
+A delayed A write still needs current receiver authorization and fencing; a
+generation lease cannot grant it. Returning to old code creates a new authorized
+compatible generation against current state and grants, without rewinding
+external effects. A late A disposer cannot remove B's exact registration.
+Runtime, borrower, artifact, history, old-client and private-state holds retain
+their own owners and budgets; reader zero or a timeout cannot authorize deletion.
+Normal upgrade and emergency revocation, overlap-safe preparation and exclusive
+resource transfer, and drain versus forced interruption need explicit policies.
+
+The coordinator and shared foundation have their own outer upgrade boundary.
+The selected deployment owner or native Supervisor must qualify replacement of
+that closure, using controlled restart where required, while preserving pending
+attempts, installation records, state and recovery journals. A new coordinator
+reconciles the original authority before replay or reclamation. It cannot claim
+self-update safety from an ordinary feature cutover while old work is unresolved.
+
+### Orchestrator-dependent implementation cards
+
+These cards consume common foundation work rather than create another global
+roadmap. Before code, record the concrete feature, owning package/role, allowed
+paths, selected profile, accepted contract and current upstream artifact. New
+packages appear only with substantive admitted behavior. An absent mechanism is
+named implementation work; a successful stub cannot close its card.
+
+#### O2: invocation and lifetime integration
+
+Host composition consumes B's working one-generation B2 boundary and qualified
+Resources/executor mechanisms. Demonstrate useful work, post-close refusal and
+nested/reentrant/await affinity through installed exports. Hold raw work across
+close, preserve borrowed state and observe the original cleanup/debt result.
+A deliberate premature release must fail an external witness. If B2 is absent,
+route the actual gap to its owner; do not copy the private lifecycle candidate.
+
+#### O3: authoritative publication and reconciliation
+
+The selected product authority implements durable scoped heads, expected-revision
+mutation, current receiver fences and original-attempt/payload receipts. This
+substantive owner mechanism is separate from LMU's reusable algorithm. Exercise
+reply loss after commit, changed replay payload, racing replicas, stale state or
+grant changes after preparation and delayed old-generation writes. Each context
+retains its own transactions; no cross-context Unit of Work is introduced.
+
+#### O4: durable installation and state custody
+
+The selected lifecycle and custody owners implement durable artifact/contribution
+records, enablement, staged references and restart reconciliation under the
+applicable [EF ADR-0011 floor](https://github.com/agent-teams-ai/extension-foundation/blob/a1b5007ae4777bb5b01adab35a9ee83546a62333/docs/decisions/0011-extension-admission-custody-and-retirement-closure.md).
+Disable, uninstall and data deletion remain separate. Fence/drain the complete
+affected reverse dependency closure while retaining unrelated siblings and
+borrowed providers. Unknown effects or exact state attachments prevent false
+terminal completion; restart cannot resurrect disabled sources or stale grants.
+
+#### O5: verified artifact and complete-operation mapping
+
+One outer adapter maps A's verified artifact/import closure and owner-defined
+compatible contribution to a known typed loader/factory and B's candidate/attempt.
+Verify the actual evaluated bytes and target binding, with custody before import
+and current authority before effects. Qualify useful B with coherent held A,
+tampered/substituted/wrong-target refusal and exact predecessor cleanup. Reuse
+the actual A/B libraries; no O-local verifier, resolver or update state machine.
+
+#### O6: distributed role, state transition and rollout integration
+
+The selected role owns only its local graph and authority scope under the
+[role gate](../architecture/implementation-readiness-gates.md#first-materialization-role-gate).
+Private calls retain Protobuf/gRPC/Dapr ownership; no local reconstruction of a
+remote feature is a fallback. Exercise independent process/sidecar failure,
+overload, readiness/drain and lost-reply recovery. State migration uses its
+owner's actual baseline and receipt. Multi-scope rollout is an explicit owned
+saga; it cannot advertise global atomic cutover or a distributed transaction.
+
+#### O7: Browser and Desktop integration
+
+O API/SDK and Local Host owners provide versioned calls, action/Target binding,
+current authority, stale-result handling and unknown/reconnect reconciliation.
+Execute actual browser and selected native-shell/OS paths, including malformed,
+denied and incompatible calls. [OD-040](OD-040-fully-local-package-materialization.md)
+still governs local materialization. [OD-042](OD-042-frontend-extension-contribution-model.md)
+owns Frontend contribution/rendering, accessibility and UI continuity; O supplies
+protected semantics, not a renderer. UI installation grants no Electron/Node or
+local filesystem capability. Node plus Chromium alone does not qualify Desktop.
+
+#### O8: isolated execution and capability receiver integration
+
+The actual security/executor owner selects an enforceable boundary and narrow
+brokered capabilities. O supplies current principal/scope/Target/generation
+checks at its receivers. Qualify denied file/network/IPC/privilege access,
+resource limits, crashes, recovery and observed physical stop in the selected
+runtime. Signature, Worker/process placement and a grant toggle are insufficient
+containment evidence. AR retains its execution/sandbox custody; O does not build
+a second runtime or claim arbitrary JavaScript unload.
+
+#### O9: operator readiness, progress and recovery
+
+Selected operator CLI/API surfaces distinguish desired, selected, useful,
+retained old work, unknown publication, cleanup debt and each remaining hold.
+Rebuild observations from authoritative snapshots after gaps. Observation may
+coalesce latest state and cannot replace durable operations, audit or revocation.
+Report readiness and recovery for the actual deployed closure; a loaded module,
+mounted view or requested stop is not useful adoption or completed retirement.
+
+### Mandatory implementation and launch exits
+
+Every row is required for its advertised capability; confirmed target rows stay
+visible implementation obligations. Full foundation design acceptance requires
+reviewed contracts and tasks for all rows now. Profile implementation readiness
+needs actual evidence for its complete
+dependency closure. Full foundation/release readiness cannot be claimed while a
+mandatory row remains pending. The
+[readiness gates](../architecture/implementation-readiness-gates.md)
+retain admission authority; these cards mark no current gate passed.
+
+| Capability and owner | Required positive and rejecting evidence before its claim |
+| --- | --- |
+| EF production adoption: product integration and A | Retain [OD-041](OD-041-shared-extension-foundation-and-artifact-distribution.md): same publish/resolve/verify/install/rollback fixture through GHCR and Harbor; public/private auth, scoped credentials/logout/rotation/outage, signature/provenance/revocation/compromised-publisher cases, CLI/API, catalog-outage safety and at least two independent product integrations |
+| Whole-operation lifetime: Host and B | Actual installed facade; reentry/nesting/await affinity, held raw work, saved-facade refusal, borrowed-state survival and original-close/debt witnesses; streams require their own consumption/finalization evidence |
+| Complete live update: B and product authority | Useful B while admitted A remains coherent; failed/late B preserves ownership; real CAS, lost acknowledgement/same-attempt recovery, stale-writer denial, exact-instance cleanup and finite retention budgets |
+| Durable installation: lifecycle owner | Real restart/crash records and effects, no resurrection, distinct disable/remove/delete outcomes, affected dependency closure and sibling preservation; package-manager installation alone cannot pass |
+| State/custody/rollout: actual semantic owners | Real schema/baseline transitions, denied or unknown migration, custody attachment/retention authority, compatible return-to-old-code and process/replica conflict/recovery; no invented cross-store atomicity |
+| Browser: browser Host and O API/SDK | Operation actually executes in the browser realm against the declared authority/state placement; stale/denied results, retained compatible assets and actual listener/resource cleanup |
+| Desktop: native Host/Supervisor and privileged receiver | Selected shell/OS, versioned IPC and denied/malformed calls, native resources, startup/readiness/drain/shutdown and restart evidence; OD-040 and native PostgreSQL/Temporal qualification remain applicable |
+| Untrusted extensions: executor/security and effect receivers | Enforced denied capabilities, secret/state separation, quotas, compromised or malicious behavior, current effect fencing and physical stop; trusted-cooperative results do not satisfy this row |
+| UI contributions: Frontend owner under OD-042 | Two independent extensions per proposed public contribution point, deterministic conflicts, lifecycle/crash/permission/version controls, host-enforced accessibility/keyboard/localization/theme and declared state/rollback continuity |
+| Operator and stable public SPI: respective owners | Truthful useful/unknown/debt/retention outcomes; public SPI additionally needs its separately accepted contract, independently authored implementations and executable conformance before publication |
+
+Two independent TEST Hosts establish only their declared reuse claim. They are
+not two product adoptions or two independently authored SPI implementations.
+The same built artifact is required when one-artifact portability is claimed;
+different native target builds each need their own artifact and contract evidence.
+Use disposable fixtures and independent state/effect/work oracles; deliberately
+breaking the relevant fence or cleanup must fail after successful setup.
+
+### Focused acceptance evidence
+
+Use the smallest risk-based fixture family that distinguishes these new joins:
+
+| Scenario | Concrete independent witness |
+| --- | --- |
+| Actual artifact and live adoption | The authorized source manifest is unchanged; useful B summary is observed while held A stays coherent; denied/stale output and late A cleanup cannot replace B's exact registration |
+| Durable publication and removal | A small fault schedule around commit/acknowledgement and disable/removal reconciles the same attempt, causes no duplicate effect or resurrection, and preserves owner data after restart |
+| Required target or trust boundary | Actual browser, selected native IPC or isolated executor exercises the new denial, privilege or physical-stop guarantee; an ordinary Node run cannot stand in for it |
+
+Reuse A/B's mechanism suites, package/source conformance and unchanged role
+fixtures; do not copy L1 invocation/authority cases into every O handler.
+Add deliberate defects only for new receiver/fence/cleanup joins needing an
+independent sensitivity witness. Select actual fault boundaries before adding
+cases, count reused evidence once, and stop optional expansion when those risks
+are covered. Documentation-only corrections require no new runtime suite. The
+LOC ranges below are uncertain planning estimates, never test-volume mandates.
+
+### Product-owned cost and uncertainty
+
+P counts new handwritten O implementation/integration; T counts meaningful tests
+and fixtures. These are conditional planning bands, not implementation quotas.
+
+| Card | P LOC | T LOC |
+| --- | ---: | ---: |
+| O2 invocation/lifetime mapping | 150-350 | 500-900 |
+| O3 real authority/CAS/attempt receipts | 1,000-1,800 | 1,600-3,000 |
+| O4 durable installation/custody | 900-1,600 | 1,400-2,400 |
+| O5 thin EF/LMU mapping | 250-600 | 700-1,200 |
+| O6 existing-role integration | 300-700 | 900-1,800 |
+| O7 existing-target boundary integration | 250-600 | 700-1,400 |
+| O8 existing-executor/broker integration | 250-650 | 800-1,600 |
+| O9 operator receipts/readiness | 200-500 | 500-900 |
+| **Conditional O-dependent subtotal** | **3,300-6,800** | **7,100-13,200** |
+
+Allow 45-90 engineer-days for one experienced engineer with focused review and
+the stated prerequisites. Fitness U=8/10, expected reliability within the
+declared qualified scope N=7/10 and complexity C=8/10 are ordinal judgments;
+LOC/time confidence is 3/10 until the real owner/primitive inventory is complete.
+The thin O5 allowance does not include absent O3/O4 stores and enforcement.
+
+These are incremental dynamic mechanisms beyond the common F0–F7 budget.
+O2 adds generation affinity/admission mapping, not a second Resources layer.
+O5 adds the actual verified-closure-to-candidate join. O6 adds update/replica/
+version-skew behavior over existing role transport; O7/O8 add dynamic semantics
+over existing target/executor substrates. O9 adds update-specific authoritative
+receipts and progress, not the common latest-state projection. Count reused
+unchanged fixtures once. F8's new role substrate is excluded from both estimates.
+
+Exclude common foundation-root migration/tooling, A/B reusable code and tests,
+generated/vendor/docs lines, missing upstream mechanisms, new role substrate,
+native supervision/packaging, an absent executor/broker, catalog implementation,
+Frontend renderer, shared IAM rollout, external second-product effort and fleet
+capacity qualification. O6-O8 assume those actual substrates exist; otherwise
+name their owner and estimate the missing implementation separately before a
+dependent commitment. Do not add this subtotal to overlapping older estimates
+or present it as the complete cost of every target. Exact artifacts, reviews,
+native runs and actual-main receipts belong in their owning delivery records.
+
+## Research and next qualification target
+
+The following retains the historical research basis. The dated handoff above
+routes current dependent work without relabelling these proposals as execution.
+
+The [reviewed research reference](https://github.com/agent-teams-ai/extension-foundation/blob/10deea1a11748df1fcbfc2766033c462fce3acd0/docs/research/plugin-system-research-reference.md)
+records mature plugin systems, production replacement, stateful updates and
+OpenClaw at an exact source revision. Its
+[hot-reload proposal](https://github.com/agent-teams-ai/extension-foundation/blob/10deea1a11748df1fcbfc2766033c462fce3acd0/docs/research/hot-reload-and-generation-replacement.md)
+contains the failure matrix, independent critic corrections and alternatives
+rated for confidence, reliability and complexity, with separate production and
+test LOC estimates. The links pin the reviewed proposal from
+[Extension Foundation PR #55](https://github.com/agent-teams-ai/extension-foundation/pull/55),
+not an assumed publication on main. These estimates assume existing product
+authority and durable-operation primitives; they are not a production
+qualification claim.
+
+The recommended first target is a trusted, overlap-safe request capability:
+one closed group of modules behind one typed request port, immutable Get Modular
+construction per generation, product-owned durable publication and admission,
+bounded old-work drain, and explicit execution/cleanup evidence. The owning
+product must still select the concrete capability, trust tier, deployment
+boundary, state authority, budgets and approval record before implementing that
+profile. This research recommendation is not an accepted first-capability choice;
+headless portability does not establish isolation for untrusted code.
+
+Keep the following choices separate:
+
+- normal upgrade and emergency security revocation;
+- overlap-safe preparation and exclusive-resource ownership transfer;
+- selection of a new generation and migration of already accepted work/state;
+- logical authority revocation, registered cleanup and observed physical exit;
+- reverting new-work selection and reconciling an uncertain external effect.
+
+The static GM/FMS choice is accepted under ADR-0113 and ADR-0117, with the
+current Core/Assembly 0.5.0 baseline and local foundation gate. It does not
+select a dynamic Host, release or adopt a private lifecycle-kernel candidate, or satisfy
+[OD-041](OD-041-shared-extension-foundation-and-artifact-distribution.md).
+The stricter product requirement for two independent integrations and its
+distribution/trust/lifecycle evidence remains in force. Research cannot lower
+that floor or publish the deferred public connector SPI.
+
+## Skills and external MCP tool sets (2026-12-03)
+
+Two kinds of agent-affecting material can enter a Run without being signed
+OCI extension artifacts, so ADR-0096 alone does not govern them:
+
+- **skills**: instruction bundles imported from a repository or registry and
+  applied to agents. Agent Context already owns managed instruction modules
+  with exact version and provenance;
+- **external MCP tool sets**: the tools, descriptions and input schemas a
+  third-party MCP server advertises. The server can change them at any time
+  without a new artifact. Policy and Risk owns tool policy, Approval Management
+  owns the approval lifecycle, and `ar` executes and enforces tools.
+
+A comparable product shows both failure modes
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/b505eae/docs/competitors/multica-targeted-source-audit-2026-12-03.md#defects-and-risks)).
+It imports skills from the default branch of third-party repositories, records
+no commit or digest, and pulls the current head on refresh. An upstream
+force-push or account takeover reaches every bound agent with no record of
+what changed. Its plugin MCP integration, by contrast, approves tool sets by
+name and schema digest and keeps changed tools inert until a human approves
+again.
+
+The decision must define, for both kinds:
+
+- the pinned identity: source, exact commit or version, and content digest for
+  a skill; server identity plus each tool's name and a digest over its
+  description, schemas and other security-relevant advertised metadata for an
+  MCP tool set;
+- update: an explicit, reviewable change from one pinned identity to the next,
+  showing the content diff or the tool-set delta; no silent refresh;
+- who may approve adoption, authority expansion and routine updates under
+  OD-012. Any human-only requirement remains proposed; existing automation
+  grants do not allow an Agent to widen its own authority;
+- runtime behavior when the live source no longer matches the approved pin:
+  a changed or new MCP tool is not callable until approved; a skill keeps its
+  pinned bytes;
+- revocation and its effect on Runs that already composed the material;
+- provenance retained with each Run's context manifest.
+
+A catalog digest identifies approved metadata, not the live server's behavior.
+An unchanged catalog does not prove unchanged implementation or safe effects.
+Existing scoped grants and last-mile checks still apply at execution; define
+what happens to an in-flight call when its catalog or authority changes.
+Landing this proposal does not select a universal manual review requirement
+for updates that stay within an already accepted bounded automation policy.
+
+| Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Production/integration TS LOC (P) | Test/fixture TS LOC (T) | Engineer-days |
+|---|---|---|---|---|---|---|
+| Pin skills by source, commit and digest as managed instruction modules; approve MCP tool sets by name and catalog digest; explicit diff-based updates; mismatch is inert until re-approval | 7 | 6 | 8 | 1,500–3,500 | 1,000–2,500 | 10–22 |
+| Package skills and MCP configuration as signed OCI extensions under ADR-0096 and reuse the extension lifecycle | 6 | 7 | 8 | 1,000–3,000 beyond the extension lifecycle | 800–1,800 | 8–18 |
+| Retain existing pinned managed instructions and defer third-party dynamic catalog admission | 8 | 2 | 8 for that limited scope | 300–800 | 200–600 | 3–6 |
+
+P and T are separate incremental estimates. Days assume one experienced
+engineer, existing qualified dependencies and focused review; confidence in
+these estimates is low before a bounded spike. UI, deployment and unlisted
+adapter/platform work remain excluded. These estimates authorize no work.
+
+These planning judgments cover pinning, approval records, update and drift
+detection over the existing Agent Context, Policy and Risk and Approval
+Management ports, plus the `ar` enforcement hook. P excludes UI, catalog
+service work and provider adapters; T separately estimates scoped tests.
+These are not measured reliability. If dynamic third-party admission is selected,
+signed packaging alone does not replace the pinning and drift checks in the
+first alternative. The deferral option admits no new dynamic surface and does
+not require implementing that first alternative.
+
+Acceptance scenarios:
+
+1. An upstream skill repository is force-pushed. Agents keep the approved
+   bytes until the selected update policy authorizes the diff; the manifest names the exact
+   commit and digest used.
+2. An approved MCP server changes one tool's description under the same name.
+   The next call to that tool is refused as unapproved; other tools still work.
+3. An MCP server adds a tool. It is not callable until approved.
+4. An agent tries to authorize new authority or bypass the selected skill or
+   tool-set update policy. It is refused under OD-012. An already-authorized
+   routine update may proceed within that policy without widening authority.
+5. A skill is revoked while a Run that composed it is active. The outcome for
+   that Run is defined and recorded, and new Runs cannot compose it.
+
+### Install scope and activation consent
+
+ADR-0095 and ADR-0096 make manifest permissions requests and pin immutable
+digests, but two cases have no executable scenario yet. A comparable product,
+Paperclip, installs an upgrade in place before checking for added capabilities,
+and its next activation stores the new manifest without approval; it also
+limits hosted installs to a bundled catalog rather than deciding who may
+install code per tenant
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/1a42829/docs/competitors/paperclip-capability-audit-2026-12-03.md#implications-and-limits)).
+
+1. An extension update requests more permissions than the consented version.
+   It stays inactive, and no restart or re-activation adopts a manifest
+   or digest without consent; the previous consented version keeps running or the
+   extension is inactive, as decided.
+2. In a multi-tenant deployment, a tenant administrator tries to activate
+   extension code that runs in a host process shared with other tenants. It is
+   refused unless its isolation tier is qualified for hostile code; who may
+   install shared code is decided with OD-012.
+
+## Host values reach a tool only by grant (2026-12-04)
+
+Ambient protected Host context, such as a credential or authority-bearing
+identity or tenant value, reaches a tool through its existing Host-owned binding
+and current authority. A parameter name in a server-declared schema never selects
+that data. Ordinary explicit call arguments retain their existing authorization.
+Reuse the catalog-change rules above for the affected tool and runtime
+ADR-0101's existing custody and egress owners; no separate per-value grant is
+introduced.
+
+Scenario: an approved MCP server adds a `user_token` property in an update. That
+name alone never selects a host-held value; injection requires the existing
+trusted binding and current authority for that tool. The
+pinned Microsoft Agent Framework Python MCP client forwards matching runtime
+values by name ([M-5 source audit](https://github.com/agent-teams-ai/engineering-research/blob/3ce85845dc95505870d3150f328dcf170c06116e/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-5)).
 
 ## Resolution
 

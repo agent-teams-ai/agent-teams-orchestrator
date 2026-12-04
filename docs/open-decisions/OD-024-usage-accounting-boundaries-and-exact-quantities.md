@@ -9,6 +9,8 @@ related:
   - ADR-0046
   - ADR-0049
   - ADR-0050
+  - ADR-0080
+  - ADR-0114
   - architecture.context-map
   - architecture.persistence
   - architecture.extensions
@@ -27,15 +29,15 @@ Within the ADR-0045 and ADR-0046 baseline, decide:
 - attribution evidence, disputes, rate tiers, FX, and period closing;
 - budget, alert, soft-limit, hard-limit, reservation, and reconciliation rules;
 - exact aggregate boundaries, commands, events, feeds, and retention policies;
-- Drizzle codecs and projection strategies preserving SQLite/PostgreSQL semantic
-  parity.
+- Drizzle codecs and projection strategies preserving local/server PostgreSQL
+  semantic parity.
 
 ## Confirmed requirements
 
 - Exact token/resource accounting, statistics, user-configured alerts, budgets,
   limits, and related settings are initial product capabilities.
 - Authoritative counts, quantities, prices, and money never use JavaScript
-  `number`, SQLite `REAL`, or other binary floating-point representations.
+  `number` or SQL binary floating-point representations.
 - Provider observations are immutable and deduplicated by stable source identity.
   Corrections append new evidence and never overwrite the original observation.
 - Meter and rate definitions are versioned. Re-rating or replay records which
@@ -51,8 +53,9 @@ Within the ADR-0045 and ADR-0046 baseline, decide:
   and projector version. They are not quota or accounting authority.
 - Hosted fact tables are partition-ready. Partition activation and interval are
   selected by representative workload and retention evidence.
-- Every mutating usage capability owns the ADR-0050 hosted concurrency profile
-  protecting its aggregate invariants.
+- Every mutating usage capability owns the ADR-0050 concurrency profile
+  protecting its aggregate invariants in both PostgreSQL deployment profiles
+  under ADR-0114.
 
 ## Accepted context split
 
@@ -81,11 +84,10 @@ state. Exact commands, events, and consistency traces remain open.
 - PostgreSQL maps exact quantities and money to `NUMERIC(P, 0)` coefficients plus
   explicit scale and maps bounded integers to `bigint`, preserving strings until
   domain mapping and casting exact JSON fields to text.
-- SQLite maps range-proven whole values to `INTEGER`/BigInt and wider values to
-  canonical coefficient text plus scale. `REAL` and `NUMERIC` affinity are
-  prohibited for authoritative values.
-- Exact time uses BigInt-backed epoch microseconds in the domain, SQLite signed
-  integers, PostgreSQL `TIMESTAMPTZ(6)` text codecs, and fixed UTC RFC3339 wire
+- ADR-0114 selects PostgreSQL for local and server authority. The earlier
+  SQLite-specific mappings remain historical evidence in ADR-0049.
+- Exact time uses BigInt-backed epoch microseconds in the domain,
+  PostgreSQL `TIMESTAMPTZ(6)` text codecs, and fixed UTC RFC3339 wire
   strings. OD-025 owns only the internal calendar engine for Node 24.
 - Every aggregate query has a declared overflow strategy.
 
@@ -102,15 +104,43 @@ state. Exact commands, events, and consistency traces remain open.
 - DST gaps and folds, negative epoch values, timezone-data changes, and exact
   budget-period boundaries;
 - replay after parser, meter, attribution, or rate algorithm upgrades;
-- overflow, malformed decimal input, and SQLite/PostgreSQL parity;
+- overflow, malformed decimal input, and local/server PostgreSQL parity;
 - telemetry sampling, outage, redaction, and high-cardinality protection.
+
+## Hard-limit breach consequences (2026-12-03)
+
+ADR-0045 fixes the reservation protocol and states that Run Orchestration
+consumes governance decisions when admitting or continuing work. It does not
+define what a breach does to work that is already admitted. This decision must
+also define:
+
+- the hold a breach produces: its scope (Agent, Team, Project or organization)
+  and that it is a restriction source of its own, so that, as in ADR-0080, a
+  budget release cannot clear a manual or Project restriction and the reverse;
+- whether in-flight Runs are stopped, refused at their next continuation or
+  turn, or allowed to finish within the policy's declared overshoot;
+- who may override or raise the limit; an override is a recorded governance
+  action by an eligible person, not an Agent capability;
+- the resume obligation after an override: at most one keyed successor for an
+  eligible stopped Run, only while its Work is still open and assigned and the
+  stopped Run is still current. Cancellation alone does not prove effects did
+  not occur; uncertain outcomes remain in reconciliation before any retry.
+  Recheck current grants, all hold sources and runtime release evidence;
+- how the hold, the stopped Runs and the resume appear to the user (OD-026).
+
+A comparable product, Paperclip, implements this loop: a hard stop holds the
+Agent or pauses the Project or company, cancels in-flight runs, opens an
+override approval and, on "raise budget and resume", files one retry per
+cancelled run keyed by that run and attributed to the approving person; budget,
+manual and company holds are independent
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/1a42829/docs/competitors/paperclip-capability-audit-2026-12-03.md#implications-and-limits)).
 
 ## Acceptance criteria
 
 - bounded contexts have distinct language, ownership, lifecycle, and consistency
   reasons rather than package symmetry;
 - every authoritative quantity round-trips losslessly through domain, contracts,
-  SQLite, PostgreSQL, JSON, and Protobuf;
+  local/server PostgreSQL, JSON, and Protobuf;
 - rounding occurs only at named business boundaries with a recorded policy;
 - property-based tests cover arithmetic, scale conversion, allocation, and
   overflow;
@@ -118,6 +148,10 @@ state. Exact commands, events, and consistency traces remain open.
   reservations, recovery, and persistence parity;
 - Drizzle codec and representative workload spikes validate the accepted
   arithmetic baseline before production schema materialization.
+- a Team hard-limit breach with three Runs mid-turn, followed by an owner
+  raising the limit, yields one continuation per eligible reconciled Run, none
+  for completed or uncertain Runs, and a manual hold still applies after the
+  budget hold clears. Duplicate override delivery creates no second successor.
 
 ## Resolution
 

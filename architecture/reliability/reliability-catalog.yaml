@@ -43,10 +43,10 @@ profiles:
       decisionRefs: []
       conformanceRefs: []
   - id: fully-local
-    description: Future user-device Host with local authority, persistence, and supervised components.
-    releaseScope: future
-    qualification: deferred
-    blockedBy: [OD-001, OD-003, OD-009, OD-021, OD-035]
+    description: User-device Host with local authority, persistence, and supervised components.
+    releaseScope: v1-target
+    qualification: blocked
+    blockedBy: [OD-001, OD-003, OD-009, OD-021]
     productAuthorityAdapter: local-standalone
     commercialAuthorityAdapter: none
     requiredCapabilities: [local-host-runtime-execution]
@@ -67,7 +67,7 @@ capabilities:
     description: Fully Local Orchestrator Host controls qualified AR capacity on the same user device.
     qualification: blocked
     profiles: [fully-local]
-    blockedBy: [OD-004, OD-021, OD-035]
+    blockedBy: [OD-004, OD-021]
     qualificationEvidence:
       decisionRefs: []
       conformanceRefs: []
@@ -232,7 +232,7 @@ invariants:
 resourceBudgets:
   - id: orchestrator.event-loop-delay
     owner: platform/local-host
-    concern: Host responsiveness must remain bounded while synchronous local persistence performs work.
+    concern: Host responsiveness must remain bounded during persistence, result processing, and concurrent command or event load.
     status: candidate
     measure: histogram
     unit: milliseconds

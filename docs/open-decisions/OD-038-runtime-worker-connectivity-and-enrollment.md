@@ -13,6 +13,8 @@ related:
   - architecture.deployment-profiles
   - architecture.runtime-boundary
   - architecture.security
+  - OD-012
+  - research.iam-critical-decisions-review-2026-10-23
 ---
 
 # OD-038: Runtime Worker Connectivity and Enrollment
@@ -44,6 +46,15 @@ customer device without making Desktop the durable lifecycle owner.
 - Logs, diagnostic payload, workspace data, and secrets follow explicit data-flow
   and redaction contracts across the channel.
 
+## Related identity research
+
+The [IAM critical-decisions review](../research/iam-critical-decisions-review-2026-10-23.md#5-agent-identity-delegated-work-and-service-trust)
+distinguishes authenticated device/workload identity from trusted product actor,
+subject, Agent, Run, client, and delegation bindings. Use its counterexamples
+when qualifying enrollment and dispatch with OD-012. A shared worker's verified
+identity does not itself prove isolation after that worker is compromised.
+This evidence selects no new enrollment model or transport qualification.
+
 ## Qualification Evidence
 
 - enrollment, renewal, revocation, and stolen-bootstrap threat fixtures;
@@ -54,6 +65,14 @@ customer device without making Desktop the durable lifecycle owner.
 - protocol N/N-1 negotiation and capability downgrade behavior;
 - proof that a local runtime cannot attach to another Target or tenant;
 - proof that Desktop closure does not silently terminate durable accepted work.
+- proof that signing in to a product or relay account alone never enrolls a
+  device into execution-capable scope, and that each deployment profile states
+  whether a hosted relay or tunnel can read channel traffic in plaintext.
+
+A comparable client, T3 Code, lets any device signed in to the same relay
+account receive full scope, including terminal access, unless device approval
+is turned on; its relay carries TLS per hop, not end-to-end encryption
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/b815a14/docs/competitors/t3code-capability-audit-2026-12-03.md#defects-and-risks)).
 
 ## Candidate Directions
 
@@ -63,6 +82,26 @@ customer device without making Desktop the durable lifecycle owner.
    only managing user onboarding.
 3. Direct server-to-AR networking, allowed only for explicitly managed networks
    and never as the universal desktop path.
+
+## Authorization of offered worker capabilities (2026-12-04)
+
+Enrollment and an advertised capability do not themselves authorize an effect.
+Scenario: a worker update offers a broader host or browser profile. Through
+OD-004 and existing authority/policy ports, compare requested capability,
+qualified enforcement and current grants at admission and dispatch, bound to
+the applicable enrollment and runtime/profile generations.
+
+Widening follows the selected authorization and any required approval policy;
+already-granted bounded host operations need no new universal human gate.
+Revocation prevents further unauthorized dispatch and requests containment
+through the existing Runtime owner. Its acknowledgement, physical stop and
+reconciliation remain distinct; missing stop evidence cannot prove release or
+safe reuse. No second capability-grant store is selected here.
+
+A pinned audit reports OpenClaw documentation for separate node-command
+approvals and pairing-generation checks. It provides scenarios to qualify,
+not executed evidence of running-work containment in our profiles
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#orchestrator)).
 
 ## Resolution
 

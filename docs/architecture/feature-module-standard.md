@@ -3,8 +3,9 @@ id: architecture.feature-module-standard
 type: architecture
 status: accepted
 owner: architecture
-summary: Orchestrator adoption profile and local extensions for the organization Feature Module Standard v1.
+summary: Orchestrator adoption profile and local extensions for the organization Feature Module Standard v1.1, with gated activation of new constructs.
 related:
+  - ADR-0117
   - ADR-0012
   - ADR-0037
   - ADR-0038
@@ -15,6 +16,9 @@ related:
   - ADR-0075
   - ADR-0093
   - ADR-0098
+  - ADR-0113
+  - ADR-0114
+  - architecture.deployment-profiles
 code_anchors:
   - enforcement: required
     pattern: architecture/feature-module-standard-profile.json
@@ -35,24 +39,42 @@ code_anchors:
 ## Adoption
 
 Agent Teams Orchestrator adopts the immutable organization
-[Feature Module Standard v1](https://github.com/agent-teams-ai/.github/blob/main/docs/architecture/feature-module-standard/v1.md).
-The standard identity is `agent-teams.feature-module-standard`, version `v1`,
+[Feature Module Standard v1.1](https://github.com/agent-teams-ai/.github/blob/main/docs/architecture/feature-module-standard/v1.1.md).
+The standard identity is `agent-teams.feature-module-standard`, version `v1.1`,
 with SHA-256
-`851653f96643cf0466b67ab22963661976b00de44840fa3144a48a8c054f95fa`.
+`cfa088ef7396139554fe5e3bcc839271b23299c6b60c569a3a7f1cd7c9f0bc6c`
+and Git blob `bd949a9a670862fea851a7791fce772fdef3b4fc`.
 
 The machine-readable adoption is
 [`architecture/feature-module-standard-profile.json`](../../architecture/feature-module-standard-profile.json).
-ADR-0098 accepts the organization standard and this local profile.
+ADR-0113 accepts this version and supersedes the v1 adoption in ADR-0098.
 
 The organization standard owns universal feature ownership, layer
 responsibilities, dependency mechanisms, test ownership, shared-code policy,
 and extraction criteria. This document owns only the Orchestrator mapping,
 technology extensions, stricter constraints, and enforcement coordinates.
 
-There are no deviations from `v1`. A future deviation requires a repository
+There are no deviations from `v1.1`. A future deviation requires a repository
 architecture decision and a complete machine-readable deviation record. A
 successor organization standard does not apply until Orchestrator explicitly
 adopts it.
+
+Version 1.1 is a compatible minor: its new requirements apply to declared
+sub-features, republication edges, and composition contracts. Their current
+inventories are empty and their materialization is blocked as described below.
+Adoption does not declare an unimplemented semantic checker complete.
+
+The owner's full-foundation direction now requires implementation of these
+enforcement capabilities before broad feature expansion, rather than keeping
+nesting absent indefinitely. The [common foundation cards F1–F3](composition-and-dependency-injection.md#common-foundation-task-cards)
+join the current shared FMS kernel/runner, existing source inventory and Get
+Modular layout/conformance checks. Activate the first real nested constructs in
+the same change as their source-derived rejecting fixtures and required-runner
+identities. Shared FMS rules own visibility, direct-parent assembly and one-level
+republication; a local parallel parser or alternate feature standard is not the
+implementation. The GM/CMS runtime transition remains proposed in ADR-0118.
+Its separately authorized compiler/tooling candidate is implemented with its own
+validation and still-pending managed admission; it does not activate nesting.
 
 ## Scope mapping
 
@@ -84,6 +106,18 @@ A package-level `src/` may contain only:
   feature-owned artifacts without redefining them;
 - generated artifacts under an explicitly isolated generated directory;
 - narrowly scoped package primitives accepted by an architecture decision.
+
+A bounded context, workspace package, feature, Get Modular Assembly entry, and
+deployable service are different boundaries. A feature owns a cohesive
+capability; a GM entry exists only for an independently wired implementation
+seam. Fixed helpers remain ordinary imports. Neither a feature nor a GM entry
+automatically becomes a package or a deployed service. ADR-0114 and the
+[service role map](deployment-profiles.md#service-role-map) select coarse process
+boundaries; ADR-0114 selects their private gRPC/Dapr invocation profile. Apply
+those boundaries from first production materialization rather than deferring
+them until a later extraction. New boundaries still require an accepted owner
+and a concrete scaling, deployment, or isolation need. Do not create one service
+per feature, endpoint, or class.
 
 Foundation-owned terminal cleanup evidence under the exact
 `.foundation-retired-evidence-` directory is transaction evidence rather than
@@ -255,6 +289,64 @@ Business features follow the aggregate placement and behavior rules in the
 integration, SDK, host, and tooling features do not invent ceremonial domain
 layers.
 
+## Nested features and composition contracts
+
+The accepted v1.1 model permits a real child capability at exactly
+`<parent-feature-root>/features/<child>/`, recursively without a fixed depth
+limit. A child shares the parent's bounded context and language. A capability
+that needs independent external use or ownership should be evaluated as a
+sibling or an explicitly extracted boundary. Nested directories are not a
+scaffolding requirement.
+
+The following rules govern activation of that model:
+
+- A sub-feature is visible only to its parent and the parent's descendants.
+  Other consumers use a curated ancestor surface. Nesting does not grant deep
+  imports from outside the owning subtree.
+- Only the direct parent assembles its direct children. Under ADR-0113 a static
+  GM group mirrors that feature tree; the Host root imports top-level groups
+  and its own entries rather than wiring a deep child directly.
+- Republication is an explicitly declared re-export from one direct child,
+  without behavior, mapping, or new types. An ancestor republishes one level at
+  a time; republication cannot bypass visibility.
+- The downward and lateral use graph is acyclic, including type-only edges.
+  Upward contract use, assembly, and republication have distinct edge roles and
+  are not folded into that use graph. Load-time dependency cycles between
+  features remain independently prohibited.
+- Composition contracts carry only composition-facing identifiers, descriptors,
+  and value type declarations. They contain no business behavior, factories,
+  concrete adapters, or leaked internal types. Only composition consumes them;
+  domain, application, external contracts, and adapters do not import them.
+
+The machine-readable `adoption.constructs` records `sub_features`,
+`republications`, and `composition_contracts` as empty arrays with activation
+`blocked-until-enforced`. The profile gate rejects any nonempty inventory or
+activation change. It also inventories materialized production package source
+and rejects nested `features/<parent>/features/` roots and conventional
+`composition/<name>.contracts.*` files at feature and Host/package `src` roots,
+even if the inventory remains empty. These are activation checks, not a complete
+parser for nested
+visibility, republication, assembly ownership, or edge semantics.
+
+Before the first such construct is materialized, the same reviewed change must
+extend the scoped classifiers and inventories, enforce those semantic rules,
+and add valid and invalid regression fixtures for visibility, direct-parent
+assembly, republication, and both cycle policies. Only then may it replace the
+blocked activation state and declare actual constructs. Existing package,
+dependency, readiness, and materialization gates remain required.
+
+The selected Foundation and FMS tooling in [`package.json`](../../package.json)
+replace the historical flat v1 quality reader with neutral
+`architecture/foundation/quality-source-topology.json`, generated through the
+public FMS mapper from this exact v1.1 primary authority and the materialized
+catalog. Its input hashes and required adapter preserve the same
+production, excluded, source and test scope. Empty construct inventories,
+blocked activation and physical source restrictions remain until full nested
+semantic enforcement is implemented; a newer quality reader does not implement
+that separate gate. The
+[repository-tooling architecture](repository-tooling.md#source-coverage-adoption)
+owns the selected pins, actual Host evidence and remaining main/admission checks.
+
 ## Local extensions
 
 ### Package identity and materialization
@@ -360,30 +452,63 @@ intent into the versioned public event schema and outbox record. The
 [eventing and reliability standard](eventing-and-reliability.md) owns the exact
 publication and delivery rules.
 
+GM composition contracts describe in-process wiring, not an external DTO
+family. Consumer-owned application ports, provider-owned APIs, public Protobuf
+messages, and integration-event JSON Schemas keep their separate owners.
+External transport adapters perform explicit mappings; GM descriptors,
+containers, Dapr clients, gRPC contexts, and broker handles never leak into
+application ports or public contracts. An ordinary in-process dependency does
+not require serializing its values through Protobuf.
+
 ### Composition and dependency selection
 
-Feature modules expose typed factories and narrow APIs. They do not own
-dependency-injection containers or import Awilix. Private Awilix containers may
-exist only under context or package `composition/**`; Awilix types never cross
-that boundary.
+[ADR-0117](../decisions/0117-reconcile-mandatory-module-composition.md) reconciles
+mandatory use across applicable TypeScript package families with ADR-0113's
+unchanged exact Core/Assembly baseline and FMS v1.1 adoption. An independently
+assembled SDK or integration capability is not exempt merely because it is not
+a business context. Pure contracts and helpers need no artificial module. The
+[foundation gate](implementation-readiness-gates.md#module-foundation-before-business-expansion)
+requires actual seam inventory, migration, source checks and bounded qualification
+before broad expansion. No new construct is activated by this reconciliation.
 
-Static dependencies use imports and typed factories. Replaceable internal
-implementations use consumer-owned ports selected by composition. Dynamic
-plugins use the separately accepted closed graph compiler and immutable
-activation plan only when a real runtime-selection capability requires it.
-Every dynamic dependency declares exactly one `required`, `optional`, or
-`ordered-many` cardinality.
+ADR-0113 selects the exact `@get-modular/core` and `@get-modular/assembly` 0.5.0
+pair for static composition. GM descriptors, `implement`, `input`, `group`,
+`entriesOf`, and `prepare({ modules })` belong to `composition/**` and composition
+tests. Domain, application, public contracts, and adapters expose ordinary
+typed APIs and consumer-owned ports. Fixed internal helpers remain imports;
+an Assembly entry is justified by an independently wired capability rather
+than by every class or use case.
+
+There is one production assembly authority per Host role. Host composition
+builds its declared graph and owns application resources, startup, readiness,
+and shutdown. A gRPC inbound adapter invokes the already-assembled API and does
+not build a parallel feature graph or own process availability. Cross-role
+private calls use the selected Dapr boundary; typed local calls remain within
+the role. Framework selection is accepted architecture; exact runtime versions,
+materialization, and conformance still require their existing gates and the
+new-construct activation gate above.
+
+Replaceable internal implementations use consumer-owned ports selected by
+composition. Dynamic extensions retain the adopted FMS constraints for validated
+dependency graphs, immutable activation plans, exact provider bindings, and
+explicit cardinality. Every dynamic dependency declares exactly one cardinality
+in its contract. Selection of a concrete compiler, module-definition API,
+and lifecycle remains subject to the owning extension decision under
+[OD-043](../open-decisions/OD-043-extension-lifecycle-catalog-and-hot-update.md).
+Static Get Modular adoption does not activate that mechanism or make it a default
+for ordinary features.
 
 Generic `module.ts` feature files, ambient `resolve()`, service locators,
 parent-container fallback, registration-order semantics, and global mutable
-registries are prohibited. Static `FeatureModuleFactory`, dynamic
-`ExtensionModuleDefinition`, and installed `PluginArtifact` remain separate
-concepts.
+registries are prohibited. Named composition files such as
+`composition/<capability>.module.ts` do not introduce a generic feature-root
+`module.ts`. A static GM Assembly entry, a future dynamic extension definition,
+and an installed plugin artifact remain separate concepts.
 
 The application composition root constructs context bridges, concrete adapters,
-process resources, and lifecycle ordering. Context composition owns only
-migration assembly. Context migration assembly owns ordering, dependency
-validation, compatibility checks, and one context migration entry point. Feature
+process resources, and lifecycle ordering.
+Context migration assembly owns ordering, dependency validation, compatibility
+checks, and one context migration entry point. Feature
 schemas and dialect migrations stay with the owning persistence adapter.
 
 ### Durable workflows and transport direction
@@ -432,7 +557,6 @@ adapters/inbound/http/
 adapters/inbound/cli/
 adapters/inbound/jetstream-consumer/
 
-adapters/outbound/sqlite/
 adapters/outbound/postgres/
 adapters/outbound/jetstream-publisher/
 adapters/outbound/agent-runtime/
@@ -449,7 +573,7 @@ feature's business policy.
 Platform persistence packages may expose technical drivers and transaction
 primitives. Context-owned repository adapters, tables, migrations, inboxes,
 outboxes, and projections remain inside the owning context. Within that context,
-feature-specific artifacts stay with their owning feature as required by `v1`.
+feature-specific artifacts stay with their owning feature as required by `v1.1`.
 The [persistence boundary](persistence-boundary.md) owns the detailed rules.
 
 ### Runtime gateway ownership
@@ -499,17 +623,31 @@ The machine-readable adoption declares the gates that implement this profile:
 
 - `pnpm architecture:feature-module-profile` validates the central identity,
   immutable digest, scope, local authorities, profile markers, and declared
-  commands;
+  commands, and rejects activation or physical materialization of unsupported
+  nested features and composition contracts;
 - `pnpm architecture:topology` validates package identity, materialization,
   feature ownership, package surfaces, and source topology;
 - `pnpm architecture:dependencies` rejects dependency-specifier bypasses;
 - `pnpm architecture:conformance` runs the Foundation-backed boundary corpus.
 
 `pnpm architecture:feature-module-profile:test` proves positive adoption and
-negative identity, digest, scope, authority, deviation, and command cases. The
-profile check runs in `check:fast`; the check and its tests run in the complete
+negative identity, digest, scope, authority, deviation, command, and construct
+activation cases. The profile check runs in `check:fast`; the check and its tests
+run in the complete
 `architecture:check` and root `pnpm check` gates.
 
-Orchestrator claims adoption of Feature Module Standard `v1`, not universal
+The conformance harness in
+`tooling/architecture-conformance/scripts/check-package-topology.mjs` invokes
+the root topology validator against disposable rejecting package fixtures.
+`architecture:topology` separately validates the checked-in repository.
+
+Mechanical normalization retains the pinned standard identity, source-policy
+scope, construct-activation inventory, and maintainability caps. Its review
+binds before/after source hashes and finite AST/comment comparison for code;
+JSON values and Markdown receive separate semantic review. A formatter pass
+confirms layout, while the profile, topology, rejecting conformance, and full
+native repository gates remain required.
+
+Orchestrator claims adoption of Feature Module Standard `v1.1`, not universal
 product correctness. Domain acceptance, security, reliability, deployment, and
 release qualification remain separate repository-owned claims.

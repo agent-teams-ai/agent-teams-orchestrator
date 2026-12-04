@@ -9,6 +9,7 @@ related:
   - ADR-0095
   - ADR-0096
   - ADR-0027
+  - ADR-0116
   - ADR-0045
   - OD-005
   - OD-014
@@ -43,6 +44,13 @@ flowchart LR
 ```
 
 ## Temporal
+
+[ADR-0116](../decisions/0116-native-temporal-for-fully-local-durable-workflows.md)
+selects full native Temporal with PostgreSQL for Fully Local, using the same
+engine family as hosted operation. This selection preserves the replaceable
+adapter boundary below. Engine replacement requires qualified drain or
+reconciliation and a fenced handoff; it does not promise portable histories or
+automatic cross-engine failover. Native release qualification remains separate.
 
 Placement:
 
@@ -238,6 +246,9 @@ forgetting, permissions, and consistency.
 Until that model exists, contexts may use only their own state and published
 contracts. A global mutable memory store is prohibited.
 
+[OD-053](../open-decisions/OD-053-agent-working-memory.md) owns whether a
+persistent Agent gets durable working memory across Runs.
+
 ## Evaluation gates
 
 Eval, review, and merge gates belong to explicit Run Orchestration or Work
@@ -247,13 +258,33 @@ free-form booleans hidden in prompts.
 
 ## Plugin system
 
-A future plugin system may register:
+Plugins and live replacement are required foundation delivery tracks in the
+[full foundation plan](composition-and-dependency-injection.md#full-foundation-implementation-plan).
+Their [concrete adoption journey and current source handoff](../open-decisions/OD-043-extension-lifecycle-catalog-and-hot-update.md#first-orchestrator-adoption-journey)
+remain under OD-043; the runtime and public SPI are not yet qualified. Eligible
+feature-owned extension points include:
 
 - inbound adapters;
 - outbound adapters;
 - explicitly extensible application strategies and external policy-engine adapters;
 - projection builders;
 - SDK middleware.
+
+The first proposed Orchestrator integration is a read-only inspection summary of
+an authorized sandbox manifest, using the projection-builder category. The
+existing Agent Context feature supplies the immutable source; a narrow proposed
+contribution port returns a bounded plain summary. OD-043 names the existing
+package, Control Host placement, implementation reservation and acceptance
+journey. This proposal does not expand ADR-0103's admitted behavior or transfer
+provider prompt formatting from AR.
+
+For an independently distributed contribution, delivery includes verified
+installation, activation, useful invocation, update, disable/removal and restart
+reconciliation with retained user data. A replaceable built-in uses the same
+applicable invocation/state/retirement seams without a fictional artifact or
+installation. Pure helpers remain ordinary dependencies. Each supported change
+has an explicit live-update, controlled-restart or refusal outcome; a module's
+existence alone does not promise arbitrary hot replacement.
 
 Plugins cannot deep-import context internals, replace an aggregate, write context
 tables directly, or acquire runtime process ownership. Plugin manifests declare
@@ -310,6 +341,21 @@ ADR-0096. Exact catalog governance, lifecycle, isolation, hot update, and
 rollback remain open in OD-043. The Web and Desktop contribution model remains
 an unapproved proposal in OD-042. Neither open decision authorizes publication
 of a public SPI.
+
+Upgrading the shared foundation or its coordinator also needs an outer owner.
+The selected deployment Host or native Supervisor qualifies restart/recovery of
+that complete closure, preserving installed state and original-attempt journals.
+A coordinator cannot certify its own replacement while it still owns unresolved
+work; ordinary feature cutover does not supply that outer recovery evidence.
+
+Before resolving lifecycle or hot replacement, use the reviewed
+[plugin system research reference](https://github.com/agent-teams-ai/extension-foundation/blob/10deea1a11748df1fcbfc2766033c462fce3acd0/docs/research/plugin-system-research-reference.md)
+and its primary-source failure scenarios, including the pinned OpenClaw audit.
+The research distinguishes static modules, artifact installation, candidate
+readiness, new-call admission, accepted-work drain and physical retirement.
+It proposes a bounded qualification target; it does not activate an extension
+Host, adopt the private lifecycle-kernel candidate or waive OD-041's production
+qualification floor.
 
 ## Provider capability tiers
 

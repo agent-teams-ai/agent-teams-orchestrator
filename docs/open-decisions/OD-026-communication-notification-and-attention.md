@@ -12,10 +12,14 @@ related:
   - domain.contexts.work-coordination
   - OD-004
   - OD-006
+  - OD-027
   - OD-028
+  - OD-032
+  - OD-033
   - OD-034
   - research.human-notification-agent-attention-boundary-critique-2026-07-30
   - research.pre-implementation-gate-critique-2026-07-30
+  - research.asynchronous-question-mechanism-2026-11-22
 ---
 
 # OD-026: Communication, Notification, and Attention
@@ -186,6 +190,98 @@ may advance to the desired revision. After application, a material correction is
 a successor contribution with explicit supersession. Revocation prevents future
 application but cannot erase data already disclosed to a provider.
 
+## Open research: asynchronous questions and continuation
+
+Product-owner direction recorded on 2026-11-21: prefer asynchronous questions
+that preserve useful independent progress. An answer may come from a person,
+another agent, or an external service. This refines the existing incoming feedback,
+communication, attention, and context model. Exact policy, schemas, and
+implementation remain open; this section accepts no new production behavior.
+
+The [dated source study](https://github.com/agent-teams-ai/engineering-research/blob/818cfb9b06728ff7365a5f5e82e98963a16a0913/docs/studies/asynchronous-questions-and-independent-progress-2026-11-21.md)
+preserves external evidence, its limits, and critical review. It does not
+qualify provider support or select the remaining product policies.
+
+The [mechanism proposal of 2026-11-22](../research/asynchronous-question-mechanism-2026-11-22.md)
+develops a durable registration followed by separate answer admission, compares
+bounded owner state with a separate same-owner aggregate, and identifies the
+deadline, fallback and provider choices for a later ADR. Its first-slice preference
+is deliberately limited; the broader Work/Run prerequisites are not all admitted
+or implemented today. This OD remains open and the product owner has not accepted
+the proposed mechanism.
+
+Two distinctions constrain that discussion. Closing a question, including by
+refusal, does not necessarily satisfy its dependency. A product registration
+receipt cannot substitute for a native provider tool's actual answer or permission.
+Likewise, a durable product request may outlive the Runtime interaction that first
+presented it; stale callbacks require reconciliation or a qualified new input path.
+
+Candidate behavior for the next design discussion:
+
+- When an answer is optional, allow a configurable waiting interval and a fallback
+  within existing authority. Recheck current applicability and make the chosen
+  assumption visible. Silence cannot create approval or expand permissions.
+  Explicit refusal is not silence.
+- When an answer is required, keep the dependent action waiting and continue
+  eligible independent work in the current goal, permissions, budget, and resource
+  ownership. Urgency, answer necessity, and the scope of waiting are separate.
+- Minimize the scope of waiting. If no eligible work remains, preserve durable
+  waiting without token polling, invented tasks, or false completion. A wider
+  pause needs an explanation; its frequency depends on the task's dependencies.
+- Admit responses through the relevant semantic owner. A person, agent, and
+  service may provide different kinds of facts or decisions with different
+  authority. Delivery, valid response, decision, context application, and resumed
+  execution remain distinct facts.
+- Resolve races among reply, deadline, cancellation, and changed requirements
+  through one owner-local transition for the request revision. Duplicates and late
+  answers need explicit outcomes; they cannot silently replay external effects.
+  An accepted answer or fallback still passes current dispatch authority, fencing,
+  and outcome reconciliation under OD-032.
+
+Do not assign all question semantics to Communication. Task dependencies belong
+with Work Coordination; approvals remain with Approval Management and applicable
+authority. Attention, Human Notification, Agent Context, and Run retain their
+existing roles. Runtime maps provider capabilities and applies technical input.
+A provider that suspends its session cannot promise continued execution of that
+session merely because the UI accepts a later reply.
+
+Waiting also does not release exclusive Agent occupancy or prove a process has
+stopped. Other work must respect the
+[Run ownership contract](../domain/contexts/run-orchestration/README.md).
+Business waiting, Agent occupancy, and physical capacity remain separate.
+
+Questions deliberately left open:
+
+1. Who classifies an answer as optional or required, and who can override that
+   classification within existing authority?
+2. How do organization, user, workflow, and request preferences compose? Which
+   limits remain fixed, and what balance may the user configure?
+3. Is fallback selected in advance or chosen later within authorized bounds?
+   What evidence makes the choice acceptable?
+4. When does the waiting interval start? How do delivery failure, trusted receipt,
+   delayed processing, reminders, and a deadline race affect it?
+5. How much dependency granularity is useful in current Work? What establishes
+   that another action is independent of the unanswered decision?
+6. When should a required unanswered request be retained, reassigned, escalated,
+   cancelled, or used to end the affected work?
+7. How are late or conflicting answers, changed requirements, revoked authority,
+   and worker replacement handled without rewriting completed effects?
+8. How does the UI show what waits, what continues, and what happens without a
+   reply? How are open questions, duplicate delivery, and reminders bounded?
+
+The next design review should examine an optional unanswered clarification, a
+required decision with independent work continuing, an answer/deadline race, a
+late or duplicate answer, and durable waiting with no eligible work. These are
+research scenarios, not additional release gates.
+
+Keep the design within existing owners and consumer-owned ports. Reuse technical
+correlation and delivery for a concrete repeated need, including known use across
+projects through the organization's library-first route. Current evidence does
+not justify a generic question service, new dependency engine, or second scheduler.
+Related choices remain with [OD-027](OD-027-configurable-work-lifecycle.md),
+[OD-032](OD-032-last-mile-side-effect-safety.md), and
+[OD-033](OD-033-ooda-convergence-and-context-activation.md).
+
 ## Remaining decisions
 
 - exact Human Notification aggregates, preference precedence, presentation
@@ -197,6 +293,23 @@ application but cannot erase data already disclosed to a provider.
   Run Orchestration;
 - exact downgrade and recovery behavior for unsupported safe-point or wake
   capabilities.
+- whether a teammate's result reaches a running turn through an explicitly
+  authorized command bound to the current operation, at a supported safe
+  point, or only after the turn. Preserve the actual author, source class and
+  causation through the qualified runtime mapping; a product rule cannot
+  impersonate the owner or create authority. Select bounded ordering with
+  existing attention priority, expiry and coalescing, including human input;
+- the payload classification of each human notification channel (mobile push,
+  email, chat), and how any actionable decision returns through an authenticated,
+  authorized product command boundary. Channel delivery or a click alone does
+  not supply any human-presence proof required by the selected OD-012 policy.
+
+A pinned source audit describes T3 Code steering delegated-task results only
+when the provider can do so without cancelling pending tools, queueing them
+otherwise, and ordering automatic deliveries with human input by request time.
+That ordering is one candidate, not the selected product policy. Its push
+payloads use fixed headlines and titles without an approve action
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/b815a14/docs/competitors/t3code-capability-audit-2026-12-03.md#orchestrator)).
 
 ## Acceptance criteria
 
@@ -218,6 +331,64 @@ application but cannot erase data already disclosed to a provider.
   decide, AR and tools act, and typed outcomes begin the next observation cycle.
 - Shared infrastructure reuse is limited to technical outbox, idempotency,
   connection, serialization, and transport primitives.
+- A reviewer Agent finishes during an implementer's turn: authorized delivery
+  follows the selected supported point and ordering policy, retains original
+  authorship and source restrictions, and cannot silently become a human steer.
+- An approval request reaches a person through a third-party push channel:
+  payload classification and current recipient access are enforced. Any reply
+  uses the normal current-target authorization boundary; human presence is
+  proved where the selected OD-012 policy requires it, not by notification
+  delivery alone.
+
+## Several Agents in one conversation (2026-12-04)
+
+A Conversation may contain several Agents and people under OD-048. Scenario:
+peer replies repeatedly create attention without advancing the Work. Refine
+the existing Communication, Attention and Run policies rather than selecting
+a new conversation scheduler. Open choices include:
+
+- how mentions, replies and the ADR-0101 coordinator select eligible recipients;
+- whether an optional response ends with a recorded pass or no-reply outcome;
+- which existing message, Work and Run references provide the needed causation,
+  and whether a distinct root identity is justified for a selected capability;
+- the bounded work scope, admission and restart behavior under existing
+  Attention/Usage/Run owners. Any reservation is owner-local or uses existing
+  inter-owner protocols; no global registry or cross-owner atomic budget is
+  implied. Runtime capacity and physical custody remain separate;
+- how sibling output retains authorship, source restrictions and causation.
+  A digest label alone neither enforces those restrictions nor creates a command.
+
+Qualify duplicate delivery, restart and exhausted or unknown budgets without
+false completion or unbounded replay. A rate limit alone does not prove a
+total-work bound, while repeated replies alone do not prove an infinite loop.
+A pinned source audit describes OpenClaw's per-root room turn slots, bounded
+sibling digests and pass outcome, with in-memory budgets and a separate
+per-pair bot rate limit
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#orchestrator)).
+
+## Outbound completion callbacks (2026-12-04)
+
+If completion callbacks are selected, qualify them through the existing
+notification/effect owner and ADR-0055 egress boundary:
+
+- publish a minimal typed outcome projection with recipient-authorized fields.
+  Exclude raw credentials, forwarded authorization headers and unrelated Run
+  configuration; identity fields need a declared disclosure purpose;
+- retain a stable logical delivery identity and use the selected authenticated
+  delivery profile. A signed-webhook profile keeps rotatable signing material
+  behind `SecretRef`; this does not require a second custom signing service;
+- use the owner's durable outbox and bounded delivery policy. Target support
+  determines deduplication and reconciliation; lost acknowledgement can leave
+  an `unknown` outcome, not a proven failure or permission to duplicate an effect;
+- resolve the destination under current owner authorization and egress policy
+  before each attempt. Request-supplied data alone cannot authorize an arbitrary
+  destination; no new global destination registry is selected here.
+
+The pinned Agent Server source audit describes in-process, unsigned delivery
+of a Run record that can include identity/configuration and forwarded headers.
+That motivates payload and delivery qualification; it is not evidence that
+all deployment profiles expose the same data or guarantees
+([L-4 source audit](https://github.com/agent-teams-ai/engineering-research/blob/28f927f6936f8112c2ac36039fa140b84f6045c7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-4)).
 
 ## Resolution
 

@@ -2,7 +2,7 @@
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "extends": [
     "./.oxlintrc.base.json",
-    "./node_modules/@agent-teams/engineering-foundation/presets/oxlint/type-aware.json"
+    "./node_modules/stack-toolchain/presets/oxlint/type-aware.json"
   ],
   "options": {
     "reportUnusedDisableDirectives": "error",
@@ -13,24 +13,39 @@
   "overrides": [
     {
       "files": [
+        "packages/contexts/agent-context/tests/**",
         "packages/platform/local-host-control/tests/**"
       ],
       "rules": {
         "complexity": ["error", 30],
         "max-depth": ["error", 5],
-        "max-lines": ["error", {"max": 800, "skipBlankLines": true, "skipComments": true}],
-        "max-lines-per-function": ["error", {"max": 250, "skipBlankLines": true, "skipComments": true}],
+        "max-lines": ["error", { "max": 800, "skipBlankLines": true, "skipComments": true }],
+        "max-lines-per-function": [
+          "error",
+          { "max": 250, "skipBlankLines": true, "skipComments": true }
+        ],
         "max-params": ["error", 6]
       }
     },
     {
       "files": [
+        "packages/contexts/agent-context/src/**/*.{ts,tsx,mts,cts}",
         "packages/platform/local-host-control/src/**/*.{ts,tsx,mts,cts}",
+        "packages/contexts/agent-context/tests/**/*.{ts,tsx,mts,cts}",
         "packages/platform/local-host-control/tests/**/*.{ts,tsx,mts,cts}"
       ],
       "rules": {
         "typescript/await-thenable": "error",
-        "typescript/ban-ts-comment": ["error", {"minimumDescriptionLength": 12, "ts-check": false, "ts-expect-error": "allow-with-description", "ts-ignore": true, "ts-nocheck": true}],
+        "typescript/ban-ts-comment": [
+          "error",
+          {
+            "minimumDescriptionLength": 12,
+            "ts-check": false,
+            "ts-expect-error": "allow-with-description",
+            "ts-ignore": true,
+            "ts-nocheck": true
+          }
+        ],
         "typescript/consistent-type-imports": "error",
         "typescript/no-confusing-void-expression": "error",
         "typescript/no-deprecated": "error",
@@ -69,6 +84,10 @@
     },
     {
       "files": [
+        "packages/contexts/agent-context/src/features/*/application/**/*.{ts,tsx,mts,cts}",
+        "packages/contexts/agent-context/src/features/*/domain/**/*.{ts,tsx,mts,cts}",
+        "packages/contexts/agent-context/src/features/*/contracts/**/*.{ts,tsx,mts,cts}",
+        "packages/contexts/agent-context/src/features/*/projections/**/*.{ts,tsx,mts,cts}",
         "packages/platform/local-host-control/src/features/*/application/**/*.{ts,tsx,mts,cts}",
         "packages/platform/local-host-control/src/features/*/domain/**/*.{ts,tsx,mts,cts}",
         "packages/platform/local-host-control/src/features/*/contracts/**/*.{ts,tsx,mts,cts}",
@@ -77,20 +96,51 @@
       "rules": {
         "no-restricted-globals": [
           "error",
-          {"name": "Date", "message": "Receive an exact Instant or use an outbound calendar capability."},
-          {"name": "console", "message": "Use a declared logging or observation port."},
-          {"name": "fetch", "message": "Network access belongs in an outbound adapter."},
-          {"name": "process", "message": "Process and environment access belongs in composition."},
-          {"name": "setImmediate", "message": "Scheduling belongs behind a Clock, Scheduler, or Workflow port."},
-          {"name": "setInterval", "message": "Scheduling belongs behind a Clock, Scheduler, or Workflow port."},
-          {"name": "setTimeout", "message": "Scheduling belongs behind a Clock, Scheduler, or Workflow port."}
+          {
+            "name": "Date",
+            "message": "Receive an exact Instant or use an outbound calendar capability."
+          },
+          { "name": "console", "message": "Use a declared logging or observation port." },
+          { "name": "fetch", "message": "Network access belongs in an outbound adapter." },
+          {
+            "name": "process",
+            "message": "Process and environment access belongs in composition."
+          },
+          {
+            "name": "setImmediate",
+            "message": "Scheduling belongs behind a Clock, Scheduler, or Workflow port."
+          },
+          {
+            "name": "setInterval",
+            "message": "Scheduling belongs behind a Clock, Scheduler, or Workflow port."
+          },
+          {
+            "name": "setTimeout",
+            "message": "Scheduling belongs behind a Clock, Scheduler, or Workflow port."
+          }
         ],
         "no-restricted-properties": [
           "error",
-          {"object": "Math", "property": "random", "message": "Receive randomness or identifiers through an explicit port."},
-          {"object": "crypto", "property": "getRandomValues", "message": "Receive randomness through an explicit port."},
-          {"object": "crypto", "property": "randomUUID", "message": "Receive identifiers through an IdGenerator port."},
-          {"object": "globalThis", "property": "fetch", "message": "Network access belongs in an outbound adapter."}
+          {
+            "object": "Math",
+            "property": "random",
+            "message": "Receive randomness or identifiers through an explicit port."
+          },
+          {
+            "object": "crypto",
+            "property": "getRandomValues",
+            "message": "Receive randomness through an explicit port."
+          },
+          {
+            "object": "crypto",
+            "property": "randomUUID",
+            "message": "Receive identifiers through an IdGenerator port."
+          },
+          {
+            "object": "globalThis",
+            "property": "fetch",
+            "message": "Network access belongs in an outbound adapter."
+          }
         ]
       }
     }

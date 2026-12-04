@@ -40,14 +40,14 @@ This document owns cross-system security boundaries and deterministic security
 fitness rules. It does not create a Security bounded context and does not absorb
 business authorization, runtime enforcement, secret storage, or feature policy.
 
-| Concern | Authority |
-|---|---|
-| Product identity, membership, and grant facts | Configured product authority provider |
-| Operation-specific business policy | Owning bounded context |
-| Authorization-consumption semantics | Feature-owned application port |
-| Runtime permission, sandbox, and capability enforcement | `ar` |
-| Raw secret storage and retrieval | Composed secret-store adapter |
-| Cross-system classification and trust-boundary rules | This architecture standard |
+| Concern                                                 | Authority                             |
+| ------------------------------------------------------- | ------------------------------------- |
+| Product identity, membership, and grant facts           | Configured product authority provider |
+| Operation-specific business policy                      | Owning bounded context                |
+| Authorization-consumption semantics                     | Feature-owned application port        |
+| Runtime permission, sandbox, and capability enforcement | `ar`                                  |
+| Raw secret storage and retrieval                        | Composed secret-store adapter         |
+| Cross-system classification and trust-boundary rules    | This architecture standard            |
 
 The configured product authority provider answers product authorization
 questions. In managed composition this can be the Platform authority; standalone
@@ -78,7 +78,7 @@ separate from the strategic bounded-context view.
 The model distinguishes:
 
 - local user-device processes: Desktop, CLI, Supervisor, Host, local JetStream,
-  local SQLite, and local `ar`;
+  bundled native PostgreSQL, and local `ar`;
 - the browser device, whose payload and execution environment are untrusted by
   the hosted Host;
 - the hosted control plane: Host, JetStream, and PostgreSQL;
@@ -95,6 +95,31 @@ element is deliberately provider-neutral and proposed. Its identity-authority
 flow records the configured product authority provider, not an internal Access
 Control context, as the owner of product authorization, matching ADR-0080 and
 the authority table above; provider topology stays open under OD-012.
+
+### Private RPC trust
+
+The selected Dapr invocation profile qualifies three separate protections:
+authorized workload enrollment into a service identity, authenticated and
+authorized sidecar-to-sidecar invocation, and both application/sidecar hops.
+A service identity authenticates a workload; it does not establish a product
+actor, delegation, tenant, or grant. The receiving feature validates the narrow
+trusted invocation context under its owned authorization port.
+
+Self-hosted and native profiles must replace or otherwise exclude
+unauthorized enrollment through Dapr Sentry's default insecure validator before
+release. The [Dapr mTLS reference](https://docs.dapr.io/operations/security/mtls/#sentry-token-validators)
+documents that default and the JWKS validator. A selected validator must bind
+the authorized workload to the requested service identity, audience, expiry,
+and trusted issuer, with qualified rotation and failure behavior. This does not
+select a product IdP or resolve OD-012; workload enrollment is also distinct
+from OD-038 device enrollment.
+
+The caller-to-local-sidecar API and receiving-sidecar-to-application endpoint
+each need a qualified protection. Network reachability, loopback, a shared
+container network, or a caller-supplied identity header is insufficient. Direct
+backend calls and forged invocation metadata must not bypass that protection.
+Release evidence covers denial of unauthorized enrollment, both hop bypasses,
+stale credentials, and mismatched product scope, as well as successful calls.
 
 ## Authority and untrusted content
 
@@ -141,12 +166,12 @@ Each asset declares:
 
 ### Classification
 
-| Value | Meaning |
-|---|---|
-| `public` | Intentionally safe for unrestricted disclosure |
-| `internal` | Non-public operational or product data without protected payload |
-| `sensitive` | Tenant, project, user, provider, or operational data requiring scoped access |
-| `secret` | Raw credential or secret material confined to a secret adapter |
+| Value                | Meaning                                                                                     |
+| -------------------- | ------------------------------------------------------------------------------------------- |
+| `public`             | Intentionally safe for unrestricted disclosure                                              |
+| `internal`           | Non-public operational or product data without protected payload                            |
+| `sensitive`          | Tenant, project, user, provider, or operational data requiring scoped access                |
+| `secret`             | Raw credential or secret material confined to a secret adapter                              |
 | `authority-evidence` | Restricted evidence of a decision or authority check; never the authority credential itself |
 
 `SecretRef` is an opaque reference and is not raw secret material. A public
@@ -271,6 +296,25 @@ Source conflict comparison uses a tenant-keyed digest; payload integrity uses a
 separate protected digest. Ingress limits compressed expansion, chunk count,
 nesting, object count, and per-partition rate before unbounded allocation.
 
+### Protected-payload algorithm evolution
+
+ADR-0085 already records algorithm identity, key version, and encryption context
+in each payload manifest. Preserve that seam in the first storage format.
+Rewrapping the same data key qualifies key rotation; it does not by itself
+qualify a change of encryption algorithm.
+
+Before introducing a second algorithm profile, the diagnostic-payload owner
+must qualify readers and writers across supported versions, interruption and
+resumption of migration, unavailable keys, and current deletion/disclosure
+checks. An unsupported profile produces an explicit typed unavailable or
+unsupported outcome. It must not trigger plaintext, weaker-algorithm, or
+unverified fallback. Only trusted adapter policy selects supported profiles;
+a payload manifest cannot authorize an arbitrary algorithm.
+
+This conditional evidence requirement does not select another cipher or a
+generic cryptography manager. Algorithm selection and any change to accepted
+storage semantics require the owning reviewed decision.
+
 ## Server-to-local runtime connectivity
 
 A server Host cannot assume direct reachability to AR on a user device. OD-038
@@ -342,21 +386,28 @@ maintainability budgets. Generated or vendor code may be exempt from the five
 size and complexity budgets, but it is not exempt from security discovery,
 classification, suppression governance, or the allow/deny fixture contract.
 
-The accepted security baseline is ReviewRouter `v1.0.138` at commit
-`75cbecab131d74021677fcd1fb21962994d306b8`. Its canonical V4/T0 review workflow
-is default-branch trusted, same-repository and non-bot filtered, least-privilege,
-and bound to the exact versioned secret namespace. Its explicit interaction V2
-workflow keeps the fallback GitHub token read-only, uses OIDC for App authority,
-and pins every checkout and runtime source immutably.
-The migration changes only the interaction-runner default from Node.js 24 to
-Node.js 26.11.1 and updates the interaction V2 workflow's exact-source SHA-256 to
-`336a904791d2e84164b44b2342aa5acc6d63cff36aac71cbce80a8c6fc8b8843`; the security
-boundary and immutable pins remain unchanged.
+Repository review dispatch uses the Gateway wrapper introduced on current main
+by commit `dec970e`. An explicit dispatch supplies a required review request ID,
+PR number and review head input. The wrapper guards all three inputs, groups
+execution by repository and request, grants read-only access plus OIDC, forwards
+only the bound inputs and inherits no secrets. Its reusable workflow ref remains
+`777genius/review-router/.github/workflows/reviewrouter-runtime.yml@workflow-v1`.
+The reviewed source digest and targeted semantic checks enforce this consumer
+boundary; remote Gateway runtime behavior requires separate qualification.
 
-`pnpm security:check` parses both workflow files and then verifies their complete
-reviewed SHA-256 digests. Mutation fixtures prove that trust-boundary triggers,
-permissions, schema, namespace, runtime refs, configuration mode, and immutable
-action pins cannot drift independently.
+The explicit interaction V2 workflow retains ReviewRouter `v1.0.138` at commit
+`75cbecab131d74021677fcd1fb21962994d306b8`. It keeps the fallback GitHub token
+read-only, uses OIDC for App authority and pins checkout and runtime sources
+immutably. The [interaction workflow](../../.github/workflows/reviewrouter-interaction.yml)
+pins its runner; the [workflow validator](../../scripts/security/validate-reviewrouter-workflow.mjs)
+owns the exact-source SHA-256 used by the security gate.
+
+`pnpm security:check` requires both current workflow files and verifies their
+complete reviewed source digests. Gateway mutation witnesses independently reject
+changes to dispatch inputs, guards, request serialization, permissions, runtime
+custody, forwarding and secret isolation. Interaction witnesses retain trigger,
+permission, runtime, configuration-mode and immutable-action checks. The
+[tooling profile](repository-tooling.md) records the current consumer source pins.
 
 `pnpm architecture:check` includes this gate. The documentation and architecture
 CI workflows execute it independently so changes to prose, schemas, fixtures, or

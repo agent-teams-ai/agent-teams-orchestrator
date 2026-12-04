@@ -11,9 +11,7 @@ const impactCheckerPath = path.join(scriptDirectory, "check-doc-impact.mjs");
 const validFixturePath = path.join(scriptDirectory, "fixtures/valid");
 
 async function createFixture(enforcement) {
-  const fixtureRoot = await mkdtemp(
-    path.join(tmpdir(), "agent-teams-doc-impact-"),
-  );
+  const fixtureRoot = await mkdtemp(path.join(tmpdir(), "agent-teams-doc-impact-"));
   await cp(validFixturePath, fixtureRoot, { recursive: true });
   await mkdir(path.join(fixtureRoot, "src"), { recursive: true });
   await writeFile(path.join(fixtureRoot, "src/example.ts"), "export {};\n");
@@ -54,7 +52,13 @@ function runChecker(fixtureRoot, arguments_) {
   });
 }
 
-function runGit(fixtureRoot, arguments_) {
+async function runGit(fixtureRoot, arguments_) {
+  if (arguments_[0] === "commit") {
+    for (const kind of ["GIT_AUTHOR_IDENT", "GIT_COMMITTER_IDENT"]) {
+      const identity = await runGit(fixtureRoot, ["var", kind]);
+      assert.match(identity, /^iliya <iliyazelenkog@gmail\.com> /u);
+    }
+  }
   return new Promise((resolve, reject) => {
     const child = spawn("git", arguments_, {
       cwd: fixtureRoot,
@@ -83,11 +87,7 @@ function runGit(fixtureRoot, arguments_) {
 test("reports advisory documentation impact without blocking", async () => {
   const fixtureRoot = await createFixture("advisory");
   try {
-    const result = await runChecker(fixtureRoot, [
-      "--path",
-      "src/example.ts",
-      "--strict",
-    ]);
+    const result = await runChecker(fixtureRoot, ["--path", "src/example.ts", "--strict"]);
     assert.equal(result.code, 0, result.output);
     assert.match(result.output, /ADVISORY fixture\.glossary/);
   } finally {
@@ -98,11 +98,7 @@ test("reports advisory documentation impact without blocking", async () => {
 test("blocks a missing required documentation update", async () => {
   const fixtureRoot = await createFixture("required");
   try {
-    const result = await runChecker(fixtureRoot, [
-      "--path",
-      "src/example.ts",
-      "--strict",
-    ]);
+    const result = await runChecker(fixtureRoot, ["--path", "src/example.ts", "--strict"]);
     assert.equal(result.code, 1);
     assert.match(result.output, /1 required document\(s\) were not updated/);
   } finally {
@@ -131,23 +127,16 @@ test("detects required impact from a Git merge-base range", async () => {
   const fixtureRoot = await createFixture("required");
   try {
     await runGit(fixtureRoot, ["init", "--quiet"]);
-    await runGit(fixtureRoot, ["config", "user.email", "fixture@example.com"]);
-    await runGit(fixtureRoot, ["config", "user.name", "Fixture"]);
+    await runGit(fixtureRoot, ["config", "user.email", "iliyazelenkog@gmail.com"]);
+    await runGit(fixtureRoot, ["config", "user.name", "iliya"]);
     await runGit(fixtureRoot, ["add", "."]);
-    await runGit(fixtureRoot, ["commit", "--quiet", "-m", "fixture baseline"]);
+    await runGit(fixtureRoot, ["commit", "--quiet", "-m", "test: add fixture baseline"]);
     const base = await runGit(fixtureRoot, ["rev-parse", "HEAD"]);
-    await writeFile(
-      path.join(fixtureRoot, "src/example.ts"),
-      "export const changed = true;\n",
-    );
+    await writeFile(path.join(fixtureRoot, "src/example.ts"), "export const changed = true;\n");
     await runGit(fixtureRoot, ["add", "src/example.ts"]);
-    await runGit(fixtureRoot, ["commit", "--quiet", "-m", "change source"]);
+    await runGit(fixtureRoot, ["commit", "--quiet", "-m", "test: change fixture source"]);
 
-    const result = await runChecker(fixtureRoot, [
-      "--base",
-      base,
-      "--strict",
-    ]);
+    const result = await runChecker(fixtureRoot, ["--base", base, "--strict"]);
     assert.equal(result.code, 1);
     assert.match(result.output, /1 required document\(s\) were not updated/);
   } finally {
