@@ -446,6 +446,21 @@ The OpenHands audit distinguishes shared-server secret scope from automation
 organization/service-account checks; those profiles cannot be conflated
 ([H-6 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c9db68c774ed54763c0aea1d5933996ee4ffee65/docs/competitors/openhands-capability-audit-2026-12-03.md#openhands-h-6)).
 
+## Recorded rejections stay terminal (2026-12-04)
+
+Whether an action needed approval is fixed and stored with the request when it
+is created. A recorded reject or expiry is terminal for that exact action
+identity, whatever a later policy, label or predicate evaluation says. A policy
+change may add a requirement to a pending request; it never removes a recorded
+refusal or turns it into a dispatch. A new attempt is a new request with its
+own identity.
+
+Scenario: a person rejects a production deploy. Before the turn continues, a
+target label changes and re-evaluation says no approval is needed. The deploy
+must stay refused. LangGraph's approval middleware documents the opposite for
+its re-evaluated gate
+([L-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/6aff0d7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-1)).
+
 ## Resolution
 
 Open. The first accepted ADR must be based on one complete reversible adapter
