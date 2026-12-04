@@ -402,6 +402,23 @@ Acceptance scenarios:
 - an Agent's request for a missing capability, granted after the Work was
   reassigned, widens no one's authority and resumes nothing.
 
+## Replies to the source system (2026-12-04)
+
+Work created from an external event usually ends with a reply where the event
+came from: a pull request comment, a Slack thread answer, an issue status.
+Scenario: an Agent posts its own reply with a personal token; the Run is reaped
+and re-dispatched, and the comment appears twice. The decision must define that
+Work admitted from an event keeps a reference to its source, that the owning
+context, not the Agent, posts at most one reply per outcome under an idempotency
+key, and that the reply uses installation credentials the Agent cannot read.
+When connectors are admitted (OD-034, ADR-0074), dedupe identifiers come from
+signed data and are retained at least as long as the source's replay window.
+
+A comparable product, OpenHands, leaves replies to free-form agent tool calls
+under the owner's credentials with no record of the intended effect, and takes
+its dedupe identifier for built-in sources from an unsigned header
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/49aefff/docs/competitors/openhands-capability-audit-2026-12-03.md#defects-and-risks)).
+
 ## Resolution
 
 Open. The first accepted ADR must be based on one complete reversible adapter
