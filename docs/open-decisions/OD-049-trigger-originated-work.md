@@ -185,52 +185,64 @@ unaffected operation solely because unrelated text changed.
 A pinned source audit describes OpenClaw job-revision and command-context
 bindings and a refusal path with no connected approver. Those are comparison
 inputs, not the selected waiting or reusable-grant contract here
-([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#orchestrator)).
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/de54a549d9ed585259db26607e0e834daa73ce97/docs/competitors/openclaw-capability-audit-2026-12-03.md#orchestrator)).
 
 ## Uncertain delivery into existing Work (2026-12-04)
 
-An occurrence may target a subject that already has open Work, such as a new
-comment on a pull request an Agent is working on. Scenario: delivery of the new
-input to the running Work times out after the runtime may already have accepted
-it; the trigger then creates a second Work item for the same subject, and two
-Agents act on one comment. The decision must define that a delivery of unknown
-outcome stays unknown and is reconciled, never answered by creating new Work;
-that queued input per subject is bounded; and that overflow is recorded as a
-skipped occurrence with a reason, never dropped with a log line.
+Scenario: delivery of a new event to existing Work times out after possible
+acceptance. Retain its occurrence/delivery identity and reconcile through the
+existing Work, Run and Attention owners. Do not create another Work item merely
+to resolve that unknown delivery. A conclusive no-effect result can follow the
+selected ordinary admission policy; timeout alone is not that result.
 
-A comparable product, OpenHands, treats any failure to send a follow-up turn,
-including a timeout after possible acceptance, as "not delivered" and opens a
-second run, and drops the twenty-first queued follow-up with a log line
-([source audit](https://github.com/agent-teams-ai/engineering-research/blob/49aefff/docs/competitors/openhands-capability-audit-2026-12-03.md#defects-and-risks)).
+Define the applicable per-subject queue bound and overflow policy with the
+selected trigger profile. Record the actual pre-admission refusal, deferral or
+admitted delivery outcome. Work already created or input already accepted must
+not be rewritten as a skipped occurrence. Reuse existing receipts and
+owner-local queues; no new global subject coordinator is implied.
+
+The inspected OpenHands follow-up path can turn an exception into a new run,
+which makes duplication after lost acknowledgement plausible; it was not
+reproduced end to end
+([H-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c9db68c774ed54763c0aea1d5933996ee4ffee65/docs/competitors/openhands-capability-audit-2026-12-03.md#openhands-h-1)).
 
 ## Trigger editor versus acting principal (2026-12-04)
 
-The person who edits a trigger is not necessarily the principal it acts as.
-Scenario: an administrator changes the prompt of a member's trigger; the next
-occurrence runs as the member, with the member's credentials, doing what the
-administrator wrote. The decision must choose whether an edit re-binds the
-acting principal to the editor, requires the acting principal's acceptance, or
-is limited to the intersection of both principals' grants. Trigger definitions
-imported from version control carry the committer's provenance and never the
-importing principal's authority.
+An editor, definition source, activating principal and execution principal are
+different facts. Compare explicit delegated management, re-binding, acceptance
+or intersected grants under OD-012 for the selected profile. Prefer existing
+scoped delegation where it provides the required guarantee; an authorized
+administrator may manage an automation without becoming its execution identity.
+An edit cannot silently widen a standing grant.
 
-A comparable product, OpenHands, lets an administrator edit a member's
-automation while it keeps running as the member, and lets anyone with write
-access to a synced repository define automations that run as the configuration
-owner ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/49aefff/docs/competitors/openhands-capability-audit-2026-12-03.md#defects-and-risks)).
+Imported definitions retain source/revision and verified or claimed author
+provenance as such. A commit author is not an authenticated execution principal.
+Activation uses the importer's or service principal's explicit current
+authorization, including any needed delegation, rather than inheriting authority
+from the text or commit identity.
+
+OpenHands explicitly gates management and selected service-account authority;
+its model is a comparison input, not a proven privilege bypass
+([H-2 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c9db68c774ed54763c0aea1d5933996ee4ffee65/docs/competitors/openhands-capability-audit-2026-12-03.md#openhands-h-2)).
 
 ## Suspension after repeated permanent failures (2026-12-04)
 
-Scenario: a trigger's credential was revoked, and every nightly occurrence
-fails the same way for weeks. The decision should define that after a
-configured number of consecutive occurrences fail with the same
-person-actionable class (OD-004), the trigger is suspended and only a person
-resumes it; failures during a declared provider outage do not count. This is a
-suspension, not a retry, and it is recorded with its cause.
+Scenario: a revoked credential causes repeated scheduled failures. Reuse the
+existing OD-004 binding hold when it already stops useless activations. If a
+trigger-local policy is needed, define its bounded failure budget, classified
+cause, affected scope and reset evidence; a provider outage is not evidence of
+a permanent credential fault.
 
-A comparable product, OpenHands, disables automations that keep failing, with a
-window that ignores provider outages, and audits every change with its actor
-([source audit](https://github.com/agent-teams-ai/engineering-research/blob/49aefff/docs/competitors/openhands-capability-audit-2026-12-03.md#evidence-and-counterevidence)).
+Resume follows current authorization and the evidence required by the selected
+policy. A person acts when the cause requires person action; an authorized,
+qualified automatic recovery may handle a demonstrably cleared transient
+condition. Releasing a hold does not retry prior Work or uncertain effects.
+Keep known started/accepted activity and reconciliation obligations intact.
+
+OpenHands uses a permanent-failure rule and a separate no-success time window.
+The window can dampen short outages but does not categorically exclude provider
+outages
+([H-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c9db68c774ed54763c0aea1d5933996ee4ffee65/docs/competitors/openhands-capability-audit-2026-12-03.md#openhands-h-3)).
 
 ## Resolution
 

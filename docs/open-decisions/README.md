@@ -16,6 +16,11 @@ Use the owner column to find the decision that gates a change. `Open` blocks an
 implicit implementation choice. `Deferred` records a consciously postponed
 question. `Resolved` is historical and must relate to at least one deciding ADR.
 
+Individual records pin research evidence; the
+[current shared research index](https://github.com/agent-teams-ai/engineering-research/blob/main/docs/competitors/README.md)
+helps find later corrections. Research and merged proposals do not resolve a
+choice or prove implementation; the deciding ADR and owner evidence do.
+
 OD-036 retains its original ADR-0087 resolution provenance. The current release
 scope is [ADR-0115: Fully Local V1 with Shared Backend Profiles](../decisions/0115-canonical-fully-local-v1-adoption.md);
 the open local lifecycle, workflow, and materialization decisions are required

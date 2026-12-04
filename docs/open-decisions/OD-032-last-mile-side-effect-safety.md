@@ -404,34 +404,47 @@ Acceptance scenarios:
 
 ## Replies to the source system (2026-12-04)
 
-Work created from an external event usually ends with a reply where the event
-came from: a pull request comment, a Slack thread answer, an issue status.
-Scenario: an Agent posts its own reply with a personal token; the Run is reaped
-and re-dispatched, and the comment appears twice. The decision must define that
-Work admitted from an event keeps a reference to its source, that the owning
-context, not the Agent, posts at most one reply per outcome under an idempotency
-key, and that the reply uses installation credentials the Agent cannot read.
-When connectors are admitted (OD-034, ADR-0074), dedupe identifiers come from
-signed data and are retained at least as long as the source's replay window.
+Candidate refinement for admitted connectors, which remain deferred under
+OD-034 and ADR-0074: retain source correlation and one feature-owned logical
+reply intent for an outcome. An Agent may propose or request the reply through
+the owned capability; the existing semantic owner authorizes and records it.
+A universal reply service or new cross-context aggregate is unnecessary.
 
-A comparable product, OpenHands, leaves replies to free-form agent tool calls
-under the owner's credentials with no record of the intended effect, and takes
-its dedupe identifier for built-in sources from an unsigned header
-([source audit](https://github.com/agent-teams-ai/engineering-research/blob/49aefff/docs/competitors/openhands-capability-audit-2026-12-03.md#defects-and-risks)).
+The target's qualified idempotency, conditional update and outcome lookup
+determine actual delivery guarantees. If acknowledgement is lost, reconcile
+the same intent or retain an unknown/manual disposition; an idempotency key
+alone cannot promise one visible remote comment. Credential custody remains
+with existing owners. A required agent-non-readable credential guarantee needs
+its own qualified profile; this does not mandate a proxy or installation
+credential for every supported connector.
+
+For connector intake, bind dedupe identity to the authenticated source and
+transport. Prefer provider-authenticated delivery identity where available;
+otherwise declare the qualified alternative and replay/retention envelope.
+An unsigned header alone is not trusted identity. Do not invent a universal
+retention duration or a signed-ID capability that a provider does not supply.
+
+The OpenHands audit raises delivery and intake-boundary questions from source,
+without executing duplicate effects or replay
+([H-4 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c9db68c774ed54763c0aea1d5933996ee4ffee65/docs/competitors/openhands-capability-audit-2026-12-03.md#openhands-h-4)).
 
 ## Source-control effects bound to a principal (2026-12-04)
 
-A push, a pull request or a status read on a source-control host acts with
-someone's credential. Scenario: a team shares one deployment token, and an
-Agent working for one member pushes to a repository that member may not write
-to. The decision must define that each such effect is bound to one principal
-and one credential generation, and that without a bound credential the effect
-is refused, never performed under another member's token or a deployment-wide
-one.
+For a source-control capability, retain the authorized principal, resource and
+operation scope, and current credential binding/generation at the existing
+effect owner. A missing or stale grant refuses the operation; no adapter may
+silently borrow another person's or an ambient deployment token.
 
-A comparable product, OpenHands, attaches every saved secret to every
-conversation on a shared server, and all server keys are equivalent
-([source audit](https://github.com/agent-teams-ai/engineering-research/blob/49aefff/docs/competitors/openhands-capability-audit-2026-12-03.md#defects-and-risks)).
+Authorized installation, service or machine principals remain valid. A shared
+credential is neither sufficient authorization nor inherently forbidden: its
+qualified scope and current delegated authority determine the permitted use.
+Reads retain their access/disclosure policy, while mutations use the
+target-aware effect and uncertainty rules above. This selects no new connector
+context while OD-034 remains deferred.
+
+The OpenHands audit distinguishes shared-server secret scope from automation
+organization/service-account checks; those profiles cannot be conflated
+([H-6 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c9db68c774ed54763c0aea1d5933996ee4ffee65/docs/competitors/openhands-capability-audit-2026-12-03.md#openhands-h-6)).
 
 ## Resolution
 

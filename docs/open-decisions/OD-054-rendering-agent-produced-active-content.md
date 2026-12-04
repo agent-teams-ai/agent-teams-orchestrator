@@ -91,7 +91,7 @@ A pinned source audit describes T3 Code's agent-HTML path using an opaque
 sandboxed origin with broader network and sibling-file access than its
 extension surface. This is source-read evidence for the cited HTML paths, not
 an executed result or one policy to copy onto every SVG, PDF or viewer
-([source audit](https://github.com/agent-teams-ai/engineering-research/blob/b815a14/docs/competitors/t3code-capability-audit-2026-12-03.md#defects-and-risks)).
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/de54a549d9ed585259db26607e0e834daa73ce97/docs/competitors/t3code-capability-audit-2026-12-03.md#defects-and-risks)).
 
 ## Acceptance criteria
 
@@ -117,16 +117,23 @@ they do not select active rendering over the smaller alternatives.
 
 ## Opening rendered output outside its frame (2026-12-04)
 
-An isolated inline preview does not help if the same artifact can be opened in
-a new tab on the client's own origin. The decision must cover every way an
-artifact is opened (inline, new tab or window, download) and require that a
-response serving agent-produced content always carries the selected isolation
-policy itself, rather than relying on the frame that embeds it.
+An isolated inline preview does not qualify a different active-opening path.
+For each supported format and client target, a new tab/window or other active
+view must preserve the selected audience, origin/session and capability
+boundary, or refuse that rendering. A response policy, isolated serving origin
+or qualified existing viewer may supply it; one embedding frame alone is not
+evidence for a separate navigation route.
 
-A comparable product, OpenHands, sandboxes its inline file preview but offers
-an "open in new window" link to a bare file response, which in the documented
-single-origin deployment runs on the origin that stores every backend key
-([source audit](https://github.com/agent-teams-ai/engineering-research/blob/49aefff/docs/competitors/openhands-capability-audit-2026-12-03.md#defects-and-risks)).
+Inert/source display and authorized downloads retain their declared disclosure
+policy. A download does not promise isolation after execution in an external
+application, and this proposal does not mandate universal sandbox headers for
+every file or a new renderer. Acceptance should exercise the actual selected
+opening paths and an unsupported-path refusal.
+
+The OpenHands source read motivates checking alternate views; it does not
+establish executed session access or one response policy suitable for every
+format
+([H-7 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c9db68c774ed54763c0aea1d5933996ee4ffee65/docs/competitors/openhands-capability-audit-2026-12-03.md#openhands-h-7)).
 
 ## Resolution
 

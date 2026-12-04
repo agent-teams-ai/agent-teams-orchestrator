@@ -88,18 +88,21 @@ budgets, and safe fallback behavior for every tier.
 
 ## Activation scope and integrity of UI extensions (2026-12-04)
 
-Scenario: on a shared deployment, one administrator enables a UI extension and
-its code starts running in every member's client, next to their session. Later
-the installed bundle changes on disk and clients load the new bytes. The
-decision must define who may activate a UI extension and for whom (one person,
-a Team, the tenant), that activation of code running in other people's clients
-is a governance action under OD-012, and that a client refuses to load bytes
-that differ from the activated digest (ADR-0095, OD-043).
+Scenario: a shared deployment activates an extension for an audience, then its
+bundle changes without a reviewed activation. Clarify the authorized activating
+principal, intended audience and admitted artifact identity through OD-012,
+ADR-0095 and OD-043. Activation for other users needs the corresponding
+governance grant, not a new human prompt for each permitted load.
 
-A comparable product, OpenHands, enables a Canvas extension with one
-server-side flag for everyone using the server, runs it in the Canvas origin
-where every backend key is stored, and re-reads the bundle from disk without a
-digest check ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/49aefff/docs/competitors/openhands-capability-audit-2026-12-03.md#defects-and-risks)).
+The selected client/loader profile must bind executed bytes to that admitted
+artifact and reject mismatch before execution. A qualified trusted delivery or
+loader boundary may provide the check; this does not mandate a second
+client-side artifact registry or duplicate signature machinery. Keep the
+existing rendering and capability tiers available.
+
+OpenHands' shared Canvas activation is source evidence for an audience/integrity
+question within a trusted-operator model, not an executed tenant-boundary bypass
+([H-5 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c9db68c774ed54763c0aea1d5933996ee4ffee65/docs/competitors/openhands-capability-audit-2026-12-03.md#openhands-h-5)).
 
 ## Resolution
 
