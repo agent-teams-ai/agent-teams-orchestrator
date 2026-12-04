@@ -363,15 +363,15 @@ remain provable.
 
 The quality lanes are deliberately different:
 
-| Lane                   | Command                              | Policy                                                                         |
-| ---------------------- | ------------------------------------ | ------------------------------------------------------------------------------ |
-| Focused fast feedback  | `pnpm lint:fast:files -- <paths>`    | Blocking rules for files being edited                                          |
-| Focused typed feedback | `pnpm lint:type-aware:files <paths>` | Blocking typed safety for one or more explicit TypeScript files or directories |
-| Repository fast gate   | `pnpm lint:fast`                     | Blocking correctness, suspicious-code, runtime, test, and boundary rules       |
-| Type-aware gate        | `pnpm lint:type-aware`               | Blocking typed safety over production TypeScript roots                         |
-| Full lint gate         | `pnpm lint`                          | Fast, type-aware, suppression-policy, and lint-configuration conformance       |
-| Durable workflow research | `pnpm research:od035:check` | Strict TypeScript and protected typed lint for the disposable engine fixtures |
-| Evaluation lane        | `pnpm lint:advisory`                 | Non-blocking bounded complexity and modernization findings                     |
+| Lane                      | Command                              | Policy                                                                         |
+| ------------------------- | ------------------------------------ | ------------------------------------------------------------------------------ |
+| Focused fast feedback     | `pnpm lint:fast:files -- <paths>`    | Blocking rules for files being edited                                          |
+| Focused typed feedback    | `pnpm lint:type-aware:files <paths>` | Blocking typed safety for one or more explicit TypeScript files or directories |
+| Repository fast gate      | `pnpm lint:fast`                     | Blocking correctness, suspicious-code, runtime, test, and boundary rules       |
+| Type-aware gate           | `pnpm lint:type-aware`               | Blocking typed safety over production TypeScript roots                         |
+| Full lint gate            | `pnpm lint`                          | Fast, type-aware, suppression-policy, and lint-configuration conformance       |
+| Durable workflow research | `pnpm research:od035:check`          | Strict TypeScript and protected typed lint for the disposable engine fixtures  |
+| Evaluation lane           | `pnpm lint:advisory`                 | Non-blocking bounded complexity and modernization findings                     |
 
 The advisory lane runs fast repository-wide analysis first, then limits its
 type-aware pass to materialized paths from the package catalog. Invalid fixtures

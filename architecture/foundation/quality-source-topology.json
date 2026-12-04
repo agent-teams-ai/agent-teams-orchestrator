@@ -1,10 +1,6 @@
 {
   "schemaVersion": 1,
-  "censusRoots": [
-    "apps",
-    "packages",
-    "tooling"
-  ],
+  "censusRoots": ["apps", "packages", "tooling"],
   "packageRoots": [
     ".",
     "packages/contexts/agent-context",
@@ -19,9 +15,6 @@
     "packages/contexts/agent-context/tests",
     "packages/platform/local-host-control/tests"
   ],
-  "excludedRoots": [
-    "scripts",
-    "tooling"
-  ],
+  "excludedRoots": ["scripts", "tooling"],
   "toolingFiles": []
 }
