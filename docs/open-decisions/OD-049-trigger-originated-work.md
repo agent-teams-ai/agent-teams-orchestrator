@@ -203,6 +203,22 @@ including a timeout after possible acceptance, as "not delivered" and opens a
 second run, and drops the twenty-first queued follow-up with a log line
 ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/49aefff/docs/competitors/openhands-capability-audit-2026-12-03.md#defects-and-risks)).
 
+## Trigger editor versus acting principal (2026-12-04)
+
+The person who edits a trigger is not necessarily the principal it acts as.
+Scenario: an administrator changes the prompt of a member's trigger; the next
+occurrence runs as the member, with the member's credentials, doing what the
+administrator wrote. The decision must choose whether an edit re-binds the
+acting principal to the editor, requires the acting principal's acceptance, or
+is limited to the intersection of both principals' grants. Trigger definitions
+imported from version control carry the committer's provenance and never the
+importing principal's authority.
+
+A comparable product, OpenHands, lets an administrator edit a member's
+automation while it keeps running as the member, and lets anyone with write
+access to a synced repository define automations that run as the configuration
+owner ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/49aefff/docs/competitors/openhands-capability-audit-2026-12-03.md#defects-and-risks)).
+
 ## Resolution
 
 Open. When resolved, set `status: resolved`, add `resolved_by: ADR-NNNN`, and
