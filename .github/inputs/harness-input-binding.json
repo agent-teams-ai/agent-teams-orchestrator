@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "kind": "orchestrator-v6-physical-harness-inputs",
+  "scope": "immutable-inputs-only",
+  "qualificationAuthority": false,
+  "adoptionAuthorized": false,
+  "physicalLifecycleExecuted": false,
+  "repository": {
+    "nameWithOwner": "agent-teams-ai/agent-teams-orchestrator",
+    "id": 1310245598
+  },
+  "originalMainRevision": "34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024",
+  "source": {
+    "revision": "9d56a2d35222c350be7084c611fdac0a4ebeed80",
+    "tree": "0ec07faa122270054eae10b301079e184867d4df",
+    "lockSha256": "sha256:7a7814f9cf81b3238c0c4bdb163b07b1e84e52b30ef622127831696b98687620"
+  },
+  "cohort": {
+    "id": "docs-2026-12-03-managed-recovery-v3",
+    "recordDigest": "sha256:dfcfdfb372460ef30c42a817eb7a3b16a0d0e7fcb13084744dbb839663d07c72",
+    "qualificationEventDigest": "sha256:2a75dde946ddb535814b92f71ae046965c773d05193a68b74418d1963d5ca77f",
+    "generation": 3,
+    "policyVersion": "3.3.0",
+    "reusableWorkflow": "84af4b1c47f30cb58cf42002495819fa5289d57d"
+  },
+  "closureSha256": "sha256:ce5c20deb8ae1e6072bbb63c6f1771e3cdf040878ceb61479501abdf39e46d5e",
+  "selectedLock": {
+    "sha256": "sha256:a970c8b4845d92e122e11b71d60d83ae39f4aa9d453ce6826adfac55fb2c39a8",
+    "bytes": 339329,
+    "gitBlob": "6d81651cbb9b931134684097684c1ebb581d6e81",
+    "reportSha256": "sha256:0525dccf6daa745c452c5fb29f840058bfee26d0a22d52f59d628de79270cf1e"
+  },
+  "publishedController": [
+    {
+      "name": "@agent-teams/docs-protocol-agent-teams",
+      "version": "0.11.0",
+      "integrity": "sha512-5y086eLb4/a+QBdcB/Bb3hloWfC5xszTUEjQOrSgeQ9mg6LgHx47iZVAw6J/uTyhpnNZjpFM4RYqEq0JZUdBaA==",
+      "archiveSha256": "f8e2fa320b8734f937ebf75f8c53cde12baf1dbcf9092ddaa04906c2429c3556",
+      "verifiedRegularFiles": 582,
+      "buildIdentity": "sha256:e64627fc631d246a8b1c3ecc014565938da91a28e0b60f82c9702a926baaa9a4"
+    },
+    {
+      "name": "@agent-teams/repository-mutation",
+      "version": "0.5.2",
+      "integrity": "sha512-eK/HsE/1qt+TXzrrbggXykZJXloFZfZD0ZlwdGbm2Jc9O6lAlhu7+w9BdSeryX/vCyMYWeRLv38S/7V717RPMg==",
+      "archiveSha256": "7232f641ad670abccd1af40262c2a49aa699d3dca1eea0598523c7c316e41ceb",
+      "verifiedRegularFiles": 353,
+      "buildIdentity": "sha256:89c1df01b0fd3ea5d8db6adf51fa65a92f8509aaffde78217cb31a2c9084e8e1"
+    }
+  ],
+  "postLifecycleHostCandidate": {
+    "pullRequest": 134,
+    "revision": "92a190944036906aa1871e4206d415686240d2b3",
+    "status": "separate-current-host-integration-required"
+  },
+  "lateBoundAuthority": {
+    "requiredEnvironment": [
+      "E2E_EXPECTED_AUTHORITY_REVISION",
+      "E2E_EXPECTED_AUTHORITY_TREE"
+    ],
+    "mustEqualCurrentProtectedCentralMain": true,
+    "noFallback": true
+  },
+  "controllerInstallation": {
+    "controller-package.json": "sha256:c69495345d9717498609a21d7d0ddb4fbc7885caf39bc7de20057b2317ac7abb",
+    "controller-package-lock.json": "sha256:66bf7fe25272b6df73ae2dd7f0c1beaaad790009f3a4599c41b2bc4f64e42c8f"
+  }
+}
