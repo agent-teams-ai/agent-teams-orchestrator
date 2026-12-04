@@ -215,9 +215,9 @@ That historical correction remains in the new published runner. The new tooling
 candidate needs its own installed/native evidence; older successful runs do not
 qualify the new lock or profile. Historical rejecting evidence remains retained.
 
-Current Docs validation uses the canonical inputless
-[ordinary caller](../../.github/workflows/docs-protocol.yml), the exact registry
-package in the manifest and native lockfile, and the inert
+Current Docs validation uses the canonical
+[ordinary caller](../../.github/workflows/docs-protocol.yml) without inputs, the
+exact registry package in the manifest and native lockfile, and the inert
 [Docs profile](../../architecture/foundation/docs-protocol.yaml). It reuses the
 producer's qualified release evidence and runs the actual installed Docs check
 plus the full existing consumer gate. A compatible package update follows a
@@ -495,7 +495,7 @@ needs its separate Dapr role evidence. Rollback: refuse the new scope; no second
 handwritten assembly path or same-process substitute for an adopted service.
 
 **T5 — Docs authoring and managed transitions.** Engineering/tooling owns the
-inert authoring profile, skill, canonical inputless caller and exact installed
+inert authoring profile, skill, canonical caller without inputs and exact installed
 package. Ordinary authoring requires the actual Docs check and full consumer gate
 at the same revision. The completed managed recovery remains historical evidence.
 A future managed install, migration or restore separately coordinates applicable
