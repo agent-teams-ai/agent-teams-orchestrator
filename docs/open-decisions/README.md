@@ -76,6 +76,8 @@ work for V1, without becoming resolved merely from that target selection.
 | OD-051 | [OD-051: Turn Revert Semantics](OD-051-turn-revert-semantics.md) | run-orchestration | Open |
 | OD-052 | [Source-Trust Containment](OD-052-source-trust-containment.md) | policy-risk | Open |
 | OD-053 | [Agent Working Memory](OD-053-agent-working-memory.md) | architecture/domain | Open |
+| OD-054 | [Rendering Agent-Produced Active Content](OD-054-rendering-agent-produced-active-content.md) | execution-observation | Open |
+| OD-055 | [Plan-First Execution](OD-055-plan-first-execution.md) | run-orchestration | Open |
 
 Use the [open-decision template](../templates/open-decision.md) for new entries.
 CI verifies that every record is listed and that table owner and status match its
