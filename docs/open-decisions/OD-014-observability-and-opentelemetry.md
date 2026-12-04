@@ -102,9 +102,11 @@ measured leakage from every export surface
 
 ## Who may widen an export policy (2026-12-04)
 
-An existing bounded export policy may authorize automation, but creating or
-widening one is the OD-012 disclosure-consent governance action. Automation
-cannot create the policy that then authorizes it
+An existing bounded export policy may authorize automation. Creating or widening
+one follows OD-012's owner-selected governance classification: a process cannot
+supply its own missing disclosure authority. Independently granted, bounded
+machine policy administration remains available; human-only changes still need
+the selected human-presence proof
 ([CR-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/392a45bcf090b198688a569bfd18f8a69c0e0dff/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-3)).
 
 ## Durable buffers hold only the redacted signal (2026-12-04)
@@ -116,12 +118,15 @@ class and is purged after delivery or expiry under OD-029. An event too large
 for the pipeline is truncated or refused, never stored raw.
 
 Scenario: content export is off and a large event exceeds the inline limit. No
-raw prompt or output is written to storage, and an erasure request leaves no
-buffered copy behind.
+raw prompt or output is written to storage. Fulfilling an erasure request also
+accounts for eligible buffered copies under the selected retention and deletion
+policy, which defines the scope and completion timing.
 
-The pinned Dify enterprise telemetry gateway spills large payloads to object
-storage before its content filter runs, and no deletion of them was found
-([DF-6 source audit](https://github.com/agent-teams-ai/engineering-research/blob/5ba73e1910f8fa63a18587634a8a9b00457656af/docs/competitors/dify-capability-audit-2026-12-04.md#dify-df-6)).
+The inspected Dify enterprise metric/log gateway spills large payloads to object
+storage before its content filter runs. No deletion was found in that inspected
+path; external storage retention remains unknown
+([original DF-6 source audit](https://github.com/agent-teams-ai/engineering-research/blob/5ba73e1910f8fa63a18587634a8a9b00457656af/docs/competitors/dify-capability-audit-2026-12-04.md#dify-df-6);
+[reviewed telemetry scope and limits](https://github.com/agent-teams-ai/engineering-research/blob/096b65dd1475712b6fa0350b51d80d72f570f546/docs/competitors/dify-capability-audit-2026-12-04.md#knowledge-connectors-and-telemetry)).
 
 ## Resolution
 

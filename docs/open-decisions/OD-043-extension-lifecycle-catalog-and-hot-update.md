@@ -624,15 +624,20 @@ values by name ([M-5 source audit](https://github.com/agent-teams-ai/engineering
 
 ## Attaching development code is an activation (2026-12-04)
 
-A remote or debug attach, a linked local build or an unpacked package that
-makes extension code callable is an activation for every policy purpose:
-publisher and source policy, digest requirements, consent and the OD-012
-human-presence rule apply. Otherwise the attach is confined to a declared
-development scope. It is callable only from Runs its developer starts, receives
-no other principal's credentials, content or provider bindings, and never
-replaces or shadows an installed extension for anyone else. Attach credentials
-are per developer, short-lived and revocable; a scope-wide shared key is not a
-per-developer grant.
+A remote or debug attach, a linked local build or an unpacked package that makes
+extension code callable remains subject to ADR-0095 and the selected
+publisher/source, digest, consent, authority and isolation requirements.
+OD-012's human-presence rule applies to changes classified as human-only; an
+already authorized development or service workflow may attach within its
+explicit grant and qualified profile. An attach never gains another principal's
+credentials, content or provider binding, or replaces or shadows an installed
+extension, merely by declaring its id.
+
+A confined developer-only profile, callable only from that developer's Runs and
+without other principals' data or bindings, is one smaller alternative. It is
+not the only permitted development workflow. Credential identity, custody,
+lifetime and revocation follow the selected profile; a shared key does not
+establish an individual developer's identity or human presence.
 
 Scenario: under an official-only install policy, a member attaches a local
 process declaring the id of an installed model provider. Teammates' Runs keep
@@ -651,8 +656,9 @@ a typed projection of the inputs the extension's declared operation needs, such
 as the authorization code, the Host-validated state, or a payload with the
 signature headers needed to verify it. Product session cookies, authorization
 headers, CSRF tokens and other Host-issued credentials are never relayed. The
-Host checks the initiator and state binding before relaying. A client secret
-the exchange needs reaches the extension only through its explicit binding.
+Host checks the applicable protocol-specific initiator and state bindings before
+relaying. A client secret the exchange needs reaches the extension only through
+its explicit binding.
 The section above covers tool arguments, not inbound requests.
 
 Scenario: an administrator connects an OAuth tool, and the browser returns to
