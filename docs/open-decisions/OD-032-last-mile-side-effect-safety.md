@@ -470,7 +470,7 @@ intent needs a new request. Validate the arguments against the selected tool
 schema and request scope before recording the decision. Retain requested and
 executed input plus the decider as structured facts, subject to their disclosure
 policy. An unsupported edit is refused rather than approximated. Provider
-permission mapping remains with [runtime proposal ADR-0102](https://github.com/agent-teams-ai/agent-runtime/pull/280).
+permission mapping remains with [proposed runtime ADR-0102](https://github.com/agent-teams-ai/agent-runtime/blob/bb17ed693c88440f4891b3eacf6edbc922633b5f/docs/decisions/0102-provider-permission-option-mapping.md).
 
 The pinned LangGraph audit contrasts permissive batched edits with a stricter
 per-call mode. This is a qualification scenario for the selected profile, not a
@@ -511,8 +511,8 @@ Only for a profile that offers a code-execution tool with host-tool callbacks.
 Each nested call passes the same grant, source-trust and approval checks as a
 direct call. The execution budget counts host-tool time. Approving a program
 names its effective nested tool set and does not cover tools added later.
-OD-052 keeps egress and containment; runtime ADR-0098 keeps host resource
-limits.
+OD-052 keeps egress and containment; proposed runtime ADR-0098 would keep host
+resource limits.
 
 The pinned Microsoft Agent Framework CodeAct proposal grants one approval to
 the whole execution, and its sandbox budget, network allow-list and labels do
@@ -530,9 +530,9 @@ suggested choice before it counts; the text is kept as the decider's comment.
 
 Scenario: an approval reaches a person through the OD-026 push channel. The
 reply is empty, or reads "approve once the legal line is removed". Neither
-records an approval, and the unchanged action does not dispatch. Runtime
-ADR-0102 already refuses authority from a provider option's position or label;
-this is the product-side mirror for a person's reply.
+records an approval, and the unchanged action does not dispatch. Proposed
+runtime ADR-0102 would refuse authority from a provider option's position or
+label; this is the product-side mirror for a person's reply.
 
 The pinned CrewAI generic review maps an empty reply to its default or first
 option and has a model choose an option for free text; CrewAI's own tool
