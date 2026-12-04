@@ -60,6 +60,7 @@ overengineering
 Oxlint
 oxlintrc
 Pagefind
+Paradev
 PITR
 ponyfill
 ponyfills
