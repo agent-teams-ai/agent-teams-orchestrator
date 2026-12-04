@@ -518,6 +518,27 @@ The pinned Microsoft Agent Framework CodeAct proposal grants one approval to
 the whole execution, and its sandbox budget, network allow-list and labels do
 not reach nested host-tool calls ([M-6 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c6abd691f5eacd1b04ef5b95cea662c48cfda2e7/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-6)).
 
+## A grant is an explicit choice (2026-12-04)
+
+Items 2 and 5 name the outcome kinds; this states how a reply becomes one. Only
+an explicit, enumerated choice by an eligible decider, bound to the request,
+records a grant. An empty reply, a timeout, a default option or text that does
+not match exactly records no grant: the request stays pending under its expiry,
+records a non-granting outcome, or asks for an explicit choice. A model or
+parser may suggest how to read free text, but the decider confirms the
+suggested choice before it counts; the text is kept as the decider's comment.
+
+Scenario: an approval reaches a person through the OD-026 push channel. The
+reply is empty, or reads "approve once the legal line is removed". Neither
+records an approval, and the unchanged action does not dispatch. Runtime
+ADR-0102 already refuses authority from a provider option's position or label;
+this is the product-side mirror for a person's reply.
+
+The pinned CrewAI generic review maps an empty reply to its default or first
+option and has a model choose an option for free text; CrewAI's own tool
+approval instead accepts only the exact token and defaults to reject
+([CR-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/4a897c4311333a82a86e845601662b4f5843f932/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-1)).
+
 ## Resolution
 
 Open. The first accepted ADR must be based on one complete reversible adapter
