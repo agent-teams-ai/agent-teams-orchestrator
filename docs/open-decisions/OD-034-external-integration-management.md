@@ -67,6 +67,18 @@ select a new bounded context, or authorize an integration package.
 - The decision does not create a universal webhook hub or let adapters own
   product semantics.
 
+## Delegated consent missing during a Run (2026-12-04)
+
+For when this decision is resumed. If a tool needs the acting principal's
+delegated grant and the grant is absent, the Run yields a typed
+consent-required outcome addressed only to that principal. The remaining
+actions in that step do not run, and no token value enters agent context
+(runtime ADR-0101). Resume follows runtime ADR-0091 reply binding.
+
+The pinned Microsoft Agent Framework Foundry hosting turns a missing OAuth
+grant into a consent request and an incomplete response, with the token held
+by the platform proxy ([M-8 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c6abd691f5eacd1b04ef5b95cea662c48cfda2e7/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-8)).
+
 ## Resolution
 
 Deferred until a concrete external connector enters product scope. No package or
