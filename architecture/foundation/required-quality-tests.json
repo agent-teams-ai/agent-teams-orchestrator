@@ -23,77 +23,98 @@
       "kind": "test"
     },
     {
-      "file": "scripts/architecture/quality-source-coverage.test.mjs",
+      "file": "scripts/architecture/quality-source-coverage.test.ts",
+      "names": [
+        "fixture paths reject traversal, absolute paths, and symlink escapes"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/architecture/quality-source-coverage.test.ts",
+      "names": [
+        "quality topology rejects package catalog paths outside the repository"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/architecture/quality-source-coverage.test.ts",
+      "names": [
+        "quality topology refuses external projection inputs and production roots"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/architecture/quality-source-coverage.test.ts",
       "names": [
         "active coverage binds exact tools, authority, scope and a single full typed route"
       ],
       "kind": "test"
     },
     {
-      "file": "scripts/architecture/quality-source-coverage.test.mjs",
+      "file": "scripts/architecture/quality-source-coverage.test.ts",
       "names": [
         "adoption pins the installed Foundation and Docs adapter"
       ],
       "kind": "test"
     },
     {
-      "file": "scripts/architecture/quality-source-coverage.test.mjs",
+      "file": "scripts/architecture/quality-source-coverage.test.ts",
       "names": [
         "published coverage accepts the real consumer profile"
       ],
       "kind": "test"
     },
     {
-      "file": "scripts/architecture/quality-source-coverage.test.mjs",
+      "file": "scripts/architecture/quality-source-coverage.test.ts",
       "names": [
         "published typed closure rejects unclassified selectors and weaker protection"
       ],
       "kind": "test"
     },
     {
-      "file": "scripts/architecture/quality-source-coverage.test.mjs",
+      "file": "scripts/architecture/quality-source-coverage.test.ts",
       "names": [
         "projection rejects omission and source or standard drift"
       ],
       "kind": "test"
     },
     {
-      "file": "scripts/architecture/quality-source-coverage.test.mjs",
+      "file": "scripts/architecture/quality-source-coverage.test.ts",
       "names": [
-        "flat reader projection remains bounded to the adopted v1.1 profile"
+        "neutral quality topology remains bound to the adopted v1.1 authority"
       ],
       "kind": "test"
     },
     {
-      "file": "scripts/architecture/quality-source-coverage.test.mjs",
+      "file": "scripts/architecture/quality-source-coverage.test.ts",
       "names": [
-        "flat reader projection rejects declared or materialized v1.1 constructs"
+        "neutral quality topology retains declared and materialized construct guards"
       ],
       "kind": "test"
     },
     {
-      "file": "scripts/architecture/quality-source-coverage.test.mjs",
+      "file": "scripts/architecture/quality-source-coverage.test.ts",
       "names": [
         "published coverage rejects an unclassified new workspace package"
       ],
       "kind": "test"
     },
     {
-      "file": "scripts/architecture/quality-source-coverage.test.mjs",
+      "file": "scripts/architecture/quality-source-coverage.test.ts",
       "names": [
         "projection rejects missing production source"
       ],
       "kind": "test"
     },
     {
-      "file": "scripts/architecture/quality-source-coverage.test.mjs",
+      "file": "scripts/architecture/quality-source-coverage.test.ts",
       "names": [
         "published coverage rejects missing and non-regular declared inputs"
       ],
       "kind": "test"
     },
     {
-      "file": "scripts/architecture/quality-source-coverage.test.mjs",
+      "file": "scripts/architecture/quality-source-coverage.test.ts",
       "names": [
         "installed typed gate rejects an unknown assertion bridge by default"
       ],
@@ -110,6 +131,13 @@
       "file": "scripts/architecture/required-quality-tests.test.mjs",
       "names": [
         "mandatory selection rejects dropping a whole protected file"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/architecture/required-quality-tests.test.mjs",
+      "names": [
+        "mandatory contract rejects removing a critical identity while all protected files remain selected"
       ],
       "kind": "test"
     },

@@ -368,22 +368,27 @@ per-pair bot rate limit
 
 ## Outbound completion callbacks (2026-12-04)
 
-If the product offers completion callbacks to external endpoints, they follow
-these rules:
+If completion callbacks are selected, qualify them through the existing
+notification/effect owner and ADR-0055 egress boundary:
 
-- the payload is a minimal typed outcome projection (ids, status, evidence
-  reference) and never carries acting-principal identity, permissions,
-  forwarded headers or configuration;
-- each delivery has a stable delivery id and a signature from a rotatable key
-  held as a `SecretRef`;
-- delivery goes through the owner's durable outbox with bounded retries and a
-  recorded final failure, never an in-process best effort;
-- an authorized principal registers each destination under ADR-0055 egress
-  policy; a request cannot supply one.
+- publish a minimal typed outcome projection with recipient-authorized fields.
+  Exclude raw credentials, forwarded authorization headers and unrelated Run
+  configuration; identity fields need a declared disclosure purpose;
+- retain a stable logical delivery identity and use the selected authenticated
+  delivery profile. A signed-webhook profile keeps rotatable signing material
+  behind `SecretRef`; this does not require a second custom signing service;
+- use the owner's durable outbox and bounded delivery policy. Target support
+  determines deduplication and reconciliation; lost acknowledgement can leave
+  an `unknown` outcome, not a proven failure or permission to duplicate an effect;
+- resolve the destination under current owner authorization and egress policy
+  before each attempt. Request-supplied data alone cannot authorize an arbitrary
+  destination; no new global destination registry is selected here.
 
-LangGraph's Agent Server posts the whole run record, including user identity
-and forwarded headers, in-process and unsigned, to a request-supplied URL
-([L-4 source audit](https://github.com/agent-teams-ai/engineering-research/blob/6aff0d7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-4)).
+The pinned Agent Server source audit describes in-process, unsigned delivery
+of a Run record that can include identity/configuration and forwarded headers.
+That motivates payload and delivery qualification; it is not evidence that
+all deployment profiles expose the same data or guarantees
+([L-4 source audit](https://github.com/agent-teams-ai/engineering-research/blob/28f927f6936f8112c2ac36039fa140b84f6045c7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-4)).
 
 ## Resolution
 

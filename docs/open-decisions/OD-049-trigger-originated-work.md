@@ -246,17 +246,24 @@ outages
 
 ## Agent definition version per occurrence (2026-12-04)
 
-Each occurrence records the exact Agent and Team definition versions it ran
-with. A trigger either pins a version or follows the current one, by explicit
-choice recorded on the trigger. A new version that widens tools, credentials or
-effect scope does not reach an existing unattended trigger until an authorized
-principal accepts it for that trigger, under the editor and acting-principal
-rule above. A narrowing version may apply directly.
+An occurrence records its effective Team version and the exact Agent definition
+versions referenced by that Team. ADR-0100 already requires an explicit,
+revision-guarded Team edit to adopt a new Agent definition; a later Agent edit
+never mutates an existing Team or active Run implicitly.
 
-Scenario: a nightly trigger was created while its Agent had read-only tools; a
-later version adds a write tool and the next occurrence silently uses it.
-LangGraph crons resolve the assistant's latest version on each fire
-([L-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/6aff0d7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-3)).
+Whether a trigger pins a Team version or resolves the current authorized Team
+at admission remains a choice here. Both alternatives retain the effective
+versions and current acting authority. A definition update cannot widen the
+trigger's standing grant. Reuse qualified delegated management where permitted;
+no new person prompt is required solely because a version number changed.
+Removing a tool is not, by itself, proof that an update is compatible or safe
+for an existing trigger.
+
+Scenario: an Agent definition gains a write tool after a nightly trigger was
+created. The next occurrence must not silently acquire a broader grant. The
+LangGraph audit describes resolving an assistant's latest version on each fire;
+that is a comparison input, not the selected Team-version contract
+([L-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/28f927f6936f8112c2ac36039fa140b84f6045c7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-3)).
 
 ## Resolution
 

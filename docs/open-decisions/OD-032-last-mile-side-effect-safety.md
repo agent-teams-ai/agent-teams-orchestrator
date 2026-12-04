@@ -448,34 +448,34 @@ organization/service-account checks; those profiles cannot be conflated
 
 ## Recorded rejections stay terminal (2026-12-04)
 
-Whether an action needed approval is fixed and stored with the request when it
-is created. A recorded reject or expiry is terminal for that exact action
-identity, whatever a later policy, label or predicate evaluation says. A policy
-change may add a requirement to a pending request; it never removes a recorded
-refusal or turns it into a dispatch. A new attempt is a new request with its
-own identity.
+Record the approval requirement and policy basis when an action request is
+created. A recorded rejection or expiry is terminal for that exact action
+identity; later policy evaluation cannot convert it into a dispatch. Current
+authorization and policy may still tighten a pending request. A new attempt
+needs a new request identity and its own current checks; it does not reuse a
+rejected answer as approval.
 
 Scenario: a person rejects a production deploy. Before the turn continues, a
-target label changes and re-evaluation says no approval is needed. The deploy
-must stay refused. LangGraph's approval middleware documents the opposite for
-its re-evaluated gate
-([L-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/6aff0d7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-1)).
+target label changes and re-evaluation says no approval is needed. The same
+request stays refused. The pinned LangGraph middleware documents a conditional
+profile where a re-evaluated predicate instead skips the recorded answer
+([L-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/28f927f6936f8112c2ac36039fa140b84f6045c7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-1)).
 
 ## Approvals that carry modified input (2026-12-04)
 
 If the product lets a reviewer approve with changed input, that is a distinct
 decision kind, allowed only when the request's policy permits editing. The
-tool and target stay fixed. New arguments are validated against the tool
-schema and the request's scope before the decision is recorded, and they
-cannot widen it. The record keeps the requested and the executed input and the
-decider as structured facts; observation shows what actually ran. An edit the
-profile cannot express is refused rather than approximated. Runtime mapping of
-provider permission answers stays with proposed runtime ADR-0102.
+approved tool, target and authorized effect scope stay fixed; a different
+intent needs a new request. Validate the arguments against the selected tool
+schema and request scope before recording the decision. Retain requested and
+executed input plus the decider as structured facts, subject to their disclosure
+policy. An unsupported edit is refused rather than approximated. Provider
+permission mapping remains with [runtime proposal ADR-0102](https://github.com/agent-teams-ai/agent-runtime/pull/280).
 
-LangGraph's default batched mode lets an edit redirect to any other tool of
-the agent without that tool's approval rules, and records the executed call
-only as optional text
-([L-2 source audit](https://github.com/agent-teams-ai/engineering-research/blob/6aff0d7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-2)).
+The pinned LangGraph audit contrasts permissive batched edits with a stricter
+per-call mode. This is a qualification scenario for the selected profile, not a
+requirement to support editing or to copy either middleware design
+([L-2 source audit](https://github.com/agent-teams-ai/engineering-research/blob/28f927f6936f8112c2ac36039fa140b84f6045c7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-2)).
 
 ## Resolution
 

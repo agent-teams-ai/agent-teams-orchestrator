@@ -40,6 +40,7 @@ These are comparative **research records**, not approved implementation contract
 
 ## Foundation
 
+- [Orchestrator Full Foundation Review 2026-11-26](orchestrator-full-foundation-review-2026-11-26.md)
 - [Foundation spike evidence, 2026-07-25](foundation-spike-evidence-2026-07-25.md)
 - [Foundation evidence audit manifest, 2026-07-26](foundation-spike-evidence-manifest-2026-07-26.md)
 

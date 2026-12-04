@@ -110,16 +110,19 @@ with cleanup recorded
 
 ### Effects from the handoff turn (2026-12-04)
 
-Release evidence also covers the turn that requested the handoff: each tool
-call issued in that turn has a recorded terminal or `unknown` outcome before
-the target is dispatched, and the target never inherits an unresolved call
-silently. Competing handoff requests for the same Work from one turn yield
-exactly one committed handoff and a recorded conflict for the others.
+For the selected handoff profile, release evidence also accounts for admitted
+tool calls issued by the source in that turn: each has a terminal or `unknown`
+outcome before dispatch of the target. Unknown effects retain their identity
+and reconciliation obligation under OD-032; handoff neither marks them
+successful nor authorizes replay. The target must not inherit them silently.
+Competing handoff requests for the same Work permit at most one authorized
+handoff transition; the other requests receive an explicit conflict or refusal.
+Reuse the existing Work, Run and effect owners rather than a new turn coordinator.
 
-In LangGraph's swarm package, the first handoff in a turn aborts the node:
-a second handoff is dropped and a sibling tool's effect happens without a
-recorded result (inferred from source, not executed;
-[L-5 source audit](https://github.com/agent-teams-ai/engineering-research/blob/6aff0d7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-5)).
+The pinned LangGraph swarm source suggests that a parent handoff can discard
+another handoff or a sibling tool's result. This is an inferred control-flow
+risk, not an executed outcome or a guarantee about every agent composition
+([L-5 source audit](https://github.com/agent-teams-ai/engineering-research/blob/28f927f6936f8112c2ac36039fa140b84f6045c7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-5)).
 
 ## Current leading Run matrix
 
