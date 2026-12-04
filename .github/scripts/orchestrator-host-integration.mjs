@@ -330,6 +330,9 @@ export function reconcileWorkspace(host, target) {
   assert.ok(host.includes('  - "@agent-teams/feature-module-standard@0.4.3"'));
   assert.ok(host.includes('  - "stack-toolchain@0.3.1"') && host.includes("  bun: true"));
   assert.ok(host.includes("minimumReleaseAge: 0") && !host.includes("tooling-ts6"));
+  // pnpm otherwise retains the preferred 2.8.1 edge for this exact indirect range.
+  host = replaceExactly(host, '  "postcss@8>nanoid": "3.3.18"\n',
+    '  "postcss@8>nanoid": "3.3.18"\n  "tslib@>=2.4.0 <3.0.0-0": "2.9.1"\n');
   return host;
 }
 function parseArgs(argv) {
@@ -506,7 +509,7 @@ async function main() {
   const sourcePackage = JSON.parse(git(args.target, "show", SOURCE + ":package.json"));
   const targetPackage = await json(join(args.target, "package.json"));
   const hostEngine = ">=24.22.3 <25 || >=26.12.1 <27";
-  await writeOwned(args.candidate, "package.json", JSON.stringify(reconcilePackage(hostPackage, sourcePackage, targetPackage), null, 2) + "\n");
+  const reconciledPackage = reconcilePackage(hostPackage, sourcePackage, targetPackage);
   await writeOwned(args.candidate, "pnpm-workspace.yaml", reconcileWorkspace(
     await readFile(join(args.candidate, "pnpm-workspace.yaml"), "utf8"),
     await readFile(join(args.target, "pnpm-workspace.yaml"), "utf8")));
@@ -555,8 +558,8 @@ async function main() {
   assert.equal((await run("node26-version", args.node26, ["--version"])).trim(), "v26.12.1");
   assert.equal((await run("node24-version", args.node24, ["--version"])).trim(), "v24.22.3");
   assert.equal((await pnpm("pnpm-version", ["--version"])).trim(), "11.28.10");
-  await pnpm("lock-generation", ["install", "--lockfile-only", "--ignore-scripts", "--config.engine-strict=true", "--strict-peer-dependencies"]);
 
+  // Reconcile the original foreign graph before changing its managed peer provider.
   const closureInput = await regular(dirname(args.closure), basename(args.closure), 2_097_152);
   assert.equal(sha(closureInput.bytes), INPUT_BINDING.target.closure.digest);
   const yamlEntry = await realpath(createRequire(args.controller).resolve("yaml"));
@@ -646,7 +649,14 @@ async function main() {
     throw new Error("Host selected lock construction refused; canonical closure and foreign projection remain enforced");
   }
   await writeOwned(args.candidate, "pnpm-lock.yaml", lockDraft.bytes);
-  const selectedHostLock = describe("pnpm-lock.yaml", lockDraft.bytes);
+  await writeOwned(args.candidate, "package.json", JSON.stringify(reconciledPackage, null, 2) + "\n");
+  // pnpm owns lockfile formatting; frozen lock-only may change serialization only.
+  await pnpm("lock-format", ["install", "--lockfile-only", "--frozen-lockfile", "--ignore-scripts", "--ignore-pnpmfile",
+    "--config.engine-strict=true", "--strict-peer-dependencies"]);
+  const formattedHostLock = await regular(args.candidate, "pnpm-lock.yaml");
+  assert.deepEqual(yaml.parse(utf8(formattedHostLock.bytes)), yaml.parse(utf8(lockDraft.bytes)),
+    "Frozen lock formatting changed the selected Host dependency graph");
+  const selectedHostLock = describe("pnpm-lock.yaml", formattedHostLock.bytes);
   await pnpm("frozen-install", ["install", "--frozen-lockfile", "--config.engine-strict=true", "--strict-peer-dependencies"]);
   assert.equal(sha((await regular(args.candidate, "pnpm-lock.yaml")).bytes), selectedHostLock.sha256,
     "Frozen installation changed the selected Host lock");
