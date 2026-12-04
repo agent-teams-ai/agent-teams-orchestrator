@@ -12,8 +12,10 @@ related:
   - ADR-0021
   - ADR-0079
   - ADR-0080
+  - ADR-0095
   - OD-031
   - OD-032
+  - OD-043
   - research.identity-provider-comparison-2026-10-21
   - research.iam-critical-decisions-review-2026-10-23
 ---
@@ -226,6 +228,74 @@ connection ownership, worker enrollment, local materialization, and dangerous
 effects remain with OD-034, OD-038, OD-040, and OD-032 respectively; this decision
 must not absorb those lifecycles into a universal IAM service.
 
+### Human-only governance actions and agent-reachable credentials (2026-12-03)
+
+ADR-0095 makes installation consent part of effective extension authority, and
+the selected directions separate delegation (Q06) and exact-action approval
+(Q10). None of them says how the system knows that a human, not an agent acting
+with that human's credential, performed the action. This must be decided before
+the first consent, grant or approval surface exists.
+
+A comparable product shows the failure mode
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/b505eae/docs/competitors/multica-targeted-source-audit-2026-12-03.md#defects-and-risks)).
+It marks plugin administration as human-only, classifies a request as machine
+only when it presents a task token, and treats every other credential as human.
+The owner's long-lived CLI token sits in the home directory of the same OS user
+that runs the agents. A prompt-injected agent can read it and pass every
+human-only check. The ordinary profile in
+[Agent Runtime ADR-0090](https://github.com/agent-teams-ai/agent-runtime/blob/2e4d132ada51aaaf6a8e6c62e7b9f29408d88acb/docs/decisions/0090-ordinary-user-session-codex-execution-profile.md)
+explicitly promises cooperative cleanup, not hostile same-user containment.
+Personal Fully Local enrollment (Q03) must account for that threat model rather
+than infer credential isolation from a separate directory or process.
+
+The decision must define:
+
+- a closed list of **human-only governance actions**. Candidates: extension
+  activation and widened scope consent; approval of expanded tool authority;
+  issuing or renewing delegation and autonomy grants; activating changes to
+  shared policy, skills or Agent authority bindings; exact-action approvals
+  whose selected OD-032 policy requires a human. Preparing an edit is distinct
+  from activating it. Revocation and protective authority reduction need
+  explicit eligibility, including any bounded automated policy;
+- **fail-closed actor classification**. A request is human only with positive
+  proof; an unknown credential source cannot obtain human-only authority.
+  Ordinary authenticated machine operations retain their explicit grants;
+- what counts as **human presence** for those actions;
+- which human-governance or administrative credentials must remain outside
+  agent execution reach (an AR conformance obligation, not an Orchestrator
+  mechanism), without banning explicitly scoped machine credentials.
+
+| Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Production/integration TS LOC (P) | Test/fixture TS LOC (T) | Engineer-days |
+|---|---|---|---|---|---|---|
+| Fail-closed classification plus an action-bound, short-lived human-presence proof from an interactive authenticated session; long-lived CLI and API credentials cannot perform governance actions | 7 | 6 | 8 | 1,200–3,000 | 800–1,800 | 8–18 |
+| Out-of-band confirmation on a second device or by a second approver for every governance action | 6 | 7 | 8 | 1,500–3,500 | 1,000–2,000 | 10–22 |
+| Keep bounded machine operations available but defer human-only actions until human presence and custody are independently qualified | 8 | 2 | 8 for the refusal scope | 200–600 | 150–400 | 2–4 |
+
+P and T are separate incremental estimates. Days assume one experienced
+engineer, existing qualified dependencies and focused review; confidence in
+these estimates is low before a bounded spike. UI, deployment and unlisted
+adapter/platform work remain excluded. These estimates authorize no work.
+
+These planning judgments cover classification, the governance action list and
+proof verification inside the Orchestrator authorization ports. P excludes UI,
+provider-side session features and AR containment work; T separately estimates
+scoped tests. These are not measured reliability. The first alternative depends on the browser session
+custody direction (Q12); its exact proof mechanism, validity, action binding,
+single-use consumption and replay handling are open. Token lifetime alone is
+not proof of human presence. A Desktop or UI
+confirmation alone is weak when an agent can operate the same UI, so the proof
+must not be producible by a process running as the same user without the
+human's interactive participation.
+
+AR owns qualification of the selected execution profile against access to
+human-governance and administrative credentials, including files, environment,
+IPC and interactive surfaces. An ordinary same-user process cannot claim
+hostile isolation from that user. If a required guarantee is unsupported, the
+human-only operation remains unavailable in that profile or uses separately
+qualified custody; ordinary scoped machine coordination remains possible.
+The proposed [AR qualification plan](https://github.com/agent-teams-ai/agent-runtime/pull/277)
+records this dependency and is not passing conformance evidence.
+
 ### Proposed acceptance experiment
 
 Use disposable installations and A/B/neutral organizations, one shared human,
@@ -249,6 +319,12 @@ runs relevant baseline cases; enterprise cases qualify growth separately.
 8. **Independent operation and load:** run standalone without Platform, then
    managed through the same mechanism; ramp measured agent/SSO traffic and record
    tail latency, saturation, token renewal, failures, and recovery.
+9. **Human-only governance:** a disposable fixture exposes representative
+   files, environment and IPC with synthetic credentials. Agent attempts cannot
+   perform human-only activation, scope consent or delegation with those
+   credentials. Unsupported same-user isolation is reported, not certified;
+   ordinary explicitly granted machine commands still work. Unknown credential
+   sources receive no human-only authority, and proofs cannot be replayed.
 
 The owning ADR must record which cases passed, source/configuration revisions,
 custom code and operator work, accepted scope, and remaining gaps. A source

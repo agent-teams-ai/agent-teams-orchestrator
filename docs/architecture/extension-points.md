@@ -246,6 +246,9 @@ forgetting, permissions, and consistency.
 Until that model exists, contexts may use only their own state and published
 contracts. A global mutable memory store is prohibited.
 
+[OD-053](../open-decisions/OD-053-agent-working-memory.md) owns whether a
+persistent Agent gets durable working memory across Runs.
+
 ## Evaluation gates
 
 Eval, review, and merge gates belong to explicit Run Orchestration or Work

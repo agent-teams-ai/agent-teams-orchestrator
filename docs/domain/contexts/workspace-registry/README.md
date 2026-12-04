@@ -12,6 +12,7 @@ related:
   - architecture.context-map
   - OD-011
   - OD-019
+  - OD-050
 ---
 
 # Workspace Registry
@@ -48,6 +49,9 @@ keep their separate owners. [OD-019](../../../open-decisions/OD-019-public-resou
 still owns exact public resource spelling, scope representation, and any API,
 package, code, or persisted-state rename or migration. The terminology selection
 does not admit implementation or complete this dossier's discovery gate.
+
+OD-050 retains the allocation's local resource envelope, preparation and cleanup
+command trust, and release without silent loss of agent work.
 
 Discovery artifacts are not yet complete. Use the
 [bounded-context template](../../../templates/bounded-context.md) before changing
