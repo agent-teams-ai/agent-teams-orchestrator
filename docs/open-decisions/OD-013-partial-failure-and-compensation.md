@@ -90,24 +90,29 @@ unless a future product requirement reopens them through a new decision.
 
 ### Uncertain prior effects in successor context (2026-12-04)
 
-Scenario: a host restart cuts off an Agent while it pushes a branch, and
-reconciliation leaves the push ambiguous. A person approves a successor Run. If
-its Agent Context does not say that the previous attempt may already have
-pushed, the Agent may push or migrate twice. The decision must define a typed
-notice that Run Orchestration hands to Agent Context (ADR-0073) for a successor
-Run: built from reconciliation evidence for each uncertain effect, naming what
-may have happened and what to confirm before repeating it, carrying no raw
-provider content, and creating no automatic continuation.
+Scenario: a host restart interrupts a branch push and reconciliation leaves its
+outcome ambiguous. If the selected Run policy admits an eligible successor,
+its context must not present the earlier attempt as having done nothing.
+Define the purpose-relevant owner facts and references that Run Orchestration
+supplies through the existing Agent Context boundary (ADR-0073), including
+current reconciliation state, known outcomes and remaining uncertainty.
 
-A comparable client, T3 Code, sends a fixed continuation text after a server
-restart telling the agent that earlier commands may or may not have finished
-and to confirm before repeating state-changing actions; it continues
-automatically, which this product does not
+This is an authorized evidence projection, not a new continuation subsystem.
+Current source grants and disclosure policy still apply, and raw provider
+content is not copied into the notice. Context does not replace OD-032
+last-mile checks, authorize a repeated uncertain effect or create a Run.
+The exact projection and its consumer remain to be qualified.
+
+A pinned source audit describes T3 Code's fixed restart text warning that prior
+commands may have finished and should be checked before repeating effects.
+Its automatic continuation is not adopted here
 ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/b815a14/docs/competitors/t3code-capability-audit-2026-12-03.md#orchestrator)).
 
-Acceptance: a successor Run after an ambiguous push receives a notice naming
-the push and its reconciliation state; a successor after a fully reconciled
-attempt receives none; no notice starts a Run by itself.
+Acceptance: an eligible successor after an ambiguous push receives authorized
+owner evidence of that uncertainty. After reconciliation, stale uncertainty
+warnings disappear while verified prior outcomes remain available through
+orientation. Neither the notice nor its removal starts a Run or permits blind
+retry.
 
 ## Resolution
 

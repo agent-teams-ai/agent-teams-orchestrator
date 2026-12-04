@@ -171,17 +171,24 @@ engine.
 
 ## Restore never revives revoked authority (2026-12-04)
 
-Erasure already must survive restore. Authority needs the same rule. Scenario:
-an operator revokes a stolen device and rotates a provider credential, then
-restores last night's backup after a disk failure; the restored state holds the
-old enrollment and credential generation. The decision must define that
-revocation and rotation epochs live outside the restorable snapshot or are
-re-applied before the host reports ready, and that restored grants,
-enrollments, approvals and credential generations are checked against them.
+The archive/continuation rule above already requires current receiving
+authority. Refine its qualification for an installation restored after device
+revocation or credential rotation: historical enrollment, grants, approvals
+and credential references cannot by themselves authorize new effects.
 
-A comparable gateway, OpenClaw, warns that a restore rolls back approvals and
-delivery state, but its backups contain device records and tokens and the
-warning does not mention revocations
+Existing identity, authority, enrollment and credential owners establish
+current applicability before the affected operation is admitted. Compare
+their existing generation/epoch, reconciliation or re-enrollment mechanisms;
+do not mandate one global revocation store or universal backup topology.
+Where fresh evidence cannot be established, refuse the affected authority
+claim while preserving permitted recovery/read-only operation. Unknown prior
+effects still follow OD-032 reconciliation, not blind replay. This record
+does not transfer authority lifecycle ownership into retention policy.
+
+A pinned audit notes that OpenClaw backup documentation discusses rolled-back
+approvals and delivery state without explaining every revocation case. That
+documentation gap motivates a recovery scenario; it does not prove a restored
+device can regain revoked authority
 ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#defects-and-risks)).
 
 ## Resolution

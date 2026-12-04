@@ -33,11 +33,12 @@ reconciliation. Four questions about that allocation remain undecided:
 3. **Release without silent loss.** What happens to uncommitted changes,
    commits not yet pushed and other unsaved agent output when an allocation is
    released, archived or cleaned up?
-4. **Several repositories in one allocation.** One Work item can span two or
-   more repositories (for example an API and its client). Can one allocation
-   hold several repositories, can a repository be added to a live allocation,
-   and how do release, cleanup and turn revert (proposed OD-051) report a
-   repository they could not process?
+4. **Work spanning several repositories.** Compare a qualified combined
+   allocation with coordinated allocations through existing owner contracts;
+   retain current placement constraints and refusal where unsupported. If
+   membership can change while active, define its revision and lifecycle
+   binding. How do release, cleanup and turn revert (OD-051) expose per-member
+   results when some repositories cannot be processed?
 
 ## Constraints
 
@@ -68,10 +69,10 @@ script, archive script, run mode, and actions", and later workspaces run those
 scripts automatically. It does not document what happens to uncommitted work or commits not
 yet pushed when a workspace is archived.
 
-A second product, T3 Code, builds one worktree per repository on a shared
-branch name for a multi-repository thread, lets a person add repositories while
-the thread runs, restores every repository that has a snapshot on revert, and
-reports the ones it skipped
+A pinned source audit describes T3 Code using one worktree per repository on
+a shared branch name, adding repositories to an active thread, and restoring
+repositories with snapshots while reporting skipped members. A shared branch
+name or membership label is not evidence of atomic restore or cleanup
 ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/b815a14/docs/competitors/t3code-capability-audit-2026-12-03.md#orchestrator)).
 
 ## Options
@@ -132,10 +133,12 @@ Within the leading option, open choices include:
 6. Release with an unknown cleanup outcome keeps the allocation out of reuse
    and preserves required output until reconciliation. A stale disposition
    cannot delete a successor generation's data.
-7. One Work item needs two repositories. The allocation either holds both
-   under one lifecycle generation, or the request is refused as unsupported;
-   release and cleanup cover every member repository and report each one they
-   could not process, and never remove one while another member is retained.
+7. One Work item needs two repositories: the selected supported composition
+   binds current membership and lifecycle generations, or the request is
+   refused. Each member follows its authorized retention/disposal policy.
+   Partial cleanup records completed, failed and unknown member outcomes for
+   reconciliation; it neither reports false overall success nor assumes an
+   atomic release across members.
 
 ## Resolution
 

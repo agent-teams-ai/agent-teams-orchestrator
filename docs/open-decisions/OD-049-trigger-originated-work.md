@@ -164,19 +164,27 @@ The decision passes when each scenario has an exact expected result:
 
 ## Approvals needed by unattended occurrences (2026-12-04)
 
-A trigger is not an approval, but an occurrence may reach an action whose
-selected OD-032 policy needs one while nobody is present. Scenario: a nightly
-dependency update reaches a dangerous action at 03:00. Waiting holds the Agent
-under ADR-0101 and blocks later occurrences under the overlap policy; silent
-refusal loses the work; reusing an earlier approval after the trigger was
-edited approves something nobody reviewed. The decision must choose, per
-trigger, wait with a deadline or refuse and record the occurrence as skipped
-with the missing approval named, and bind any reusable approval to the trigger
-revision and the exact action arguments so that any substantive edit voids it.
+A trigger is not an approval. If an action needs additional authorization
+under the selected OD-032 policy while no eligible approver is available,
+use existing Approval, Work, Run and Attention owners to choose bounded waiting,
+refusal or another authorized outcome. Already-granted automation remains
+eligible, and independent permitted work may continue under the existing
+waiting and occupancy contracts.
 
-A comparable gateway, OpenClaw, turns "always allow" from an automation into a
-grant bound to the job's configuration revision and the exact command, working
-directory and environment, and refuses at once when no approver is connected
+Distinguish an occurrence refused before Work creation from an approval-blocked
+action in already-created Work. The latter retains its ordinary lifecycle and
+evidence; it is not rewritten as a skipped occurrence. A wait or refusal is
+not proof that earlier effects stopped; unknown outcomes still reconcile.
+
+Any reusable approval or automation grant binds the applicable operation,
+target, scope and relevant definition revision through existing owners. Check
+expiry, revocation and changes that invalidate its guarantee at use; a trigger
+edit neither silently widens authorization nor automatically invalidates an
+unaffected operation solely because unrelated text changed.
+
+A pinned source audit describes OpenClaw job-revision and command-context
+bindings and a refusal path with no connected approver. Those are comparison
+inputs, not the selected waiting or reusable-grant contract here
 ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#orchestrator)).
 
 ## Resolution

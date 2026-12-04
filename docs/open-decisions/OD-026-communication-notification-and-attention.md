@@ -293,19 +293,22 @@ Related choices remain with [OD-027](OD-027-configurable-work-lifecycle.md),
   Run Orchestration;
 - exact downgrade and recovery behavior for unsupported safe-point or wake
   capabilities.
-- whether a teammate's result reaches a running turn as a steer, at the next
-  safe point, or only after the turn. Runtime ADR-0093 refuses steering from
-  any principal other than the operation's owner, so a mid-turn delivery needs
-  a product rule under which the Orchestrator re-issues it as the owner, and a
-  fair order between automatic deliveries and the person's own queued input;
+- whether a teammate's result reaches a running turn through an explicitly
+  authorized command bound to the current operation, at a supported safe
+  point, or only after the turn. Preserve the actual author, source class and
+  causation through the qualified runtime mapping; a product rule cannot
+  impersonate the owner or create authority. Select bounded ordering with
+  existing attention priority, expiry and coalescing, including human input;
 - the payload classification of each human notification channel (mobile push,
-  email, chat), and whether any channel may carry an actionable decision.
+  email, chat), and how any actionable decision returns through an authenticated,
+  authorized product command boundary. Channel delivery or a click alone does
+  not supply any human-presence proof required by the selected OD-012 policy.
 
-A comparable client, T3 Code, steers delegated-task results into a running
-parent turn only when the provider can steer without cancelling pending tools,
-queues them otherwise, and orders automatic deliveries and human input by
-request time so neither starves the other. Its push payloads carry only fixed
-headlines and titles, and a notification offers no approve action
+A pinned source audit describes T3 Code steering delegated-task results only
+when the provider can do so without cancelling pending tools, queueing them
+otherwise, and ordering automatic deliveries with human input by request time.
+That ordering is one candidate, not the selected product policy. Its push
+payloads use fixed headlines and titles without an approve action
 ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/b815a14/docs/competitors/t3code-capability-audit-2026-12-03.md#orchestrator)).
 
 ## Acceptance criteria
@@ -328,36 +331,39 @@ headlines and titles, and a notification offers no approve action
   decide, AR and tools act, and typed outcomes begin the next observation cycle.
 - Shared infrastructure reuse is limited to technical outbox, idempotency,
   connection, serialization, and transport primitives.
-- A reviewer Agent finishes while the implementer is 40 minutes into a turn:
-  the result is delivered at the selected point, never as the human owner's own
-  steer without a recorded product rule, and never overtakes earlier human input.
-- An approval request reaches a person through a third-party push channel: the
-  payload stays within the channel's declared classification, and the decision
-  is answered only inside an authenticated session, under the human-presence
-  rule of OD-012.
+- A reviewer Agent finishes during an implementer's turn: authorized delivery
+  follows the selected supported point and ordering policy, retains original
+  authorship and source restrictions, and cannot silently become a human steer.
+- An approval request reaches a person through a third-party push channel:
+  payload classification and current recipient access are enforced. Any reply
+  uses the normal current-target authorization boundary; human presence is
+  proved where the selected OD-012 policy requires it, not by notification
+  delivery alone.
 
 ## Several Agents in one conversation (2026-12-04)
 
-A message can reach a Conversation that holds several Agents, or people and
-Agents together under OD-048. Scenario: a person writes "@reviewer @writer
-check this"; each answer names the other Agent and wakes it again, and the
-exchange continues at any rate below an attention budget. The decision must
-define:
+A Conversation may contain several Agents and people under OD-048. Scenario:
+peer replies repeatedly create attention without advancing the Work. Refine
+the existing Communication, Attention and Run policies rather than selecting
+a new conversation scheduler. Open choices include:
 
-- which Agents a message addresses: an explicit mention, a reply to an Agent's
-  message, or the coordinator by default (ADR-0101);
-- whether "no reply" is a valid, recorded outcome;
-- a causal-root identity carried on every message, and a budget of Agent
-  turns per root message across follow-ups and peer replies, reserved
-  atomically and either surviving restart or ending with a visible notice;
-- that sibling output reaches other Agents as attributed data, not as
-  instructions.
+- how mentions, replies and the ADR-0101 coordinator select eligible recipients;
+- whether an optional response ends with a recorded pass or no-reply outcome;
+- which existing message, Work and Run references provide the needed causation,
+  and whether a distinct root identity is justified for a selected capability;
+- the bounded work scope, admission and restart behavior under existing
+  Attention/Usage/Run owners. Any reservation is owner-local or uses existing
+  inter-owner protocols; no global registry or cross-owner atomic budget is
+  implied. Runtime capacity and physical custody remain separate;
+- how sibling output retains authorship, source restrictions and causation.
+  A digest label alone neither enforces those restrictions nor creates a command.
 
-Adding causation to an immutable message log later is expensive, because
-committed history has none. A comparable gateway, OpenClaw, reserves turn slots
-per root message before launch, shows sibling replies as a labelled, size-capped
-digest, lets an agent pass, and stops when all pass; its budget lives in memory,
-and its bot-to-bot guard bounds rate per pair rather than total work
+Qualify duplicate delivery, restart and exhausted or unknown budgets without
+false completion or unbounded replay. A rate limit alone does not prove a
+total-work bound, while repeated replies alone do not prove an infinite loop.
+A pinned source audit describes OpenClaw's per-root room turn slots, bounded
+sibling digests and pass outcome, with in-memory budgets and a separate
+per-pair bot rate limit
 ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#orchestrator)).
 
 ## Resolution

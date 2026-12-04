@@ -241,6 +241,33 @@ approval and technical runtime permission state. The later research must resolve
    approval at dispatch admission, which technical checks the outbound capability
    performs, what AR independently enforces for runtime actions, and how stale,
    conflicting, or unknown outcomes are handled.
+5. **Outcome delivery and continuation:** every outcome that settles or
+   changes the request (approve, reject, request revision, expire, cancel,
+   target gone) owes durable delivery to its owner. Revision is not necessarily
+   terminal. A continuation is created only if the current requester and target
+   remain eligible; a completed or reassigned target is settled without a new
+   activation. A pending approval lapses when its target Work closes. Every
+   transition, including revision and resubmission, checks expected state.
+6. **Agent capability and credential requests:** an Agent may ask for a tool
+   profile, credential binding or, once OD-034 allows it, a connection it lacks.
+   The request is addressed to an eligible person, never approved by the
+   requester, deduplicated per Work, requester and capability, and expires when
+   the Work closes or is reassigned. The configured authority provider owns
+   the grant. Each owner commits its local state and durable delivery obligation;
+   idempotent handoff and reconciliation join grant evidence to a guarded
+   continuation, with no cross-context transaction. Recheck the current request,
+   assignment and grant before activation. Retain a decline for its request
+   scope so retries do not repeatedly prompt; later changed requirements use an
+   explicit new request. [OD-012](OD-012-identity-authorization-tenant-isolation.md)
+   owns the grant semantics.
+
+A comparable product, Paperclip, shows both failure modes: revision and
+resubmission update an approval without checking its current state, a rejected
+or revised request never wakes the requesting agent, and any agent can name
+another agent as the requester. Its newer decision records and connection
+requests fix this with signed effects, expiry on a stale target, a continuation
+owed on every outcome and one keyed resume
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/1a42829/docs/competitors/paperclip-capability-audit-2026-12-03.md#implications-and-limits)).
 
 [Approval Management](../domain/contexts/approval-management/README.md) retains
 product approval lifecycle and evidence; [Policy and Risk](../domain/contexts/policy-risk/README.md)
@@ -368,6 +395,12 @@ Acceptance scenarios:
   safety;
 - reconciliation and manual recovery are authorized, durable, observable
   operations rather than database edits.
+- a rejected, revised, expired or target-invalidated approval produces one
+  durable settlement and at most one eligible continuation; a closed target is
+  never reactivated. Concurrent approval and revision preserve one valid
+  state-checked transition;
+- an Agent's request for a missing capability, granted after the Work was
+  reassigned, widens no one's authority and resumes nothing.
 
 ## Resolution
 

@@ -12,6 +12,7 @@ related:
   - OD-006
   - OD-015
   - OD-019
+  - OD-032
   - OD-048
 ---
 
@@ -175,6 +176,61 @@ The exact configurable workflow language, material-change rules, review outcome
 taxonomy, gates that can be waived, retention, and lifecycle migration remain
 open here.
 
+### Completion candidates against a moving integration target (2026-12-03)
+
+A code-producing candidate is a change relative to a base, intended for an
+integration target such as a branch. ADR-0072 pins the candidate's artifact
+revision or digest, which stays constant while the target moves. When two Work
+items start from the same base and the first one integrates, the second
+candidate can still pass every gate evaluated against its own artifact although
+it no longer applies cleanly or its verification no longer holds. ADR-0072
+lists gate invalidation as an implementation cost without defining the rule;
+this is one of the material-change rules that remain open here.
+
+A comparable product, Conductor, runs many agents in parallel worktrees and
+hands merge conflicts to an agent after the fact; it documents no detection
+of conflicts between parallel workspaces
+([documentation audit](https://github.com/agent-teams-ai/engineering-research/blob/fdb0b96/docs/competitors/conductor-documentation-audit-2026-12-03.md#review-integration-and-failures)).
+
+The decision must define:
+
+- **integration basis**: whether a candidate records its integration target and
+  base revision next to the artifact digest, and whether gates are evaluated
+  against that basis;
+- **drift**: when the target advances past the base, which outcome applies:
+  invalidate the evaluation, re-run only verification gates against the new
+  target, invalidate only on conflict or overlapping changes, or leave it valid
+  and check at integration time;
+- **integration step**: whether integration is part of completion, a later
+  typed effect under OD-032, or outside the product; who performs it and what a
+  failed integration does to terminal Work;
+- **conflict resolution**: a conflict produces rework and a new candidate, not
+  an edit of the evaluated one;
+- **ordering**: whether parallel candidates for one target are integrated in a
+  defined order, and how a waiting candidate learns that its basis changed.
+
+| Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Production/integration TS LOC (P) | Test/fixture TS LOC (T) | Engineer-days |
+|---|---|---|---|---|---|---|
+| Record target and base in the candidate; target advance re-runs registered verification gates and invalidates on conflict; integration is a separate typed effect under OD-032 | 6 | 7 | 8 | 1,500–3,500 | 1,000–2,000 | 10–20 |
+| Complete against a verified artifact only, explicitly excluding integration; a later integration operation has its own result and selected follow-up policy | 7 | 3 | 8 for artifact verification only | 400–1,000 | 300–800 | 4–8 |
+| Serialize all integration for one target through a queue that rebases and re-verifies each candidate before it can complete | 6 | 8 | 8 | 2,500–5,000 | 1,500–3,000 | 15–30 |
+
+P and T are separate incremental estimates. Days assume one experienced
+engineer, existing qualified dependencies and focused review; confidence in
+these estimates is low before a bounded spike. UI, deployment and unlisted
+adapter/platform work remain excluded. These estimates authorize no work.
+
+These planning judgments cover candidate basis fields, drift detection,
+invalidation and the integration effect boundary over existing Work
+Coordination and completion evaluation ports. P excludes SCM adapters,
+continuous-integration providers and UI; T separately estimates scoped tests.
+These are not measured reliability. The second option is credible when completion promises a verified
+artifact, not integration. Its later integration failure does not implicitly
+reopen terminal Work. The selected lifecycle may create follow-up Work or an
+explicit authorized reopening under ADR-0072. Invalidate only a guarantee the
+completion plan actually promises; none of these options may report successful
+integration for an artifact that has not been integrated.
+
 ## Transition and automation draft
 
 ```text
@@ -236,6 +292,11 @@ Useful mechanisms, without copying their full administrative models:
   never silently mutates existing Work.
 - Automation recursion, mass-update blast radius, and stale external-board mapping
   have explicit limits, evidence, and recovery paths.
+- Two Work items verify artifacts from the same base for the same target.
+  After the first integrates, the second follows the selected drift rule. A
+  plan requiring integration cannot report completion before that guarantee is
+  proved; an artifact-only plan may complete but must show integration as a
+  separate pending or failed result. No failure silently reopens terminal Work.
 
 ## Resolution
 

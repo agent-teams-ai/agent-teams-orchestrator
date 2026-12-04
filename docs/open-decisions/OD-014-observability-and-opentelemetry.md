@@ -82,16 +82,22 @@ deletion remain open.
 
 ## Redaction that configuration cannot weaken (2026-12-04)
 
-Scenario: an operator adds a redaction rule for internal hostnames, and the
-built-in credential detectors silently stop applying to exported telemetry and
-support bundles. The decision must define that operator rules only add to the
-built-in redaction profile, that a diagnostic export lists every destination
-and each third-party upload needs its own consent, and that raw local logs are
-classified at the level of the data they may contain.
+Scenario: adding a custom redaction rule unintentionally removes the selected
+credential protections from an export. Qualify composition and any authorized
+replacement of the versioned redaction profile before export; customization
+must not silently weaken its promised guarantees. Pattern matching alone is
+not proof that secret-bearing content is safe to disclose.
 
-A comparable gateway, OpenClaw, replaces its built-in patterns when a valid
-custom list is set (an invalid list keeps them), and one diagnostics approval
-also uploads agent threads to a provider without listing them
+Use existing observability and ADR-0085 diagnostic-export boundaries to declare
+payloads, destinations, classification and current disclosure authority.
+Existing bounded export policy may authorize automation; require separate
+human consent only where the selected policy requires it. Local logs retain
+the classification of their possible contents. This selects no new exporter
+or compulsory upload workflow.
+
+A pinned source audit describes custom patterns replacing built-in patterns
+in inspected OpenClaw paths. That is a source-level composition risk, not
+measured leakage from every export surface
 ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#defects-and-risks)).
 
 ## Resolution

@@ -3,11 +3,13 @@ id: OD-055
 type: open-decision
 status: open
 owner: run-orchestration
-summary: "Decide whether Work can start with a read-only planning Run whose approved plan binds a later implementing Run, and how stale plans are refused."
+summary: "Decide whether a dedicated planning workflow is needed beyond existing Work artifacts and policy snapshots, and how any selected plan revision binds implementation."
 related:
+  - ADR-0055
   - ADR-0063
   - ADR-0072
   - ADR-0101
+  - OD-012
   - OD-027
 ---
 
@@ -15,90 +17,101 @@ related:
 
 ## Decision required
 
-People often want an Agent to propose a plan first, review or approve it, and
-only then let an Agent change files, possibly a different Agent in an isolated
-directory. No decision names a plan as a product object, so today a "plan" is
-either free text in a message, which nothing binds to the later Run, or a Work
-lifecycle state that each team models differently under
-[OD-027](OD-027-configurable-work-lifecycle.md).
+People may want an Agent to propose a plan, review it and then implement an
+authorized revision, possibly with another Agent. Existing decisions and drafts
+already describe Work artifacts, workflow revisions, completion plans and Run
+policy snapshots. Compare their owned contracts before choosing a distinct
+planning artifact for a demonstrated capability.
 
-Scenario: a lead Agent proposes a migration plan in a read-only Run. A person
-edits and approves it. Two days later an implementer Agent starts from an older
-draft, because nothing tied the implementing Run to the approved revision, and
-the plan it follows was superseded.
+Scenario: an implementer selects an obsolete draft after a newer revision was
+approved. A selected workflow must identify which revision and approval remain
+applicable; adding a separate Plan lifecycle is only one possible solution.
 
 Decide:
 
-- whether a plan is a durable artifact with revisions and a status (proposed,
-  approved, superseded, implemented, abandoned), and which context owns it;
-- whether a planning Run has its own restricted mode (read-only, no effects
-  beyond the plan artifact), and how that mode maps to the permission-mode
-  vocabulary proposed in OD-012;
-- how an implementing Run references the exact approved plan revision, and
-  what happens when the plan changed or was superseded after approval;
-- who may approve a plan and whether approval is a governance action under
-  OD-012 or an ordinary Work transition;
-- whether completion evaluation (ADR-0072) may check the result against the
-  approved plan;
-- the relation to Work lifecycle states: whether "planned" is a lifecycle state,
-  a separate artifact, or both.
+- whether existing Work/artifact revisions and approval ports can express the
+  selected guarantee before introducing another lifecycle or owner;
+- any planning effect scope, including permitted artifact persistence and
+  analysis, and its mapping to qualified capabilities through OD-012/OD-004.
+  A read-only label or instruction alone does not enforce that scope;
+- where an exact authorized plan revision binds, and which changes invalidate
+  a promised guarantee versus permit an explicitly recorded older revision;
+- who may approve under existing authority and policy. A human is required
+  only where that selected policy requires one; plan approval itself widens
+  no grant;
+- how execution phases and any policy changes use existing Run transitions,
+  replanning or successor Runs, without silently mutating an active snapshot;
+- whether completion evaluation (ADR-0072) checks the result against a plan,
+  and how Work lifecycle states and artifact status retain one owner each.
 
 ## Constraints
 
-- Work Coordination alone changes Work lifecycle; a plan artifact cannot
-  change it by itself (ADR-0072, OD-027).
-- A Run's policy is an immutable typed snapshot (ADR-0063); a planning
-  restriction is part of that snapshot, not an instruction the Agent may
-  ignore.
-- One active Run per Agent (ADR-0101); planning and implementing are separate
-  Runs, possibly of different Agents.
-- An approved plan is untrusted Agent output with provenance; approval does not
-  make its text a command (ADR-0055) and grants no authority beyond the
-  implementing Run's own grants.
+- Work Coordination alone changes Work lifecycle (ADR-0072, OD-027). Reuse
+  existing approval and artifact owners rather than copying their state into
+  a new central plan service.
+- A Run's policy is an immutable typed snapshot (ADR-0063). Selected planning
+  limits require executable enforcement; a changed plan is not authorization
+  to mutate that snapshot or start implementation.
+- ADR-0101 permits one active Run per Agent. It does not by itself require a
+  separate Run for every planning and implementation phase; any chosen
+  transition must preserve occupancy, policy and authority boundaries.
+- Plan content retains its source provenance and classification. Approval of
+  a revision is neither a raw command nor authority beyond the implementing
+  Run's current grants (ADR-0055).
+- Referencing a plan or dispatching implementation is not evidence that the
+  plan was implemented. Any completion claim uses the selected verification
+  contract and exact applicable artifacts.
 
 ## Options
 
 | Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Production/integration TS LOC (P) | Test/fixture TS LOC (T) | Engineer-days |
 |---|---|---|---|---|---|---|
-| Plan artifact with revisions and status in Run Orchestration; read-only planning Run mode; implementing Run binds an exact approved revision; stale or superseded plans refused | 6 | 5 | 8 | 1,200–2,800 | 800–1,800 | 8–16 |
-| Plan as a Work lifecycle state and attached document under OD-027 lifecycle templates; no plan revision binding | 7 | 3 | 6 | 500–1,200 | 400–900 | 4–8 |
-| No plan object; teams use messages and ordinary Work states | 6 | 1 | 4 | 0–100 | 0–100 | 0–1 |
+| Dedicated versioned plan artifact only if existing contracts cannot express the selected guarantee; reuse approval and Work owners and bind the authorized revision | 6 | 5 | 8 for the selected contract | 1,200–2,800 | 800–1,800 | 8–16 |
+| Reuse Work artifacts, exact revision references and existing approval/lifecycle ports, without a separate Plan lifecycle | 7 | 3 | 8 for the selected contract | 500–1,200 | 400–900 | 4–8 |
+| Defer a plan-specific contract; use ordinary Work/messages without claiming approved-plan revision binding | 8 | 1 | 8 for that limited scope | 0–100 | 0–100 | 0–1 |
 
 P and T are separate incremental estimates. Days assume one experienced
 engineer, existing qualified dependencies and focused review; confidence in
 these estimates is low before a bounded spike. UI, deployment and unlisted
 adapter/platform work remain excluded. These estimates authorize no work.
 
-The ranges cover the plan artifact, its revision binding and the planning mode
+The ranges cover selected artifact/revision binding and planning restrictions
 over existing Run policy and Work ports. They are planning judgments, not
 measured capacity or reliability. This document changes no code.
 
-The lifecycle-state option is simpler but cannot prove which plan revision an
-implementing Run followed. The status quo keeps the stale-plan failure above.
+A Work lifecycle state alone cannot identify an artifact revision, but an
+existing exact artifact reference may supply that guarantee without another
+aggregate. Deferral remains valid where the product makes no plan-binding
+promise. Compare these scopes before selecting a dedicated object.
 
-A comparable client, T3 Code, has a read-only plan interaction mode ranked
-below its default mode for caller limits. A proposed plan is a durable artifact
-with a status; a later run, possibly in another thread of the same project,
-implements it by explicit reference, which marks the plan completed, and a
-non-active plan or one from another project is refused
+A pinned source audit describes T3 Code's planning mode, durable proposed-plan
+status and explicit reference when requesting implementation. Those source-read
+mechanics do not prove implementation completion or qualify our authority and
+revision contract
 ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/b815a14/docs/competitors/t3code-capability-audit-2026-12-03.md#orchestrator)).
 
 ## Acceptance criteria
 
-The decision passes when each scenario has an exact expected result:
+These scenarios apply to the capability and guarantees the owning decision
+selects. Deferral reports unsupported plan-specific guarantees rather than
+emulating them through unbound text.
 
-1. A planning Run tries to edit a file: refused by its policy snapshot; only
-   the plan artifact changes.
-2. A person approves plan revision 3; an implementing Run starts referencing
-   revision 3 and its record shows that binding.
-3. The plan is revised to revision 4 after an implementing Run was requested
-   against revision 3: the selected rule applies (refuse, require re-approval,
-   or continue with an explicit record); it never silently follows revision 4.
-4. An implementing Run references a superseded or abandoned plan: refused.
-5. Approving a plan grants the implementing Run no authority beyond its own
-   grants.
-6. Two implementing Runs reference the same approved plan: the selected rule
-   (allowed, refused, or one per Work item) has an exact outcome.
+1. Under a selected restricted planning profile, an out-of-scope file mutation
+   is refused by the qualified execution boundary. Declared artifact persistence
+   and other explicitly authorized planning operations remain available.
+2. Where approved revision binding is selected, an eligible actor or policy
+   approves revision 3; implementation records that exact authorized binding.
+3. Revision 4 appears after implementation was requested against revision 3:
+   the selected applicability rule refuses, requires renewed authorization or
+   explicitly retains revision 3. It never silently switches to revision 4.
+4. A plan reference is withdrawn or ineligible for the requested operation:
+   admission refuses it. An older revision remains usable only where the
+   selected contract explicitly preserves its authorization.
+5. Plan approval widens no authority or completion claim. Any resulting
+   continuation is admitted under current grants and the selected Run policy.
+6. Concurrent uses of one approved revision follow the selected Work policy.
+   Existing occupancy and command idempotency still apply; a shared reference
+   alone neither permits conflicting work nor requires a new global lock.
 
 ## Resolution
 

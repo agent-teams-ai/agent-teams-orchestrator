@@ -83,20 +83,24 @@ is turned on; its relay carries TLS per hop, not end-to-end encryption
 3. Direct server-to-AR networking, allowed only for explicitly managed networks
    and never as the universal desktop path.
 
-## Approval of each offered capability (2026-12-04)
+## Authorization of offered worker capabilities (2026-12-04)
 
-Enrollment proves a worker's identity, not what it may be asked to do.
-Scenario: an enrolled worker on a laptop upgrades and starts offering host
-command execution, a signed-in browser profile and a home directory. The
-decision must define that each offered capability surface is approved
-separately, that a widening is a pending request priced by risk (host
-execution needs a human governance action under OD-012), that queued dispatch
-rechecks the approved surface and enrollment generation when it is selected,
-and that revocation also withdraws authority already held by admitted work.
+Enrollment and an advertised capability do not themselves authorize an effect.
+Scenario: a worker update offers a broader host or browser profile. Through
+OD-004 and existing authority/policy ports, compare requested capability,
+qualified enforcement and current grants at admission and dispatch, bound to
+the applicable enrollment and runtime/profile generations.
 
-A comparable gateway, OpenClaw, separates device pairing from approval of each
-node's declared commands, prices approvals by the scopes they need, rechecks
-the pairing generation for queued work, and has revocation reach running work
+Widening follows the selected authorization and any required approval policy;
+already-granted bounded host operations need no new universal human gate.
+Revocation prevents further unauthorized dispatch and requests containment
+through the existing Runtime owner. Its acknowledgement, physical stop and
+reconciliation remain distinct; missing stop evidence cannot prove release or
+safe reuse. No second capability-grant store is selected here.
+
+A pinned audit reports OpenClaw documentation for separate node-command
+approvals and pairing-generation checks. It provides scenarios to qualify,
+not executed evidence of running-work containment in our profiles
 ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#orchestrator)).
 
 ## Resolution
