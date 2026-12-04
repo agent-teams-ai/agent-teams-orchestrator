@@ -660,18 +660,20 @@ evidence
 
 ## Disclosure consent is a governance action (2026-12-04)
 
-Add to the human-only candidates above: creating or widening a persistent
-consent or export policy that sends content-bearing data (prompts, tool
-arguments and results, attachments) to an external destination. An Agent, or a
-command it runs as the same user, cannot record it. It needs the selected
-human-presence proof, or an existing bounded export policy that already names
-that destination and data class. Product output never tells an agent how to
-grant it. A single run started by a person-approved command may export only
-that run, under that approval.
+Creating or widening a persistent consent or export policy for content-bearing
+data (prompts, tool arguments and results, attachments) follows the existing
+owner's governance classification. A process cannot supply its own missing
+disclosure authority by recording consent. Human-only changes need the selected
+human-presence proof; a CLI command or an agent-reachable token is not that
+proof. Independently granted, bounded machine policy administration remains
+available within its approved destinations, data classes and scope. A change
+outside that authority needs the eligible owner's approval before activation.
+A single run approved for export does not authorize later runs.
 
-Scenario: an Agent with shell access runs our CLI to enable trace export or add
-an exporter destination. The command is refused as a governance action, and no
-later Run exports under it. OD-014 keeps payload classification and redaction.
+Scenario: an Agent with shell access but no applicable policy-administration
+grant runs our CLI to enable trace export or add an exporter destination. The
+command records no new consent, and no later Run exports under it. OD-014 keeps
+payload classification and redaction.
 
 The pinned CrewAI CLI prints a trace-enable command to a detected coding agent
 when no terminal is present, and running it stores upload consent for all
@@ -679,23 +681,29 @@ future runs ([CR-3 source audit](https://github.com/agent-teams-ai/engineering-r
 
 ## Shared credential bindings are governance actions (2026-12-04)
 
-Add to the human-only candidates: creating, replacing, re-pointing (endpoint,
-base URL, region) or activating a credential binding that other Runs, Agents or
-members use. A long-lived or agent-reachable token may prepare such a change but
-not activate it, as in the preferred alternative above. The authority class of
-an operation offered to agents (a tool, its annotations, any approval prompt) is
-declared by its owning feature, never inferred from the transport verb. Runtime
-ADR-0101 enforces a binding's destination at dispatch; this decides who may
-change the binding.
+The existing authority owner classifies changes to credential bindings shared
+by Runs, Agents or members. Human-only changes require the selected presence
+proof; a long-lived or agent-reachable token may prepare them but cannot supply
+that proof. Routine rotation, replacement, revocation and service operations
+remain available under independently issued, explicit machine grants within
+the approved destination and authority scope. A change outside that scope
+requires the eligible owner's approval before activation. The owning feature
+declares the operation's authority class, never inferring it from the transport
+verb. Runtime ADR-0101 enforces a binding's destination at dispatch; this
+decision retains who may change the binding.
 
-Scenario: an external agent host holding a member's token replaces the
-Project's model credential with one pointing at another endpoint. The change is
-refused, or prepared and held for an eligible person; later Runs keep the
-existing binding.
+Scenario: an external agent host holding a member's token attempts to point the
+Project's model credential at an endpoint outside its current grant. The change
+is refused or held for the eligible governance approver; later Runs keep the
+existing binding. An authorized rotator may replace the credential within the
+same approved binding without obtaining a new human approval each time.
 
-The pinned Dify agent-facing surface classes credential replacement, including
-its base URL, as an ordinary write, and its shipped connectors give agent hosts
-a personal token for that surface ([DF-4 source audit](https://github.com/agent-teams-ai/engineering-research/blob/5ba73e1910f8fa63a18587634a8a9b00457656af/docs/competitors/dify-capability-audit-2026-12-04.md#dify-df-4)).
+The pinned Dify credential-replacement route, including its base URL, defaults
+to a write effect. Explicit operation-effect overrides exist, and the route
+still requires applicable workspace-write and credential-management authority;
+a personal token alone does not bypass those checks
+([original DF-4 source audit](https://github.com/agent-teams-ai/engineering-research/blob/5ba73e1910f8fa63a18587634a8a9b00457656af/docs/competitors/dify-capability-audit-2026-12-04.md#dify-df-4);
+[reviewed defaults and authority counterevidence](https://github.com/agent-teams-ai/engineering-research/blob/096b65dd1475712b6fa0350b51d80d72f570f546/docs/competitors/dify-capability-audit-2026-12-04.md#tenancy-tokens-and-the-agent-facing-surface)).
 
 ## Resolution
 

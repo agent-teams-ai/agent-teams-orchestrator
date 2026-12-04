@@ -88,17 +88,24 @@ names how source access maps into product disclosure: imported per-item access
 intersected with the Project audience, disclosure only to principals proven to
 hold source access, or an explicitly organization-scoped connection with a
 declared audience. Refresh uses only the recorded connection and generation.
-The connection owner's departure, a narrowed visibility or a source-side access
-change stops refresh and re-evaluates existing copies through Agent Context
-invalidation (OD-028) and memory (OD-053).
+Loss of an applicable personal or delegated grant, including departure when it
+ends that grant, or narrowed source access stops the affected refresh and
+re-evaluates existing copies through Agent Context invalidation (OD-028) and
+memory (OD-053). An independent organization or service grant does not end
+solely because a configured person leaves; continued refresh and disclosure
+still require that grant and current source access.
 
 Scenario: a member imports a document only they and HR can see into a Project
-knowledge source. Other Project members and Agents cannot retrieve it, and after
-the member leaves, background refresh stops.
+knowledge source under that member's delegated grant. Other Project members and
+Agents cannot retrieve it. When the member's departure ends that grant,
+background refresh using it stops.
 
-The pinned Dify datasource credentials default to team visibility and imported
-documents carry no access field of their own
-([DF-5 source audit](https://github.com/agent-teams-ai/engineering-research/blob/5ba73e1910f8fa63a18587634a8a9b00457656af/docs/competitors/dify-capability-audit-2026-12-04.md#dify-df-5)).
+The pinned Dify datasource credentials default to team visibility, and the
+inspected document model has no dedicated source-audience field. Its dataset
+defaults to `ONLY_ME`, and documents retain arbitrary metadata; those source
+observations alone do not prove that ingestion discards source access
+([original DF-5 source audit](https://github.com/agent-teams-ai/engineering-research/blob/5ba73e1910f8fa63a18587634a8a9b00457656af/docs/competitors/dify-capability-audit-2026-12-04.md#dify-df-5);
+[reviewed knowledge and connector counterevidence](https://github.com/agent-teams-ai/engineering-research/blob/096b65dd1475712b6fa0350b51d80d72f570f546/docs/competitors/dify-capability-audit-2026-12-04.md#knowledge-connectors-and-telemetry)).
 
 ## Resolution
 
