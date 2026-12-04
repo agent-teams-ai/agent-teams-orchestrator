@@ -195,7 +195,7 @@ A's restriction; no unrelated entry is deleted by a model-named id.
 
 The pinned CrewAI consolidation deletes any record id the model names and
 rebuilds updated records without their source and privacy flag
-([CR-5 source audit](https://github.com/agent-teams-ai/engineering-research/blob/b335053c8a63ccff9693ae35d9ce814d4a775f3c/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-5)).
+([CR-5 source audit](https://github.com/agent-teams-ai/engineering-research/blob/392a45bcf090b198688a569bfd18f8a69c0e0dff/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-5)).
 
 ## The store enforces the owner boundary (2026-12-04)
 
@@ -219,7 +219,7 @@ The pinned CrewAI memory matches scopes by raw prefix, uses model-suggested
 scopes as given, and its ID-based `forget` fast path ignores effective
 scope/age filters; the non-ID path can widen scoped deletion to root entries
 and bypass the age predicate [inference]. A crew reset drops the whole table
-([CR-6 source audit](https://github.com/agent-teams-ai/engineering-research/blob/b335053c8a63ccff9693ae35d9ce814d4a775f3c/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-6)).
+([CR-6 source audit](https://github.com/agent-teams-ai/engineering-research/blob/392a45bcf090b198688a569bfd18f8a69c0e0dff/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-6)).
 
 ## Extraction knows whether its source was accepted (2026-12-04)
 
@@ -232,7 +232,7 @@ Scenario: a reviewer rejects an Agent's answer, which made a false API claim,
 three times. None of the rejected attempts is recalled as fact in Run 2.
 
 In the pinned CrewAI executor the memory save runs before task guardrails, and
-each guardrail retry saves again ([CR-7 source audit](https://github.com/agent-teams-ai/engineering-research/blob/b335053c8a63ccff9693ae35d9ce814d4a775f3c/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-7)).
+each guardrail retry saves again ([CR-7 source audit](https://github.com/agent-teams-ai/engineering-research/blob/392a45bcf090b198688a569bfd18f8a69c0e0dff/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-7)).
 
 ## Resolution
 
