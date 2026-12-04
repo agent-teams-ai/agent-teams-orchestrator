@@ -335,6 +335,37 @@ export function reconcileWorkspace(host, target) {
     '  "postcss@8>nanoid": "3.3.18"\n  "tslib@>=2.4.0 <3.0.0-0": "2.9.1"\n');
   return host;
 }
+export function reconcileHostFoundationPeer(before, observed) {
+  const foundation = "@agent-teams/engineering-foundation";
+  const fms = "@agent-teams/feature-module-standard";
+  const oldProvider = "4.0.2(@types/node@26.6.5)";
+  const oldPeer = "0.4.3(" + foundation + "@" + oldProvider + ")";
+  const newPeer = "0.4.3(" + foundation + "@4.2.2)";
+  const result = structuredClone(before);
+  assert.deepEqual(before.importers["."].devDependencies[fms], { specifier: "0.4.3", version: oldPeer });
+  assert.deepEqual(before.snapshots[fms + "@" + oldPeer], { optionalDependencies: { [foundation]: oldProvider } });
+  assert.equal(before.snapshots[fms + "@" + newPeer], undefined);
+  assert.ok(before.packages[foundation + "@4.0.2"] && before.snapshots[foundation + "@" + oldProvider]);
+  assert.deepEqual(observed.importers["."].devDependencies[fms], { specifier: "0.4.3", version: newPeer });
+  assert.deepEqual(observed.snapshots[fms + "@" + newPeer], { optionalDependencies: { [foundation]: "4.2.2" } });
+  assert.deepEqual(observed.packages[fms + "@0.4.3"], before.packages[fms + "@0.4.3"]);
+  result.importers["."].devDependencies[fms] = structuredClone(observed.importers["."].devDependencies[fms]);
+  result.snapshots[fms + "@" + newPeer] = structuredClone(observed.snapshots[fms + "@" + newPeer]);
+  for (const [section, key] of [["snapshots", fms + "@" + oldPeer],
+    ["snapshots", foundation + "@" + oldProvider], ["packages", foundation + "@4.0.2"]]) {
+    assert.equal(observed[section][key], undefined, "pnpm did not retire the old Foundation peer");
+    delete result[section][key];
+  }
+  // Only this observed peer migration is owned here; another old-provider user blocks it.
+  for (const owner of [...Object.values(result.importers), ...Object.values(result.snapshots)]) {
+    for (const section of ["dependencies", "devDependencies", "optionalDependencies"]) {
+      const binding = owner[section]?.[foundation];
+      if (binding !== undefined) assert.equal(typeof binding === "string" ? binding : binding.version, "4.2.2");
+    }
+  }
+  assert.ok(!JSON.stringify(result).includes(foundation + "@4.0.2"), "An unreviewed old Foundation peer remains");
+  return result;
+}
 function parseArgs(argv) {
   const keys = ["candidate", "target", "evidence", "controller", "node24", "node26", "corepack", "closure", "export"];
   const args = {};
@@ -650,11 +681,34 @@ async function main() {
   }
   await writeOwned(args.candidate, "pnpm-lock.yaml", lockDraft.bytes);
   await writeOwned(args.candidate, "package.json", JSON.stringify(reconciledPackage, null, 2) + "\n");
+  // The Host-owned FMS peer must use the one physical cohort Foundation.
+  // Observe pnpm's real peer resolution, then retain only this reviewed foreign delta.
+  const peerInventory = await hostForeignInventory();
+  await writeFile(join(commandsRoot, "host-foundation-peer.before-lock.yaml"), lockDraft.bytes, { flag: "wx" });
+  await pnpm("host-foundation-peer", ["update", "@agent-teams/feature-module-standard@0.4.3", "--depth", "0",
+    "--no-save", "--lockfile-only", "--no-changeset", "--ignore-scripts", "--ignore-pnpmfile",
+    "--engine-strict", "--config.strict-peer-dependencies=true", "--config.frozen-lockfile=false",
+    "--config.prefer-frozen-lockfile=false", "--config.verify-store-integrity=true"]);
+  assert.deepEqual(await hostForeignInventory(), peerInventory, "Peer resolution changed non-lock candidate bytes or modes");
+  const peerObserved = await regular(args.candidate, "pnpm-lock.yaml");
+  await writeFile(join(commandsRoot, "host-foundation-peer.observed-lock.yaml"), peerObserved.bytes, { flag: "wx" });
+  assert.equal(lockDraft.report.counts.sourceComments, 0, "Peer projection requires the observed comment-free Host lock");
+  const peerProjection = Buffer.from(yaml.stringify(reconcileHostFoundationPeer(
+    yaml.parse(utf8(lockDraft.bytes)), yaml.parse(utf8(peerObserved.bytes))), { lineWidth: 0 }), "utf8");
+  const peerDraft = createSelectedLockDraft({ sourceLockBytes: peerProjection, closureBytes: closureInput.bytes,
+    expectedClosureDigest: INPUT_BINDING.target.closure.digest, yaml, mode: "construct" });
+  await writeFile(join(commandsRoot, "host-foundation-peer.selected-report.json"), JSON.stringify(peerDraft.report, null, 2) + "\n", { flag: "wx" });
+  assert.ok(peerDraft.report.outcome === "constructed-unadmitted" && !peerDraft.report.collisions.length && peerDraft.bytes,
+    "Host peer migration must preserve the canonical closure and all remaining foreign entries");
+  await writeOwned(args.candidate, "pnpm-lock.yaml", peerDraft.bytes);
+  const foundationPeerReconciliation = { fms: "0.4.3", from: "4.0.2(@types/node@26.6.5)", to: "4.2.2",
+    before: describe("pnpm-lock.yaml", lockDraft.bytes), packageManagerOutput: describe("pnpm-lock.yaml", peerObserved.bytes),
+    selected: describe("pnpm-lock.yaml", peerDraft.bytes), command: "host-foundation-peer" };
   // pnpm owns lockfile formatting; frozen lock-only may change serialization only.
   await pnpm("lock-format", ["install", "--lockfile-only", "--frozen-lockfile", "--ignore-scripts", "--ignore-pnpmfile",
     "--config.engine-strict=true", "--strict-peer-dependencies"]);
   const formattedHostLock = await regular(args.candidate, "pnpm-lock.yaml");
-  assert.deepEqual(yaml.parse(utf8(formattedHostLock.bytes)), yaml.parse(utf8(lockDraft.bytes)),
+  assert.deepEqual(yaml.parse(utf8(formattedHostLock.bytes)), yaml.parse(utf8(peerDraft.bytes)),
     "Frozen lock formatting changed the selected Host dependency graph");
   const selectedHostLock = describe("pnpm-lock.yaml", formattedHostLock.bytes);
   await pnpm("frozen-install", ["install", "--frozen-lockfile", "--config.engine-strict=true", "--strict-peer-dependencies"]);
@@ -687,7 +741,7 @@ async function main() {
         workflowRef: process.env.GITHUB_WORKFLOW_REF } }),
       defaultNode: "26.12.1", pnpm: "11.28.10", foundation: "4.2.2", fms: "0.4.3", stack: "0.3.1",
       derivedFields: ["package.json", "pnpm-workspace.yaml", "pnpm-lock.yaml"],
-      selectedHostLock, foreignDependencyRefresh, canonicalRuntimeClosureDigest: INPUT_BINDING.target.closure.digest,
+      selectedHostLock, foreignDependencyRefresh, foundationPeerReconciliation, canonicalRuntimeClosureDigest: INPUT_BINDING.target.closure.digest,
       generatedAssetsPreserved: FULL_ASSETS, mandatoryQualityContractSha256: "sha256:" + REQUIRED_HASH },
     remaining: ["final published PR head CI", "resulting main CI", "central observed binding and CANARY"],
     limitations: ["No unavailable-local-environment execution is claimed.", "Archived proof copies are not live authority."]
