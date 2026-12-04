@@ -115,6 +115,19 @@ they do not select active rendering over the smaller alternatives.
 6. An unsupported required boundary refuses rendering. Source or download is
    offered only where its own disclosure policy permits.
 
+## Opening rendered output outside its frame (2026-12-04)
+
+An isolated inline preview does not help if the same artifact can be opened in
+a new tab on the client's own origin. The decision must cover every way an
+artifact is opened (inline, new tab or window, download) and require that a
+response serving agent-produced content always carries the selected isolation
+policy itself, rather than relying on the frame that embeds it.
+
+A comparable product, OpenHands, sandboxes its inline file preview but offers
+an "open in new window" link to a bare file response, which in the documented
+single-origin deployment runs on the origin that stores every backend key
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/49aefff/docs/competitors/openhands-capability-audit-2026-12-03.md#defects-and-risks)).
+
 ## Resolution
 
 Open. When resolved, set `status: resolved`, add `resolved_by: ADR-NNNN`, and
