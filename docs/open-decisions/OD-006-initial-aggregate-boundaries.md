@@ -108,6 +108,22 @@ after it yields and dispatches the target only after the source run is terminal
 with cleanup recorded
 ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/1a42829/docs/competitors/paperclip-capability-audit-2026-12-03.md#implications-and-limits)).
 
+### Effects from the handoff turn (2026-12-04)
+
+For the selected handoff profile, release evidence also accounts for admitted
+tool calls issued by the source in that turn: each has a terminal or `unknown`
+outcome before dispatch of the target. Unknown effects retain their identity
+and reconciliation obligation under OD-032; handoff neither marks them
+successful nor authorizes replay. The target must not inherit them silently.
+Competing handoff requests for the same Work permit at most one authorized
+handoff transition; the other requests receive an explicit conflict or refusal.
+Reuse the existing Work, Run and effect owners rather than a new turn coordinator.
+
+The pinned LangGraph swarm source suggests that a parent handoff can discard
+another handoff or a sibling tool's result. This is an inferred control-flow
+risk, not an executed outcome or a guarantee about every agent composition
+([L-5 source audit](https://github.com/agent-teams-ai/engineering-research/blob/28f927f6936f8112c2ac36039fa140b84f6045c7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-5)).
+
 ## Current leading Run matrix
 
 | Model                          | Leading tactical role                                                                       |

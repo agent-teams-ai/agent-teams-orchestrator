@@ -402,6 +402,81 @@ Acceptance scenarios:
 - an Agent's request for a missing capability, granted after the Work was
   reassigned, widens no one's authority and resumes nothing.
 
+## Replies to the source system (2026-12-04)
+
+Candidate refinement for admitted connectors, which remain deferred under
+OD-034 and ADR-0074: retain source correlation and one feature-owned logical
+reply intent for an outcome. An Agent may propose or request the reply through
+the owned capability; the existing semantic owner authorizes and records it.
+A universal reply service or new cross-context aggregate is unnecessary.
+
+The target's qualified idempotency, conditional update and outcome lookup
+determine actual delivery guarantees. If acknowledgement is lost, reconcile
+the same intent or retain an unknown/manual disposition; an idempotency key
+alone cannot promise one visible remote comment. Credential custody remains
+with existing owners. A required agent-non-readable credential guarantee needs
+its own qualified profile; this does not mandate a proxy or installation
+credential for every supported connector.
+
+For connector intake, bind dedupe identity to the authenticated source and
+transport. Prefer provider-authenticated delivery identity where available;
+otherwise declare the qualified alternative and replay/retention envelope.
+An unsigned header alone is not trusted identity. Do not invent a universal
+retention duration or a signed-ID capability that a provider does not supply.
+
+The OpenHands audit raises delivery and intake-boundary questions from source,
+without executing duplicate effects or replay
+([H-4 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c9db68c774ed54763c0aea1d5933996ee4ffee65/docs/competitors/openhands-capability-audit-2026-12-03.md#openhands-h-4)).
+
+## Source-control effects bound to a principal (2026-12-04)
+
+For a source-control capability, retain the authorized principal, resource and
+operation scope, and current credential binding/generation at the existing
+effect owner. A missing or stale grant refuses the operation; no adapter may
+silently borrow another person's or an ambient deployment token.
+
+Authorized installation, service or machine principals remain valid. A shared
+credential is neither sufficient authorization nor inherently forbidden: its
+qualified scope and current delegated authority determine the permitted use.
+Reads retain their access/disclosure policy, while mutations use the
+target-aware effect and uncertainty rules above. This selects no new connector
+context while OD-034 remains deferred.
+
+The OpenHands audit distinguishes shared-server secret scope from automation
+organization/service-account checks; those profiles cannot be conflated
+([H-6 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c9db68c774ed54763c0aea1d5933996ee4ffee65/docs/competitors/openhands-capability-audit-2026-12-03.md#openhands-h-6)).
+
+## Recorded rejections stay terminal (2026-12-04)
+
+Record the approval requirement and policy basis when an action request is
+created. A recorded rejection or expiry is terminal for that exact action
+identity; later policy evaluation cannot convert it into a dispatch. Current
+authorization and policy may still tighten a pending request. A new attempt
+needs a new request identity and its own current checks; it does not reuse a
+rejected answer as approval.
+
+Scenario: a person rejects a production deploy. Before the turn continues, a
+target label changes and re-evaluation says no approval is needed. The same
+request stays refused. The pinned LangGraph middleware documents a conditional
+profile where a re-evaluated predicate instead skips the recorded answer
+([L-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/28f927f6936f8112c2ac36039fa140b84f6045c7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-1)).
+
+## Approvals that carry modified input (2026-12-04)
+
+If the product lets a reviewer approve with changed input, that is a distinct
+decision kind, allowed only when the request's policy permits editing. The
+approved tool, target and authorized effect scope stay fixed; a different
+intent needs a new request. Validate the arguments against the selected tool
+schema and request scope before recording the decision. Retain requested and
+executed input plus the decider as structured facts, subject to their disclosure
+policy. An unsupported edit is refused rather than approximated. Provider
+permission mapping remains with [runtime proposal ADR-0102](https://github.com/agent-teams-ai/agent-runtime/pull/280).
+
+The pinned LangGraph audit contrasts permissive batched edits with a stricter
+per-call mode. This is a qualification scenario for the selected profile, not a
+requirement to support editing or to copy either middleware design
+([L-2 source audit](https://github.com/agent-teams-ai/engineering-research/blob/28f927f6936f8112c2ac36039fa140b84f6045c7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-2)).
+
 ## Resolution
 
 Open. The first accepted ADR must be based on one complete reversible adapter

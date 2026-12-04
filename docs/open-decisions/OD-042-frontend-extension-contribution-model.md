@@ -98,6 +98,24 @@ arbitrary-code execution.
 - accessibility, keyboard navigation, localization, theming, and responsive
   behavior are host-enforced rather than optional conventions.
 
+## Activation scope and integrity of UI extensions (2026-12-04)
+
+Scenario: a shared deployment activates an extension for an audience, then its
+bundle changes without a reviewed activation. Clarify the authorized activating
+principal, intended audience and admitted artifact identity through OD-012,
+ADR-0095 and OD-043. Activation for other users needs the corresponding
+governance grant, not a new human prompt for each permitted load.
+
+The selected client/loader profile must bind executed bytes to that admitted
+artifact and reject mismatch before execution. A qualified trusted delivery or
+loader boundary may provide the check; this does not mandate a second
+client-side artifact registry or duplicate signature machinery. Keep the
+existing rendering and capability tiers available.
+
+OpenHands' shared Canvas activation is source evidence for an audience/integrity
+question within a trusted-operator model, not an executed tenant-boundary bypass
+([H-5 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c9db68c774ed54763c0aea1d5933996ee4ffee65/docs/competitors/openhands-capability-audit-2026-12-03.md#openhands-h-5)).
+
 ## Resolution
 
 Open. This is a proposal for later critique, not an approved Frontend

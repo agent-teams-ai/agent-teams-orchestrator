@@ -185,7 +185,85 @@ unaffected operation solely because unrelated text changed.
 A pinned source audit describes OpenClaw job-revision and command-context
 bindings and a refusal path with no connected approver. Those are comparison
 inputs, not the selected waiting or reusable-grant contract here
-([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#orchestrator)).
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/de54a549d9ed585259db26607e0e834daa73ce97/docs/competitors/openclaw-capability-audit-2026-12-03.md#orchestrator)).
+
+## Uncertain delivery into existing Work (2026-12-04)
+
+Scenario: delivery of a new event to existing Work times out after possible
+acceptance. Retain its occurrence/delivery identity and reconcile through the
+existing Work, Run and Attention owners. Do not create another Work item merely
+to resolve that unknown delivery. A conclusive no-effect result can follow the
+selected ordinary admission policy; timeout alone is not that result.
+
+Define the applicable per-subject queue bound and overflow policy with the
+selected trigger profile. Record the actual pre-admission refusal, deferral or
+admitted delivery outcome. Work already created or input already accepted must
+not be rewritten as a skipped occurrence. Reuse existing receipts and
+owner-local queues; no new global subject coordinator is implied.
+
+The inspected OpenHands follow-up path can turn an exception into a new run,
+which makes duplication after lost acknowledgement plausible; it was not
+reproduced end to end
+([H-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c9db68c774ed54763c0aea1d5933996ee4ffee65/docs/competitors/openhands-capability-audit-2026-12-03.md#openhands-h-1)).
+
+## Trigger editor versus acting principal (2026-12-04)
+
+An editor, definition source, activating principal and execution principal are
+different facts. Compare explicit delegated management, re-binding, acceptance
+or intersected grants under OD-012 for the selected profile. Prefer existing
+scoped delegation where it provides the required guarantee; an authorized
+administrator may manage an automation without becoming its execution identity.
+An edit cannot silently widen a standing grant.
+
+Imported definitions retain source/revision and verified or claimed author
+provenance as such. A commit author is not an authenticated execution principal.
+Activation uses the importer's or service principal's explicit current
+authorization, including any needed delegation, rather than inheriting authority
+from the text or commit identity.
+
+OpenHands explicitly gates management and selected service-account authority;
+its model is a comparison input, not a proven privilege bypass
+([H-2 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c9db68c774ed54763c0aea1d5933996ee4ffee65/docs/competitors/openhands-capability-audit-2026-12-03.md#openhands-h-2)).
+
+## Suspension after repeated permanent failures (2026-12-04)
+
+Scenario: a revoked credential causes repeated scheduled failures. Reuse the
+existing OD-004 binding hold when it already stops useless activations. If a
+trigger-local policy is needed, define its bounded failure budget, classified
+cause, affected scope and reset evidence; a provider outage is not evidence of
+a permanent credential fault.
+
+Resume follows current authorization and the evidence required by the selected
+policy. A person acts when the cause requires person action; an authorized,
+qualified automatic recovery may handle a demonstrably cleared transient
+condition. Releasing a hold does not retry prior Work or uncertain effects.
+Keep known started/accepted activity and reconciliation obligations intact.
+
+OpenHands uses a permanent-failure rule and a separate no-success time window.
+The window can dampen short outages but does not categorically exclude provider
+outages
+([H-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c9db68c774ed54763c0aea1d5933996ee4ffee65/docs/competitors/openhands-capability-audit-2026-12-03.md#openhands-h-3)).
+
+## Agent definition version per occurrence (2026-12-04)
+
+An occurrence records its effective Team version and the exact Agent definition
+versions referenced by that Team. ADR-0100 already requires an explicit,
+revision-guarded Team edit to adopt a new Agent definition; a later Agent edit
+never mutates an existing Team or active Run implicitly.
+
+Whether a trigger pins a Team version or resolves the current authorized Team
+at admission remains a choice here. Both alternatives retain the effective
+versions and current acting authority. A definition update cannot widen the
+trigger's standing grant. Reuse qualified delegated management where permitted;
+no new person prompt is required solely because a version number changed.
+Removing a tool is not, by itself, proof that an update is compatible or safe
+for an existing trigger.
+
+Scenario: an Agent definition gains a write tool after a nightly trigger was
+created. The next occurrence must not silently acquire a broader grant. The
+LangGraph audit describes resolving an assistant's latest version on each fire;
+that is a comparison input, not the selected Team-version contract
+([L-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/28f927f6936f8112c2ac36039fa140b84f6045c7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-3)).
 
 ## Resolution
 
