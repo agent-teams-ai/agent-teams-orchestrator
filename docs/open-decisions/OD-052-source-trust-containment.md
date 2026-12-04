@@ -230,7 +230,7 @@ content ([M-7 source audit](https://github.com/agent-teams-ai/engineering-resear
 ## Derived model calls name their provider binding (2026-12-04)
 
 Some derived calls are made by a product context rather than inside an
-Agent's runtime turn: an Agent Context compaction narrative (OD-028/ADR-0073),
+Agent's runtime turn: the optional human-facing context summary described in OD-028,
 memory extraction or consolidation (OD-053), retrieval query rewriting, plan
 generation and index embeddings. Each call resolves an explicit provider
 binding authorized for that call by the existing provider or authority owner,
