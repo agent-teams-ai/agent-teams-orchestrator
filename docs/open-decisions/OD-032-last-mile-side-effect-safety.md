@@ -331,7 +331,7 @@ The decision must define:
 |---|---|---|---|---|---|---|
 | Trusted bridge persists an operation identity before dispatch and reuses it through an explicit recovery binding; command receipts return retained outcomes | 7 | 6 | 8 | 800–2,000 | 600–1,500 | 6–12 |
 | Owner-specific naturally idempotent commands use a declared semantic key; additive commands retain distinct operation identities | 7 | 5 | 8 within those declared commands | 600–1,500 | 500–1,200 | 5–10 |
-| Keep ambiguous additive actions pending for reconciliation or an explicitly authorized new attempt when no recovery binding exists | 8 | 3 | 8 for preventing blind replay | 300–800 | 300–800 | 3–7 |
+| Keep ambiguous additive actions pending for reconciliation or, when no recovery binding exists, an explicitly authorized new attempt evaluated as a different business effect; ADR-0079 forbids a new effect identity merely to bypass an unknown predecessor | 8 | 3 | 8 for preventing blind replay | 300–800 | 300–800 | 3–7 |
 
 P and T are separate incremental estimates. Days assume one experienced
 engineer, existing qualified dependencies and focused review; confidence in
