@@ -190,13 +190,21 @@ test("published coverage accepts the real consumer profile", async () => {
     );
     assert.ok(typescriptRules);
     typescriptRules.files = [...typed.overrides[1].files];
+    const toolingSelector = "tooling/architecture-conformance/**";
+    const legacyBudget = fixtureCommon.overrides.find((entry) =>
+      entry.files.includes(toolingSelector),
+    );
+    assert.ok(legacyBudget, "The synthetic legacy budget selector must exist.");
+    assert.equal(legacyBudget.files.filter((file) => file === toolingSelector).length, 1);
+    legacyBudget.files = legacyBudget.files.filter((file) => file !== toolingSelector);
     await writeJson(root, ".oxlintrc.common.json", fixtureCommon);
     // Recreate the pre-remediation test-selector closure without weakening assertions.
     await writeJson(root, ".oxlintrc.type-aware.json", {
       ...typed,
       extends: ["./.oxlintrc.common.json", ...typed.extends.slice(1)],
     });
-    assert.equal(inspect(root).status, 0, "pre-remediation disposable baseline must pass");
+    const legacyBaseline = inspect(root);
+    assert.equal(legacyBaseline.status, 0, JSON.stringify(legacyBaseline.report));
     await mkdir(join(root, "scripts/architecture"), { recursive: true });
     await writeFile(
       join(root, "scripts/architecture/benign.test.mjs"),

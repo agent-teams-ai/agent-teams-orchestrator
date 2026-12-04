@@ -197,11 +197,11 @@ Docs tests that bind schema/versions to the declared managed cohort. A/B/C used
 the original quality-v1 profile, Foundation preset paths and FMS view.
 `docs:protocol:check` does not run quality coverage or graph conformance; its
 integration schema/pin assertions were the concrete Source prerequisites.
-The nonmanaged v5/neutral topology, preset, tsconfig and quality-fixture changes
+The Host v5/neutral topology, preset, tsconfig and quality-fixture changes
 follow successful C and require combined Host CI. Managed-only
 restore reverses seven managed images; it does not reverse these later Host
 files and is not full Host rollback evidence. A real combined rollback must
-first reverse the nonmanaged Host patch through its owner, then perform the
+first reverse the Host patch through its owner, then perform the
 selected public managed restore and complete consumer CI.
 
 The strict `tsconfig.tooling.json` covers the migrated topology and graph adapters
@@ -226,7 +226,7 @@ The physical Source captured the exact Host prerequisites in `package.json`
 (Stack dependency and strict tooling route) and `pnpm-workspace.yaml` (removal of
 the TS6-only tool catalog) before lifecycle preparation. The authenticated B
 object now owns the package pins, integration/state, caller, Node pin and lock.
-The later nonmanaged Host and CI changes preserve all seven B images and modes.
+The later Host and CI changes preserve all seven B images and modes.
 No old proof is rebound. Full Linux PostgreSQL 16, Node24 compatibility, macOS,
 Windows, quality, FMS, Docs and security gates remain required before merge.
 Central observation requires the resulting default-main push's genuine Docs
