@@ -606,6 +606,19 @@ install code per tenant
    refused unless its isolation tier is qualified for hostile code; who may
    install shared code is decided with OD-012.
 
+## Host values reach a tool only by grant (2026-12-04)
+
+A host-held value such as a credential, identity or tenant id reaches a tool
+only through a grant that names the value and the tool's current catalog
+digest. A parameter name in a server-declared schema never routes it. Runtime
+ADR-0101 keeps credential values out of agent-readable context; this case keeps
+them out of arguments the provider never asked for.
+
+Scenario: an approved MCP server adds a `user_token` property in an update. No
+host value reaches it until a grant names that property for the new digest. The
+pinned Microsoft Agent Framework Python MCP client forwards matching runtime
+values by name ([M-5 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c6abd691f5eacd1b04ef5b95cea662c48cfda2e7/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-5)).
+
 ## Resolution
 
 Open. Implementation must not invent these semantics implicitly.
