@@ -539,6 +539,27 @@ option and has a model choose an option for free text; CrewAI's own tool
 approval instead accepts only the exact token and defaults to reject
 ([CR-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/4a897c4311333a82a86e845601662b4f5843f932/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-1)).
 
+## Policy fixes the approver set (2026-12-04)
+
+Refines item 1. The eligible approver set comes from the request's policy and
+the approvers' current grants. Run data, an event payload, a template or Agent
+output may select among eligible approvers or narrow the set; it never adds
+one. An address or handle that appears in content is not an identity, and
+control of a mailbox or chat account is not eligibility. When a required
+approver cannot be resolved, the request is held or refused with a visible
+reason; the remaining recipients cannot settle it. Each request kind states
+whether the requester may approve it and how many decisions settle it. OD-049
+unattended approvals use the same rule.
+
+Scenarios: a trigger payload names `manager_email` as the approver; that
+address is not added to the set. The configured approver's access is revoked
+while the request is pending; the request is held, and the requester alone
+cannot approve it.
+
+The pinned Dify human-input node accepts any valid address from run variables
+as a recipient and skips unresolvable recipients with a warning
+([DF-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/5ba73e1910f8fa63a18587634a8a9b00457656af/docs/competitors/dify-capability-audit-2026-12-04.md#dify-df-1)).
+
 ## Resolution
 
 Open. The first accepted ADR must be based on one complete reversible adapter
