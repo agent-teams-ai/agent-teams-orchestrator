@@ -375,7 +375,7 @@ test("active coverage binds exact tools, authority, scope and a single full type
 test("adoption pins the installed Foundation and Docs adapter", async () => {
   const pkg = await readJson(repositoryRoot, "package.json");
   const dependencies = record(pkg["devDependencies"]);
-  assert.equal(dependencies["@agent-teams/engineering-foundation"], "4.0.2");
+  assert.equal(dependencies["@agent-teams/engineering-foundation"], "4.2.2");
   assert.equal(dependencies["@agent-teams/feature-module-standard"], "0.4.3");
   assert.equal(dependencies["stack-toolchain"], "0.3.1");
   assert.equal(foundation["version"], dependencies["@agent-teams/engineering-foundation"]);
@@ -400,18 +400,18 @@ test("adoption pins the installed Foundation and Docs adapter", async () => {
   assert.throws(() => foundationRequire.resolve("@microsoft/api-extractor/package.json"), {
     code: "MODULE_NOT_FOUND",
   });
-  assert.equal(dependencies["@agent-teams/docs-protocol-agent-teams"], "0.3.2");
+  assert.equal(dependencies["@agent-teams/docs-protocol-agent-teams"], "0.11.0");
   const managed = await readJson(
     repositoryRoot,
     "architecture/foundation/docs-protocol-managed-state.json",
   );
-  assert.equal(managed["cohortId"], "docs-2026-10-03-stable31");
+  assert.equal(managed["cohortId"], "docs-2026-12-03-managed-recovery-v3");
   const managedPackages = record(managed["packages"]);
   const managedFoundation = record(managedPackages["engineeringFoundation"]);
-  assert.equal(managedFoundation["version"], "1.7.2");
-  assert.equal(record(managedPackages["docsProtocolAgentTeams"])["version"], "0.3.2");
-  // Compiler/tooling migration does not rewrite a historical managed-admission receipt.
-  assert.notEqual(managedFoundation["version"], foundation["version"]);
+  assert.equal(managedFoundation["version"], "4.2.2");
+  assert.equal(record(managedPackages["docsProtocolAgentTeams"])["version"], "0.11.0");
+  // Managed Docs and the installed Host Foundation must share the admitted current tuple.
+  assert.equal(managedFoundation["version"], foundation["version"]);
 });
 
 test("published coverage accepts the real consumer profile", async () => {

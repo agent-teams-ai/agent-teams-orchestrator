@@ -55,6 +55,7 @@ overrides:
   "minimatch@10>brace-expansion": "5.0.12"
   "nx@23>brace-expansion": "5.0.12"
   "postcss@8>nanoid": "3.3.18"
+  "tslib@>=2.4.0 <3.0.0-0": "2.9.1"
 
 allowBuilds:
   # Stack's exact optional Bun fallback installs its frozen native binary.
@@ -71,10 +72,10 @@ allowBuilds:
   # This optional postinstall only prints a version-scheme advisory.
   protobufjs: false
 minimumReleaseAgeExclude:
-  - "@agent-teams/repository-mutation@0.2.2"
-  - "@agent-teams/document-authoring@0.3.2"
-  - "@agent-teams/docs-protocol@0.6.2"
-  - "@agent-teams/docs-protocol-agent-teams@0.3.2"
-  - "@agent-teams/engineering-foundation@4.0.2"
+  - "@agent-teams/repository-mutation@0.5.2"
+  - "@agent-teams/document-authoring@0.3.9"
+  - "@agent-teams/docs-protocol@0.7.1"
+  - "@agent-teams/docs-protocol-agent-teams@0.11.0"
+  - "@agent-teams/engineering-foundation@4.2.2"
   - "@agent-teams/feature-module-standard@0.4.3"
   - "stack-toolchain@0.3.1"

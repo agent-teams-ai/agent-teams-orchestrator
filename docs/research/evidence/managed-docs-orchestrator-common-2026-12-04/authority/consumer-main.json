@@ -1,0 +1,103 @@
+{
+  "name": "main",
+  "commit": {
+    "sha": "34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024",
+    "node_id": "C_kwDOThjC3toAKDM0YmM2YTBjZDJlYTBmYmRiZDdhMmIwYmI1NmNmZTBjNjgwMmEwMjQ",
+    "commit": {
+      "author": {
+        "name": "Artem Rootman",
+        "email": "4586640+artemrootman@users.noreply.github.com",
+        "date": "2026-12-04T00:14:09Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-12-04T00:14:09Z"
+      },
+      "message": "docs: route T3 Code and OpenClaw capability-audit gaps to owner decisions (#131)\n\nIntegrate the reviewed source-audit questions into existing owner decisions. Keep all eleven decisions Open and preserve bounded alternatives, scoped authority, and prior documentation and E2E fixture corrections.\n\nArchitecture, documentation validation, dependency review, commit identity, Node 24 compatibility, macOS and Windows checks passed on the reviewed head. The existing owner-authorized finite Docs-only exception applies to the independently confirmed B304 Central policy schema failure; no other gate or protected-source qualification is waived.",
+      "tree": {
+        "sha": "990c568becab533211133294e75c4b566fe666aa",
+        "url": "https://api.github.com/repos/agent-teams-ai/agent-teams-orchestrator/git/trees/990c568becab533211133294e75c4b566fe666aa"
+      },
+      "url": "https://api.github.com/repos/agent-teams-ai/agent-teams-orchestrator/git/commits/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrEgXRCRC1aQ7uu5UhlAAA8UoQABjj/8q4EL2/fh+fjcCFji5c\nx4hb47kl3mUHAqReWEMTX2NF+SUN5KRs6REUAh/Aa1k6s1mFfrmTfJ0zSDXSX/AT\nRKIxJydwCiGvO6zaOoXmYTbkZFVe6cVdtmZNTkJi6+xAyxGQ1dNMo3Ce+fY7SRUg\nxfWcz9Zsu0B72L1i13pKcTqO7bCNU7qoW8LyWBMMUpOWC/2Kqp20024cHkE0d7Ga\nXo4gsegM1PubKlZ4CqD3BGwPMHFz49CpA+kqIJ24NhsyZ30kQV8dctF6T+/Jsw+x\nr3h23vRQRH4CfnvHbnQY5Xn1M2nuKGEaLKDo5kmV9o3Y/XtSfJ82R5rJJb8yeX1e\nOZW7hzP6HgbPhEZXZUAu/FTkd7QZWdbdviadPzWHj2m0Df952dJd+pQdndqwFBtp\nAzXRF1kPy/NeLUxMkiyOxmNdJePDGU9guR/2cDxuGxMghx0VD499J6BuxPggr4bG\nkjtXQ+tPfemP2l8gcpXjIhcUmT6tuX52b/SOefP0OyjwAk7ZsGtuUfOziytkSAeP\nqsGha1eTHE1bxMsqszZcRUCyCRVvmnOlpGjUxdYXVt9U0HGhy3sktMIS5ziy3Z5g\nwDPBQ685cLkGoYKAEvHaGlXa1wiRB0cr6XHX0+BV16pb6w/5dWs9NQbnePBERNrI\nx0srjXM8UyzkqL5CLC7D\n=iYZ1\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 990c568becab533211133294e75c4b566fe666aa\nparent 19ff8d44ca2a7434d881f03ebd862c41451c94b2\nauthor Artem Rootman <4586640+artemrootman@users.noreply.github.com> 1796343249 +0000\ncommitter GitHub <noreply@github.com> 1796343249 +0200\n\ndocs: route T3 Code and OpenClaw capability-audit gaps to owner decisions (#131)\n\nIntegrate the reviewed source-audit questions into existing owner decisions. Keep all eleven decisions Open and preserve bounded alternatives, scoped authority, and prior documentation and E2E fixture corrections.\n\nArchitecture, documentation validation, dependency review, commit identity, Node 24 compatibility, macOS and Windows checks passed on the reviewed head. The existing owner-authorized finite Docs-only exception applies to the independently confirmed B304 Central policy schema failure; no other gate or protected-source qualification is waived.",
+        "verified_at": "2026-12-04T00:14:10Z"
+      }
+    },
+    "url": "https://api.github.com/repos/agent-teams-ai/agent-teams-orchestrator/commits/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024",
+    "html_url": "https://github.com/agent-teams-ai/agent-teams-orchestrator/commit/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024",
+    "comments_url": "https://api.github.com/repos/agent-teams-ai/agent-teams-orchestrator/commits/34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024/comments",
+    "author": {
+      "login": "artemrootman",
+      "id": 4586640,
+      "node_id": "MDQ6VXNlcjQ1ODY2NDA=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/4586640?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/artemrootman",
+      "html_url": "https://github.com/artemrootman",
+      "followers_url": "https://api.github.com/users/artemrootman/followers",
+      "following_url": "https://api.github.com/users/artemrootman/following{/other_user}",
+      "gists_url": "https://api.github.com/users/artemrootman/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/artemrootman/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/artemrootman/subscriptions",
+      "organizations_url": "https://api.github.com/users/artemrootman/orgs",
+      "repos_url": "https://api.github.com/users/artemrootman/repos",
+      "events_url": "https://api.github.com/users/artemrootman/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/artemrootman/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "19ff8d44ca2a7434d881f03ebd862c41451c94b2",
+        "url": "https://api.github.com/repos/agent-teams-ai/agent-teams-orchestrator/commits/19ff8d44ca2a7434d881f03ebd862c41451c94b2",
+        "html_url": "https://github.com/agent-teams-ai/agent-teams-orchestrator/commit/19ff8d44ca2a7434d881f03ebd862c41451c94b2"
+      }
+    ]
+  },
+  "_links": {
+    "self": "https://api.github.com/repos/agent-teams-ai/agent-teams-orchestrator/branches/main",
+    "html": "https://github.com/agent-teams-ai/agent-teams-orchestrator/tree/main"
+  },
+  "protected": true,
+  "protection": {
+    "enabled": false,
+    "required_status_checks": {
+      "enforcement_level": "off",
+      "contexts": [
+
+      ],
+      "checks": [
+
+      ]
+    }
+  },
+  "protection_url": "https://api.github.com/repos/agent-teams-ai/agent-teams-orchestrator/branches/main/protection"
+}

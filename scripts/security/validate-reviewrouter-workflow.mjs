@@ -12,7 +12,7 @@ export const reviewRouterRuntimeSha = "75cbecab131d74021677fcd1fb21962994d306b8"
 export const reviewRouterReviewWorkflowSha256 =
   "d30c359c172a2d2e6ad8af7b5557894ae8d601f5f4957a87153aa93810966cc4";
 export const reviewRouterInteractionWorkflowSha256 =
-  "336a904791d2e84164b44b2342aa5acc6d63cff36aac71cbce80a8c6fc8b8843";
+  "0f9aa7afe102feccf23de1ed53fac5fe8a76bad738fc3fda50a79016fa22006f";
 
 function workflowSha256(source) {
   return createHash("sha256").update(source).digest("hex");

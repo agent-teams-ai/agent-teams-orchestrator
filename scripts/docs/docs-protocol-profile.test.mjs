@@ -23,7 +23,7 @@ test("retains the adopted v2 qualification contract while release pins advance",
     readJson("architecture/foundation/docs-protocol-qualification.json"),
   ]);
 
-  assert.equal(integration.schemaVersion, 3);
+  assert.equal(integration.schemaVersion, 4);
   assert.deepEqual(integration.qualification, {
     contractPath: "architecture/foundation/docs-protocol-qualification.json",
     gateCommand: "pnpm docs:protocol:check",
@@ -214,9 +214,9 @@ test("pins current direct roots while package release-age waiting stays disabled
   const { devDependencies } = await readJson("package.json");
   const workspace = await readYaml("pnpm-workspace.yaml");
   const roots = {
-    "@agent-teams/docs-protocol": "0.6.2",
-    "@agent-teams/docs-protocol-agent-teams": "0.3.2",
-    "@agent-teams/engineering-foundation": "4.0.2",
+    "@agent-teams/docs-protocol": "0.7.1",
+    "@agent-teams/docs-protocol-agent-teams": "0.11.0",
+    "@agent-teams/engineering-foundation": "4.2.2",
     "@agent-teams/feature-module-standard": "0.4.3",
   };
   assert.deepEqual(

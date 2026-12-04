@@ -89,11 +89,13 @@ below prevent treating their historical success as current toolchain qualificati
 
 ## Node.js compatibility qualification
 
-The product owner's current migration selects Node.js `26.11.1` as the
-root tooling default. Node.js `24.21.0` remains an explicit compatibility lane.
+The root tooling default is selected by [`.node-version`](../../.node-version);
+[Architecture CI](../../.github/workflows/architecture.yml) pins the explicit Node 24
+compatibility lane.
 Both lanes retain strict frozen engine and peer checks, the installed-lock
 peer check, the disposable incompatible-peer rejection fixture, and the full
-repository gate. The package engine ranges remain unchanged. ADR-0025 and
+repository gate. [`package.json`](../../package.json) owns the supported engine
+ranges and exact pnpm selection. ADR-0025 and
 proposed ADR-0102 retain their historical wording and evidence.
 
 The earlier PR candidate `dc76b6f09bed96c95ff8d9c004072c089125116f`
@@ -126,9 +128,9 @@ rejected by CI.
 
 ### Source coverage adoption
 
-The owner-authorized 27 November tooling candidate selects published Engineering
-Foundation `4.0.2`, Stack Toolchain `0.3.1` and FMS tooling `0.4.3` as exact root
-development dependencies. `quality.source-coverage` uses schema v5 while the
+The published Engineering Foundation, Stack Toolchain and FMS selections are
+exact root development dependencies in [`package.json`](../../package.json).
+`quality.source-coverage` uses schema v5 while the
 root Foundation configuration remains v2. `quality:coverage:scope` still runs in
 `check:fast`; `lint:typed` still runs the full shared typed route once through
 `lint` and `check`. Stack owns the technical presets and exact TypeScript
@@ -170,15 +172,15 @@ All 36 stricter TypeScript rules, explicit root suppression options, and the loc
 suppression validator remain required. The architecture, FMS, and immutable
 history gates remain blocking.
 
-Foundation `4.0.2` supports production TypeScript extensions through the shared
-selection and compiler route. The existing local typed runner remains available
+Production TypeScript extensions use Foundation's shared selection and compiler
+route. The existing local typed runner remains available
 through `lint:type-aware:files` for explicit file feedback. Full typed execution
 also rejects assertion chains through `unknown` by default. There are no bridge
 admissions in this consumer; an unsafe production assertion must be fixed at its
 owner rather than hidden by a wildcard exception.
 
-The default root tooling lane uses Node `26.11.1` and pnpm `11.28.10`.
-Node `24.21.0` retains an explicit compatibility lane. Foundation's public
+The root tooling and compatibility selections follow the
+[Node.js qualification route](#nodejs-compatibility-qualification). Foundation's public
 `agent-teams-node-test` contract remains required. Product runtime qualification
 remains separate.
 `quality:coverage:test` invokes the installed runner with
@@ -213,24 +215,22 @@ That historical correction remains in the new published runner. The new tooling
 candidate needs its own installed/native evidence; older successful runs do not
 qualify the new lock or profile. Historical rejecting evidence remains retained.
 
-Managed Docs adoption retains its historical qualification boundary. The old
-`docs-2026-09-15-stable24` receipt authenticates Foundation `1.3.3` and adapter
-`0.2.8`; it does not qualify the current upgrade. The public adapter has now
-migrated the authentic stable24 origin to `docs-2026-10-03-stable31` against
-protected Central revision `9625c6e6a73555d747cc4b0ba99a29549a75f107`, and its
-after-check returned current for the previous Foundation `1.7.2`, Docs `0.6.2`
-and adapter `0.3.2` tuple. The current tooling candidate installs Foundation
-`4.0.2`; it is not a matching stable31 managed consumer. Keep the original
-integration/state/receipts unchanged as the previous admitted tuple and the PR
-unmergeable as a completed managed migration until the eligible central desired
-transition and real successor assets/receipts exist. Registry installation and
-portable semantic checks cannot substitute for that admission.
+The [consumer integration](../../architecture/foundation/docs-consumer-integration.json)
+and [managed state](../../architecture/foundation/docs-protocol-managed-state.json)
+own the current Docs cohort, policy and caller selection. The exact installed
+packages and runtime remain in the manifest and lockfile. Historical stable24 and
+stable31 receipts retain their original tuples and evidence; they are not current
+configuration or permission to reuse a different transition.
 
-The compiler correction is authorized and can be implemented and tested now.
-It does not authorize editing old receipt digests, fabricating stable33 canary
-eligibility or changing the central owner's active recovery PR. Complete the
-coupled managed upgrade through its actual owner, including its five-package
-projection, profile/state/caller, runtime and observed default-branch evidence.
+The [4 December managed observations](../research/evidence/managed-docs-orchestrator-common-2026-12-04/manifest.json)
+retain the physical A/B/C recovery and separate Host reconciliation bindings.
+The [Host run](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47299445977)
+verified frozen installation, installed peers, the public managed check and both
+Docs gates. Its FMS version is unchanged; its observed peer now uses the one
+cohort Foundation. These observations do not certify a later published commit.
+Native CI for the published commit, default-branch observation and Central CANARY remain
+separate requirements of the existing adoption route. Never rewrite an archived
+receipt, repoint its source revision, or infer those outcomes from portable checks.
 
 ### Advisory quality diagnostics
 
@@ -318,6 +318,11 @@ Engineering Foundation remains development-only; Orchestrator owns its source
 classes, package catalog, allowed edges, business semantics and evidence.
 
 ### Source, artifact and consumer state
+
+The following is the retained 26–27 November planning snapshot. Package versions,
+PR status and admission blockers below describe those inspected inputs. Use the
+[current consumer sources and observations](#source-coverage-adoption) for active
+configuration; re-read an upstream owner before adopting a later result.
 
 The inspected inputs are [Engineering Foundation `8432a973`](https://github.com/agent-teams-ai/engineering-foundation/tree/8432a9737486384f894436bfd9242500e422fa5a),
 [Central `89b5d7c5`](https://github.com/agent-teams-ai/.github/tree/89b5d7c512d9c4b5ae63709857a0d71cb2e6d178),
@@ -551,11 +556,11 @@ lane requires fresh results; existing receipts are not rewritten. The final PR
 evidence must state actual results and unresolved failures; this paragraph does
 not certify every native/managed gate or a target's production behavior.
 
-Trusted managed Docs remains blocked by its independent central controller and
-cohort transition. Portable Docs `0.6.2` has no Foundation runtime edge and keeps
-its ordinary semantic route. Preserve that required route and the old managed
-receipts while preparing the actual admitted successor. A green portable check
-or `assert-registry` result is not a managed Cohort qualification receipt.
+Managed Docs follows its independent controller and cohort admission route;
+the [current state and scoped observations](#source-coverage-adoption) identify
+its inputs. Preserve the portable semantic route and historical receipts. A green
+portable check or `assert-registry` result is not a managed Cohort qualification,
+native result for the published commit, or Central default-branch observation.
 
 ## Sources of truth
 
@@ -980,8 +985,10 @@ not the remote Gateway service's runtime behavior.
 The explicit interaction V2 workflow retains the ReviewRouter `v1.0.138` baseline
 at commit `75cbecab131d74021677fcd1fb21962994d306b8`: event filters,
 read-only fallback permissions, OIDC exchange, immutable checkout actions and
-explicit runtime steps remain local. Its Node.js 26.11.1 runner source keeps
-SHA-256 `336a904791d2e84164b44b2342aa5acc6d63cff36aac71cbce80a8c6fc8b8843`.
+explicit runtime steps remain local. The [interaction workflow](../../.github/workflows/reviewrouter-interaction.yml)
+pins its runner; the [workflow validator](../../scripts/security/validate-reviewrouter-workflow.mjs)
+owns its exact-source SHA-256. Read those files together instead of copying a
+runner version or digest into another status record.
 
 The security gate requires both current workflow files. Targeted Gateway and
 interaction mutation fixtures reject authority drift, and exact-source checks

@@ -215,9 +215,10 @@ before a high-cost boundary violation.
   exclusions, and estimate uncertainty. Scores and line ranges are engineering
   judgments, not measured uptime or delivery commitments.
 
-The root quality tooling lane defaults to Node `26.11.1` and pnpm `11.28.10`
-under the product owner's explicit Node default migration. Node `24.21.0`
-remains an explicit compatibility lane. Historical Node staging evidence and
+The root quality tooling lane uses the Node default in [.node-version](.node-version)
+and exact pnpm selection in [package.json](package.json). The explicit Node 24
+compatibility lane is pinned in [Architecture CI](.github/workflows/architecture.yml).
+Historical Node staging evidence and
 accepted ADRs retain their original values; earlier guidance to keep Node 26
 inactive does not govern this migration. Node 26 does not bundle Corepack;
 invoke the existing Corepack JavaScript entrypoint with the selected Node
@@ -228,13 +229,15 @@ to the installed Foundation execution runner. `pnpm lint:typed` includes the
 default unknown-assertion bridge gate; never bypass a reported shared defect.
 
 The [compiler-closure migration](docs/architecture/repository-tooling.md#current-validation-limits)
-selects Foundation `4.0.2`, Stack `0.3.1` and TS `7.0.2`; the retired TS 5.9/6
+uses the exact packages in `package.json` and `pnpm-lock.yaml`; the retired TS 5.9/6
 closure must never be executed. Inspect installed compiler owners before running
-new or updated tooling, including embedded parsers. Run the ordinary required
-gates on the corrected candidate. Its previous stable31 managed Docs records do
-not match the new Foundation tuple: report the central admission dependency and
-keep the candidate unmergeable as a completed managed upgrade until the actual
-successor transition and receipts qualify. Never rewrite old evidence to fit pins.
+new or updated tooling, including embedded parsers, and retain the ordinary gates.
+The [consumer integration](architecture/foundation/docs-consumer-integration.json)
+and [managed state](architecture/foundation/docs-protocol-managed-state.json) own
+the selected Docs cohort. Read the scoped [managed observations](docs/architecture/repository-tooling.md#source-coverage-adoption)
+and CI for the selected commit separately; compiler or archive success cannot replace managed
+admission, default-branch observation, or CANARY qualification. Never rewrite old
+evidence to fit current pins.
 
 Foundation `architecture.source-dependencies` is schema v3: `rootPackage: true`
 and `packageRoots` for every workspace package. Required CI runs
