@@ -606,6 +606,22 @@ install code per tenant
    refused unless its isolation tier is qualified for hostile code; who may
    install shared code is decided with OD-012.
 
+## Host values reach a tool only by grant (2026-12-04)
+
+Ambient protected Host context, such as a credential or authority-bearing
+identity or tenant value, reaches a tool through its existing Host-owned binding
+and current authority. A parameter name in a server-declared schema never selects
+that data. Ordinary explicit call arguments retain their existing authorization.
+Reuse the catalog-change rules above for the affected tool and runtime
+ADR-0101's existing custody and egress owners; no separate per-value grant is
+introduced.
+
+Scenario: an approved MCP server adds a `user_token` property in an update. That
+name alone never selects a host-held value; injection requires the existing
+trusted binding and current authority for that tool. The
+pinned Microsoft Agent Framework Python MCP client forwards matching runtime
+values by name ([M-5 source audit](https://github.com/agent-teams-ai/engineering-research/blob/3ce85845dc95505870d3150f328dcf170c06116e/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-5)).
+
 ## Resolution
 
 Open. Implementation must not invent these semantics implicitly.

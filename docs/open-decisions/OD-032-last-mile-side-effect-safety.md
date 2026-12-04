@@ -477,6 +477,47 @@ per-call mode. This is a qualification scenario for the selected profile, not a
 requirement to support editing or to copy either middleware design
 ([L-2 source audit](https://github.com/agent-teams-ai/engineering-research/blob/28f927f6936f8112c2ac36039fa140b84f6045c7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-2)).
 
+## Input changed after approval (2026-12-04)
+
+An approval covers the exact canonical input it was shown. If a hook, repair or
+normalization step, provider callback or template re-evaluation changes that
+input after the decision, the changed action needs a new request identity and
+its own current checks. It never runs under the earlier decision. A representation
+change that preserves the approved canonical input and its bound scope does not
+itself require another approval. Reviewer edits remain governed by the previous
+section.
+
+Scenario: a person approves a deploy to `staging`. A later normalization step
+rewrites the canonical target to `production`. The rewritten action is held as
+a new request, not dispatched under the recorded approval. The pinned Microsoft
+Agent Framework Python function loop issues a replacement approval in this case
+([M-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/3ce85845dc95505870d3150f328dcf170c06116e/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-1)).
+
+## Deferred implicit allowances (2026-12-04)
+
+When a batch is held for one gated action, record its non-gated siblings per
+action. Before dispatch, re-check each against current policy. Policy may only
+tighten: an action that now needs approval becomes a recorded refusal or a new
+request; it does not run on the earlier implicit allowance. This mirrors the
+terminal-rejection rule above for the allow side.
+
+The pinned Microsoft Agent Framework .NET path re-checks recorded mixed-batch
+approval-mode allowances; Python retains them but still applies its current
+function and security middleware ([M-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/3ce85845dc95505870d3150f328dcf170c06116e/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-3)).
+
+## Code execution does not pool authority (2026-12-04)
+
+Only for a profile that offers a code-execution tool with host-tool callbacks.
+Each nested call passes the same grant, source-trust and approval checks as a
+direct call. The execution budget counts host-tool time. Approving a program
+names its effective nested tool set and does not cover tools added later.
+OD-052 keeps egress and containment; runtime ADR-0098 keeps host resource
+limits.
+
+The pinned Microsoft Agent Framework CodeAct proposal grants one approval to
+the whole execution, and its sandbox budget, network allow-list and labels do
+not reach nested host-tool calls ([M-6 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c6abd691f5eacd1b04ef5b95cea662c48cfda2e7/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-6)).
+
 ## Resolution
 
 Open. The first accepted ADR must be based on one complete reversible adapter
