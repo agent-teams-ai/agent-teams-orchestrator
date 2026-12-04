@@ -399,7 +399,6 @@ boundaries:
     dependencyMode: development
     roots:
       - tooling/architecture-conformance/scripts
-      - tooling/architecture-conformance/dependency-cruiser.config.cjs
     entrypoints: []
     allow:
       boundaries:

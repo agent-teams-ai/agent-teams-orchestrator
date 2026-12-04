@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "profile": "typescript-node",
+  "typecheck": {
+    "projects": [
+      "packages/contexts/agent-context/tsconfig.json",
+      "packages/platform/local-host-control/tsconfig.json",
+      "tsconfig.tooling.json"
+    ]
+  }
+}

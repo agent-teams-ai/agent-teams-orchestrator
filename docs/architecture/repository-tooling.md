@@ -88,8 +88,8 @@ gate as active.
 
 ## Node.js compatibility qualification
 
-The product owner's current migration selects Node.js `26.11.1` as the
-root tooling default. Node.js `24.21.0` remains an explicit compatibility lane.
+The managed recovery selects Node.js `26.12.1` as the root tooling default and
+physical pnpm `11.28.10`. Node.js `24.22.3` remains an explicit compatibility lane.
 Both lanes retain strict frozen engine and peer checks, the installed-lock
 peer check, the disposable incompatible-peer rejection fixture, and the full
 repository gate. The package engine ranges remain unchanged. ADR-0025 and
@@ -97,9 +97,9 @@ proposed ADR-0102 retain their historical wording and evidence.
 
 The earlier PR candidate `dc76b6f09bed96c95ff8d9c004072c089125116f`
 recorded qualification against earlier inputs. Those results remain historical;
-they do not qualify this integration. Current-main managed profiles, state and
-caller remain unchanged. Node.js package compatibility does not establish managed Docs execution
-support or product runtime qualification.
+they do not qualify this integration. The managed profiles, state and caller now
+come from the genuine public-controller target described below. Its lifecycle
+proof does not replace combined Host CI or product runtime qualification.
 
 ## Cross-repository engineering foundation
 
@@ -125,105 +125,105 @@ rejected by CI.
 
 ### Source coverage adoption
 
-Engineering Foundation `1.7.2` is the source target for `quality.source-coverage`
-capability through `architecture/foundation/quality-source-coverage.yaml` and
-Foundation configuration schema v2. `quality:coverage:scope` runs the shared
-scope check in `check:fast`; `lint:typed` runs shared selection, compiler context,
-and typed lint once in the full `lint` and `check` chain. The public adapter
-requires Oxlint `1.83.0`, oxlint-tsgolint `7.0.2001`, and TypeScript `7.0.2`.
-The consumer catalog and lockfile now pin Oxlint `1.83.0`, matching that adapter.
-These source pins do not replace a fresh frozen install and native qualification.
+The managed integration selects `docs-2026-12-03-managed-recovery-v3`, Foundation
+`4.2.2`, Docs `0.7.1` and adapter `0.11.0`, with repository-mutation `0.5.2` and
+document-authoring `0.3.9`. Its policy `3.3.0` selects physical Node `26.12.1` and
+pnpm `11.28.10`. Stack remains the separately frozen exact `0.4.0` prerequisite.
 
-`architecture/foundation/quality-feature-topology.json` is a checked adapter for
-Foundation 1.7.2's flat FMS v1 reader. ADR-0113 adopts the exact v1.1 authority in
-`architecture/feature-module-standard-profile.json`. Version 1.1 preserves the
-v1 obligations when its new constructs are absent. The adapter therefore keeps
-the historical v1 reader binding without becoming another adoption authority.
-Its validator requires the exact v1.1 primary pin, empty construct inventories,
-and `blocked-until-enforced` activation. It rejects physical nested feature roots
-and conventional composition contract files at feature and Host/package `src`
-roots before permitting this
-compatibility projection. New constructs require a reader and scoped semantic
-checks that understand them; the old view cannot be silently widened.
+The genuine public-controller lifecycle completed in original
+[run 47279823314, attempt 1](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47279823314/attempts/1):
+A retained its permission-failure and cold-resume proof, B committed the target
+and performed public committed restore, and independent C repeated forward
+execution from the restored Source. The imported B commit is
+`9f7b2775aaf2f3d1ca3c2782d4f1a15bf8c07e60`, parent
+`6e9e2a305d620b4029ac99449cdd3e024114861f`. All seven managed images and the real
+frozen lock come from that authenticated Git object, not reconstructed assets.
+This qualifies the managed lifecycle, not the combined Host, default-main
+adoption, Central observation or the common cohort's CANARY publication.
 
-The adapter maps the same production and excluded roots and materialized
-package catalog to
-`packages/contexts/agent-context` and `packages/platform/local-host-control`, their
-`src` trees, and their `tests` trees.
-There are no materialized applications. `validate-quality-topology.mjs` rejects
-projection drift, missing source or test directories, and unreviewed application
-materialization. Foundation independently rejects unclassified workspace packages,
-including packages omitted from the projection or source policy. Catalog
-reservations alone do not create production modules.
+The `architecture/foundation/quality-source-coverage.yaml` uses v5's
+neutral `topologyPath`, `toolchainConfigPath` and one invocation `budgetMs`.
+The provisional 120000 ms budget reuses the existing bounded quality diagnostic
+ceiling; actual typed-gate latency remains unmeasured until native qualification.
+`toolchain.config.json` owns the production compiler projects and strict tooling
+project. The root exact development pin is `stack-toolchain@0.4.0`, whose actual
+registry archive and public presets were inspected with matching SHA-512. Its
+manifest owns TypeScript `7.0.2`, Oxlint `1.83.0`, oxlint-tsgolint `7.0.2001` and
+Oxfmt `0.74.0`. The imported managed lock retains the actual public tuple;
+combined Host frozen installation and full native CI remain required.
 
-The projection is a reader-format mapping with no reduction in source coverage,
-typed rules, or materialization checks. Consumer tests prove installed Foundation
-acceptance, reject primary and projected pin drift, and reject both declared and
-materialized new constructs. The profile and projection checks do not yet claim
-to parse the full v1.1 visibility, assembly, and dependency graph semantics.
+`architecture/foundation/quality-source-topology.json` adapts the existing checked
+`quality-feature-topology.json` view into neutral data. The original FMS validator
+and view remain unchanged; Foundation 4 reads only the neutral projection. Its neutral data preserves broad `apps`, `packages` and
+`tooling` census roots, every declared workspace package plus the root package,
+the same two materialized production source/test trees, and the existing tooling
+exclusions. Catalog reservations remain inactive. `validate-quality-topology.ts`
+independently derives and checks that view against the package catalog, source
+policy and exact accepted FMS v1.1 authority. Empty construct inventories and
+`blocked-until-enforced` activation remain mandatory; physical nested features
+and composition contracts still reject. The preparation adds no module activation.
 
-Shared global categories, plugins, rules, and preset references live in
-`.oxlintrc.base.json`. `.oxlintrc.common.json` extends that base and retains normal
-tooling, test, and fixture overrides; the fast config adds executable boundary
-rules and the existing generated/vendor budget exemption. The typed config
-extends the base and Foundation's protected typed preset without executable
-plugins. Its existing override rule payloads map to the accepted module's source
-and test roots, including `ts`, `tsx`, `mts`, and `cts` and the pure core layers.
-Generated/vendor exemptions do not enter the production typed route.
-All 36 stricter TypeScript rules, explicit root suppression options, and the local
-suppression validator remain required. The architecture, FMS, and immutable
-history gates remain blocking.
+The CMS baseline remains the exact accepted ADR-0113/ADR-0117 pin
+`a3a079baca2c6af48c9d45bc08992825be1c2bbd`, document SHA-256
+`e5cb510c5ea83e54a6833cc40b6ad31fc5cf8c70d9838e4e0c6923edc6f70919`.
+Review against upstream `f1d30069e52af5ab832a8d84137615e3ad254e2f`, document SHA-256
+`c54d74ee921f892c0982c7551402e4dcc9b17b5ec10e0d8e5ea191b8756df7e3`,
+found subscription/resource ownership refinements, complete descriptor unions,
+optional native Effect construction and lifecycle release admission. No relevant
+production composition is introduced by this technical tooling adapter. Migration
+of that production CMS pin and its first-scope conformance remains pending under
+the composition owner's accepted route; this patch neither edits ADR bytes nor
+claims current upstream CMS adoption.
 
-Foundation `1.7.2` supports production TypeScript extensions through the shared
-selection and compiler route. The existing local typed runner remains available
-through `lint:type-aware:files` for explicit file feedback. Full typed execution
-also rejects assertion chains through `unknown` by default. There are no bridge
-admissions in this consumer; an unsafe production assertion must be fixed at its
-owner rather than hidden by a wildcard exception.
+Existing base/common/typed lint routing retains the same rules, source/test
+selectors, suppression controls and ceilings. Preset paths now resolve from the
+public Stack package; the removed Foundation presets are not emulated locally.
+`quality:coverage:scope` and `lint:typed` retain their public Foundation commands.
+The 18 required quality identities remain byte-bound by the same reviewed
+contract, and all existing positive and rejecting fixture identities remain.
+Tests bind schemas and package pins to the actual declared managed cohort.
+The genuine lifecycle proof does not replace the final combined target checks.
 
-The default root tooling lane uses Node `26.11.1`; pnpm remains `11.18.0`.
-Node `24.21.0` retains an explicit compatibility lane. Foundation's public
-`agent-teams-node-test` contract remains required. Product runtime qualification
-remains separate.
-`quality:coverage:test` invokes the installed runner with
-`architecture/foundation/required-quality-tests.json`. Its narrow consumer
-adapter authenticates the reviewed 16-identity contract with an exact SHA-256
-and binds the complete selected file list before execution. Removing a critical
-identity fails admission even when all three protected files remain selected.
-Required source
-boundary, coverage, and runner regression identities must complete; the live
-contract has no OS exceptions. Other test runners retain their existing routes.
-`foundation:boundaries:negative` aliases this combined critical gate, and
-`foundation:check` runs it once in both fast and full checks.
+The delivery retains its phase boundary. The physical Source froze Stack's
+dependency, TS7-only tooling catalog/manifests, strict tooling scripts and the
+Docs tests that bind schema/versions to the declared managed cohort. A/B/C used
+the original quality-v1 profile, Foundation preset paths and FMS view.
+`docs:protocol:check` does not run quality coverage or graph conformance; its
+integration schema/pin assertions were the concrete Source prerequisites.
+The nonmanaged v5/neutral topology, preset, tsconfig and quality-fixture changes
+follow successful C and require combined Host CI. Managed-only
+restore reverses seven managed images; it does not reverse these later Host
+files and is not full Host rollback evidence. A real combined rollback must
+first reverse the nonmanaged Host patch through its owner, then perform the
+selected public managed restore and complete consumer CI.
 
-`quality.source-coverage` intentionally rejects protected override selectors
-that include tooling or fixtures excluded by the unchanged FMS profile. The
-consumer's base/common/typed mapping resolves that configuration mismatch;
-excluded-selector rejection remains fail closed. The mandatory typed-closure
-regression covers unclassified selectors, weaker protection, canonical path
-aliases, and stronger inherited ceilings. Existing budgets, roots, rule payloads,
-and blocking routes remain in force. The assertion-bridge fixture queries the
-root install's effective pnpm store and retains frozen, offline installation and
-the real typed baseline, rejection, and repaired-source pass.
+The strict `tsconfig.tooling.json` covers the migrated topology and graph adapters
+and the graph rejection tests, through `typecheck:tooling` on the existing fast/full
+typecheck route. The legacy quality-coverage and lint fixtures receive only
+localized input-format/preset changes; unrelated JavaScript remains unchecked.
+This is partial tooling coverage, not a repository-wide typed-coverage claim.
 
-Foundation issue
-[#363](https://github.com/agent-teams-ai/engineering-foundation/issues/363), the
-public Node CLI failure when launched from a Node test parent, was fixed and
-released in `1.7.2` through
-[#365](https://github.com/agent-teams-ai/engineering-foundation/pull/365).
-Release status follows supplied operator evidence. This consumer's final installed
-qualification still requires fresh native and full gates; earlier `1.7.1` source
-checks do not qualify `1.7.2`. Historical rejecting evidence remains retained.
+The conformance adapter replaces the TS6 dependency-cruiser process with
+Foundation's public `source-graph` export. Latest dependency-cruiser `18.9.0`
+explicitly supports TypeScript below 7 or at least 7.1, excluding the qualified
+`7.0.2` toolchain. The shared parser remains in Foundation; this consumer retains
+only its existing layer, cycle and unresolved-input rules. Parser/package metadata
+is checked before graph module evaluation. Fixture rules stay blocking; production
+graph findings remain advisory. Bare packages are independently resolved from
+each importing source; unresolved/computed imports and parse failures cannot
+qualify fixtures. This does not establish complete tsconfig-alias equivalence or
+public graph qualification: actual native fixture execution is still required.
+No TS6 compiler/parser is executed or kept as a fallback.
 
-Managed Docs adoption retains its historical qualification boundary. The old
-`docs-2026-09-15-stable24` receipt authenticates Foundation `1.3.3` and adapter
-`0.2.8`; it does not qualify the current upgrade. The public adapter has now
-migrated the authentic stable24 origin to `docs-2026-10-03-stable31` against
-protected Central revision `9625c6e6a73555d747cc4b0ba99a29549a75f107`, and its
-after-check returned current. The current manifest and regenerated frozen lock
-select Foundation `1.7.2`, Docs `0.6.2` and adapter `0.3.2`; frozen install passes.
-The old receipts remain historical. Final installed/full consumer qualification,
-independent review, delivery and observed admission still require their own proof.
+The physical Source captured the exact Host prerequisites in `package.json`
+(Stack dependency and strict tooling route) and `pnpm-workspace.yaml` (removal of
+the TS6-only tool catalog) before lifecycle preparation. The authenticated B
+object now owns the package pins, integration/state, caller, Node pin and lock.
+The later nonmanaged Host and CI changes preserve all seven B images and modes.
+No old proof is rebound. Full Linux PostgreSQL 16, Node24 compatibility, macOS,
+Windows, quality, FMS, Docs and security gates remain required before merge.
+Central observation requires the resulting default-main push's genuine Docs
+authorization and qualification; PR or A/B/C success alone does not satisfy it.
 
 ### Advisory quality diagnostics
 

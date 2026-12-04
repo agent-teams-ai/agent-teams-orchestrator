@@ -323,16 +323,19 @@ assembly, republication, and both cycle policies. Only then may it replace the
 blocked activation state and declare actual constructs. Existing package,
 dependency, readiness, and materialization gates remain required.
 
-Foundation `1.7.2` still reads the flat v1 topology format. The unchanged
-`architecture/foundation/quality-feature-topology.json` is a bounded reader
-compatibility projection, not another adoption authority. Its validator
-requires the exact v1.1 primary pin and empty, blocked construct inventories,
-checks the same physical activation restrictions, and preserves all production
-roots, excluded roots, materialized packages, and source/test trees. Activation
-of new constructs requires replacing that compatibility projection with a
-reader and checks that understand them. The
+The Foundation `4.2.2` compatibility profile uses the neutral
+`architecture/foundation/quality-source-topology.json` view. Its
+`validate-quality-topology.ts` checker retains the exact v1.1 primary pin,
+empty blocked construct inventories, physical activation restrictions and all
+production source/test trees. It also preserves the broad workspace census and
+all declared packages. Neutral topology is technical input, not another adoption
+authority or permission to activate nested constructs. The checked flat FMS view
+remains local activation evidence; Foundation 4 receives only the neutral view.
+The managed integration selects `docs-2026-12-03-managed-recovery-v3` through the
+genuine public-controller lifecycle. The
 [repository-tooling architecture](repository-tooling.md#source-coverage-adoption)
-owns the Foundation integration and source coverage evidence.
+owns its retained lifecycle evidence and separate combined Host qualification.
+This technical tooling transition does not activate nested constructs.
 
 ## Local extensions
 

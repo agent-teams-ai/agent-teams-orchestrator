@@ -3,10 +3,11 @@ import { spawnSync } from "node:child_process";
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { parse } from "yaml";
-import { checkQualityTopology, QUALITY_TOPOLOGY_PATH } from "./validate-quality-topology.mjs";
+import { checkQualityTopology, QUALITY_TOPOLOGY_PATH } from "./validate-quality-topology.ts";
 
 const repositoryRoot = fileURLToPath(new URL("../../", import.meta.url));
 const foundationRoot = dirname(
@@ -44,14 +45,21 @@ async function fixture(action) {
       "architecture/package-catalog.yaml",
       profilePath,
       QUALITY_TOPOLOGY_PATH,
+      "architecture/foundation/quality-feature-topology.json",
+      "toolchain.config.json",
+      "tsconfig.tooling.json",
+      "tsconfig.json",
+      "tooling/architecture-conformance/package.json",
       "architecture/foundation/source-dependencies.yaml",
       "architecture/foundation/suppression-governance.yaml",
       ".oxlintrc.base.json",
       ".oxlintrc.common.json",
       ".oxlintrc.type-aware.json",
-      ...topology.modules.flatMap(({ root: packageRoot }) =>
-        ["src", "tests", "package.json", "tsconfig.json"].map((leaf) => `${packageRoot}/${leaf}`),
-      ),
+      ...topology.sourceRoots
+        .map((sourceRoot) => sourceRoot.slice(0, -4))
+        .flatMap((packageRoot) =>
+          ["src", "tests", "package.json", "tsconfig.json"].map((leaf) => `${packageRoot}/${leaf}`),
+        ),
     ]) {
       await mkdir(join(root, dirname(name)), { recursive: true });
       await cp(join(repositoryRoot, name), join(root, name), {
@@ -59,9 +67,16 @@ async function fixture(action) {
         filter: (source) => !source.split(/[\\/]/u).includes("node_modules"),
       });
     }
-    const presets = "node_modules/@agent-teams/engineering-foundation/presets";
-    await mkdir(join(root, dirname(presets)), { recursive: true });
-    await cp(join(foundationRoot, "presets"), join(root, presets), { recursive: true });
+    const stackManifest = fileURLToPath(import.meta.resolve("stack-toolchain/package.json"));
+    const stackRequire = createRequire(stackManifest);
+    // Copy the exact installed inspection inputs into the disposable root;
+    // physical tool ownership must not fall back to an ancestor installation.
+    for (const name of ["stack-toolchain", "typescript", "oxlint", "oxlint-tsgolint"]) {
+      const source = dirname(
+        name === "stack-toolchain" ? stackManifest : stackRequire.resolve(`${name}/package.json`),
+      );
+      await cp(source, join(root, "node_modules", name), { recursive: true, dereference: true });
+    }
     await action(root);
   } finally {
     await rm(root, { recursive: true, force: true });
@@ -71,7 +86,7 @@ async function fixture(action) {
 function inspect(root) {
   const result = spawnSync(
     process.execPath,
-    [cli, "check", "quality.source-coverage", "--consumer", root, "--json"],
+    [cli, "check", "quality.source-coverage", "--consumer", root, "--format", "json"],
     { encoding: "utf8", timeout: 60_000 },
   );
   assert.equal(result.error, undefined, result.stderr);
@@ -84,11 +99,15 @@ test("active coverage binds exact tools, authority, scope and a single full type
   assert.equal(config.schemaVersion, 2);
   assert.deepEqual(config.capabilities["quality.source-coverage"], { configPath: profilePath });
   const profile = parse(await readFile(join(repositoryRoot, profilePath), "utf8"));
-  assert.equal(profile.schemaVersion, 1);
-  assert.equal(profile.featureProfilePath, QUALITY_TOPOLOGY_PATH);
+  assert.equal(profile.schemaVersion, 5);
+  assert.equal(profile.topologyPath, QUALITY_TOPOLOGY_PATH);
+  assert.equal(profile.toolchainConfigPath, "toolchain.config.json");
+  assert.ok(profile.budgetMs > 0);
   assert.equal(profile.lintConfigPath, ".oxlintrc.type-aware.json");
   assert.deepEqual(
-    profile.compilerProjects.toSorted(),
+    (await readJson(repositoryRoot, "toolchain.config.json")).typecheck.projects
+      .filter((path) => path !== "tsconfig.tooling.json")
+      .toSorted(),
     admittedRoots.map((root) => `${root}/tsconfig.json`).toSorted(),
   );
   const pkg = await readJson(repositoryRoot, "package.json");
@@ -118,8 +137,19 @@ test("active coverage binds exact tools, authority, scope and a single full type
 
 test("adoption pins the installed Foundation and Docs adapter", async () => {
   const pkg = await readJson(repositoryRoot, "package.json");
-  assert.equal(pkg.devDependencies["@agent-teams/engineering-foundation"], "1.7.2");
-  assert.equal(pkg.devDependencies["@agent-teams/docs-protocol-agent-teams"], "0.3.2");
+  const integration = await readJson(
+    repositoryRoot,
+    "architecture/foundation/docs-consumer-integration.json",
+  );
+  assert.equal(
+    pkg.devDependencies["@agent-teams/engineering-foundation"],
+    integration.cohort.packages.engineeringFoundation.version,
+  );
+  assert.equal(
+    pkg.devDependencies["@agent-teams/docs-protocol-agent-teams"],
+    integration.cohort.packages.docsProtocolAgentTeams.version,
+  );
+  assert.equal(pkg.devDependencies["stack-toolchain"], "0.4.0");
 });
 
 test("published coverage accepts the real consumer profile", async () => {
@@ -268,16 +298,16 @@ test("published coverage rejects a test override that also selects unclassified 
 test("projection rejects omission and source or standard drift", async () => {
   for (const mutate of [
     (value) => {
-      value.modules = [];
+      value.sourceRoots = [];
     },
     (value) => {
-      value.modules[0].sourceRoot = `${moduleRoot}/missing`;
+      value.sourceRoots[0] = `${moduleRoot}/missing`;
     },
     (value) => {
-      value.standard.sha256 = "0".repeat(64);
+      value.packageRoots = [];
     },
     (value) => {
-      value.standard.version = "v1.1";
+      value.excludedRoots = [...value.excludedRoots, "packages"];
     },
   ]) {
     await fixture(async (root) => {
@@ -294,8 +324,11 @@ test("flat reader projection remains bounded to the adopted v1.1 profile", async
   const authority = await readJson(repositoryRoot, authorityPath);
   const projection = await readJson(repositoryRoot, QUALITY_TOPOLOGY_PATH);
   assert.equal(authority.standard.version, "v1.1");
-  assert.equal(projection.standard.version, "v1");
-  assert.deepEqual(projection.productionRoots, authority.adoption.scope.production_roots);
+  assert.equal(projection.standard, undefined);
+  assert.deepEqual(
+    projection.censusRoots.filter((root) => root !== "tooling"),
+    authority.adoption.scope.production_roots,
+  );
   assert.deepEqual(projection.excludedRoots, authority.adoption.scope.excluded_roots);
   for (const [key, value] of [
     ["version", "v1"],
@@ -403,10 +436,14 @@ test("installed typed gate rejects an unknown assertion bridge by default", asyn
     const source = `${moduleRoot}/src/features/host-discovery/application/model/host-discovery.ts`;
     const original = await readFile(join(root, source), "utf8");
     const runTyped = () =>
-      spawnSync(process.execPath, [cli, "quality", "check", "--consumer", root, "--json"], {
-        encoding: "utf8",
-        timeout: 60_000,
-      });
+      spawnSync(
+        process.execPath,
+        [cli, "quality", "check", "--consumer", root, "--format", "json"],
+        {
+          encoding: "utf8",
+          timeout: 60_000,
+        },
+      );
     const baseline = runTyped();
     assert.equal(baseline.error, undefined, baseline.stderr);
     assert.equal(baseline.status, 0, `${baseline.stdout}${baseline.stderr}`);

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "censusRoots": [
+    "apps",
+    "packages",
+    "tooling"
+  ],
+  "packageRoots": [
+    ".",
+    "packages/contexts/agent-context",
+    "packages/platform/local-host-control",
+    "tooling/architecture-conformance"
+  ],
+  "sourceRoots": [
+    "packages/contexts/agent-context/src",
+    "packages/platform/local-host-control/src"
+  ],
+  "testRoots": [
+    "packages/contexts/agent-context/tests",
+    "packages/platform/local-host-control/tests"
+  ],
+  "excludedRoots": [
+    "scripts",
+    "tooling"
+  ],
+  "toolingFiles": []
+}
