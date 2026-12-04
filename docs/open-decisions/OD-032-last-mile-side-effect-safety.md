@@ -477,6 +477,20 @@ per-call mode. This is a qualification scenario for the selected profile, not a
 requirement to support editing or to copy either middleware design
 ([L-2 source audit](https://github.com/agent-teams-ai/engineering-research/blob/28f927f6936f8112c2ac36039fa140b84f6045c7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-2)).
 
+## Input changed after approval (2026-12-04)
+
+An approval covers the exact canonical input it was shown. If a hook, repair or
+normalization step, provider callback or template re-evaluation changes that
+input after the decision, the changed action needs a new request identity and
+its own current checks. It never runs under the earlier decision. Reviewer
+edits remain governed by the previous section.
+
+Scenario: a person approves a deploy to `staging`. A later normalization step
+rewrites the target. The rewritten action is held as a new request, not
+dispatched under the recorded approval. The pinned Microsoft Agent Framework
+Python function loop issues a replacement approval in this case
+([M-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c6abd691f5eacd1b04ef5b95cea662c48cfda2e7/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-1)).
+
 ## Resolution
 
 Open. The first accepted ADR must be based on one complete reversible adapter
