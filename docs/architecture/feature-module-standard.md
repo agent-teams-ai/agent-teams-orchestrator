@@ -332,9 +332,12 @@ all declared packages. Neutral topology is technical input, not another adoption
 authority or permission to activate nested constructs. The checked flat FMS view
 remains local activation evidence; Foundation 4 receives only the neutral view.
 The managed integration selects `docs-2026-12-03-managed-recovery-v3` through the
-genuine public-controller lifecycle. The
+genuine public-controller lifecycle. Its new Source-bound workspace explicitly
+denies the optional Bun installer with `allowBuilds.bun: false`, preserving strict
+handling of every other unknown dependency build. The
 [repository-tooling architecture](repository-tooling.md#source-coverage-adoption)
-owns its retained lifecycle evidence and separate combined Host qualification.
+owns the actual Source, run and B coordinates, retained lifecycle evidence and
+separate combined Host qualification.
 This technical tooling transition does not activate nested constructs.
 
 ## Local extensions

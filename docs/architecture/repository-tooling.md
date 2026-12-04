@@ -131,15 +131,22 @@ document-authoring `0.3.9`. Its policy `3.3.0` selects physical Node `26.12.1` a
 pnpm `11.28.10`. Stack remains the separately frozen exact `0.4.0` prerequisite.
 
 The genuine public-controller lifecycle completed in original
-[run 47279823314, attempt 1](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47279823314/attempts/1):
+[run 47291525408, attempt 1](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47291525408/attempts/1):
 A retained its permission-failure and cold-resume proof, B committed the target
 and performed public committed restore, and independent C repeated forward
 execution from the restored Source. The imported B commit is
-`9f7b2775aaf2f3d1ca3c2782d4f1a15bf8c07e60`, parent
-`6e9e2a305d620b4029ac99449cdd3e024114861f`. All seven managed images and the real
+`093fa9e674ecc53b4a2952714b1bce3985aec77e`, parent
+`9d56a2d35222c350be7084c611fdac0a4ebeed80`. All seven managed images and the real
 frozen lock come from that authenticated Git object, not reconstructed assets.
 This qualifies the managed lifecycle, not the combined Host, default-main
 adoption, Central observation or the common cohort's CANARY publication.
+
+This Source adds only explicit `allowBuilds.bun: false` to the earlier Source's
+workspace policy. The optional Bun installer is deliberately denied through
+pnpm's supported per-package policy; unknown dependency builds remain strict.
+The new public lifecycle retains that denial in its generated workspace image.
+The earlier [run 47279823314](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47279823314)
+remains proof for the earlier Source, not qualification of this new Source.
 
 The `architecture/foundation/quality-source-coverage.yaml` uses v5's
 neutral `topologyPath`, `toolchainConfigPath` and one invocation `budgetMs`.
