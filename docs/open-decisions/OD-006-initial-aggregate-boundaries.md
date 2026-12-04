@@ -6,6 +6,7 @@ owner: architecture/domain
 summary: Validate initial aggregate and consistency boundaries using concrete invariants and concurrency.
 related:
   - ADR-0065
+  - ADR-0066
   - ADR-0079
   - ADR-0080
   - domain.modeling-standard
@@ -81,6 +82,31 @@ message or runtime command. Candidate data includes source and target, reason,
 summary, priority, expected outcome, `contextRefs`, `artifactRefs`, deadline,
 acceptance policy, provenance, and revision. This list is a discovery contract,
 not an accepted aggregate shape.
+
+### Handoff yield and release (2026-12-03)
+
+The handoff boundary must also fence the source after the handoff commits.
+ADR-0101 occupancy is per Agent, not per handed-off Work; occupancy alone does
+not define the Work handoff fence or release evidence. Existing authority and
+terminal-race protections remain in force. The boundary must define:
+
+- that once a handoff commits, further mutations of the handed-off Work by the
+  source executor's Run are rejected with a recorded reason, using the
+  generation fencing of ADR-0066 and ADR-0079;
+- that the target is dispatched only after evidence that the source Run
+  released execution of that Work, not on the handoff record alone;
+- a durable target-wake obligation recorded with the handoff at its owner,
+  with idempotent delivery after release. Source cancellation or a lost
+  notification cannot erase that obligation;
+- the outcome when release evidence never arrives: the handoff stays pending
+  with a visible reason, never a silent dispatch.
+
+Scenario: the source Agent's late turn edits or completes the Work after the
+target has started, yielding two writers or a completion the target never
+produced. A comparable product, Paperclip, rejects the source run's task writes
+after it yields and dispatches the target only after the source run is terminal
+with cleanup recorded
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/1a42829/docs/competitors/paperclip-capability-audit-2026-12-03.md#implications-and-limits)).
 
 ## Current leading Run matrix
 

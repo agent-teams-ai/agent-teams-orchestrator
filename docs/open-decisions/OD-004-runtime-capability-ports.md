@@ -9,6 +9,7 @@ related:
   - ADR-0079
   - ADR-0080
   - ADR-0028
+  - ADR-0063
   - architecture.runtime-boundary
   - research.legacy-electron-opencode-behavior-audit-2026-07-30
 ---
@@ -33,6 +34,8 @@ The matrix must cover at least:
 - cancellation, stop, reattach, and recovery with unknown outcomes;
 - contradictory provider observations normalized by AR rather than resolved by
   the Orchestrator.
+- a provider-neutral failure classification and Agent run-eligibility signal (see
+  below).
 
 ## Accepted constraints
 
@@ -50,6 +53,45 @@ AR owns exact provider-host adoption identity, cross-process startup
 serialization, PID-reuse protection, provider-message ordering, and precedence
 among provider-specific evidence sources. Orchestrator ports consume typed,
 provider-neutral outcomes and never recreate those mechanisms.
+
+## Failure classes and Agent run eligibility (2026-12-03)
+
+The [runtime boundary](../architecture/runtime-boundary.md) lists an "outcome
+or failure classification" in the Run snapshot but defines no vocabulary, and
+AR's published failures are technical: invalid input, conflict, dependency
+unavailable and uncertain handoff. Nothing tells Run Orchestration that an
+Agent cannot run until a person acts, as opposed to one transient failure.
+
+Scenario: a subscription login expires overnight. Schedules, assignments and
+wakes keep activating the Agent; each attempt fails preflight with no retry
+(ADR-0006, ADR-0010 in AR), so many Work items fail one by one with no single
+"re-authenticate this Agent" signal and no time at which to resume.
+
+The matrix must therefore also define:
+
+- a bounded, secret-free classification published by AR, at least:
+  re-authentication required, provider allowance exhausted with an optional
+  not-before time, configuration invalid, model unavailable, transient
+  dependency and model refusal, each with whether provider work provably did
+  not start; accounts stay AR-private;
+- an Agent- or binding-level run-eligibility hold owned by Run Orchestration that
+  defers affected new activations while a person-actionable class is active and
+  is separate from budget and manual holds. A not-before time only permits
+  re-verification; it does not prove restored allowance or clear another hold.
+  Release uses current evidence bound to the same execution configuration;
+- re-verification of an Agent's execution configuration after it changes,
+  before the Agent is shown as available. A late result for an old binding or
+  configuration cannot clear the current hold, and an unknown work-start
+  outcome cannot be converted into an automatic retry.
+
+AR still never retries; a product retry stays a successor ParticipantActivation
+decided by the Orchestrator. This is separate from the turn liveness budgets
+proposed in AR ADR-0092
+([agent-runtime#276](https://github.com/agent-teams-ai/agent-runtime/pull/276)).
+A comparable product, Paperclip, verifies an agent before it becomes ready,
+parks it on authentication or configuration errors, and holds new automatic
+wakes on provider quota until the reported reset
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/1a42829/docs/competitors/paperclip-capability-audit-2026-12-03.md#implications-and-limits)).
 
 ## Resolution
 
