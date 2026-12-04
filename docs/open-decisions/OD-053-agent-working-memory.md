@@ -138,6 +138,18 @@ label and cannot override a curated instruction. LangGraph documents a
 prompt, and its store records no origin
 ([L-6 source audit](https://github.com/agent-teams-ai/engineering-research/blob/6aff0d7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-6)).
 
+## Derived memory data follows its entry (2026-12-04)
+
+Embeddings, search indexes and cached summaries derived from a note are
+replaced or removed with that note, under the same owner and deletion epoch.
+A search never matches superseded or erased content. Retention follows the
+OD-029 class, not access frequency, and an expired note is never served.
+
+LangGraph's Postgres store keeps vectors of a note's old fields after update,
+refreshes expiry on every read by default, and returns expired items until an
+opt-in sweeper runs
+([L-7 source audit](https://github.com/agent-teams-ai/engineering-research/blob/6aff0d7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-7)).
+
 ## Resolution
 
 Open. When resolved, set `status: resolved`, add `resolved_by: ADR-NNNN`, and
