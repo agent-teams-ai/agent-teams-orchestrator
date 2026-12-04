@@ -419,6 +419,20 @@ under the owner's credentials with no record of the intended effect, and takes
 its dedupe identifier for built-in sources from an unsigned header
 ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/49aefff/docs/competitors/openhands-capability-audit-2026-12-03.md#defects-and-risks)).
 
+## Source-control effects bound to a principal (2026-12-04)
+
+A push, a pull request or a status read on a source-control host acts with
+someone's credential. Scenario: a team shares one deployment token, and an
+Agent working for one member pushes to a repository that member may not write
+to. The decision must define that each such effect is bound to one principal
+and one credential generation, and that without a bound credential the effect
+is refused, never performed under another member's token or a deployment-wide
+one.
+
+A comparable product, OpenHands, attaches every saved secret to every
+conversation on a shared server, and all server keys are equivalent
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/49aefff/docs/competitors/openhands-capability-audit-2026-12-03.md#defects-and-risks)).
+
 ## Resolution
 
 Open. The first accepted ADR must be based on one complete reversible adapter
