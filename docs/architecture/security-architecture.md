@@ -398,8 +398,9 @@ boundary; remote Gateway runtime behavior requires separate qualification.
 The explicit interaction V2 workflow retains ReviewRouter `v1.0.138` at commit
 `75cbecab131d74021677fcd1fb21962994d306b8`. It keeps the fallback GitHub token
 read-only, uses OIDC for App authority and pins checkout and runtime sources
-immutably. Its Node.js 26.11.1 runner keeps exact-source SHA-256
-`336a904791d2e84164b44b2342aa5acc6d63cff36aac71cbce80a8c6fc8b8843`.
+immutably. The [interaction workflow](../../.github/workflows/reviewrouter-interaction.yml)
+pins its runner; the [workflow validator](../../scripts/security/validate-reviewrouter-workflow.mjs)
+owns the exact-source SHA-256 used by the security gate.
 
 `pnpm security:check` requires both current workflow files and verifies their
 complete reviewed source digests. Gateway mutation witnesses independently reject

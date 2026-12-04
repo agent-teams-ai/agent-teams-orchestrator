@@ -33,12 +33,15 @@ discovery. The lifecycle lists below remain the complete status ledger.
 
 ## Proposed decisions
 
+- [ADR-0118: Full Foundation Capability Adoption](0118-full-foundation-capability-adoption.md)
 - [ADR-0082: Break-glass reduces Orchestrator authority](0082-break-glass-reduces-orchestrator-authority.md)
 - [ADR-0099: Foundation-scoped scaffolding recovery](0099-foundation-scoped-scaffolding-recovery.md)
 - [ADR-0102: Node.js 24 production baseline and Node.js 26 compatibility staging](0102-node-js-24-production-baseline-and-node-js-26-compatibility-staging.md)
+- [ADR-0120: Baseline OpenTelemetry profile](0120-baseline-opentelemetry-profile.md)
 
 ## Accepted decisions
 
+- [ADR-0119: Manual After-turn Portable Continuation Design](0119-manual-after-turn-portable-continuation-design.md)
 - [ADR-0117: Reconcile Mandatory Module Composition](0117-reconcile-mandatory-module-composition.md)
 - [ADR-0111: Human Collaboration and Execution Directory Terminology](0111-human-collaboration-and-execution-directory-terminology.md)
 

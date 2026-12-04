@@ -127,6 +127,248 @@ are separate estimates. A new implementation choice requires the existing
 owner's concrete alternatives and approval route; this report adds no new
 approval ritual for routine documentation or existing authorized work.
 
+## AgentField follow-through (2026-11-30)
+
+The [pinned AgentField audit](https://github.com/agent-teams-ai/engineering-research/blob/253e4308d916064d91f8651b07cfda46c43653c6/docs/competitors/competitor-watchlist.md#agentfield-targeted-source-audit-2026-11-30)
+records twelve positive patterns, twelve limitations/antipatterns and ten
+rejecting scenarios with immutable upstream source references. This section
+routes those findings to existing Orchestrator owners, not new accepted
+decisions. That initial audit inspected upstream tests without executing them;
+the later sections retain separately dated probe and released-server evidence.
+Current implementation and conditional target guarantees remain distinct.
+
+| Priority and finding | Existing owner | Proposed refinement and rejecting evidence |
+| --- | --- | --- |
+| P0, AF-P04/E03 | Run Orchestration, Work Coordination and [OD-024](../open-decisions/OD-024-usage-accounting-boundaries-and-exact-quantities.md) | Bound dynamic recursive fan-out by Run-level descendant/depth/work/cost limits, not only per-worker concurrency. Race child admission, cancel, retry, quota expiry and cross-pool placement; parents waiting for children must not deadlock technical capacity. Runtime retains technical reservations. |
+| P0, AF-A01/A03/A04/E01 | [Eventing](../architecture/eventing-and-reliability.md), [OD-013](../open-decisions/OD-013-partial-failure-and-compensation.md), [OD-032](../open-decisions/OD-032-last-mile-side-effect-safety.md) | A start receipt survives response loss and controller death; original operation identity prevents duplicate external effects. Unknown acceptance requires reconciliation. Retain PostgreSQL, JetStream and Temporal behind owned ports. Do not substitute a process-local queue or replay an entire prompt on timeout. |
+| P0, AF-P05/A02/E02 | [OD-038](../open-decisions/OD-038-runtime-worker-connectivity-and-enrollment.md), [runtime boundary](../architecture/runtime-boundary.md) | Compare outbound remote-worker link with accepted transport choices; separate enrollment, worker/boot, session and generation. Stale reconnect, old output, overlapping versions and loss of link cannot revive dispatch authority. AR owns physical custody. |
+| P0, AF-P06/A08/E04 | [OD-026](../open-decisions/OD-026-communication-notification-and-attention.md) and existing [asynchronous question proposal](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/104) | Separate durable question/answer from native approval and continuation; kill both processes while parked, revoke permission, deliver stale and duplicate answers, test optional fallback versus mandatory approval. Unaffected branches continue without retaining execution permits. |
+| P1, AF-P02/E07 | Execution Observation, [OD-014](../open-decisions/OD-014-observability-and-opentelemetry.md) and [public contracts](../architecture/public-control-contracts.md) | Actual execution/delegation DAG is a read projection of authoritative observations, not another workflow state owner. Separate planned dependencies, actual calls, attempts, output provenance, usage and approval. Rebuild with replay/cursor gaps; bound graph growth, redact and authorize each edge. |
+| P1, AF-P03/E06 | Run Orchestration, Agent Context, OD-032 | Research explicit successor-Run reuse of still-valid pure outputs or immutable artifacts. Distinguish Temporal history replay, command idempotency and cross-Run reuse. Bind exact operation/context/schema/config/artifact and current authority; repeated equal inputs may be distinct operations. A prior write is reconciled, not cached as a new successful write. |
+| P1, AF-P01/E08 | Public control SDK and runtime boundary | Offer ergonomic typed start/observe/cancel with durable operation receipts and structured error categories, from CLI, Desktop, Web and later external consumers. Do not expose private runtime calls, assign process-per-agent, or bypass Team/Task/Run admission. |
+| P2, AF-P08/P09/E09 | Run/profile owner and [OD-034](../open-decisions/OD-034-external-integration-management.md) | Compare pinned profile cohort selection for new Runs only; active Runs retain accepted basis. External agent catalog/adapter remains deferred until a concrete consumer and trust/lifecycle scope exist; compare MCP/A2A first. |
+| P2, AF-P10/P11/E10 | OD-032, existing Agent Context/Memory and Platform authority owners | Receipts may provide verifiable provenance; memory and discovery remain data with scope, freshness and deletion semantics. Neither signatures nor retrieved context grant permission or prove task correctness. |
+
+Retain [ADR-0114](../decisions/0114-canonical-backend-stack-and-distributed-role-adoption.md)
+and [ADR-0116](../decisions/0116-native-temporal-for-fully-local-durable-workflows.md).
+AgentField documents best-effort interrupted-run handoff, same-input reuse,
+process-local concurrency limits and single-replica node constraints. These
+do not replace our durable intent, generation/fence and multi-profile
+requirements. AgentField's handler-registration benchmark is not an active
+coding-agent capacity result; neither is our architecture target.
+
+The central record includes contrary evidence, alternatives, ordinal scores,
+conditional LOC ranges, research/stop criteria and exact source pins. Start
+with existing evidence inventory and one disposable counterexample per
+uncovered owner gap. A separate new graph engine, universal agent manager,
+scheduler, policy engine or custom discovery protocol is out of scope.
+Zero new production lines. Do not reopen accepted choices, treat this
+research as an implementation instruction, or add a new release gate.
+
+### Deeper verification and owner follow-through
+
+The [second pinned source review](https://github.com/agent-teams-ai/engineering-research/blob/3b8f8648a78e68292bf5cff64ace0373f69083f4/docs/competitors/competitor-watchlist.md#agentfield-deeper-verification-2026-11-30)
+contains AF-R01-R08, thirty immutable source references, eight executed
+isolated algorithm probes, contrary evidence, alternatives and remaining
+real-system E2E experiments. The extracted Go probe is not an upstream
+server run or product qualification.
+
+AF-R01 confirms the source matcher ignores the version and invocation occurrence; isolated numeric
+canonicalization probes collapse distinct large integers and duplicate fields. Keep ADR-0046 and OD-032
+exact-value and receipt semantics; distinguish Temporal history, same-operation receipt replay, and
+opt-in pure-result reuse across Runs. Test late child completion, deliberate repeated equal input and
+lost successor response. AF-R02 confirms a zero-weight selector can receive traffic and has no
+Run-affinity input: separate disabled eligibility and persist selected profile per Run. AF-R04 requires
+typed approval round, effect, responder and cutoff; a completed form is not a mandatory safety approval.
+AF-R06/R07 require durable remote intent and separate external discovery/binding/authority; AF-R08 routes
+Memory to verified scoped access. These refine existing owners, not new gates.
+
+Reconcile against current owner tests before any implementation. The
+central record explicitly keeps unverified deployment behavior open.
+Zero production changes; no adopted ADR, dependency or qualification.
+
+### Retained evidence and owner gap reconciliation
+
+The [third pinned review](https://github.com/agent-teams-ai/engineering-research/blob/d55ef151e3d0f12840764ee6e07041f24e43c7a2/docs/competitors/competitor-watchlist.md#agentfield-evidence-reconciliation-and-owner-gap-review-2026-11-30)
+retains the previous eight and eight further executed isolated cases,
+exact source/log Git blobs and the current owner evidence inventory.
+All 16 cases passed their observation or control assertions, not an
+upstream server or product E2E. No existing qualification is promoted.
+
+The new SQLite probe demonstrates that the inspected upstream storage lookup
+may skip weighted selection even for versioned-only registrations. For the
+new-Run version-selection seam, test actual routing rather than the setter
+or selector in isolation; persist the selected version and reject a stale
+configuration/authority basis. The approval probe reproduces an old explicit
+request ID resolving a later waiter through execution-ID fallback. OD-026
+must reject conflicting round, Run, execution generation and effect
+identities at admission and continuation; an unknown old round is never
+an answer to a new round. Existing Temporal native component evidence and
+the Run authority state model cover different scopes and do not need
+replacement. Real cross-Run pure artifact reuse and the remote enrollment
+slice remain owner-specific decisions, not new product requirements.
+
+Use the existing owner slices and negative tests for remaining real-system
+qualification. No new dependency, production change or accepted decision.
+
+### Approval transaction evidence refinement
+
+The [approval storage study](https://github.com/agent-teams-ai/engineering-research/blob/095e98ae29f7d57a3a4c269381ebc48f90ee9ec9/docs/competitors/competitor-watchlist.md#agentfield-approval-storage-transition-verification-2026-11-30)
+retains eight additional SQLite projection cases. AgentField's storage
+locks and terminal state guards are real protections, but the projected
+admission predicates allow a conflicting or delayed decision to write
+a different pending round even with serialized transactions. A fresh
+sequential duplicate and terminal cancellation are correctly rejected.
+OD-026 should admit the exact question, round, effect and authority
+generation in the same transaction as the decision receipt and outbox
+intent. A duplicate must replay that receipt, not resolve another round.
+Test two controllers with controlled barriers and interruption between
+writes; no new approval service or distributed lock is proposed. These
+are source-based transaction projections, not actual upstream Go or
+product E2E results. Preserve existing owner scope and qualification.
+
+### Delivery and observation evidence refinement
+
+The [relay and delivery verification](https://github.com/agent-teams-ai/engineering-research/blob/62f578ed254c5211659e8fc9f12a3b0a1e9aad57/docs/competitors/competitor-watchlist.md#agentfield-durable-relay-and-webhook-delivery-verification-2026-11-30)
+contains seven additional isolated SQL assertions and a retained
+child-process claim-exit experiment. The complete shared dossier has
+53 isolated cases; it is not a full upstream server or product E2E.
+
+The durable relay and delivery study distinguishes a stored transcript
+from a command receipt and a terminal event. The inspected upstream
+webhook SQL accepts pending registrations before terminal execution,
+and a committed delivery claim is not selected again after a process
+exit. A stale final update can also overwrite a newer delivery.
+Reuse the existing event and notification owners: immutable eligible
+event, bounded claim and generation, exact receiver identity, durable
+retry state, and reconciliation of uncertain acceptance. For observed
+events, preserve the owner feed, cursor and explicit retention gaps.
+Do not build a second relay or scheduler.
+
+Use the existing owner qualification for the remaining real-system
+experiments. No production change or new release gate is introduced.
+
+### Released-server evidence refinement
+
+The [released-server verification](https://github.com/agent-teams-ai/engineering-research/blob/ea134a9cf6916080edecde8a0f388d740c058edf/docs/competitors/competitor-watchlist.md#agentfield-released-server-verification-2026-11-30)
+retains the hash-verified AgentField v0.1.147 binary identity, three
+successful local HTTP experiment scripts and five real-server scenario
+groups, separately from the 53 isolated cases. The earlier inability
+to acquire the binary is resolved. The control plane and SQLite were
+real; worker and receiver were synthetic loopback fixtures.
+
+The actual released-server evidence now confirms the version-routing
+and re-registration behavior, the execution-level direct approval round
+semantics, and the early terminal webhook plus crash-after-claim
+observations. A signed callback naming the old round was correctly
+rejected, whereas the execution-level direct answer resolved the current
+round. Preserve exact round and authority identity, immutable eligible
+event and durable claim receipt. The real controller restart retained
+the unresolved delivery; no normal recovery was observed through startup
+and one complete polling interval. These tests strengthen OD-026/OD-032
+acceptance, not a new notification owner or an adopted dependency.
+
+The initial released-server profile did not cover multi-controller
+PostgreSQL, real provider continuation or shared-tenant qualification.
+Later sections refine the PostgreSQL evidence. This document
+promotes only the competitor evidence class for the tested scenarios;
+no qualification of our product, new decision or release gate follows.
+
+### Released replay and Memory evidence refinement
+
+The [nested replay experiment](https://github.com/agent-teams-ai/engineering-research/blob/0db211120c59078fdcca68de82ec971925084192/docs/competitors/competitor-watchlist.md#af-l06--actual-nested-replay-and-occurrence-identity)
+confirms that the actual released controller can reuse the first
+original result for two equal-input child occurrences. Preserve distinct
+intended operation identity and separate receipt replay, durable workflow
+history and opt-in pure-result reuse. Existing Run and Temporal owners
+remain authoritative; no additional cache or workflow engine is proposed.
+
+The [Memory authority experiment](https://github.com/agent-teams-ai/engineering-research/blob/0db211120c59078fdcca68de82ec971925084192/docs/competitors/competitor-watchlist.md#af-l07--actual-memory-scope-and-caller-identity-boundaries)
+adds 32 HTTP assertions across two local authorization profiles.
+Explicit session/workflow reads and history have shared selector
+semantics, while wildcard history excludes non-participating events.
+Registered actor ownership is checked, but unsigned API-key callers
+use asserted identity even with DID request authentication enabled.
+For existing Run and Agent Context contracts, resource identifiers
+are locators, not permission grants. Require verified tenant and
+principal, current authority, and equivalent direct and stream
+access checks. Separate participation history from current permission.
+This is competitor evidence, not qualification of our product.
+No new dependency, authority owner or release gate is introduced.
+
+### Released signed DID evidence refinement
+
+The [signed DID experiment](https://github.com/agent-teams-ai/engineering-research/blob/8311cc73702c94458e8a2483956d78dae7b03c2d/docs/competitors/competitor-watchlist.md#af-l08--actual-signed-did-request-and-memory-scope-boundaries)
+adds 14 passing HTTP assertions on the verified release. Verified
+DID precedence, body tampering rejection, timestamp checks and
+same-process signature replay rejection are positive controls.
+Two separately signed synthetic agent identities using one shared
+API key still share session-scoped access. This is not an
+independently credentialed tenant test or a signature bypass.
+
+For Run and Agent Context, independently authorize the verified
+principal for the precise session or Run and intended operation;
+shared selector semantics are not a tenant isolation contract.
+Cross-process replay, resource-selector binding and DID revocation
+are open qualification questions. No new dependency, adopted
+architecture decision, product qualification or gate follows.
+
+### Released crash and recovery evidence refinement
+
+The [worker replacement experiment](https://github.com/agent-teams-ai/engineering-research/blob/35c858927d075a4a3c3db371a13f98d2e5d36c59/docs/competitors/competitor-watchlist.md#af-l09--live-worker-replacement-and-terminal-state-divergence)
+reproduced an execution changing from failed to succeeded after
+the old worker's late response, while its workflow record stayed
+failed. Both stored rows were read back directly. The
+[controller timer](https://github.com/agent-teams-ai/engineering-research/blob/35c858927d075a4a3c3db371a13f98d2e5d36c59/docs/competitors/competitor-watchlist.md#af-l10--controller-crash-during-deferred-orphan-reap)
+and [queue crash](https://github.com/agent-teams-ai/engineering-research/blob/35c858927d075a4a3c3db371a13f98d2e5d36c59/docs/competitors/competitor-watchlist.md#af-l11--accepted-queue-after-hard-controller-crash)
+experiments also demonstrate lost deferred recovery and dispatch
+progress after process death, under the isolated local profile.
+
+For existing Run, workflow and observation owners, accept and
+persist the exact generation and operation basis before dispatch.
+Reject stale terminal writes; reconstruct projections from the
+committed authority and retain late observations separately.
+Test hard controller death after admission, and before or after
+worker dispatch; reconcile unknown acceptance without repeating
+effects. Preserve existing Temporal and durable event contracts.
+No new scheduler, dependency, product qualification or gate.
+
+### Released automatic recovery and shared capacity evidence
+
+The [automatic handoff experiment](https://github.com/agent-teams-ai/engineering-research/blob/c7e3bdb8b8abb480a8dd419688abac789b166a3c/docs/competitors/competitor-watchlist.md#af-l12--automatic-handoff-before-old-worker-completion)
+observed a new Run succeeding before the old worker settled.
+The old execution then reported success while its workflow stayed
+failed. Early completion before the grace deadline correctly
+prevented automatic restart.
+
+The [shared PostgreSQL admission experiment](https://github.com/agent-teams-ai/engineering-research/blob/c7e3bdb8b8abb480a8dd419688abac789b166a3c/docs/competitors/competitor-watchlist.md#af-l13--shared-postgresql-and-per-controller-admission)
+confirmed two real controllers each accepting one held invocation
+of the same agent, despite each local limit being one. Both
+rejected further local admissions and restored capacity after
+completion. The knob is process-local, not a fleet-wide budget.
+
+The [concurrent automatic handoff experiment](https://github.com/agent-teams-ai/engineering-research/blob/c7e3bdb8b8abb480a8dd419688abac789b166a3c/docs/competitors/competitor-watchlist.md#af-l14--concurrent-automatic-handoff-on-shared-postgresql)
+used an intentional SQL timing barrier in a disposable database.
+Both controllers dispatched successors before the source forward
+pointer was committed. Both successors succeeded with distinct
+Run IDs and the same source and attempt number; only one source
+pointer remained visible. This reproduces the documented upstream
+limitation, not an uninstrumented race frequency or actual duplicate
+external provider effect.
+
+For existing Run and Temporal owners, reserve a durable, unique,
+generation-bound successor or reconciliation intent before dispatch.
+Test two simultaneous recovery controllers, delayed persistence,
+both lineage directions and actual worker invocation count.
+Separate process-local throttles from authoritative shared capacity,
+including descendant budgets and expiry. Preserve the current Run,
+Runtime custody and effect reconciliation boundaries.
+The two-controller tests ran on one hosted Linux runner with real
+PostgreSQL 16.16 and a hash-verified v0.1.147 binary. Network
+partitions, independent tenants and native provider continuation
+remain separate qualifications. No production change, dependency,
+new architecture decision or release gate is introduced.
+
 ## Paradev implementation reference (2026-12-02; advisory)
 
 [Central source-pinned research dossier](https://github.com/agent-teams-ai/engineering-research/blob/bac02d07ee3bce3a0b4b2efd318ce0510c9597e7/docs/competitors/competitor-watchlist.md#paradev-targeted-source-audit-2026-12-02) (PD-01/02/06–09/14–18). Durable coordination, persistent agent identities, channels, task ownership and delegation, routines, attention and agent-drivable CLI/SDK/MCP. Compare existing team/task/Run ownership, consumption and event contracts before proposing changes; do not treat Temporal or local task-slot limits as an adopted orchestration or capacity mechanism.

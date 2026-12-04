@@ -28,6 +28,11 @@ runtime migration. This status describes that bounded scope; it does not admit
 other capabilities from the broader model below. Existing accepted ADR invariants
 remain binding. The owning reserved package and LikeC4 identity do not change.
 
+[ADR-0119](../../../decisions/0119-manual-after-turn-portable-continuation-design.md)
+selects the bounded Conversation-derived portable continuation design and separate
+technical application evidence. Its missing owner capabilities and qualification
+remain pending; this dossier still admits only `sandbox-manifest`.
+
 ## Domain vision
 
 Provide one immutable minimal context manifest without turning text into control authority.

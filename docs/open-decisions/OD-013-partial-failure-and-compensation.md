@@ -65,6 +65,8 @@ The retained `Cross-context process manager` fingerprint is in the
 - timeout, retry-budget, unknown-outcome, and operator-escalation rules;
 - replan after stale Work revision and active-Run topology changes;
 - terminal Run reopening versus successor Run.
+- what a successor Run's Agent is told about uncertain prior effects (see
+  below).
 
 OD-032 owns the general last-mile safety and ambiguous external-effect model.
 This decision remains responsible for Run-specific continuation, compensation,
@@ -85,6 +87,32 @@ The current leading rules are:
 
 The remaining rules follow accepted authority and failure-isolation constraints
 unless a future product requirement reopens them through a new decision.
+
+### Uncertain prior effects in successor context (2026-12-04)
+
+Scenario: a host restart interrupts a branch push and reconciliation leaves its
+outcome ambiguous. If the selected Run policy admits an eligible successor,
+its context must not present the earlier attempt as having done nothing.
+Define the purpose-relevant owner facts and references that Run Orchestration
+supplies through the existing Agent Context boundary (ADR-0073), including
+current reconciliation state, known outcomes and remaining uncertainty.
+
+This is an authorized evidence projection, not a new continuation subsystem.
+Current source grants and disclosure policy still apply, and raw provider
+content is not copied into the notice. Context does not replace OD-032
+last-mile checks, authorize a repeated uncertain effect or create a Run.
+The exact projection and its consumer remain to be qualified.
+
+A pinned source audit describes T3 Code's fixed restart text warning that prior
+commands may have finished and should be checked before repeating effects.
+Its automatic continuation is not adopted here
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/b815a14/docs/competitors/t3code-capability-audit-2026-12-03.md#orchestrator)).
+
+Acceptance: an eligible successor after an ambiguous push receives authorized
+owner evidence of that uncertainty. After reconciliation, stale uncertainty
+warnings disappear while verified prior outcomes remain available through
+orientation. Neither the notice nor its removal starts a Run or permits blind
+retry.
 
 ## Resolution
 

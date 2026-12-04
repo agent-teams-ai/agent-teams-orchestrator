@@ -7,6 +7,7 @@ import { tmpdir, platform, arch, userInfo } from 'node:os';
 import { dirname, join, resolve as resolvePath } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { postgresBinaries } from './postgres-binaries.ts';
+import { assertNativeResult } from './validate-native-result.ts';
 
 const root = resolvePath(dirname(fileURLToPath(import.meta.url)), '..');
 const candidate = process.argv[2];
@@ -15,6 +16,9 @@ if (candidate !== 'openworkflow' && candidate !== 'dbos' && candidate !== 'tempo
 }
 const output = resolvePath(process.env.SPIKE_OUTPUT_DIR ?? join(root, 'native-results', `${platform()}-${arch()}-${candidate}`));
 await mkdir(output, { recursive: true });
+// A reused output directory must not retain a previous run's evidence.
+await rm(join(output, 'results.json'), { force: true });
+await rm(join(output, 'native-summary.json'), { force: true });
 const temporary = await mkdtemp(join(tmpdir(), 'od035-native-'));
 const password = randomBytes(24).toString('hex');
 const summary: Record<string, unknown> = {
@@ -59,7 +63,9 @@ async function execute(command: string, args: string[], cwd: string, env: NodeJS
   await new Promise<void>((resolve, reject) => {
     const child = spawn(command, args, { cwd, env, stdio: 'inherit', windowsHide: true });
     child.once('error', reject);
-    child.once('exit', (code, signal) => {
+    // Wait for stdio handles to close as well as process exit; Windows may still
+    // hold the owned PostgreSQL directory until the pg_ctl child emits "close".
+    child.once('close', (code, signal) => {
       if (code === 0) { resolve(); }
       else { reject(new Error(`${command} exited ${String(code)} (${String(signal)})`)); }
     });
@@ -149,7 +155,7 @@ try {
   phase = `execute ${candidate} scenarios`;
   await execute(process.execPath, ['--import', 'tsx', script], join(root, candidate), environment);
   const results: unknown = JSON.parse(await readFile(join(output, 'results.json'), 'utf8'));
-  if (typeof results !== 'object' || results === null) { throw new Error('Engine fixture did not produce a JSON result object'); }
+  assertNativeResult(candidate, results);
   summary.outcome = 'passed';
 } catch (error) {
   summary.outcome = 'failed';
@@ -164,10 +170,14 @@ try {
       summary.databaseStopped = true;
     } catch (error) { summary.databaseStopped = false; summary.cleanupError = (error instanceof Error ? error.message : 'Unknown cleanup failure').replaceAll(password, '[redacted]'); exitStatus = 1; }
   }
+  if (summary.databaseStopped === true || phase === 'bootstrap fault control') {
+    try { await rm(temporary, { recursive: true, force: true, ...(platform() === 'win32' ? { maxRetries: 20, retryDelay: 100 } : {}) }); }
+    catch (error) { summary.cleanupError = (error instanceof Error ? error.message : 'Unknown cleanup failure').replaceAll(password, '[redacted]'); exitStatus = 1; }
+  }
+  if (exitStatus !== 0) { summary.outcome = 'failed'; }
   summary.finishedAt = new Date().toISOString();
   await writeFile(join(output, 'native-summary.json'), `${JSON.stringify(summary, null, 2)}\n`);
   console.log(JSON.stringify(summary));
-  if (summary.databaseStopped === true || phase === 'bootstrap fault control') { await rm(temporary, { recursive: true, force: true }); }
 }
 // async-exit-hook in this distribution forces beforeExit to zero, overriding exitCode.
 // All owned cleanup and evidence writes have completed before this explicit status.
