@@ -86,6 +86,21 @@ budgets, and safe fallback behavior for every tier.
 - accessibility, keyboard navigation, localization, theming, and responsive
   behavior are host-enforced rather than optional conventions.
 
+## Activation scope and integrity of UI extensions (2026-12-04)
+
+Scenario: on a shared deployment, one administrator enables a UI extension and
+its code starts running in every member's client, next to their session. Later
+the installed bundle changes on disk and clients load the new bytes. The
+decision must define who may activate a UI extension and for whom (one person,
+a Team, the tenant), that activation of code running in other people's clients
+is a governance action under OD-012, and that a client refuses to load bytes
+that differ from the activated digest (ADR-0095, OD-043).
+
+A comparable product, OpenHands, enables a Canvas extension with one
+server-side flag for everyone using the server, runs it in the Canvas origin
+where every backend key is stored, and re-reads the bundle from disk without a
+digest check ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/49aefff/docs/competitors/openhands-capability-audit-2026-12-03.md#defects-and-risks)).
+
 ## Resolution
 
 Open. This is a proposal for later critique, not an approved Frontend
