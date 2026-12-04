@@ -242,10 +242,11 @@ built-in or another participant's provider. This decision governs
 Orchestrator-initiated product calls and does not transfer provider, credential
 or runtime ownership from their existing owners.
 
-Scenario: a Project restricted to a self-hosted model enables memory or a
-compaction narrative. The extractor or summarizer has no admitted binding for
-that content: it refuses, and no Work text or restricted excerpt leaves the
-allowed boundary.
+Scenario: a Project restricted to a self-hosted model enables memory or
+the optional human-facing context summary described in OD-028. The extractor
+or summarizer has no admitted binding for that content: it refuses, and no Work
+text or restricted excerpt leaves the allowed boundary. Provider-specific
+compaction mechanics remain owned by Agent Runtime.
 
 The pinned CrewAI planner, memory analysis and embedder fall back to built-in
 hosted defaults or the first agent's model, and the planner receives agent
