@@ -12,18 +12,28 @@ concurrency:
   group: orchestrator-host-archive-continuation
   cancel-in-progress: false
 
-# This checkpoint verifies the completed common-cohort archive before Host
-# reconciliation. It does not repeat managed operations or qualify the Host.
+# Reuse the original verified physical archive as inert input for a separate Host
+# reconciliation. This job never repeats managed upgrade/finalize/restore.
 jobs:
   host:
-    name: Verify common physical archive for Host
+    name: Reconcile current Host with verified common archive
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       - name: Select isolated archive verification directory
         shell: bash
         run: |
           printf 'HOST_ROOT=%s/iam-host-archive-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: harness
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 0b0baa880eab4aab71b818538e3386ef4f213714
+          fetch-depth: 0
+          path: candidate
+          persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: 6e9e2a305d620b4029ac99449cdd3e024114861f
@@ -187,7 +197,87 @@ jobs:
           (root/"archive-verification.json").write_text(json.dumps(report,indent=2)+"\n")
           print("ORCHESTRATOR_ARCHIVE_VERIFICATION "+json.dumps(report,separators=(",",":")))
           PY
-      - name: Retain original archive and verification evidence
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 26.12.1
+          check-latest: false
+      - name: Retain physical Node 26
+        shell: bash
+        run: printf 'NODE26=%s\n' "$(readlink -f "$(command -v node)")" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24.22.3
+          check-latest: false
+      - name: Retain physical Node 24
+        shell: bash
+        run: printf 'NODE24=%s\n' "$(readlink -f "$(command -v node)")" >> "$GITHUB_ENV"
+      - name: Materialize only verified managed images as inert Host input
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,subprocess
+          root=pathlib.Path(os.environ["HOST_ROOT"])
+          evidence=root/"archive"; target=pathlib.Path(os.environ["GITHUB_WORKSPACE"])/"materialized"
+          assert subprocess.check_output(["git","-C",str(target),"rev-parse","HEAD"],text=True).strip()=="6e9e2a305d620b4029ac99449cdd3e024114861f"
+          assert subprocess.check_output(["git","-C",str(target),"status","--porcelain=v1","--untracked-files=all"])==b""
+          report=json.loads((root/"archive-verification.json").read_bytes())
+          assert report["hostIntegrationExecuted"] is False and report["qualificationAuthority"] is False
+          for item in report["managedAssets"]:
+              data=(evidence/"managed-assets"/item["path"]).read_bytes()
+              assert len(data)==item["bytes"] and "sha256:"+hashlib.sha256(data).hexdigest()==item["sha256"]
+              path=target/item["path"]; assert path.is_file() and not path.is_symlink()
+              path.write_bytes(data); path.chmod(int(item["mode"][-3:],8))
+          PY
+      - name: Restore and observe the exact published controller installation
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset NODE_OPTIONS NODE_PATH
+          mkdir "$HOST_ROOT/controller" "$HOST_ROOT/installation"
+          cd "$HOST_ROOT/controller"
+          cp "$HOST_ROOT/archive/controller-package-lock.json" package-lock.json
+          test "$(sha256sum package-lock.json | cut -d' ' -f1)" = 66bf7fe25272b6df73ae2dd7f0c1beaaad790009f3a4599c41b2bc4f64e42c8f
+          python3 - <<'PY'
+          import json,pathlib
+          lock=json.loads(pathlib.Path("package-lock.json").read_bytes())["packages"][""]
+          assert lock=={"name":"docs-common-five-external-controller","version":"0.0.0","dependencies":{
+              "@agent-teams/docs-protocol-agent-teams":"0.11.0","@types/node":"24.13.3",
+              "corepack":"0.36.0","typescript":"7.0.2","yaml":"2.9.0"}}
+          pathlib.Path("package.json").write_text(json.dumps({**lock,"private":True})+"\n")
+          PY
+          npm ci --ignore-scripts --no-audit --no-fund \
+            > "$HOST_ROOT/installation/controller-install.stdout.txt" 2> "$HOST_ROOT/installation/controller-install.stderr.txt"
+          test "$(sha256sum package-lock.json | cut -d' ' -f1)" = 66bf7fe25272b6df73ae2dd7f0c1beaaad790009f3a4599c41b2bc4f64e42c8f
+          PREFLIGHT_ROOT="$HOST_ROOT" "$NODE24" \
+            "$GITHUB_WORKSPACE/harness/.github/scripts/orchestrator-preflight-controller.mjs" \
+            > "$HOST_ROOT/installation/controller-observation.json"
+          cp package-lock.json "$HOST_ROOT/installation/controller-package-lock.json"
+          printf 'COREPACK_HOME=%s/cache/corepack\npnpm_config_store_dir=%s/cache/pnpm\nXDG_DATA_HOME=%s/cache/xdg\n' \
+            "$HOST_ROOT" "$HOST_ROOT" "$HOST_ROOT" >> "$GITHUB_ENV"
+      - name: Check the archive adapter with the retained pinned compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset NODE_OPTIONS NODE_PATH
+          test "$(jq -er .version "$HOST_ROOT/controller/node_modules/typescript/package.json")" = 7.0.2
+          "$NODE26" "$HOST_ROOT/controller/node_modules/typescript/bin/tsc" \
+            --project "$GITHUB_WORKSPACE/harness/.github/scripts/tsconfig.archive-host.json" \
+            --typeRoots "$HOST_ROOT/controller/node_modules/@types" \
+            > "$HOST_ROOT/installation/typecheck.stdout.txt" 2> "$HOST_ROOT/installation/typecheck.stderr.txt"
+      - name: Complete Host reconciliation from verified archived target bytes
+        shell: bash
+        run: |
+          "$NODE26" "$GITHUB_WORKSPACE/harness/.github/scripts/orchestrator-host-integration.mjs" \
+            --archive "$HOST_ROOT/source-artifact.zip" \
+            --candidate "$GITHUB_WORKSPACE/candidate" --target "$GITHUB_WORKSPACE/materialized" \
+            --evidence "$HOST_ROOT/archive" \
+            --controller "$HOST_ROOT/controller/node_modules/@agent-teams/docs-protocol-agent-teams/dist/cli.js" \
+            --closure "$HOST_ROOT/archive/target-runtime-closure.json" \
+            --node24 "$NODE24" --node26 "$NODE26" \
+            --corepack "$HOST_ROOT/controller/node_modules/corepack/dist/corepack.js" \
+            --export "$HOST_ROOT/host-export"
+      - name: Retain original archive and actual Host evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -198,6 +288,9 @@ jobs:
             ${{ env.HOST_ROOT }}/job-api.json
             ${{ env.HOST_ROOT }}/artifact-api.json
             ${{ env.HOST_ROOT }}/archive-verification.json
+            ${{ env.HOST_ROOT }}/archive
+            ${{ env.HOST_ROOT }}/installation
+            ${{ env.HOST_ROOT }}/host-export
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30

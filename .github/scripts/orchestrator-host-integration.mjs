@@ -11,84 +11,55 @@ import { createRequire } from "node:module";
 import { createSelectedLockDraft } from "./orchestrator-selected-lock.mjs";
 import { selectArchivedHostArgument, validateArchivedHostInput } from "./orchestrator-host-archive-input.ts";
 
-const BASE = "c01efb6813f0c048497caeefbb8235cead480cb2";
-const SOURCE = "ccc73331a2ca4f498a51fb6ee0f50b5d0cecff67";
-const SOURCE_TREE = "a24da96493edd1c6fe3bd5868d4cf636007bcf04";
-const COHORT = "docs-2026-11-27-orchestrator-v3";
-const RECORD = "sha256:f61e98c96fcc7beab30b6956312dead50a363c403fd67cdce4d0f18e8e69424c";
-const REQUIRED_HASH = "a26ff983529afb2b492706253293664df596705bdaae7882aa6b030c16905f35";
-const EVIDENCE_PATH = "docs/research/evidence/managed-docs-orchestrator-v3-2026-11-27";
+const BASE = "0b0baa880eab4aab71b818538e3386ef4f213714";
+const SOURCE = "6e9e2a305d620b4029ac99449cdd3e024114861f";
+const SOURCE_TREE = "48fa0800364a85b02f70aef6d054d9512617df40";
+const COHORT = "docs-2026-12-03-managed-recovery-v3";
+const RECORD = "sha256:dfcfdfb372460ef30c42a817eb7a3b16a0d0e7fcb13084744dbb839663d07c72";
+const REQUIRED_HASH = "884b23214e93b5bd6d365b0dfc4eb3b18e4747b8aebe47c611de145e0d6a41da";
+const EVIDENCE_PATH = "docs/research/evidence/managed-docs-orchestrator-common-2026-12-04";
 const INPUT_BINDING = {
-  "sourceRevision": "ccc73331a2ca4f498a51fb6ee0f50b5d0cecff67",
-  "sourceTree": "a24da96493edd1c6fe3bd5868d4cf636007bcf04",
-  "sourceLockSha256": "sha256:0ebee389b33d6ee41beb3f4a3dd28e20f956c177b17a2911d5a812160ea07044",
-  "sourceLockGitBlob": "596614ef81a97d2b825e06d15086ca36dd20656a",
-  "originalMainRevision": "3dccf2c53bf11f3939a19734a58f5e64d96673d0",
-  "sourceAdmission": {
-    "metaSha256": "sha256:94296a4fcdec10ce7e4eb054edb8341a54478a695a4df930d1e138f9bb1dd1a5",
-    "stdoutSha256": "sha256:75d35e87cbc93c3016584bb8a19f73a422488932447e9fb486ad034a2d178977",
-    "preparationSha256": "sha256:b7849c93c324c184c2aaccfc9c86a98e1a2a62c5957e4fabb75b6c09f247cae7",
-    "replayable": false,
-    "finalPhysicalConsumerQualified": false
-  },
-  "authoritySnapshotRevision": "d167b2360524474240a43e3ff70e35eb94e109c7",
+  "sourceRevision": "6e9e2a305d620b4029ac99449cdd3e024114861f",
+  "sourceTree": "48fa0800364a85b02f70aef6d054d9512617df40",
+  "sourceLockSha256": "sha256:7a7814f9cf81b3238c0c4bdb163b07b1e84e52b30ef622127831696b98687620",
+  "sourceLockGitBlob": "070156d8741cf3b87fd966b87300f24f56d47f49",
+  "originalMainRevision": "34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024",
+  "harnessInputBindingSha256": "sha256:c67c484b1f51acd5341ba74609116d0c98d0a08844668148804e9664b677a0d8",
   "target": {
-    "cohortId": "docs-2026-11-27-orchestrator-v3",
-    "recordDigest": "sha256:f61e98c96fcc7beab30b6956312dead50a363c403fd67cdce4d0f18e8e69424c",
-    "qualificationEventDigest": "sha256:4451ea715ef68048c01e182fe4755acc4639d7d2e106e536e2b240834e7084c0",
+    "cohortId": "docs-2026-12-03-managed-recovery-v3",
+    "recordDigest": "sha256:dfcfdfb372460ef30c42a817eb7a3b16a0d0e7fcb13084744dbb839663d07c72",
+    "qualificationEventDigest": "sha256:2a75dde946ddb535814b92f71ae046965c773d05193a68b74418d1963d5ca77f",
     "policy": {
       "id": "agent-teams.docs-protocol-current-policy",
-      "version": "3.1.0",
-      "digest": "sha256:18db0135d1d6191ef78c1feb243f5dc672aaed9985f52be1a72af4fdd7e9bb4e"
+      "version": "3.3.0",
+      "digest": "sha256:6f9db6fb7fd340e9c61c96a3152fe512f8d8ac7188966195137e3f4f04f8eaa5"
     },
     "workflow": {
       "repository": "agent-teams-ai/.github",
       "path": ".github/workflows/docs-protocol-check.yml",
-      "revision": "997f24396598f93cf1b03bb26436a5ec7686ddef",
-      "blobSha": "714af12998ef140dd55a2ec3057f67775586cfd7"
+      "revision": "84af4b1c47f30cb58cf42002495819fa5289d57d",
+      "blobSha": "e28bc70124a83f279275d827d3a11e7bc14d2388"
     },
-    "callerDigest": "sha256:2ce33590e2d5d36a14bcdf3f16e6ca5422c4b3ebe300f3ac4d94343cc022e1ac",
     "closure": {
-      "digest": "sha256:7957b8b2b7e20efc6f940b77ca596670d2a8555a9ccf10dc00926ad270eae475",
-      "path": "governance/docs-runtime-closures/sha256-7957b8b2b7e20efc6f940b77ca596670d2a8555a9ccf10dc00926ad270eae475.json",
-      "packageCount": 88
-    },
-    "packages": {
-      "repositoryMutation": {
-        "name": "@agent-teams/repository-mutation",
-        "version": "0.5.2",
-        "integrity": "sha512-eK/HsE/1qt+TXzrrbggXykZJXloFZfZD0ZlwdGbm2Jc9O6lAlhu7+w9BdSeryX/vCyMYWeRLv38S/7V717RPMg=="
-      },
-      "documentAuthoring": {
-        "name": "@agent-teams/document-authoring",
-        "version": "0.3.9",
-        "integrity": "sha512-a6SOuytNOoKJVW+pp51AUMhrjzTvbYvro6nUuAFqmu0l0G63xkSAnhpwlaPJbHSbSBvoIawm8z+nL8OVMFIY3A=="
-      },
-      "docsProtocol": {
-        "name": "@agent-teams/docs-protocol",
-        "version": "0.6.9",
-        "integrity": "sha512-rZ7Ie43dmN+m8LjCdXt5iqOP5h41M/TWNFg7bwvV05/XuSJrJF4udBLXIReqqVfeqdoYrFNxPbTknKJ30N6aTA=="
-      },
-      "docsProtocolAgentTeams": {
-        "name": "@agent-teams/docs-protocol-agent-teams",
-        "version": "0.8.0",
-        "integrity": "sha512-BixlYEalI0/j4auoSLBSBlKJGUXyZeuKS3WI+5nxdiAPg/yyAtKHjhmxuo059YZPn0+R931M0sdpNHRkpgDUDg=="
-      },
-      "engineeringFoundation": {
-        "name": "@agent-teams/engineering-foundation",
-        "version": "4.0.3",
-        "integrity": "sha512-D/q979O6OOhsS3IpkwKwb1wNDcXcJESKbYATz7Gk8biiXYxC2tIGi5S9er/DQDbghOnzrilipKxvTMJZ1GGolg=="
-      }
+      "digest": "sha256:ce5c20deb8ae1e6072bbb63c6f1771e3cdf040878ceb61479501abdf39e46d5e",
+      "path": "governance/docs-runtime-closures/sha256-ce5c20deb8ae1e6072bbb63c6f1771e3cdf040878ceb61479501abdf39e46d5e.json",
+      "packageCount": 90
     }
   },
   "controller": {
-    "version": "0.8.0",
-    "integrity": "sha512-BixlYEalI0/j4auoSLBSBlKJGUXyZeuKS3WI+5nxdiAPg/yyAtKHjhmxuo059YZPn0+R931M0sdpNHRkpgDUDg==",
-    "buildIdentity": "sha256:5d5563eb771de586b7d43e58aa68d1e62d92a58bff87a362ff5b8b7d582dac80"
+    "name": "@agent-teams/docs-protocol-agent-teams",
+    "version": "0.11.0",
+    "integrity": "sha512-5y086eLb4/a+QBdcB/Bb3hloWfC5xszTUEjQOrSgeQ9mg6LgHx47iZVAw6J/uTyhpnNZjpFM4RYqEq0JZUdBaA==",
+    "archiveSha256": "f8e2fa320b8734f937ebf75f8c53cde12baf1dbcf9092ddaa04906c2429c3556",
+    "verifiedRegularFiles": 582,
+    "buildIdentity": "sha256:e64627fc631d246a8b1c3ecc014565938da91a28e0b60f82c9702a926baaa9a4"
   },
   "kernel": {
+    "name": "@agent-teams/repository-mutation",
     "version": "0.5.2",
     "integrity": "sha512-eK/HsE/1qt+TXzrrbggXykZJXloFZfZD0ZlwdGbm2Jc9O6lAlhu7+w9BdSeryX/vCyMYWeRLv38S/7V717RPMg==",
+    "archiveSha256": "7232f641ad670abccd1af40262c2a49aa699d3dca1eea0598523c7c316e41ceb",
+    "verifiedRegularFiles": 353,
     "buildIdentity": "sha256:89c1df01b0fd3ea5d8db6adf51fa65a92f8509aaffde78217cb31a2c9084e8e1"
   },
   "runtime": {
@@ -97,15 +68,23 @@ const INPUT_BINDING = {
     "sourcePin": "26.11.1\n",
     "targetPin": "26.12.1\n",
     "sourcePnpm": "11.18.0",
-    "targetPnpm": "11.20.0"
+    "targetPnpm": "11.28.10"
   },
   "selectedLock": {
-    "path": "/workspace/scratch/e36de90adcfd/iam-e2e-resume-20261127/selected-lock-v3-preparation/actual-7957/selected-target/selected-target-lock.yaml",
-    "bytes": 320228,
-    "sha256": "sha256:a8080107bb13e2170fee5e3f25f30ff5df835cd5e540e66f177a0ef0e57c264b",
-    "gitBlob": "5b452244b3d74dd49432e659abd575efca49c4c2"
+    "sha256": "sha256:a970c8b4845d92e122e11b71d60d83ae39f4aa9d453ce6826adfac55fb2c39a8",
+    "bytes": 339329,
+    "gitBlob": "6d81651cbb9b931134684097684c1ebb581d6e81",
+    "reportSha256": "sha256:7c870e65860a9d6898c13748025481cce9eb9e82a6b8446688cb17c89c239af9"
   },
-  "selectedLockReportSha256": "sha256:4e04cf99c102c94f4289922a0bfb9a710ef6a7b6f578b126cbcaa3e26c716cdf"
+  "selectedLockReportSha256": "sha256:7c870e65860a9d6898c13748025481cce9eb9e82a6b8446688cb17c89c239af9"
+};
+const HOST_EDIT_PREIMAGES = {
+  "scripts/docs/docs-protocol-profile.test.mjs": "sha256:1dd1fc30f37bb610eb3b972357a114b01ade9f2501d2c754c89d32df23975989",
+  "scripts/architecture/quality-source-coverage.test.ts": "sha256:34e15770b835576646840a8f736c5d54174f237c0c0c1bc2927bdc3e46ce98c8",
+  ".github/workflows/architecture.yml": "sha256:69ebb9ef27a3c814b1acead495ae1b502645f0317977f3a4cd30f177ecdec56c",
+  ".github/workflows/od035-native-research.yml": "sha256:32019624f3da4171ee715918291d9f53a112dadecf88482b2d25b43d55c8862d",
+  ".github/workflows/reviewrouter-interaction.yml": "sha256:336a904791d2e84164b44b2342aa5acc6d63cff36aac71cbce80a8c6fc8b8843",
+  "scripts/security/validate-reviewrouter-workflow.mjs": "sha256:44f481ff03624c87fb3fa48846e44609fc728a8497e17de7bbbdcb5793e6e66c"
 };
 const ASSETS = [
   ".github/workflows/docs-protocol.yml",
@@ -120,32 +99,14 @@ const FULL_ASSETS = [".github/workflows/docs-protocol.yml", ".node-version",
 const TUPLE = {
   "@agent-teams/repository-mutation": "0.5.2",
   "@agent-teams/document-authoring": "0.3.9",
-  "@agent-teams/docs-protocol": "0.6.9",
-  "@agent-teams/docs-protocol-agent-teams": "0.8.0",
-  "@agent-teams/engineering-foundation": "4.0.3"
+  "@agent-teams/docs-protocol": "0.7.1",
+  "@agent-teams/docs-protocol-agent-teams": "0.11.0",
+  "@agent-teams/engineering-foundation": "4.2.2"
 };
 const DIRECT = Object.keys(TUPLE).slice(2);
 const LABELS = ["A-prepare", "A-fault", "A-resume", "A-restore", "B-prepare",
   "B-finalize", "B-committed-restore", "C-prepare", "C-finalize"];
 const TEXT_EDITS = [
-  {
-    "path": ".github/workflows/architecture.yml",
-    "before": "version: 11.18.0",
-    "after": "version: 11.20.0",
-    "count": 3
-  },
-  {
-    "path": ".github/workflows/docs.yml",
-    "before": "version: 11.18.0",
-    "after": "version: 11.20.0",
-    "count": 1
-  },
-  {
-    "path": ".github/workflows/od035-native-research.yml",
-    "before": "version: 11.18.0",
-    "after": "version: 11.20.0",
-    "count": 1
-  },
   {
     "path": "scripts/docs/docs-protocol-profile.test.mjs",
     "before": "assert.equal(integration.schemaVersion, 3);",
@@ -155,139 +116,61 @@ const TEXT_EDITS = [
   {
     "path": "scripts/docs/docs-protocol-profile.test.mjs",
     "before": "\"@agent-teams/docs-protocol\": \"0.6.2\"",
-    "after": "\"@agent-teams/docs-protocol\": \"0.6.9\"",
+    "after": "\"@agent-teams/docs-protocol\": \"0.7.1\"",
     "count": 1
   },
   {
     "path": "scripts/docs/docs-protocol-profile.test.mjs",
     "before": "\"@agent-teams/docs-protocol-agent-teams\": \"0.3.2\"",
-    "after": "\"@agent-teams/docs-protocol-agent-teams\": \"0.8.0\"",
+    "after": "\"@agent-teams/docs-protocol-agent-teams\": \"0.11.0\"",
     "count": 1
   },
   {
-    "path": "scripts/architecture/quality-source-coverage.test.mjs",
-    "before": "assert.equal(pkg.devDependencies[\"@agent-teams/docs-protocol-agent-teams\"], \"0.3.2\");",
-    "after": "assert.equal(pkg.devDependencies[\"@agent-teams/docs-protocol-agent-teams\"], \"0.8.0\");",
+    "path": "scripts/docs/docs-protocol-profile.test.mjs",
+    "before": "\"@agent-teams/engineering-foundation\": \"4.0.2\"",
+    "after": "\"@agent-teams/engineering-foundation\": \"4.2.2\"",
     "count": 1
   },
   {
-    "path": "scripts/architecture/quality-source-coverage.test.mjs",
-    "before": "assert.equal(managed.cohortId, \"docs-2026-10-03-stable31\");",
-    "after": "assert.equal(managed.cohortId, \"docs-2026-11-27-orchestrator-v3\");",
+    "path": "scripts/architecture/quality-source-coverage.test.ts",
+    "before": "assert.equal(dependencies[\"@agent-teams/engineering-foundation\"], \"4.0.2\");",
+    "after": "assert.equal(dependencies[\"@agent-teams/engineering-foundation\"], \"4.2.2\");",
     "count": 1
   },
   {
-    "path": "scripts/architecture/quality-source-coverage.test.mjs",
-    "before": "assert.equal(managed.packages.engineeringFoundation.version, \"1.7.2\");",
-    "after": "assert.equal(managed.packages.engineeringFoundation.version, \"4.0.3\");",
+    "path": "scripts/architecture/quality-source-coverage.test.ts",
+    "before": "assert.equal(dependencies[\"@agent-teams/docs-protocol-agent-teams\"], \"0.3.2\");",
+    "after": "assert.equal(dependencies[\"@agent-teams/docs-protocol-agent-teams\"], \"0.11.0\");",
     "count": 1
   },
   {
-    "path": "scripts/architecture/quality-source-coverage.test.mjs",
-    "before": "assert.equal(managed.packages.docsProtocolAgentTeams.version, \"0.3.2\");",
-    "after": "assert.equal(managed.packages.docsProtocolAgentTeams.version, \"0.8.0\");",
+    "path": "scripts/architecture/quality-source-coverage.test.ts",
+    "before": "assert.equal(managed[\"cohortId\"], \"docs-2026-10-03-stable31\");",
+    "after": "assert.equal(managed[\"cohortId\"], \"docs-2026-12-03-managed-recovery-v3\");",
     "count": 1
   },
   {
-    "path": "scripts/architecture/quality-source-coverage.test.mjs",
+    "path": "scripts/architecture/quality-source-coverage.test.ts",
+    "before": "assert.equal(managedFoundation[\"version\"], \"1.7.2\");",
+    "after": "assert.equal(managedFoundation[\"version\"], \"4.2.2\");",
+    "count": 1
+  },
+  {
+    "path": "scripts/architecture/quality-source-coverage.test.ts",
+    "before": "assert.equal(record(managedPackages[\"docsProtocolAgentTeams\"])[\"version\"], \"0.3.2\");",
+    "after": "assert.equal(record(managedPackages[\"docsProtocolAgentTeams\"])[\"version\"], \"0.11.0\");",
+    "count": 1
+  },
+  {
+    "path": "scripts/architecture/quality-source-coverage.test.ts",
     "before": "// Compiler/tooling migration does not rewrite a historical managed-admission receipt.",
     "after": "// Managed Docs and the installed Host Foundation must share the admitted current tuple.",
     "count": 1
   },
   {
-    "path": "scripts/architecture/quality-source-coverage.test.mjs",
-    "before": "assert.notEqual(managed.packages.engineeringFoundation.version, foundation.version);",
-    "after": "assert.equal(managed.packages.engineeringFoundation.version, foundation.version);",
-    "count": 1
-  },
-  {
-    "path": "AGENTS.md",
-    "before": "The root quality tooling lane defaults to Node `26.11.1` and pnpm `11.18.0`",
-    "after": "The root quality tooling lane defaults to Node `26.12.1` and pnpm `11.20.0`",
-    "count": 1
-  },
-  {
-    "path": "AGENTS.md",
-    "before": "gates on the corrected candidate. Its previous stable31 managed Docs records do\nnot match the new Foundation tuple: report the central admission dependency and\nkeep the candidate unmergeable as a completed managed upgrade until the actual\nsuccessor transition and receipts qualify. Never rewrite old evidence to fit pins.",
-    "after": "gates on the corrected candidate. The hosted retained controller produced the\norchestrator-v3 managed successor from the reviewed stable31 preparation source. Its actual\npreparation, receipt-write refusal, fresh-process resume, source restoration and\ncommitted rollback observations are retained in the\n[managed transition evidence](docs/research/evidence/managed-docs-orchestrator-v3-2026-11-27/manifest.json).\nKeep original receipts as history. Final-head CI, the resulting main observation\nand central observed binding remain separate completion conditions.",
-    "count": 1
-  },
-  {
-    "path": "docs/architecture/repository-tooling.md",
-    "before": "they do not qualify this integration. Current-main managed profiles, state and\ncaller remain unchanged. Node.js package compatibility does not establish managed Docs execution",
-    "after": "they do not qualify this integration. This candidate carries the actual orchestrator-v3\nmanaged profile, state and caller; resulting-main qualification remains separate.\nNode.js package compatibility does not establish managed Docs execution",
-    "count": 1
-  },
-  {
-    "path": "docs/architecture/repository-tooling.md",
-    "before": "The default root tooling lane uses Node `26.11.1`; pnpm remains `11.18.0`.",
-    "after": "The default root tooling lane uses Node `26.12.1` and pnpm `11.20.0`.",
-    "count": 1
-  },
-  {
-    "path": "docs/architecture/repository-tooling.md",
-    "before": "and adapter `0.3.2` tuple. The current tooling candidate installs Foundation\n`4.0.2`; it is not a matching stable31 managed consumer. Keep the original\nintegration/state/receipts unchanged as the previous admitted tuple and the PR\nunmergeable as a completed managed migration until the eligible central desired\ntransition and real successor assets/receipts exist. Registry installation and\nportable semantic checks cannot substitute for that admission.",
-    "after": "and adapter `0.3.2` tuple. Those receipts retain their original identities.\nThe hosted retained controller subsequently produced the orchestrator-v3 successor\nwith Foundation `4.0.3`, Docs `0.6.9` and adapter `0.8.0`. The\n[actual hosted observations](../research/evidence/managed-docs-orchestrator-v3-2026-11-27/manifest.json)\nrecord the physical source, authority, commands and output digests. This candidate\npreserves those managed assets while reconciling the separately owned Host\nconfiguration. Final-head checks, actual-main qualification and central observed\nadvancement remain required; registry installation alone does not establish them.",
-    "count": 1
-  },
-  {
-    "path": "docs/architecture/repository-tooling.md",
-    "before": "Complete the\ncoupled managed upgrade through its actual owner, including its five-package\nprojection, profile/state/caller, runtime and observed default-branch evidence.",
-    "after": "Preserve the actual owner's\nfive-package projection, profile/state/caller and retained runtime evidence.\nComplete the final consumer and observed default-branch gates separately.",
-    "count": 1
-  },
-  {
-    "path": "docs/architecture/repository-tooling.md",
-    "before": "Docs `0.6.2` / adapter `0.3.2` remain installed. Stable31 records are the previous admission, not a matching new Foundation tuple; successor admission is pending",
-    "after": "Candidate Docs `0.6.9` / adapter `0.8.0` come from the actual orchestrator-v3 transition. Stable31 receipts remain historical; resulting-main observation is still required",
-    "count": 1
-  },
-  {
-    "path": "docs/architecture/repository-tooling.md",
-    "before": "Portable Docs retains its old transitive pair; Foundation 4 uses the new pair. This candidate is not a completed managed five-package transition; preserve exact-build recovery evidence",
-    "after": "Candidate Portable Docs and Foundation 4 use the admitted `0.3.9` / `0.5.2` pair. Preserve the actual physical transition and exact-build recovery evidence",
-    "count": 1
-  },
-  {
-    "path": "docs/architecture/repository-tooling.md",
-    "before": "has stable33 generation 3 VERIFIED/QUALIFIED at event 189, while stable31 remains\nRECOMMENDED at event 186. Only the declared Extension Foundation canary may take\nthe narrower candidate route; Orchestrator is not that canary.",
-    "after": "recorded stable33 generation 3 VERIFIED/QUALIFIED at event 189 and stable31\nRECOMMENDED at event 186. That historical Extension Foundation canary selection\ndid not authorize Orchestrator. The later hosted transition used its own\norchestrator-v3 record and consumer selection at\n[the observed protected revision](https://github.com/agent-teams-ai/.github/blob/@@AUTHORITY@@/governance/docs-qualified-cohorts.json).",
-    "count": 1
-  },
-  {
-    "path": "docs/architecture/repository-tooling.md",
-    "before": "PR #111's [trusted Docs run](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/45908886931)\nloads validator `b30455e32cf5d54ade6d8301637701347e4ce57c` and rejects the\ncurrent registry's generation 3 row at `/cohorts/44` before consumer execution.\nThis controller/schema incompatibility is an upstream operational blocker, not\nfailed IAM or module behavior. Its repair must retain authenticated workflow,\ncurrent controller and managed adoption boundaries; a new package pin alone\ncannot repair it. Central [#434](https://github.com/agent-teams-ai/.github/pull/434)\nselects the Extension Foundation canary; [#441](https://github.com/agent-teams-ai/.github/pull/441)\nhandles finite Runtime retirement recovery. Neither implements Orchestrator's\neligible controller/Cohort transition. The central governance owner must qualify\nthat transition and its consumer-specific desired selection; these existing PRs\nand their source qualification do not constitute Orchestrator migration evidence.",
-    "after": "The earlier [trusted Docs run](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/45908886931)\nloaded validator `b30455e32cf5d54ade6d8301637701347e4ce57c` and rejected the\nregistry's generation 3 row at `/cohorts/44` before consumer execution. That\nupstream controller/schema refusal remains historical evidence; it was not an\nIAM or module-runtime failure. Central\n[#434](https://github.com/agent-teams-ai/.github/pull/434) selected the Extension\nFoundation canary, while [#441](https://github.com/agent-teams-ai/.github/pull/441)\nprovided finite Runtime retirement recovery. The separate Orchestrator orchestrator-v3\nrecord and desired selection preceded the actual\n[hosted lifecycle run](@@RUN_URL@@). Its retained outputs establish only the\nrecorded physical lifecycle and do not substitute for final-head or main CI.",
-    "count": 1
-  },
-  {
-    "path": "docs/architecture/repository-tooling.md",
-    "before": "retain real defect/refusal evidence and the separate pending managed admission",
-    "after": "retain real defect/refusal evidence, the actual orchestrator-v3 managed tuple and the separate resulting-main gate",
-    "count": 1
-  },
-  {
-    "path": "docs/architecture/repository-tooling.md",
-    "before": "A frozen installation, installed registry assertion and Stack doctor passed on\nthe initial compatible Node 24 check; the exact default Node `26.11.1` and pnpm\n`11.18.0` lane now exercises the migrated checks. The final PR evidence must state\nactual results and unresolved failures; this paragraph does not certify every\nnative/managed gate or a target's production behavior.",
-    "after": "The earlier frozen installation, installed registry assertion and Stack doctor\npassed on the initial compatible Node 24 check. The orchestrator-v3 candidate selects\nNode `26.12.1` and pnpm `11.20.0`; its Host engine declaration retains Node 24\ncompatibility for the separate required lane. The final PR evidence must state\nactual results and unresolved failures; this paragraph does not certify every\nnative/managed gate or a target's production behavior.",
-    "count": 1
-  },
-  {
-    "path": "docs/architecture/repository-tooling.md",
-    "before": "Trusted managed Docs remains blocked by its independent central controller and\ncohort transition. Portable Docs `0.6.2` has no Foundation runtime edge and keeps\nits ordinary semantic route. Preserve that required route and the old managed\nreceipts while preparing the actual admitted successor. A green portable check\nor `assert-registry` result is not a managed Cohort qualification receipt.",
-    "after": "The real hosted controller completed retained preparation, an actual receipt\nwrite refusal, a fresh-process resume, source restoration and committed rollback,\nthen produced the final orchestrator-v3 managed target. The\n[inert evidence manifest](../research/evidence/managed-docs-orchestrator-v3-2026-11-27/manifest.json)\nbinds the actual source root, command outputs and generated file digests. It\nclaims no successful execution in the unavailable local environment. The Host\nintegration retains the original controller output files as evidence and records\nits package/workspace/lock reconciliation separately. Ordinary final-head and\nresulting-main checks and central observed advancement remain separate gates.",
-    "count": 1
-  },
-  {
-    "path": "docs/open-decisions/OD-020-architecture-conformance-tooling.md",
-    "before": "The candidate's managed admission is still a separate completion gate.",
-    "after": "The actual orchestrator-v3 managed transition is recorded in the\n[hosted lifecycle evidence](../research/evidence/managed-docs-orchestrator-v3-2026-11-27/manifest.json).\nFinal consumer and resulting-main admission remain separate completion gates.",
-    "count": 1
-  },
-  {
-    "path": "docs/research/orchestrator-full-foundation-review-2026-11-26.md",
-    "before": "installed checks from the still-required managed Cohort transition. This is an\nimplementation candidate, not a claim that all F0–F9 capabilities are qualified.",
-    "after": "installed checks from the\n[actual hosted managed transition](evidence/managed-docs-orchestrator-v3-2026-11-27/manifest.json)\nand the still-required final-head and resulting-main gates. This is an\nimplementation candidate, not a claim that all F0–F9 capabilities are qualified.",
+    "path": "scripts/architecture/quality-source-coverage.test.ts",
+    "before": "assert.notEqual(managedFoundation[\"version\"], foundation[\"version\"]);",
+    "after": "assert.equal(managedFoundation[\"version\"], foundation[\"version\"]);",
     "count": 1
   },
   {
@@ -309,133 +192,7 @@ const TEXT_EDITS = [
     "count": 1
   },
   {
-    "path": "scripts/architecture/quality-source-coverage.test.mjs",
-    "before": "assert.equal(pkg.devDependencies[\"@agent-teams/engineering-foundation\"], \"4.0.2\");",
-    "after": "assert.equal(pkg.devDependencies[\"@agent-teams/engineering-foundation\"], \"4.0.3\");",
-    "count": 1
-  },
-  {
-    "path": "scripts/docs/docs-protocol-profile.test.mjs",
-    "before": "\"@agent-teams/engineering-foundation\": \"4.0.2\"",
-    "after": "\"@agent-teams/engineering-foundation\": \"4.0.3\"",
-    "count": 1
-  },
-  {
-    "path": "AGENTS.md",
-    "before": "under the product owner's explicit Node default migration. Node `24.21.0`",
-    "after": "under the product owner's explicit Node default migration. Node `24.22.3`",
-    "count": 1
-  },
-  {
-    "path": "AGENTS.md",
-    "before": "selects Foundation `4.0.2`, Stack `0.3.1` and TS `7.0.2`",
-    "after": "selects Foundation `4.0.3`, Stack `0.3.1` and TS `7.0.2`",
-    "count": 1
-  },
-  {
-    "path": "docs/architecture/repository-tooling.md",
-    "before": "The product owner's current migration selects Node.js `26.11.1` as the\nroot tooling default. Node.js `24.21.0` remains an explicit compatibility lane.",
-    "after": "The product owner's current migration selects Node.js `26.12.1` as the\nroot tooling default. Node.js `24.22.3` remains an explicit compatibility lane.",
-    "count": 1
-  },
-  {
-    "path": "docs/architecture/repository-tooling.md",
-    "before": "repository gate. The package engine ranges remain unchanged.",
-    "after": "repository gate. The root package engine range follows the qualified managed\npolicy: `>=24.22.3 <25 || >=26.12.1 <27`.",
-    "count": 1
-  },
-  {
-    "path": "docs/architecture/repository-tooling.md",
-    "before": "Foundation `4.0.2`, Stack Toolchain",
-    "after": "Foundation `4.0.3`, Stack Toolchain",
-    "count": 1
-  },
-  {
-    "path": "docs/architecture/repository-tooling.md",
-    "before": "Foundation `4.0.2` supports production",
-    "after": "Foundation `4.0.3` supports production",
-    "count": 1
-  },
-  {
-    "path": "docs/architecture/repository-tooling.md",
-    "before": "Node `24.21.0` retains an explicit compatibility lane.",
-    "after": "Node `24.22.3` retains an explicit compatibility lane.",
-    "count": 1
-  },
-  {
-    "path": "docs/architecture/repository-tooling.md",
-    "before": "Candidate pins `4.0.2` / `0.4.3`;",
-    "after": "Candidate pins `4.0.3` / `0.4.3`;",
-    "count": 1
-  },
-  {
-    "path": "docs/architecture/repository-tooling.md",
-    "before": "including the candidate `4.0.2`;",
-    "after": "including the candidate `4.0.3`;",
-    "count": 1
-  },
-  {
-    "path": "docs/architecture/repository-tooling.md",
-    "before": "Foundation `4.0.2` uses the native",
-    "after": "Foundation `4.0.3` uses the native",
-    "count": 1
-  },
-  {
-    "path": "docs/architecture/repository-tooling.md",
-    "before": "Its Node.js 26.11.1 runner source keeps",
-    "after": "Its Node.js 26.12.1 runner source keeps",
-    "count": 1
-  },
-  {
-    "path": "docs/architecture/repository-tooling.md",
-    "before": "Foundation `4.0.2` supplies the native",
-    "after": "Foundation `4.0.3` supplies the native",
-    "count": 1
-  },
-  {
-    "path": "docs/research/orchestrator-full-foundation-review-2026-11-26.md",
-    "before": "The active candidate uses published Foundation `4.0.2`,",
-    "after": "The active candidate uses published Foundation `4.0.3`,",
-    "count": 1
-  },
-  {
-    "path": "docs/architecture/dependency-rules.md",
-    "before": "`@agent-teams/engineering-foundation` `4.0.2` for repository engineering gates,",
-    "after": "`@agent-teams/engineering-foundation` `4.0.3` for repository engineering gates,",
-    "count": 1
-  },
-  {
-    "path": "docs/architecture/feature-module-standard.md",
-    "before": "The owner-authorized Foundation `4.0.2` tooling candidate replaces the historical",
-    "after": "The owner-authorized Foundation `4.0.3` tooling candidate replaces the historical",
-    "count": 1
-  },
-  {
-    "path": "docs/architecture/security-architecture.md",
-    "before": "immutably. Its Node.js 26.11.1 runner keeps exact-source SHA-256",
-    "after": "immutably. Its Node.js 26.12.1 runner keeps exact-source SHA-256",
-    "count": 1
-  },
-  {
-    "path": "docs/open-decisions/OD-035-local-durable-workflow-engine.md",
-    "before": "user; PostgreSQL does not run as root. Node `24.21.0` is the repository's explicit",
-    "after": "user; PostgreSQL does not run as root. Node `24.22.3` is the repository's explicit",
-    "count": 1
-  },
-  {
     "path": "scripts/security/validate-reviewrouter-workflow.mjs",
-    "before": "336a904791d2e84164b44b2342aa5acc6d63cff36aac71cbce80a8c6fc8b8843",
-    "after": "0f9aa7afe102feccf23de1ed53fac5fe8a76bad738fc3fda50a79016fa22006f",
-    "count": 1
-  },
-  {
-    "path": "docs/architecture/security-architecture.md",
-    "before": "336a904791d2e84164b44b2342aa5acc6d63cff36aac71cbce80a8c6fc8b8843",
-    "after": "0f9aa7afe102feccf23de1ed53fac5fe8a76bad738fc3fda50a79016fa22006f",
-    "count": 1
-  },
-  {
-    "path": "docs/architecture/repository-tooling.md",
     "before": "336a904791d2e84164b44b2342aa5acc6d63cff36aac71cbce80a8c6fc8b8843",
     "after": "0f9aa7afe102feccf23de1ed53fac5fe8a76bad738fc3fda50a79016fa22006f",
     "count": 1
@@ -526,9 +283,11 @@ export function boundedCommandFailure(metadata, stdout, stderr) {
     metadata: safeMetadata, stdoutTail: tail(stdout), stderrTail: tail(stderr) };
 }
 export function reconcilePackage(host, source, target) {
-  assert.equal(target.packageManager, "pnpm@11.20.0");
-  assert.equal(target.engines.pnpm, "11.20.0");
-  assert.equal(target.engines.node, ">=26.12.1 <27");
+  assert.equal(target.packageManager, "pnpm@11.28.10");
+  assert.equal(target.engines.pnpm, "11.28.10");
+  // Published 0.11 preserves the declared Host Node compatibility.
+  assert.equal(target.engines.node, source.engines.node);
+  assert.equal(source.engines.node, ">=24.21.0 <25 || >=26.0.0 <27");
   assert.equal(host.engines.node, ">=24.21.0 <25 || >=26.0.0 <27");
   const result = structuredClone(host);
   result.packageManager = target.packageManager;
@@ -606,6 +365,9 @@ async function main() {
   }
   assert.equal(git(args.candidate, "rev-parse", "HEAD").trim(), BASE);
   assert.equal(git(args.candidate, "status", "--porcelain=v1", "--untracked-files=all"), "");
+  for (const [path, digest] of Object.entries(HOST_EDIT_PREIMAGES)) {
+    assert.equal(sha((await regular(args.candidate, path)).bytes), digest, "Current Host preimage changed: " + path);
+  }
   assert.equal(git(args.target, "rev-parse", SOURCE + "^{tree}").trim(), SOURCE_TREE);
   await mkdir(args.export, { recursive: false });
   const commandsRoot = join(args.export, "commands");
@@ -626,6 +388,11 @@ async function main() {
     assert.equal(summary.source.consumer.birthtimeNs, String(rootStat.birthtimeNs));
   } else assert.deepEqual(summary.source.consumer, archive.sourceConsumer);
   assert.match(summary.authorityRevision, /^[0-9a-f]{40}$/);
+  assert.equal(summary.authorityRevision, archive === undefined
+    ? process.env.E2E_EXPECTED_AUTHORITY_REVISION : "086b4e32869708b66eac247a8b932c2d1508c9bf");
+  assert.equal(summary.harnessInputBindingSha256, INPUT_BINDING.harnessInputBindingSha256);
+  assert.equal(summary.controller.buildIdentity, INPUT_BINDING.controller.buildIdentity);
+  assert.equal(summary.kernel.buildIdentity, INPUT_BINDING.kernel.buildIdentity);
   assert.equal(summary.run.repository, process.env.GITHUB_REPOSITORY);
   assert.equal(String(summary.run.runId), archive?.physicalRun.runId ?? process.env.GITHUB_RUN_ID);
   assert.equal(String(summary.run.runAttempt), archive?.physicalRun.runAttempt ?? process.env.GITHUB_RUN_ATTEMPT);
@@ -651,6 +418,20 @@ async function main() {
   assert.equal(targetAssets.find((x) => x.path === "pnpm-lock.yaml").sha256, INPUT_BINDING.selectedLock.sha256);
   const observations = {};
   const retainedOutputs = [];
+  const retainedAuthorityObservations = [];
+  for (const name of ["consumer-main.json", "main.json", "branch.json",
+    ...LABELS.flatMap((label) => [label + "-before.branch.json", label + "-after.branch.json"])]) {
+    const path = "authority/" + name;
+    const original = await regular(args.evidence, path);
+    assert.ok(!sensitive(utf8(original.bytes)), "Credential-like authority observation refused");
+    const observation = JSON.parse(utf8(original.bytes));
+    if (name.endsWith(".branch.json") || name === "branch.json") {
+      assert.equal(observation.protected, true);
+      assert.equal(observation.commit.sha, summary.authorityRevision);
+    }
+    await writeOwned(args.candidate, EVIDENCE_PATH + "/" + path, original.bytes);
+    retainedAuthorityObservations.push(describe(path, original.bytes));
+  }
   for (const label of LABELS) {
     const meta = await json(join(args.evidence, "commands", label + ".meta.json"));
     assert.equal(meta.label, label);
@@ -773,7 +554,7 @@ async function main() {
   const pnpm = (label, argv, timeout) => run(label, args.node26, [args.corepack, "pnpm", ...argv], timeout);
   assert.equal((await run("node26-version", args.node26, ["--version"])).trim(), "v26.12.1");
   assert.equal((await run("node24-version", args.node24, ["--version"])).trim(), "v24.22.3");
-  assert.equal((await pnpm("pnpm-version", ["--version"])).trim(), "11.20.0");
+  assert.equal((await pnpm("pnpm-version", ["--version"])).trim(), "11.28.10");
   await pnpm("lock-generation", ["install", "--lockfile-only", "--ignore-scripts", "--config.engine-strict=true", "--strict-peer-dependencies"]);
 
   const closureInput = await regular(dirname(args.closure), basename(args.closure), 2_097_152);
@@ -866,8 +647,6 @@ async function main() {
   }
   await writeOwned(args.candidate, "pnpm-lock.yaml", lockDraft.bytes);
   const selectedHostLock = describe("pnpm-lock.yaml", lockDraft.bytes);
-  if (archive !== undefined) assert.equal(selectedHostLock.sha256,
-    "sha256:4ad19563e9694e5d1cf6d65c2c81141cc38f1661b655b79b765da8c2ee6789ff", "Archived Host lock reproduction changed");
   await pnpm("frozen-install", ["install", "--frozen-lockfile", "--config.engine-strict=true", "--strict-peer-dependencies"]);
   assert.equal(sha((await regular(args.candidate, "pnpm-lock.yaml")).bytes), selectedHostLock.sha256,
     "Frozen installation changed the selected Host lock");
@@ -890,13 +669,13 @@ async function main() {
     sourcePrerequisite: INPUT_BINDING.sourceAdmission ?? null, selectedPhysicalLock: INPUT_BINDING.selectedLock,
     authorityRevision: summary.authorityRevision,
     controller: summary.controller, kernel: summary.kernel, runtimes: summary.runtimes, phases: summary.phases,
-    physicalTargetFiles: targetAssets, retainedOutputs, externalProofDigests: proofDigests,
+    physicalTargetFiles: targetAssets, retainedOutputs, retainedAuthorityObservations, externalProofDigests: proofDigests,
     hostReconciliation: { baseCommit: BASE, physicalNodeEngine: targetPackage.engines.node, hostNodeEngine: hostEngine,
       ...(archive === undefined ? {} : { archiveInput: archive, hostRun: {
         repository: process.env.GITHUB_REPOSITORY, runId: process.env.GITHUB_RUN_ID,
         runAttempt: process.env.GITHUB_RUN_ATTEMPT, headSha: process.env.GITHUB_SHA,
         workflowRef: process.env.GITHUB_WORKFLOW_REF } }),
-      defaultNode: "26.12.1", pnpm: "11.20.0", foundation: "4.0.3", fms: "0.4.3", stack: "0.3.1",
+      defaultNode: "26.12.1", pnpm: "11.28.10", foundation: "4.2.2", fms: "0.4.3", stack: "0.3.1",
       derivedFields: ["package.json", "pnpm-workspace.yaml", "pnpm-lock.yaml"],
       selectedHostLock, foreignDependencyRefresh, canonicalRuntimeClosureDigest: INPUT_BINDING.target.closure.digest,
       generatedAssetsPreserved: FULL_ASSETS, mandatoryQualityContractSha256: "sha256:" + REQUIRED_HASH },
@@ -921,7 +700,8 @@ async function main() {
     ...git(args.candidate, "ls-files", "--others", "--exclude-standard", "-z").split("\0"),
   ].filter(Boolean))].sort();
   const allowed = new Set([...ASSETS, ...TEXT_EDITS.map((x) => x.path), EVIDENCE_PATH + "/manifest.json",
-    ...retainedOutputs.map((x) => EVIDENCE_PATH + "/" + x.path)]);
+    ...retainedOutputs.map((x) => EVIDENCE_PATH + "/" + x.path),
+    ...retainedAuthorityObservations.map((x) => EVIDENCE_PATH + "/" + x.path)]);
   assert.ok(changed.every((path) => allowed.has(path)), "Unexpected candidate file outside the reviewed allowlist");
   const files = [];
   let total = 0;

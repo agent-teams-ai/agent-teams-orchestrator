@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Local operator aid only. It constructs no authority, preparation, or receipt.
-// Foreign-scope semantics follow the owner at EF 23acc1283caa576d2303a588eaaeb6ddc2911eb0:
+// Foreign-scope semantics follow the owner at EF 36679c681f4864e3e75e5502a45acacc26ccd52e:
 // packages/docs-protocol-agent-teams/src/consumer-integration/adapters/node-consumer-restoration-lock.ts.
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
@@ -15,7 +15,7 @@ const exec = promisify(execFile);
 const ROOTS = ["@agent-teams/docs-protocol", "@agent-teams/docs-protocol-agent-teams", "@agent-teams/engineering-foundation"];
 const COORDINATES = ["@agent-teams/repository-mutation", "@agent-teams/document-authoring", ...ROOTS];
 const SECTIONS = ["dependencies", "devDependencies", "optionalDependencies"];
-const OWNER = "https://github.com/agent-teams-ai/engineering-foundation/blob/23acc1283caa576d2303a588eaaeb6ddc2911eb0/packages/docs-protocol-agent-teams/src/consumer-integration/adapters/node-consumer-restoration-lock.ts";
+const OWNER = "https://github.com/agent-teams-ai/engineering-foundation/blob/36679c681f4864e3e75e5502a45acacc26ccd52e/packages/docs-protocol-agent-teams/src/consumer-integration/adapters/node-consumer-restoration-lock.ts";
 const sha = (bytes) => `sha256:${createHash("sha256").update(bytes).digest("hex")}`;
 const blob = (bytes) => createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
 const object = (value, label) => {
@@ -254,9 +254,9 @@ export function createSelectedLockDraft({ sourceLockBytes, closureBytes, expecte
     collisions,
   };
   let bytes;
-  if (mode === "construct" && adapterVersion !== "0.8.0") {
+  if (mode === "construct" && !(adapterVersion === "0.11.0" && expectedClosureDigest === "sha256:ce5c20deb8ae1e6072bbb63c6f1771e3cdf040878ceb61479501abdf39e46d5e")) {
     report.outcome = "unsupported-construction-input";
-    report.error = "Construction requires the actual hash-bound 0.8.0 canonical closure; historical inputs are inspect-only.";
+    report.error = "Construction requires the exact qualified common recovery adapter 0.11.0 closure; every other input is inspect-only.";
   } else if (mode === "construct" && collisions.length === 0) {
     try {
       bytes = construct(source, projection, preserved, yaml);

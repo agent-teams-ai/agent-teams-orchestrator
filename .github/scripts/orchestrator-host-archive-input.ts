@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { lstat, readFile, realpath } from "node:fs/promises";
-import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
+import { isAbsolute, join, relative, resolve, sep } from "node:path";
 
 // This adapter admits one verified archive as inert Host input. It never invokes
 // upgrade/finalize/restore, changes a native proof, or rebinds an old physical root.
@@ -15,15 +15,15 @@ export type ArchivedHostInput = {
   materializedInputRoot: string; archiveSha256: string;
   physicalRun: { repository: string; runId: string; runAttempt: string; headSha: string; workflowPath: string };
   artifact: { id: string; bytes: number; sha256: string };
-  originalJob: { id: string; conclusion: "failure"; physicalStepConclusion: "success"; failedHostCheck: string };
+  originalJob: { id: string; conclusion: "success"; physicalStepConclusion: "success" };
   limitations: string[];
 };
-const SOURCE = "ccc73331a2ca4f498a51fb6ee0f50b5d0cecff67";
-const TREE = "a24da96493edd1c6fe3bd5868d4cf636007bcf04";
-const ARCHIVE_SHA = "sha256:c0007a199de47148c1c3ecf4f333a6ab484aa9a0188cc89e9d88c451f2d37704";
+const SOURCE = "6e9e2a305d620b4029ac99449cdd3e024114861f";
+const TREE = "48fa0800364a85b02f70aef6d054d9512617df40";
+const ARCHIVE_SHA = "sha256:522f6d0ef59b57ec2919c1173f8053631c5388428037a5234de0d330d64cbfbf";
 const SOURCE_RUN = { repository: "agent-teams-ai/agent-teams-orchestrator",
-  runId: "45972172068", runAttempt: "1",
-  headSha: "c29a5b3d4dbe4beabfc0e5acc1d026eeedc54a14",
+  runId: "47279823314", runAttempt: "1",
+  headSha: "83d38d505c71b594e84b82d16dfc3a557530c246",
   workflowPath: ".github/workflows/orchestrator-managed-lifecycle.yml" };
 const ASSETS = [".github/workflows/docs-protocol.yml", ".node-version",
   "architecture/foundation/docs-consumer-integration.json",
@@ -44,19 +44,19 @@ const VERIFY_ZIP = [
   "import pathlib,stat,sys,zipfile",
   "archive,root=map(pathlib.Path,sys.argv[1:]); names=set(); total=0",
   "with zipfile.ZipFile(archive) as z:",
-  " assert len(z.infolist())==153",
+  " assert len(z.infolist())==128",
   " for item in z.infolist():",
-  "  name=item.filename; parts=pathlib.PurePosixPath(name).parts",
+  "  name=item.filename; parts=name.split('/')",
   "  assert name not in names and parts and not name.startswith('/')",
   "  assert all(part not in ('','..','.') for part in parts)",
   "  assert all(ord(ch) not in (0,92) for ch in name)",
-  "  assert parts[0] in ('evidence','host-export') and not item.is_dir()",
+  "  assert not item.is_dir() and item.file_size<=4194304",
   "  assert stat.S_IFMT(item.external_attr >> 16) in (0,stat.S_IFREG)",
-  "  names.add(name); data=z.read(item); total+=len(data)",
+  "  names.add(name); data=z.read(item); total+=len(data); assert total<=16777216",
   "  path=root.joinpath(*parts); info=path.lstat()",
   "  assert stat.S_ISREG(info.st_mode) and info.st_nlink==1 and path.resolve()==path",
   "  assert data==path.read_bytes(),name",
-  " assert total==6055023",
+  " assert total==6507398 and z.testzip() is None",
 ].join("\n");
 
 export function selectArchivedHostArgument(argv: string[]): { argv: string[]; path?: string } {
@@ -71,18 +71,19 @@ export async function validateArchivedHostInput(options: Options): Promise<Archi
   if (options.archivePath === undefined) return undefined;
   assert.equal(process.env.GITHUB_ACTIONS, "true");
   assert.equal(process.env.GITHUB_REPOSITORY, SOURCE_RUN.repository);
-  const archivePath = await realpath(options.archivePath), root = dirname(options.evidenceRoot);
+  const archivePath = await realpath(options.archivePath), root = options.evidenceRoot;
   assert.equal(archivePath, options.archivePath);
   for (const target of [options.targetRoot, options.candidateRoot, options.outputRoot]) {
     disjoint(archivePath, target); disjoint(root, target);
   }
   const archive = await readFile(archivePath);
-  assert.equal(archive.length, 1_814_712); assert.equal(sha(archive), ARCHIVE_SHA);
+  assert.equal(archive.length, 1_914_558); assert.equal(sha(archive), ARCHIVE_SHA);
   execFileSync("python3", ["-c", VERIFY_ZIP, archivePath, root], { timeout: 30_000, stdio: "pipe" });
   const summary = await json(join(options.evidenceRoot, "summary.json"));
   assert.equal(summary.schemaVersion, 1); assert.equal(summary.scope, "physical-managed-lifecycle");
   assert.equal(summary.outcome, "passed");
-  assert.deepEqual(summary.run, { repository: SOURCE_RUN.repository, runId: SOURCE_RUN.runId, runAttempt: SOURCE_RUN.runAttempt });
+  assert.deepEqual(summary.run, { repository: SOURCE_RUN.repository, runId: SOURCE_RUN.runId, runAttempt: SOURCE_RUN.runAttempt,
+    harnessRevision: SOURCE_RUN.headSha, harnessTree: "76b3dfee7459df5420e10550b60f8d7c49265b5a" });
   const source = object(summary.source), consumer = object(source.consumer), sourceRoot = text(consumer.root);
   assert.equal(source.revision, SOURCE); assert.equal(source.tree, TREE);
   assert.notEqual(sourceRoot, options.targetRoot, "Archive materialization must not impersonate the old root");
@@ -98,7 +99,7 @@ export async function validateArchivedHostInput(options: Options): Promise<Archi
     assert.equal(sha(bytes), object(phases[phase]).preparationDigest);
     assert.deepEqual(preparation.consumer, consumer);
     assert.equal(preparation.sourceRevision, SOURCE); assert.equal(preparation.sourceTree, TREE);
-    assert.equal(object(preparation.targetCohort).cohortId, "docs-2026-11-27-orchestrator-v3");
+    assert.equal(object(preparation.targetCohort).cohortId, "docs-2026-12-03-managed-recovery-v3");
     assert.deepEqual(preparation.controller, summary.controller); assert.deepEqual(preparation.kernel, summary.kernel);
   }
   for (const item of assets) {
@@ -112,9 +113,8 @@ export async function validateArchivedHostInput(options: Options): Promise<Archi
   }
   return { evidenceClass: "verified-archived-physical-target", qualificationAuthority: false, replayable: false,
     sourceRoot, sourceConsumer: consumer, materializedInputRoot: options.targetRoot, archiveSha256: ARCHIVE_SHA,
-    physicalRun: SOURCE_RUN, artifact: { id: "15188626286", bytes: 1_814_712, sha256: ARCHIVE_SHA },
-    originalJob: { id: "140414983610", conclusion: "failure", physicalStepConclusion: "success",
-      failedHostCheck: "docs-protocol-check: CSpell postimages" },
+    physicalRun: SOURCE_RUN, artifact: { id: "15817792003", bytes: 1_914_558, sha256: ARCHIVE_SHA },
+    originalJob: { id: "144862411238", conclusion: "success", physicalStepConclusion: "success" },
     limitations: ["No archived proof is invoked or rebound to this checkout.",
       "The original physical run is distinct from this Host execution.",
       "External proof copy permissions describe downloaded archive files."] };
