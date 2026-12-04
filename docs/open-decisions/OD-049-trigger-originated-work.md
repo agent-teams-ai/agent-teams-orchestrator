@@ -187,6 +187,22 @@ bindings and a refusal path with no connected approver. Those are comparison
 inputs, not the selected waiting or reusable-grant contract here
 ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#orchestrator)).
 
+## Uncertain delivery into existing Work (2026-12-04)
+
+An occurrence may target a subject that already has open Work, such as a new
+comment on a pull request an Agent is working on. Scenario: delivery of the new
+input to the running Work times out after the runtime may already have accepted
+it; the trigger then creates a second Work item for the same subject, and two
+Agents act on one comment. The decision must define that a delivery of unknown
+outcome stays unknown and is reconciled, never answered by creating new Work;
+that queued input per subject is bounded; and that overflow is recorded as a
+skipped occurrence with a reason, never dropped with a log line.
+
+A comparable product, OpenHands, treats any failure to send a follow-up turn,
+including a timeout after possible acceptance, as "not delivered" and opens a
+second run, and drops the twenty-first queued follow-up with a log line
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/49aefff/docs/competitors/openhands-capability-audit-2026-12-03.md#defects-and-risks)).
+
 ## Resolution
 
 Open. When resolved, set `status: resolved`, add `resolved_by: ADR-NNNN`, and
