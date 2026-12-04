@@ -658,6 +658,25 @@ qualification inputs for our different grant boundary, not executed bypass
 evidence
 ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#defects-and-risks)).
 
+## Disclosure consent is a governance action (2026-12-04)
+
+Add to the human-only candidates above: creating or widening a persistent
+consent or export policy that sends content-bearing data (prompts, tool
+arguments and results, attachments) to an external destination. An Agent, or a
+command it runs as the same user, cannot record it. It needs the selected
+human-presence proof, or an existing bounded export policy that already names
+that destination and data class. Product output never tells an agent how to
+grant it. A single run started by a person-approved command may export only
+that run, under that approval.
+
+Scenario: an Agent with shell access runs our CLI to enable trace export or add
+an exporter destination. The command is refused as a governance action, and no
+later Run exports under it. OD-014 keeps payload classification and redaction.
+
+The pinned CrewAI CLI prints a trace-enable command to a detected coding agent
+when no terminal is present, and running it stores upload consent for all
+future runs ([CR-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/4a897c4311333a82a86e845601662b4f5843f932/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-3)).
+
 ## Resolution
 
 Open.

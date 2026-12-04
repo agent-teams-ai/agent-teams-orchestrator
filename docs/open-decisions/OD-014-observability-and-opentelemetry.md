@@ -100,6 +100,13 @@ in inspected OpenClaw paths. That is a source-level composition risk, not
 measured leakage from every export surface
 ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#defects-and-risks)).
 
+## Who may widen an export policy (2026-12-04)
+
+An existing bounded export policy may authorize automation, but creating or
+widening one is the OD-012 disclosure-consent governance action. Automation
+cannot create the policy that then authorizes it
+([CR-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/4a897c4311333a82a86e845601662b4f5843f932/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-3)).
+
 ## Resolution
 
 Open. [ADR-0120](../decisions/0120-baseline-opentelemetry-profile.md) proposes
