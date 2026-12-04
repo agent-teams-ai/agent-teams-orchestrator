@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { createRequire } from "node:module";
@@ -48,6 +48,13 @@ async function fixture(action) {
       "architecture/foundation/quality-feature-topology.json",
       "toolchain.config.json",
       "tsconfig.tooling.json",
+      "scripts/architecture/validate-quality-topology.ts",
+      "scripts/architecture/validate-quality-topology.mjs",
+      "scripts/architecture/validate-feature-module-standard-profile.mjs",
+      "scripts/lint/create-conformance-config.mjs",
+      "tooling/architecture-conformance/scripts/check-conformance.ts",
+      "tooling/architecture-conformance/scripts/run-advisory-graph.ts",
+      "tooling/architecture-conformance/scripts/run-advisory-graph.test.ts",
       "tsconfig.json",
       "tooling/architecture-conformance/package.json",
       "architecture/foundation/source-dependencies.yaml",
@@ -92,6 +99,22 @@ function inspect(root) {
   assert.equal(result.error, undefined, result.stderr);
   return { status: result.status, report: JSON.parse(result.stdout) };
 }
+
+test("quality fixture retains every declared tooling input", async () => {
+  await fixture(async (root) => {
+    const project = await readJson(root, "tsconfig.tooling.json");
+    for (const name of project.include) {
+      assert.deepEqual(
+        await readFile(join(root, name)),
+        await readFile(join(repositoryRoot, name)),
+      );
+      assert.equal(
+        (await stat(join(root, name))).mode & 0o777,
+        (await stat(join(repositoryRoot, name))).mode & 0o777,
+      );
+    }
+  });
+});
 
 test("active coverage binds exact tools, authority, scope and a single full typed route", async () => {
   await checkQualityTopology(repositoryRoot);
