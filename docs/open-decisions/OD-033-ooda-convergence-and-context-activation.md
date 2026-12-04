@@ -352,6 +352,16 @@ required commitments survive compaction and resume.
 - mixed-version, failover, overload, and replay fixtures prove deterministic
   behavior before Temporal or multi-cell deployment.
 
+## Cancelling delegated remote work (2026-12-04)
+
+Cancelling a parent sends an explicit cancel to each admitted remote callee.
+The callee's outcome stays unknown until it confirms; a local timeout or a
+cancelled HTTP call is not proof of stop. The protocol boundary is runtime
+communication boundaries question 9.
+
+The pinned Microsoft Agent Framework A2A clients never send a remote task
+cancel ([M-9 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c6abd691f5eacd1b04ef5b95cea662c48cfda2e7/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-9)).
+
 ## Resolution
 
 Open. The leading option requires one embedded vertical slice with synthetic
