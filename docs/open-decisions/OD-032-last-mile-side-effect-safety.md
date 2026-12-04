@@ -491,6 +491,18 @@ dispatched under the recorded approval. The pinned Microsoft Agent Framework
 Python function loop issues a replacement approval in this case
 ([M-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c6abd691f5eacd1b04ef5b95cea662c48cfda2e7/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-1)).
 
+## Deferred implicit allowances (2026-12-04)
+
+When a batch is held for one gated action, record its non-gated siblings per
+action. Before dispatch, re-check each against current policy. Policy may only
+tighten: an action that now needs approval becomes a recorded refusal or a new
+request; it does not run on the earlier implicit allowance. This mirrors the
+terminal-rejection rule above for the allow side.
+
+The two pinned Microsoft Agent Framework stacks disagree here: .NET turns a
+stale auto-allow into a rejection, while Python keeps it
+([M-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c6abd691f5eacd1b04ef5b95cea662c48cfda2e7/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-3)).
+
 ## Resolution
 
 Open. The first accepted ADR must be based on one complete reversible adapter
