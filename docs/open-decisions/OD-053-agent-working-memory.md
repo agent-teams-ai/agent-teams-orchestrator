@@ -164,6 +164,17 @@ TTL questions. Those observations motivate revision and expiry checks; they do
 not establish a universal storage contract or a completed erasure guarantee
 ([L-7 source audit](https://github.com/agent-teams-ai/engineering-research/blob/28f927f6936f8112c2ac36039fa140b84f6045c7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-7)).
 
+## Automatic memory extraction (2026-12-04)
+
+Only if this decision admits automatic extraction. The extractor is a separate
+derived writer: it runs after the source Run's proof of stop, writes per Agent
+and never per user across Agents, records source Run, source class and access
+restrictions, and its output is erased with its sources.
+
+The pinned Microsoft Agent Framework Mem0 provider stores turn text after every
+run, and its Cosmos memory runs background extraction keyed by user that can
+finish after the run ([M-10 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c6abd691f5eacd1b04ef5b95cea662c48cfda2e7/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-10)).
+
 ## Resolution
 
 Open. When resolved, set `status: resolved`, add `resolved_by: ADR-NNNN`, and
