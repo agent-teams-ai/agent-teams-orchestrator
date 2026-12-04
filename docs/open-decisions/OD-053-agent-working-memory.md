@@ -178,6 +178,25 @@ The pinned Microsoft Agent Framework Mem0 provider stores turn text after every
 run, and its Cosmos memory runs background extraction keyed by user that can
 finish after the run ([M-10 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c6abd691f5eacd1b04ef5b95cea662c48cfda2e7/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-10)).
 
+## Consolidation edits existing entries (2026-12-04)
+
+Only if this decision admits model-assisted consolidation. Merging, rewriting
+or deleting an existing entry is a write to that entry under the memory owner,
+with its expected revision and provenance; it is not a side effect of a new
+save. Candidates are limited to entries the writing Run may currently read. A
+merged entry keeps the derivation edges of all its inputs and the most
+restrictive access and retention among them. An entry id the model names
+outside the candidate set is refused. Removal is supersession with a
+provenance record; erasure stays under OD-029.
+
+Scenario: a note saved in Project B leads the consolidator to merge a
+restricted note from Project A. The merge is refused, or the merged entry keeps
+A's restriction; no unrelated entry is deleted by a model-named id.
+
+The pinned CrewAI consolidation deletes any record id the model names and
+rebuilds updated records without their source and privacy flag
+([CR-5 source audit](https://github.com/agent-teams-ai/engineering-research/blob/4a897c4311333a82a86e845601662b4f5843f932/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-5)).
+
 ## Resolution
 
 Open. When resolved, set `status: resolved`, add `resolved_by: ADR-NNNN`, and
