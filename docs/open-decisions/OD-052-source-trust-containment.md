@@ -249,7 +249,7 @@ allowed boundary.
 
 The pinned CrewAI planner, memory analysis and embedder fall back to built-in
 hosted defaults or the first agent's model, and the planner receives agent
-knowledge content ([CR-4 source audit](https://github.com/agent-teams-ai/engineering-research/blob/2bf05031aa4b178443645e6e02098e5ddd8e0a7e/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-4)).
+knowledge content ([CR-4 source audit](https://github.com/agent-teams-ai/engineering-research/blob/b335053c8a63ccff9693ae35d9ce814d4a775f3c/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-4)).
 
 ## Resolution
 
