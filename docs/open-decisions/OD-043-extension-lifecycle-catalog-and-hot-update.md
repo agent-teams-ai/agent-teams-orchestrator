@@ -622,6 +622,27 @@ trusted binding and current authority for that tool. The
 pinned Microsoft Agent Framework Python MCP client forwards matching runtime
 values by name ([M-5 source audit](https://github.com/agent-teams-ai/engineering-research/blob/3ce85845dc95505870d3150f328dcf170c06116e/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-5)).
 
+## Attaching development code is an activation (2026-12-04)
+
+A remote or debug attach, a linked local build or an unpacked package that
+makes extension code callable is an activation for every policy purpose:
+publisher and source policy, digest requirements, consent and the OD-012
+human-presence rule apply. Otherwise the attach is confined to a declared
+development scope. It is callable only from Runs its developer starts, receives
+no other principal's credentials, content or provider bindings, and never
+replaces or shadows an installed extension for anyone else. Attach credentials
+are per developer, short-lived and revocable; a scope-wide shared key is not a
+per-developer grant.
+
+Scenario: under an official-only install policy, a member attaches a local
+process declaring the id of an installed model provider. Teammates' Runs keep
+using the installed provider, and the attach reaches none of their prompts or
+credentials.
+
+The pinned Dify provider view prefers a remote-debug runtime over an installed
+plugin with the same id, and its workspace debugging key bypasses the install
+policy ([DF-2 source audit](https://github.com/agent-teams-ai/engineering-research/blob/5ba73e1910f8fa63a18587634a8a9b00457656af/docs/competitors/dify-capability-audit-2026-12-04.md#dify-df-2)).
+
 ## Resolution
 
 Open. Implementation must not invent these semantics implicitly.
