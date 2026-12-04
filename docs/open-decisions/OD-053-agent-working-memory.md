@@ -213,6 +213,19 @@ The pinned CrewAI memory matches scopes by prefix without a separator, uses
 model-suggested scopes as given, and drops the whole table on a crew reset
 ([CR-6 source audit](https://github.com/agent-teams-ai/engineering-research/blob/4a897c4311333a82a86e845601662b4f5843f932/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-6)).
 
+## Extraction knows whether its source was accepted (2026-12-04)
+
+Only if automatic extraction is admitted. Extraction reads outputs that Work
+completion evaluation (ADR-0072) did not reject, or labels rejected attempts so
+they are never recalled as fact. A later rejection or supersession of the
+source output follows the source-revision path above.
+
+Scenario: a reviewer rejects an Agent's answer, which made a false API claim,
+three times. None of the rejected attempts is recalled as fact in Run 2.
+
+In the pinned CrewAI executor the memory save runs before task guardrails, and
+each guardrail retry saves again ([CR-7 source audit](https://github.com/agent-teams-ai/engineering-research/blob/4a897c4311333a82a86e845601662b4f5843f932/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-7)).
+
 ## Resolution
 
 Open. When resolved, set `status: resolved`, add `resolved_by: ADR-NNNN`, and
