@@ -199,7 +199,8 @@ rebuilds updated records without their source and privacy flag
 
 ## The store enforces the owner boundary (2026-12-04)
 
-A qualification case for the acceptance list above. Model-proposed scopes and
+For any admitted working-memory store, this is a baseline qualification
+case. Model-proposed scopes and
 record IDs are hints, never authority. Every recall, update and delete is
 checked at the store boundary against a stable owner identity; hierarchical
 scopes use segment-aware containment rather than raw string-prefix. An
