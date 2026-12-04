@@ -1,0 +1,103 @@
+{
+  "name": "main",
+  "commit": {
+    "sha": "086b4e32869708b66eac247a8b932c2d1508c9bf",
+    "node_id": "C_kwDOTnRKDdoAKDA4NmI0ZTMyODY5NzA4YjY2ZWFjMjQ3YThiOTMyYzJkMTUwOGM5YmY",
+    "commit": {
+      "author": {
+        "name": "Илия",
+        "email": "iliyazelenkog@gmail.com",
+        "date": "2026-12-04T05:49:19Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-12-04T05:49:19Z"
+      },
+      "message": "fix(governance): revoke finite ORCH selection authorization\n\nRevoke the exact consumed ORCH policy selection authorization after PR544. Change only the record state from active to revoked; retain every other record field, four null slots, canonical owner decision and validity bytes. The grant remains retained and cannot be cleared or reused. Consumer execution, observation and qualification do not advance.\n\nRefs #546, #545, #544, #539, #540, #501, #510; agent-teams-ai/agent-teams-orchestrator#120",
+      "tree": {
+        "sha": "bad50629cd1a2c785a95daa5da486e5c8c6157ba",
+        "url": "https://api.github.com/repos/agent-teams-ai/.github/git/trees/bad50629cd1a2c785a95daa5da486e5c8c6157ba"
+      },
+      "url": "https://api.github.com/repos/agent-teams-ai/.github/git/commits/086b4e32869708b66eac247a8b932c2d1508c9bf",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrElRfCRC1aQ7uu5UhlAAAiXQQAHo0eSvarqIz/tsQSN31TQQB\ncr3Nk56K+RCgX3WzdhQPs/BkGLvyyFRNLCrcCO52H8i3/ajTK1+S++zzvf+guRYi\n7gD9oWQYVoq9Nt6mRXxcvYnQTj5l33tepWuFnIZ12OYlxYBj3ObR07m42BtRhoOL\ncQ3z490a3mKgDpmNv8p5i+n/gTLsUh5e4HRTIRNRFmD+A5726hFa/zSDUaCrPRc6\nXA0b6T5H+8zrq7/hUOkPFd8TIzAo7O24X4yXARx/QiRIoH/O9J6t62SimKG1SlN7\n+xq/WcivJZ5wHy9WMO2mjEHVLef7qigzXEm33cQ/qyv2RydVF1uA30Q0zi33owi6\ncPRCBU+IDkG+Liz/zjeUSbXanTzmAHONrP005RBGoVsdjqTzpJpTPGtKsIJaV8pM\n9rahvssWI+Qp9qK4E0PvnCPt/t2xdjnIPqeCjlsBlYbWJDS77s4HR66QeGNvgUnv\nwVO043Yi7XYWtyDkyQEbqTbvoK4CEy6GuzrN0KjkuVm0lnqaMdxPxj0Ks4ytqv+/\nrqHA1JvOgqy7Z+na8jCSS/29/gXrOTPVcZjSsFFcTcr+rOqu+MVza/SXI2DuCo1x\ngBc32RlGzXRZZhrx1QAxOucHH0u1pIbaILkz2qlEFufzbTVWx+T021kPoXS22yd8\neJJTqdLiS2gigBn6Iam5\n=3wsD\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree bad50629cd1a2c785a95daa5da486e5c8c6157ba\nparent 17a69576979959f4da0698d04ed2935a54f96fdd\nauthor Илия <iliyazelenkog@gmail.com> 1796363359 +0200\ncommitter GitHub <noreply@github.com> 1796363359 +0200\n\nfix(governance): revoke finite ORCH selection authorization\n\nRevoke the exact consumed ORCH policy selection authorization after PR544. Change only the record state from active to revoked; retain every other record field, four null slots, canonical owner decision and validity bytes. The grant remains retained and cannot be cleared or reused. Consumer execution, observation and qualification do not advance.\n\nRefs #546, #545, #544, #539, #540, #501, #510; agent-teams-ai/agent-teams-orchestrator#120",
+        "verified_at": "2026-12-04T05:49:19Z"
+      }
+    },
+    "url": "https://api.github.com/repos/agent-teams-ai/.github/commits/086b4e32869708b66eac247a8b932c2d1508c9bf",
+    "html_url": "https://github.com/agent-teams-ai/.github/commit/086b4e32869708b66eac247a8b932c2d1508c9bf",
+    "comments_url": "https://api.github.com/repos/agent-teams-ai/.github/commits/086b4e32869708b66eac247a8b932c2d1508c9bf/comments",
+    "author": {
+      "login": "777genius",
+      "id": 13103045,
+      "node_id": "MDQ6VXNlcjEzMTAzMDQ1",
+      "avatar_url": "https://avatars.githubusercontent.com/u/13103045?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/777genius",
+      "html_url": "https://github.com/777genius",
+      "followers_url": "https://api.github.com/users/777genius/followers",
+      "following_url": "https://api.github.com/users/777genius/following{/other_user}",
+      "gists_url": "https://api.github.com/users/777genius/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/777genius/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/777genius/subscriptions",
+      "organizations_url": "https://api.github.com/users/777genius/orgs",
+      "repos_url": "https://api.github.com/users/777genius/repos",
+      "events_url": "https://api.github.com/users/777genius/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/777genius/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "17a69576979959f4da0698d04ed2935a54f96fdd",
+        "url": "https://api.github.com/repos/agent-teams-ai/.github/commits/17a69576979959f4da0698d04ed2935a54f96fdd",
+        "html_url": "https://github.com/agent-teams-ai/.github/commit/17a69576979959f4da0698d04ed2935a54f96fdd"
+      }
+    ]
+  },
+  "_links": {
+    "self": "https://api.github.com/repos/agent-teams-ai/.github/branches/main",
+    "html": "https://github.com/agent-teams-ai/.github/tree/main"
+  },
+  "protected": true,
+  "protection": {
+    "enabled": false,
+    "required_status_checks": {
+      "enforcement_level": "off",
+      "contexts": [
+
+      ],
+      "checks": [
+
+      ]
+    }
+  },
+  "protection_url": "https://api.github.com/repos/agent-teams-ai/.github/branches/main/protection"
+}

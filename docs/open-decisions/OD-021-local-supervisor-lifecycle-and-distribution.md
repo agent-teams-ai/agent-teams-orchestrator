@@ -204,6 +204,29 @@ operation remain release gates. The complete evidence is in the
 - qualification distinguishes process liveness, authenticated SQL readiness,
   storage compatibility, and controlled recovery.
 
+## Runtime security-posture audit (2026-12-04)
+
+Scenario: a deployment changes exposure or a debug setting and its declared
+profile no longer matches current evidence. Compare extending `host doctor`
+and existing feature-owned checks before adding a posture command. If selected,
+record stable check identifiers, scope and qualification limits; module and
+extension declarations remain inputs, not proof of safety or authority.
+
+Visible suppressions and any repair operation use the existing configuration
+and authority owners. Define eligible actors, revisions and audit evidence;
+human presence is required only where the selected OD-012 policy requires it.
+Already-authorized bounded automation remains possible, and a suppression
+cannot establish conformance. A repair must have a declared authorized effect
+scope; the Supervisor gains no business-policy or provider-custody ownership.
+Separately qualify saved versus applied configuration evidence and recovery
+from an invalid update where the selected lifecycle promises that behavior.
+
+A source audit describes OpenClaw's posture checks and configurable
+suppressions. Its [trusted-operator model](https://github.com/openclaw/openclaw/blob/485353819af52f29785bbbd964618bf8f56f217d/SECURITY.md)
+permits authorized shell/configuration administration; that ability alone is
+not a demonstrated boundary bypass
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#defects-and-risks)).
+
 ## Resolution
 
 Open.

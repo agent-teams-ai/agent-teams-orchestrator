@@ -129,8 +129,15 @@ before a high-cost boundary violation.
   including its stricter authoring budgets and first-scope conformance requirements.
   ADR-0117 requires the same framework for applicable independently assembled
   capabilities in other TypeScript package families; private cohesive helpers
-  stay ordinary code. Complete the bounded module foundation before broad
-  feature expansion; do not create a second handwritten assembly path.
+  stay ordinary code. The owner's 26 November direction requires the
+  [full foundation plan](docs/architecture/composition-and-dependency-injection.md#full-foundation-implementation-plan),
+  including all module and engineering capabilities, before broad feature
+  expansion. Follow its common and target-specific qualification gates, including
+  real nested source enforcement and representative hundreds-of-modules evidence.
+  ADR-0118 proposes the newer artifact transition; do not silently replace the
+  accepted pins or call static success full foundation completion. Source-built
+  unpublished candidates may be qualified through the documented artifact lane.
+  Do not create a second handwritten assembly path.
 - Keep both convenient one-agent operation and enterprise execution within the
   [concurrent execution target](docs/architecture/deployment-profiles.md#concurrent-execution-target).
   Exercise independent Runs including concentrated load within one team and tenant.
@@ -208,9 +215,10 @@ before a high-cost boundary violation.
   exclusions, and estimate uncertainty. Scores and line ranges are engineering
   judgments, not measured uptime or delivery commitments.
 
-The root quality tooling lane defaults to Node `26.11.1` and pnpm `11.18.0`
-under the product owner's explicit Node default migration. Node `24.21.0`
-remains an explicit compatibility lane. Historical Node staging evidence and
+The root quality tooling lane uses the Node default in [.node-version](.node-version)
+and exact pnpm selection in [package.json](package.json). The explicit Node 24
+compatibility lane is pinned in [Architecture CI](.github/workflows/architecture.yml).
+Historical Node staging evidence and
 accepted ADRs retain their original values; earlier guidance to keep Node 26
 inactive does not govern this migration. Node 26 does not bundle Corepack;
 invoke the existing Corepack JavaScript entrypoint with the selected Node
@@ -219,6 +227,17 @@ installation and engine strictness enabled.
 `pnpm quality:coverage:test` binds all mandatory quality test files and identities
 to the installed Foundation execution runner. `pnpm lint:typed` includes the
 default unknown-assertion bridge gate; never bypass a reported shared defect.
+
+The [compiler-closure migration](docs/architecture/repository-tooling.md#current-validation-limits)
+uses the exact packages in `package.json` and `pnpm-lock.yaml`; the retired TS 5.9/6
+closure must never be executed. Inspect installed compiler owners before running
+new or updated tooling, including embedded parsers, and retain the ordinary gates.
+The [consumer integration](architecture/foundation/docs-consumer-integration.json)
+and [managed state](architecture/foundation/docs-protocol-managed-state.json) own
+the selected Docs cohort. Read the scoped [managed observations](docs/architecture/repository-tooling.md#source-coverage-adoption)
+and CI for the selected commit separately; compiler or archive success cannot replace managed
+admission, default-branch observation, or CANARY qualification. Never rewrite old
+evidence to fit current pins.
 
 Foundation `architecture.source-dependencies` is schema v3: `rootPackage: true`
 and `packageRoots` for every workspace package. Required CI runs

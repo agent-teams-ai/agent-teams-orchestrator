@@ -1,0 +1,1002 @@
+{
+  "schemaVersion": 1,
+  "evidenceClass": "inert-hosted-managed-lifecycle-observation",
+  "authority": false,
+  "replayable": false,
+  "run": {
+    "harnessRevision": "83d38d505c71b594e84b82d16dfc3a557530c246",
+    "harnessTree": "76b3dfee7459df5420e10550b60f8d7c49265b5a",
+    "repository": "agent-teams-ai/agent-teams-orchestrator",
+    "runAttempt": "1",
+    "runId": "47279823314",
+    "url": "https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47279823314/attempts/1",
+    "workflowCommit": "83d38d505c71b594e84b82d16dfc3a557530c246",
+    "workflowPath": ".github/workflows/orchestrator-managed-lifecycle.yml"
+  },
+  "source": {
+    "consumer": {
+      "birthtimeNs": "1796364899669311385",
+      "device": "64512",
+      "inode": "1598586",
+      "repository": {
+        "id": "1310245598",
+        "nameWithOwner": "agent-teams-ai/agent-teams-orchestrator",
+        "provider": "github"
+      },
+      "root": "/home/runner/work/agent-teams-orchestrator/agent-teams-orchestrator/consumer"
+    },
+    "revision": "6e9e2a305d620b4029ac99449cdd3e024114861f",
+    "tree": "48fa0800364a85b02f70aef6d054d9512617df40"
+  },
+  "originalMainRevision": "34bc6a0cd2ea0fbdbd7a2b0bb56cfe0c6802a024",
+  "selectedTargetLock": {
+    "bytes": 339329,
+    "closureDigest": "sha256:ce5c20deb8ae1e6072bbb63c6f1771e3cdf040878ceb61479501abdf39e46d5e",
+    "constructionReportSha256": "sha256:7c870e65860a9d6898c13748025481cce9eb9e82a6b8446688cb17c89c239af9",
+    "device": "64512",
+    "gitBlob": "6d81651cbb9b931134684097684c1ebb581d6e81",
+    "harnessInputBindingSha256": "sha256:c67c484b1f51acd5341ba74609116d0c98d0a08844668148804e9664b677a0d8",
+    "inode": "1597413",
+    "mode": "0644",
+    "path": "/home/runner/work/agent-teams-orchestrator/agent-teams-orchestrator/harness/.github/inputs/selected-target-lock.yaml",
+    "qualificationAuthority": false,
+    "schemaVersion": 1,
+    "scope": "selected-lock-input",
+    "sha256": "sha256:a970c8b4845d92e122e11b71d60d83ae39f4aa9d453ce6826adfac55fb2c39a8",
+    "sourceLockSha256": "sha256:7a7814f9cf81b3238c0c4bdb163b07b1e84e52b30ef622127831696b98687620",
+    "sourceRevision": "6e9e2a305d620b4029ac99449cdd3e024114861f",
+    "sourceTree": "48fa0800364a85b02f70aef6d054d9512617df40"
+  },
+  "harnessInputBindingSha256": "sha256:c67c484b1f51acd5341ba74609116d0c98d0a08844668148804e9664b677a0d8",
+  "sourcePrerequisite": null,
+  "selectedPhysicalLock": {
+    "sha256": "sha256:a970c8b4845d92e122e11b71d60d83ae39f4aa9d453ce6826adfac55fb2c39a8",
+    "bytes": 339329,
+    "gitBlob": "6d81651cbb9b931134684097684c1ebb581d6e81",
+    "reportSha256": "sha256:7c870e65860a9d6898c13748025481cce9eb9e82a6b8446688cb17c89c239af9"
+  },
+  "authorityRevision": "086b4e32869708b66eac247a8b932c2d1508c9bf",
+  "controller": {
+    "buildIdentity": "sha256:e64627fc631d246a8b1c3ecc014565938da91a28e0b60f82c9702a926baaa9a4",
+    "name": "@agent-teams/docs-protocol-agent-teams",
+    "version": "0.11.0"
+  },
+  "kernel": {
+    "buildIdentity": "sha256:89c1df01b0fd3ea5d8db6adf51fa65a92f8509aaffde78217cb31a2c9084e8e1",
+    "name": "@agent-teams/repository-mutation",
+    "version": "0.5.2"
+  },
+  "runtimes": {
+    "consumerIdentity": {
+      "birthtimeNs": "1796364899669311385",
+      "device": "64512",
+      "inode": "1598586",
+      "root": "/home/runner/work/agent-teams-orchestrator/agent-teams-orchestrator/consumer"
+    },
+    "controllerBuildIdentity": "sha256:e64627fc631d246a8b1c3ecc014565938da91a28e0b60f82c9702a926baaa9a4",
+    "corepack": {
+      "entrypoint": "/home/runner/work/_temp/iam-managed-47279823314-1/controller/node_modules/corepack/dist/corepack.js",
+      "integrity": "sha512-SiiJsBhZqdBiPHTEl6OT3sASrRrKIcYTQMsVGXx6EE/gM8WFMwYjeIX8Tt8RiU4Iv2J6LbT8KpGfCOsBpRWB/w==",
+      "sha256": "sha256:3655bc798f300951f2070fee411b337d626b0c3ae80c2d24c46ccac4595d4bf9",
+      "version": "0.36.0"
+    },
+    "kernelBuildIdentity": "sha256:89c1df01b0fd3ea5d8db6adf51fa65a92f8509aaffde78217cb31a2c9084e8e1",
+    "node24": {
+      "architecture": "x64",
+      "node": "24.22.3",
+      "path": "/opt/hostedtoolcache/node/24.22.3/x64/bin/node",
+      "platform": "linux",
+      "sha256": "sha256:a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+    },
+    "node26": {
+      "architecture": "x64",
+      "node": "26.12.1",
+      "path": "/opt/hostedtoolcache/node/26.12.1/x64/bin/node",
+      "platform": "linux",
+      "sha256": "sha256:08f12d42fb304468e8ee86247fe686aae5b225836ea65e9d6566c11ae6ba2e8e"
+    }
+  },
+  "phases": {
+    "A": {
+      "faultExitCode": 3,
+      "inventoryRestored": true,
+      "planDigest": "sha256:47125aa96b542a428580010f171cd2b9656ede3e2a9cb0922634237017cb6dd0",
+      "preparationDigest": "sha256:0c8d2b364c6b14a1e405b9898f07aa910c96c4fc493ebc4f45a06e6cd0913840",
+      "restore": {
+        "command": "consumer.restore",
+        "inversePlanDigest": "sha256:12d76abe0b51d22208e55343fa8e57f62749644cfcd2641b6572130b2d5dfefa",
+        "issues": [],
+        "outcome": "restored",
+        "proofDigest": "sha256:0c8d2b364c6b14a1e405b9898f07aa910c96c4fc493ebc4f45a06e6cd0913840",
+        "receipt": {
+          "operations": [
+            {
+              "outcome": "replaced",
+              "path": ".github/workflows/docs-protocol.yml",
+              "resultDigest": "sha256:27d2ec2d28219b5d0a3aeaf2bf45480694ea317003799e9e43c04f8d3b73d8b7"
+            },
+            {
+              "outcome": "replaced",
+              "path": ".node-version",
+              "resultDigest": "sha256:45507e6d96329a845faa642c0f485313bcb2ca1e08b043589cde4ddd15969cd6"
+            },
+            {
+              "outcome": "replaced",
+              "path": "architecture/foundation/docs-consumer-integration.json",
+              "resultDigest": "sha256:d9c9c92cae27d4e542e200fc34b850d8c7c3a59ffe7751e1d1be8cdba2cfc722"
+            },
+            {
+              "outcome": "replaced",
+              "path": "architecture/foundation/docs-protocol-managed-state.json",
+              "resultDigest": "sha256:13d3b8804951dbe8c4b09b764e915e584cce923c6767d6518aa5adc53c13de05"
+            },
+            {
+              "outcome": "replaced",
+              "path": "package.json",
+              "resultDigest": "sha256:28878f4a88c63b24f0d82326ac630edfb3f8f455aff17871aaf971bfc2fae1cc"
+            },
+            {
+              "outcome": "replaced",
+              "path": "pnpm-lock.yaml",
+              "resultDigest": "sha256:7a7814f9cf81b3238c0c4bdb163b07b1e84e52b30ef622127831696b98687620"
+            },
+            {
+              "outcome": "replaced",
+              "path": "pnpm-workspace.yaml",
+              "resultDigest": "sha256:5cc518912ca8bee37dc967422c87be69f1b53934981cc50ecbc70693460b1137"
+            }
+          ],
+          "outcome": "applied",
+          "planDigest": "sha256:12d76abe0b51d22208e55343fa8e57f62749644cfcd2641b6572130b2d5dfefa",
+          "protocol": "agent-teams.repository-mutation.known-file/v1",
+          "receiptDigest": "sha256:9252c281443b8dddeb91e4a1a4988b6904d5b78c8c166669d912faae5eefb047",
+          "schemaVersion": 1
+        },
+        "schemaVersion": 1
+      },
+      "resume": {
+        "command": "consumer.finalize",
+        "issues": [],
+        "outcome": "upgraded",
+        "receipt": {
+          "operations": [
+            {
+              "outcome": "already-satisfied",
+              "path": ".github/workflows/docs-protocol.yml",
+              "resultDigest": "sha256:9ca6d81c58cc826c3175c6d009a10119830f35ad1b22cc608907cb9dd8a62e47"
+            },
+            {
+              "outcome": "already-satisfied",
+              "path": ".node-version",
+              "resultDigest": "sha256:2a4a3fac7ea8694f168266bd3a930b3fc5faa6e503d577d99c024f74582e4cb5"
+            },
+            {
+              "outcome": "already-satisfied",
+              "path": "architecture/foundation/docs-consumer-integration.json",
+              "resultDigest": "sha256:507d3bdbda3b4bd98f930c3a001a1a80070a48743741ba626926e9ee2af41bf3"
+            },
+            {
+              "outcome": "already-satisfied",
+              "path": "architecture/foundation/docs-protocol-managed-state.json",
+              "resultDigest": "sha256:939279c5a287d715ff441187454feb42b951b90d70435e9b2a842cb3e1fcc233"
+            },
+            {
+              "outcome": "already-satisfied",
+              "path": "package.json",
+              "resultDigest": "sha256:32b262b78a8709e6bfcbb6157a67f40f8e5dad9499a32c693a141bee38b72694"
+            },
+            {
+              "outcome": "already-satisfied",
+              "path": "pnpm-lock.yaml",
+              "resultDigest": "sha256:a970c8b4845d92e122e11b71d60d83ae39f4aa9d453ce6826adfac55fb2c39a8"
+            },
+            {
+              "outcome": "already-satisfied",
+              "path": "pnpm-workspace.yaml",
+              "resultDigest": "sha256:85867e53632a86cbe987e4686c3827518a9c72076a05ad22b31b1dcf7f4da398"
+            }
+          ],
+          "outcome": "already-satisfied",
+          "planDigest": "sha256:47125aa96b542a428580010f171cd2b9656ede3e2a9cb0922634237017cb6dd0",
+          "protocol": "agent-teams.repository-mutation.known-file/v1",
+          "receiptDigest": "sha256:0f8d99d3bea3a2c788676bd4ab5242681624785e2344241ce18c910420d0dc56",
+          "schemaVersion": 1
+        },
+        "restoration": {
+          "digest": "sha256:9a3edf128cb6e803e6eebf81f7efd383721fbfc5b1f77f6d8f4b2bcb557a6bfa",
+          "path": "/home/runner/work/_temp/iam-managed-47279823314-1/evidence/proofs/A/completion.json"
+        },
+        "schemaVersion": 1
+      }
+    },
+    "B": {
+      "committedRestore": {
+        "command": "consumer.restore",
+        "inversePlanDigest": "sha256:12d76abe0b51d22208e55343fa8e57f62749644cfcd2641b6572130b2d5dfefa",
+        "issues": [],
+        "outcome": "restored",
+        "proofDigest": "sha256:48b79de22e5292172a6233a124a9c0ee9dd227994b71a81c9cd31c8c33af232f",
+        "receipt": {
+          "operations": [
+            {
+              "outcome": "replaced",
+              "path": ".github/workflows/docs-protocol.yml",
+              "resultDigest": "sha256:27d2ec2d28219b5d0a3aeaf2bf45480694ea317003799e9e43c04f8d3b73d8b7"
+            },
+            {
+              "outcome": "replaced",
+              "path": ".node-version",
+              "resultDigest": "sha256:45507e6d96329a845faa642c0f485313bcb2ca1e08b043589cde4ddd15969cd6"
+            },
+            {
+              "outcome": "replaced",
+              "path": "architecture/foundation/docs-consumer-integration.json",
+              "resultDigest": "sha256:d9c9c92cae27d4e542e200fc34b850d8c7c3a59ffe7751e1d1be8cdba2cfc722"
+            },
+            {
+              "outcome": "replaced",
+              "path": "architecture/foundation/docs-protocol-managed-state.json",
+              "resultDigest": "sha256:13d3b8804951dbe8c4b09b764e915e584cce923c6767d6518aa5adc53c13de05"
+            },
+            {
+              "outcome": "replaced",
+              "path": "package.json",
+              "resultDigest": "sha256:28878f4a88c63b24f0d82326ac630edfb3f8f455aff17871aaf971bfc2fae1cc"
+            },
+            {
+              "outcome": "replaced",
+              "path": "pnpm-lock.yaml",
+              "resultDigest": "sha256:7a7814f9cf81b3238c0c4bdb163b07b1e84e52b30ef622127831696b98687620"
+            },
+            {
+              "outcome": "replaced",
+              "path": "pnpm-workspace.yaml",
+              "resultDigest": "sha256:5cc518912ca8bee37dc967422c87be69f1b53934981cc50ecbc70693460b1137"
+            }
+          ],
+          "outcome": "applied",
+          "planDigest": "sha256:12d76abe0b51d22208e55343fa8e57f62749644cfcd2641b6572130b2d5dfefa",
+          "protocol": "agent-teams.repository-mutation.known-file/v1",
+          "receiptDigest": "sha256:9252c281443b8dddeb91e4a1a4988b6904d5b78c8c166669d912faae5eefb047",
+          "schemaVersion": 1
+        },
+        "schemaVersion": 1
+      },
+      "finalize": {
+        "command": "consumer.finalize",
+        "issues": [],
+        "outcome": "upgraded",
+        "receipt": {
+          "operations": [
+            {
+              "outcome": "replaced",
+              "path": ".github/workflows/docs-protocol.yml",
+              "resultDigest": "sha256:9ca6d81c58cc826c3175c6d009a10119830f35ad1b22cc608907cb9dd8a62e47"
+            },
+            {
+              "outcome": "replaced",
+              "path": ".node-version",
+              "resultDigest": "sha256:2a4a3fac7ea8694f168266bd3a930b3fc5faa6e503d577d99c024f74582e4cb5"
+            },
+            {
+              "outcome": "replaced",
+              "path": "architecture/foundation/docs-consumer-integration.json",
+              "resultDigest": "sha256:507d3bdbda3b4bd98f930c3a001a1a80070a48743741ba626926e9ee2af41bf3"
+            },
+            {
+              "outcome": "replaced",
+              "path": "architecture/foundation/docs-protocol-managed-state.json",
+              "resultDigest": "sha256:939279c5a287d715ff441187454feb42b951b90d70435e9b2a842cb3e1fcc233"
+            },
+            {
+              "outcome": "replaced",
+              "path": "package.json",
+              "resultDigest": "sha256:32b262b78a8709e6bfcbb6157a67f40f8e5dad9499a32c693a141bee38b72694"
+            },
+            {
+              "outcome": "replaced",
+              "path": "pnpm-lock.yaml",
+              "resultDigest": "sha256:a970c8b4845d92e122e11b71d60d83ae39f4aa9d453ce6826adfac55fb2c39a8"
+            },
+            {
+              "outcome": "replaced",
+              "path": "pnpm-workspace.yaml",
+              "resultDigest": "sha256:85867e53632a86cbe987e4686c3827518a9c72076a05ad22b31b1dcf7f4da398"
+            }
+          ],
+          "outcome": "applied",
+          "planDigest": "sha256:47125aa96b542a428580010f171cd2b9656ede3e2a9cb0922634237017cb6dd0",
+          "protocol": "agent-teams.repository-mutation.known-file/v1",
+          "receiptDigest": "sha256:5edafffddfb08826e41994aa4b480f1827dd3b9e439ac6b6dc39729796d5b9c3",
+          "schemaVersion": 1
+        },
+        "restoration": {
+          "digest": "sha256:5e67a960aa5cf3f2983761d30f831ab85e1ba7f1e0ee7f2ac547a4bbe42edb86",
+          "path": "/home/runner/work/_temp/iam-managed-47279823314-1/evidence/proofs/B/completion.json"
+        },
+        "schemaVersion": 1
+      },
+      "inventoryRestored": true,
+      "planDigest": "sha256:47125aa96b542a428580010f171cd2b9656ede3e2a9cb0922634237017cb6dd0",
+      "preparationDigest": "sha256:a66017fda4fdc5d868afa5cdaec6bc4a2183ebfd5051e5a24f42ed048b7908d8",
+      "selectionDigest": "sha256:48b79de22e5292172a6233a124a9c0ee9dd227994b71a81c9cd31c8c33af232f",
+      "targetCommit": "9f7b2775aaf2f3d1ca3c2782d4f1a15bf8c07e60",
+      "targetTree": "eba78ae25c3c790e70d8cea77e291c53200b85e8"
+    },
+    "C": {
+      "finalize": {
+        "command": "consumer.finalize",
+        "issues": [],
+        "outcome": "upgraded",
+        "receipt": {
+          "operations": [
+            {
+              "outcome": "replaced",
+              "path": ".github/workflows/docs-protocol.yml",
+              "resultDigest": "sha256:9ca6d81c58cc826c3175c6d009a10119830f35ad1b22cc608907cb9dd8a62e47"
+            },
+            {
+              "outcome": "replaced",
+              "path": ".node-version",
+              "resultDigest": "sha256:2a4a3fac7ea8694f168266bd3a930b3fc5faa6e503d577d99c024f74582e4cb5"
+            },
+            {
+              "outcome": "replaced",
+              "path": "architecture/foundation/docs-consumer-integration.json",
+              "resultDigest": "sha256:507d3bdbda3b4bd98f930c3a001a1a80070a48743741ba626926e9ee2af41bf3"
+            },
+            {
+              "outcome": "replaced",
+              "path": "architecture/foundation/docs-protocol-managed-state.json",
+              "resultDigest": "sha256:939279c5a287d715ff441187454feb42b951b90d70435e9b2a842cb3e1fcc233"
+            },
+            {
+              "outcome": "replaced",
+              "path": "package.json",
+              "resultDigest": "sha256:32b262b78a8709e6bfcbb6157a67f40f8e5dad9499a32c693a141bee38b72694"
+            },
+            {
+              "outcome": "replaced",
+              "path": "pnpm-lock.yaml",
+              "resultDigest": "sha256:a970c8b4845d92e122e11b71d60d83ae39f4aa9d453ce6826adfac55fb2c39a8"
+            },
+            {
+              "outcome": "replaced",
+              "path": "pnpm-workspace.yaml",
+              "resultDigest": "sha256:85867e53632a86cbe987e4686c3827518a9c72076a05ad22b31b1dcf7f4da398"
+            }
+          ],
+          "outcome": "applied",
+          "planDigest": "sha256:47125aa96b542a428580010f171cd2b9656ede3e2a9cb0922634237017cb6dd0",
+          "protocol": "agent-teams.repository-mutation.known-file/v1",
+          "receiptDigest": "sha256:5edafffddfb08826e41994aa4b480f1827dd3b9e439ac6b6dc39729796d5b9c3",
+          "schemaVersion": 1
+        },
+        "restoration": {
+          "digest": "sha256:2addbba70dc8e146a7d016e133089f63c6512fc3b6b86d50cc5b30c0fdde09c9",
+          "path": "/home/runner/work/_temp/iam-managed-47279823314-1/evidence/proofs/C/completion.json"
+        },
+        "schemaVersion": 1
+      },
+      "planDigest": "sha256:47125aa96b542a428580010f171cd2b9656ede3e2a9cb0922634237017cb6dd0",
+      "preparationDigest": "sha256:dcaf364976a98c74abbdc1ec3d867fae450c3c1fb3dad503b34587d2cc695026"
+    }
+  },
+  "physicalTargetFiles": [
+    {
+      "bytes": 262,
+      "gitBlob": "835c896df1741005cb8c60b149f60ff017d20ed1",
+      "mode": "100644",
+      "path": ".github/workflows/docs-protocol.yml",
+      "sha256": "sha256:9ca6d81c58cc826c3175c6d009a10119830f35ad1b22cc608907cb9dd8a62e47"
+    },
+    {
+      "bytes": 8,
+      "gitBlob": "63f87c20ef9fd0ace28f8d0a3b74b5ef2e24feff",
+      "mode": "100644",
+      "path": ".node-version",
+      "sha256": "sha256:2a4a3fac7ea8694f168266bd3a930b3fc5faa6e503d577d99c024f74582e4cb5"
+    },
+    {
+      "bytes": 3734,
+      "gitBlob": "f587e05666202cb0a5242828faf6d0be4b17b8dc",
+      "mode": "100644",
+      "path": "architecture/foundation/docs-consumer-integration.json",
+      "sha256": "sha256:507d3bdbda3b4bd98f930c3a001a1a80070a48743741ba626926e9ee2af41bf3"
+    },
+    {
+      "bytes": 3138,
+      "gitBlob": "71cb6537a3167a1a8c3ff33c3a983a3956a48892",
+      "mode": "100644",
+      "path": "architecture/foundation/docs-protocol-managed-state.json",
+      "sha256": "sha256:939279c5a287d715ff441187454feb42b951b90d70435e9b2a842cb3e1fcc233"
+    },
+    {
+      "bytes": 10652,
+      "gitBlob": "7bbace54d143404aae007cc705e5c02828a6ea69",
+      "mode": "100644",
+      "path": "package.json",
+      "sha256": "sha256:32b262b78a8709e6bfcbb6157a67f40f8e5dad9499a32c693a141bee38b72694"
+    },
+    {
+      "bytes": 339329,
+      "gitBlob": "6d81651cbb9b931134684097684c1ebb581d6e81",
+      "mode": "100644",
+      "path": "pnpm-lock.yaml",
+      "sha256": "sha256:a970c8b4845d92e122e11b71d60d83ae39f4aa9d453ce6826adfac55fb2c39a8"
+    },
+    {
+      "bytes": 1898,
+      "gitBlob": "f8f9561357d382fb4b14ff686f5335c45e57404a",
+      "mode": "100644",
+      "path": "pnpm-workspace.yaml",
+      "sha256": "sha256:85867e53632a86cbe987e4686c3827518a9c72076a05ad22b31b1dcf7f4da398"
+    }
+  ],
+  "retainedOutputs": [
+    {
+      "path": "commands/A-prepare.stdout.json",
+      "bytes": 283,
+      "sha256": "sha256:552395222902fdbc09f2a45dca026c0886c8964a3f59fc1e8bd61bbb93040e0b",
+      "gitBlob": "ce75af3f5d921ac6b9a805687a97cb9ed49e6350",
+      "mode": "100644"
+    },
+    {
+      "path": "commands/A-prepare.stderr.txt",
+      "bytes": 0,
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644"
+    },
+    {
+      "path": "commands/A-prepare.meta.json",
+      "bytes": 1086,
+      "sha256": "sha256:e68b183a177750528ddb1a2782ec3cd00acf44117a4d1c6c62b8785092c801af",
+      "gitBlob": "c5e3508cad7c5abd3c32f7231fdf8336c3b03c80",
+      "mode": "100644"
+    },
+    {
+      "path": "commands/A-fault.stdout.json",
+      "bytes": 223,
+      "sha256": "sha256:e59cbe2338f139e21ddc64c43dfda3b3738448fddc4bc22ff63310a9dcc41657",
+      "gitBlob": "21efdd3f65ebea68c73041cec8e8b78fee2abc4b",
+      "mode": "100644"
+    },
+    {
+      "path": "commands/A-fault.stderr.txt",
+      "bytes": 0,
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644"
+    },
+    {
+      "path": "commands/A-fault.meta.json",
+      "bytes": 986,
+      "sha256": "sha256:43bd8844af4b5f6064c67c9991bcd2c71e205e3d5d5b6a22bd32ded71ea387b9",
+      "gitBlob": "6791bf40d7b97fa5963828205c1e8b638afbd4a9",
+      "mode": "100644"
+    },
+    {
+      "path": "commands/A-resume.stdout.json",
+      "bytes": 1706,
+      "sha256": "sha256:967cb766eb9e7768be92070875fbddc6f4270e250d0ebcba405f867314cee286",
+      "gitBlob": "a4a9b0103d8afd98439019b338df40747696ccd9",
+      "mode": "100644"
+    },
+    {
+      "path": "commands/A-resume.stderr.txt",
+      "bytes": 0,
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644"
+    },
+    {
+      "path": "commands/A-resume.meta.json",
+      "bytes": 987,
+      "sha256": "sha256:1a88a9bfec360e2a13624a572285b51a6dc9fee9edc4814af85c3ad2312d950d",
+      "gitBlob": "8c7c677f565c6980a12be359e54a4bab29c22deb",
+      "mode": "100644"
+    },
+    {
+      "path": "commands/A-restore.stdout.json",
+      "bytes": 1622,
+      "sha256": "sha256:a766f3a5d4774f2489e754d0b87f6e3c2f2ecc5b015a59fc0440d1c3b9c77f31",
+      "gitBlob": "7debbe5a4595ba421cad84929817653dc399b69d",
+      "mode": "100644"
+    },
+    {
+      "path": "commands/A-restore.stderr.txt",
+      "bytes": 0,
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644"
+    },
+    {
+      "path": "commands/A-restore.meta.json",
+      "bytes": 889,
+      "sha256": "sha256:d5077dc25318d02361bf69c441143481f372db094386fa840e9b741907bbdb77",
+      "gitBlob": "3f9914353ae76e145ee7fe2886b5f307e978abb4",
+      "mode": "100644"
+    },
+    {
+      "path": "commands/B-prepare.stdout.json",
+      "bytes": 283,
+      "sha256": "sha256:ce96c4d46f66f4322bf492e22d5382bd41e7d8ccc5be1260ea02dad64993d915",
+      "gitBlob": "d85245563398bf7e0325977acc45e8f6d7d73708",
+      "mode": "100644"
+    },
+    {
+      "path": "commands/B-prepare.stderr.txt",
+      "bytes": 0,
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644"
+    },
+    {
+      "path": "commands/B-prepare.meta.json",
+      "bytes": 1086,
+      "sha256": "sha256:0773941816f5c4864239522f753515a14c35698ef61661f7cdbbb3d91049e843",
+      "gitBlob": "e6e05ec5cca4bcc116fb84b611e03518677382e4",
+      "mode": "100644"
+    },
+    {
+      "path": "commands/B-finalize.stdout.json",
+      "bytes": 1633,
+      "sha256": "sha256:409dd4fd0eb432c7ec6aae4a8b006f1e3622fcc10f6128d6bab3a6bfafefa52f",
+      "gitBlob": "69f8be2a617a15cef4898929810c450eef986e7f",
+      "mode": "100644"
+    },
+    {
+      "path": "commands/B-finalize.stderr.txt",
+      "bytes": 0,
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644"
+    },
+    {
+      "path": "commands/B-finalize.meta.json",
+      "bytes": 989,
+      "sha256": "sha256:36744e7f08da1f35a179c3896faf0ae29a184230001724694c171284fe62cca1",
+      "gitBlob": "1a313c5e2c53a297eb8c28c675099ee3a8d22a7d",
+      "mode": "100644"
+    },
+    {
+      "path": "commands/B-committed-restore.stdout.json",
+      "bytes": 1622,
+      "sha256": "sha256:59ac0371d4aad04e21619ead0f673d2ae5a3a86205cb624f53c19cd8b78c53c5",
+      "gitBlob": "8bd37a5fb9bbe8fabb4f02c713d5f86730aefb9a",
+      "mode": "100644"
+    },
+    {
+      "path": "commands/B-committed-restore.stderr.txt",
+      "bytes": 0,
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644"
+    },
+    {
+      "path": "commands/B-committed-restore.meta.json",
+      "bytes": 1136,
+      "sha256": "sha256:dbcc14c82079ba7be21aa569f8a6075991329746460228094540c501798a672b",
+      "gitBlob": "dc16f713fd486ebfe21d79b730b1545dc17170fa",
+      "mode": "100644"
+    },
+    {
+      "path": "commands/C-prepare.stdout.json",
+      "bytes": 283,
+      "sha256": "sha256:cb76be4fe9fd380c5ee3443756f538ddd90af2a8c9da3f0c79f1522cf0b51fa6",
+      "gitBlob": "13ccf34a10a240e4689060276a03e9e923e9d57d",
+      "mode": "100644"
+    },
+    {
+      "path": "commands/C-prepare.stderr.txt",
+      "bytes": 0,
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644"
+    },
+    {
+      "path": "commands/C-prepare.meta.json",
+      "bytes": 1086,
+      "sha256": "sha256:517f2b9c9f40d4c1f663252c5ec018d8b95933b40a21093a5aa1839a3aa15370",
+      "gitBlob": "24b25b7d79b03bfde8a0f75ae42711632acb590f",
+      "mode": "100644"
+    },
+    {
+      "path": "commands/C-finalize.stdout.json",
+      "bytes": 1633,
+      "sha256": "sha256:f9e4c412b130138d3ca3c9dc96052c191b401fa620e75a3fa136aff0ce410a45",
+      "gitBlob": "55f61902709e976ada8ddf263ac7f9745836f513",
+      "mode": "100644"
+    },
+    {
+      "path": "commands/C-finalize.stderr.txt",
+      "bytes": 0,
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644"
+    },
+    {
+      "path": "commands/C-finalize.meta.json",
+      "bytes": 989,
+      "sha256": "sha256:b2280c01b7285a796d793e15e42fd6929afd96f445018a9887a7ec03d4863abb",
+      "gitBlob": "8c5cf50e4e8577cf93f4cc51ebcbac991b8a0bd2",
+      "mode": "100644"
+    }
+  ],
+  "retainedAuthorityObservations": [
+    {
+      "path": "authority/consumer-main.json",
+      "bytes": 6980,
+      "sha256": "sha256:1fecefff4fde7fc9b3710f423fa4c59d89c77f003a7af47d02fabb72a130bf35",
+      "gitBlob": "8530a406f61c2568c59cffdc287dbfc21b3a72c8",
+      "mode": "100644"
+    },
+    {
+      "path": "authority/main.json",
+      "bytes": 6899,
+      "sha256": "sha256:5a3ab5f58d47a4487a7349701e215464f41c2928968164412eb6d1ac28f5d4ea",
+      "gitBlob": "389bb169e2647c27c2ff9031ac8693cc0250c4e7",
+      "mode": "100644"
+    },
+    {
+      "path": "authority/branch.json",
+      "bytes": 6444,
+      "sha256": "sha256:dab4c5866f6ff1de2fddb155abf7185f3fc4d12b37f45faf780c9e64bcf7e4bf",
+      "gitBlob": "020a0b5f23f85bb25faf68c193d234ba6a1c9510",
+      "mode": "100644"
+    },
+    {
+      "path": "authority/A-prepare-before.branch.json",
+      "bytes": 6444,
+      "sha256": "sha256:dab4c5866f6ff1de2fddb155abf7185f3fc4d12b37f45faf780c9e64bcf7e4bf",
+      "gitBlob": "020a0b5f23f85bb25faf68c193d234ba6a1c9510",
+      "mode": "100644"
+    },
+    {
+      "path": "authority/A-prepare-after.branch.json",
+      "bytes": 6444,
+      "sha256": "sha256:dab4c5866f6ff1de2fddb155abf7185f3fc4d12b37f45faf780c9e64bcf7e4bf",
+      "gitBlob": "020a0b5f23f85bb25faf68c193d234ba6a1c9510",
+      "mode": "100644"
+    },
+    {
+      "path": "authority/A-fault-before.branch.json",
+      "bytes": 6444,
+      "sha256": "sha256:dab4c5866f6ff1de2fddb155abf7185f3fc4d12b37f45faf780c9e64bcf7e4bf",
+      "gitBlob": "020a0b5f23f85bb25faf68c193d234ba6a1c9510",
+      "mode": "100644"
+    },
+    {
+      "path": "authority/A-fault-after.branch.json",
+      "bytes": 6444,
+      "sha256": "sha256:dab4c5866f6ff1de2fddb155abf7185f3fc4d12b37f45faf780c9e64bcf7e4bf",
+      "gitBlob": "020a0b5f23f85bb25faf68c193d234ba6a1c9510",
+      "mode": "100644"
+    },
+    {
+      "path": "authority/A-resume-before.branch.json",
+      "bytes": 6444,
+      "sha256": "sha256:dab4c5866f6ff1de2fddb155abf7185f3fc4d12b37f45faf780c9e64bcf7e4bf",
+      "gitBlob": "020a0b5f23f85bb25faf68c193d234ba6a1c9510",
+      "mode": "100644"
+    },
+    {
+      "path": "authority/A-resume-after.branch.json",
+      "bytes": 6444,
+      "sha256": "sha256:dab4c5866f6ff1de2fddb155abf7185f3fc4d12b37f45faf780c9e64bcf7e4bf",
+      "gitBlob": "020a0b5f23f85bb25faf68c193d234ba6a1c9510",
+      "mode": "100644"
+    },
+    {
+      "path": "authority/A-restore-before.branch.json",
+      "bytes": 6444,
+      "sha256": "sha256:dab4c5866f6ff1de2fddb155abf7185f3fc4d12b37f45faf780c9e64bcf7e4bf",
+      "gitBlob": "020a0b5f23f85bb25faf68c193d234ba6a1c9510",
+      "mode": "100644"
+    },
+    {
+      "path": "authority/A-restore-after.branch.json",
+      "bytes": 6444,
+      "sha256": "sha256:dab4c5866f6ff1de2fddb155abf7185f3fc4d12b37f45faf780c9e64bcf7e4bf",
+      "gitBlob": "020a0b5f23f85bb25faf68c193d234ba6a1c9510",
+      "mode": "100644"
+    },
+    {
+      "path": "authority/B-prepare-before.branch.json",
+      "bytes": 6444,
+      "sha256": "sha256:dab4c5866f6ff1de2fddb155abf7185f3fc4d12b37f45faf780c9e64bcf7e4bf",
+      "gitBlob": "020a0b5f23f85bb25faf68c193d234ba6a1c9510",
+      "mode": "100644"
+    },
+    {
+      "path": "authority/B-prepare-after.branch.json",
+      "bytes": 6444,
+      "sha256": "sha256:dab4c5866f6ff1de2fddb155abf7185f3fc4d12b37f45faf780c9e64bcf7e4bf",
+      "gitBlob": "020a0b5f23f85bb25faf68c193d234ba6a1c9510",
+      "mode": "100644"
+    },
+    {
+      "path": "authority/B-finalize-before.branch.json",
+      "bytes": 6444,
+      "sha256": "sha256:dab4c5866f6ff1de2fddb155abf7185f3fc4d12b37f45faf780c9e64bcf7e4bf",
+      "gitBlob": "020a0b5f23f85bb25faf68c193d234ba6a1c9510",
+      "mode": "100644"
+    },
+    {
+      "path": "authority/B-finalize-after.branch.json",
+      "bytes": 6444,
+      "sha256": "sha256:dab4c5866f6ff1de2fddb155abf7185f3fc4d12b37f45faf780c9e64bcf7e4bf",
+      "gitBlob": "020a0b5f23f85bb25faf68c193d234ba6a1c9510",
+      "mode": "100644"
+    },
+    {
+      "path": "authority/B-committed-restore-before.branch.json",
+      "bytes": 6444,
+      "sha256": "sha256:dab4c5866f6ff1de2fddb155abf7185f3fc4d12b37f45faf780c9e64bcf7e4bf",
+      "gitBlob": "020a0b5f23f85bb25faf68c193d234ba6a1c9510",
+      "mode": "100644"
+    },
+    {
+      "path": "authority/B-committed-restore-after.branch.json",
+      "bytes": 6444,
+      "sha256": "sha256:dab4c5866f6ff1de2fddb155abf7185f3fc4d12b37f45faf780c9e64bcf7e4bf",
+      "gitBlob": "020a0b5f23f85bb25faf68c193d234ba6a1c9510",
+      "mode": "100644"
+    },
+    {
+      "path": "authority/C-prepare-before.branch.json",
+      "bytes": 6444,
+      "sha256": "sha256:dab4c5866f6ff1de2fddb155abf7185f3fc4d12b37f45faf780c9e64bcf7e4bf",
+      "gitBlob": "020a0b5f23f85bb25faf68c193d234ba6a1c9510",
+      "mode": "100644"
+    },
+    {
+      "path": "authority/C-prepare-after.branch.json",
+      "bytes": 6444,
+      "sha256": "sha256:dab4c5866f6ff1de2fddb155abf7185f3fc4d12b37f45faf780c9e64bcf7e4bf",
+      "gitBlob": "020a0b5f23f85bb25faf68c193d234ba6a1c9510",
+      "mode": "100644"
+    },
+    {
+      "path": "authority/C-finalize-before.branch.json",
+      "bytes": 6444,
+      "sha256": "sha256:dab4c5866f6ff1de2fddb155abf7185f3fc4d12b37f45faf780c9e64bcf7e4bf",
+      "gitBlob": "020a0b5f23f85bb25faf68c193d234ba6a1c9510",
+      "mode": "100644"
+    },
+    {
+      "path": "authority/C-finalize-after.branch.json",
+      "bytes": 6444,
+      "sha256": "sha256:dab4c5866f6ff1de2fddb155abf7185f3fc4d12b37f45faf780c9e64bcf7e4bf",
+      "gitBlob": "020a0b5f23f85bb25faf68c193d234ba6a1c9510",
+      "mode": "100644"
+    }
+  ],
+  "externalProofDigests": [
+    {
+      "path": "proofs/A/completion.json.prepared",
+      "bytes": 961378,
+      "sha256": "sha256:0c8d2b364c6b14a1e405b9898f07aa910c96c4fc493ebc4f45a06e6cd0913840",
+      "filesystemMode": "0644"
+    },
+    {
+      "path": "proofs/A/completion.json",
+      "bytes": 1639,
+      "sha256": "sha256:9a3edf128cb6e803e6eebf81f7efd383721fbfc5b1f77f6d8f4b2bcb557a6bfa",
+      "filesystemMode": "0644"
+    },
+    {
+      "path": "proofs/A/completion.json.receipt",
+      "bytes": 1527,
+      "sha256": "sha256:b47c9b796770430067c20fd6b13efd4b467a5f16a0fbbb12bda37e88ff9663ec",
+      "filesystemMode": "0644"
+    },
+    {
+      "path": "proofs/B/completion.json.prepared",
+      "bytes": 961378,
+      "sha256": "sha256:a66017fda4fdc5d868afa5cdaec6bc4a2183ebfd5051e5a24f42ed048b7908d8",
+      "filesystemMode": "0644"
+    },
+    {
+      "path": "proofs/B/completion.json",
+      "bytes": 1566,
+      "sha256": "sha256:5e67a960aa5cf3f2983761d30f831ab85e1ba7f1e0ee7f2ac547a4bbe42edb86",
+      "filesystemMode": "0644"
+    },
+    {
+      "path": "proofs/B/completion.json.receipt",
+      "bytes": 1454,
+      "sha256": "sha256:ca2962c2b6cbec84e414221367014c9e74ae7a2c6a4f3e0d519bd3a0a7646b6f",
+      "filesystemMode": "0644"
+    },
+    {
+      "path": "proofs/C/completion.json.prepared",
+      "bytes": 961378,
+      "sha256": "sha256:dcaf364976a98c74abbdc1ec3d867fae450c3c1fb3dad503b34587d2cc695026",
+      "filesystemMode": "0644"
+    },
+    {
+      "path": "proofs/C/completion.json",
+      "bytes": 1566,
+      "sha256": "sha256:2addbba70dc8e146a7d016e133089f63c6512fc3b6b86d50cc5b30c0fdde09c9",
+      "filesystemMode": "0644"
+    },
+    {
+      "path": "proofs/C/completion.json.receipt",
+      "bytes": 1454,
+      "sha256": "sha256:6e81c0fc1736d47d80576d1cb6ba8519306938352a6500a6141f69730ecb8101",
+      "filesystemMode": "0644"
+    },
+    {
+      "path": "proofs/B/current-selection.json",
+      "bytes": 956779,
+      "sha256": "sha256:48b79de22e5292172a6233a124a9c0ee9dd227994b71a81c9cd31c8c33af232f",
+      "filesystemMode": "0644"
+    }
+  ],
+  "hostReconciliation": {
+    "baseCommit": "0b0baa880eab4aab71b818538e3386ef4f213714",
+    "physicalNodeEngine": ">=24.21.0 <25 || >=26.0.0 <27",
+    "hostNodeEngine": ">=24.22.3 <25 || >=26.12.1 <27",
+    "archiveInput": {
+      "evidenceClass": "verified-archived-physical-target",
+      "qualificationAuthority": false,
+      "replayable": false,
+      "sourceRoot": "/home/runner/work/agent-teams-orchestrator/agent-teams-orchestrator/consumer",
+      "sourceConsumer": {
+        "birthtimeNs": "1796364899669311385",
+        "device": "64512",
+        "inode": "1598586",
+        "repository": {
+          "id": "1310245598",
+          "nameWithOwner": "agent-teams-ai/agent-teams-orchestrator",
+          "provider": "github"
+        },
+        "root": "/home/runner/work/agent-teams-orchestrator/agent-teams-orchestrator/consumer"
+      },
+      "materializedInputRoot": "/home/runner/work/agent-teams-orchestrator/agent-teams-orchestrator/materialized",
+      "archiveSha256": "sha256:522f6d0ef59b57ec2919c1173f8053631c5388428037a5234de0d330d64cbfbf",
+      "physicalRun": {
+        "repository": "agent-teams-ai/agent-teams-orchestrator",
+        "runId": "47279823314",
+        "runAttempt": "1",
+        "headSha": "83d38d505c71b594e84b82d16dfc3a557530c246",
+        "workflowPath": ".github/workflows/orchestrator-managed-lifecycle.yml"
+      },
+      "artifact": {
+        "id": "15817792003",
+        "bytes": 1914558,
+        "sha256": "sha256:522f6d0ef59b57ec2919c1173f8053631c5388428037a5234de0d330d64cbfbf"
+      },
+      "originalJob": {
+        "id": "144862411238",
+        "conclusion": "success",
+        "physicalStepConclusion": "success"
+      },
+      "limitations": [
+        "No archived proof is invoked or rebound to this checkout.",
+        "The original physical run is distinct from this Host execution.",
+        "External proof copy permissions describe downloaded archive files."
+      ]
+    },
+    "hostRun": {
+      "repository": "agent-teams-ai/agent-teams-orchestrator",
+      "runId": "47299445977",
+      "runAttempt": "1",
+      "headSha": "29aafe3aea69802ecf321b03877d8d3998f87a31",
+      "workflowRef": "agent-teams-ai/agent-teams-orchestrator/.github/workflows/orchestrator-host-archive-continuation.yml@refs/heads/test/iam-host-archive-continuation-20261127"
+    },
+    "defaultNode": "26.12.1",
+    "pnpm": "11.28.10",
+    "foundation": "4.2.2",
+    "fms": "0.4.3",
+    "stack": "0.3.1",
+    "derivedFields": [
+      "package.json",
+      "pnpm-workspace.yaml",
+      "pnpm-lock.yaml"
+    ],
+    "selectedHostLock": {
+      "path": "pnpm-lock.yaml",
+      "bytes": 336757,
+      "sha256": "sha256:cdf7fc6b121d0ed7cd369c6a2aa6867ee7f47b850d95992b97d51a043baaf93d",
+      "gitBlob": "998478ba54f30c20a8df6ee357bf61c6f8d522f2",
+      "mode": "100644"
+    },
+    "foreignDependencyRefresh": {
+      "maxPasses": 2,
+      "passes": [
+        {
+          "pass": 1,
+          "selectors": [
+            "@napi-rs/wasm-runtime",
+            "fast-uri",
+            "graceful-fs",
+            "tslib"
+          ],
+          "before": {
+            "path": "pnpm-lock.yaml",
+            "bytes": 335010,
+            "sha256": "sha256:38e91c2a01c3f603987f2e95201114b349505a5b1578734fb8e0edd47b5b5783",
+            "gitBlob": "f427bad7dc78bf8a606dfeab30f991b714462fb3",
+            "mode": "100644"
+          },
+          "after": {
+            "path": "pnpm-lock.yaml",
+            "bytes": 335171,
+            "sha256": "sha256:be95c739a53775045c8b1ee9fcd2f5493c5ae850fbf5f1a4dd671f1549377ae3",
+            "gitBlob": "1caa4795e22f157035702fcb91105b0df613e877",
+            "mode": "100644"
+          },
+          "command": "host-transitive-lock-refresh-1"
+        },
+        {
+          "pass": 2,
+          "selectors": [
+            "@tybys/wasm-util"
+          ],
+          "before": {
+            "path": "pnpm-lock.yaml",
+            "bytes": 335171,
+            "sha256": "sha256:be95c739a53775045c8b1ee9fcd2f5493c5ae850fbf5f1a4dd671f1549377ae3",
+            "gitBlob": "1caa4795e22f157035702fcb91105b0df613e877",
+            "mode": "100644"
+          },
+          "after": {
+            "path": "pnpm-lock.yaml",
+            "bytes": 335412,
+            "sha256": "sha256:d2ae61c142c902001bf2332f16661eb37d2eed9941c51d2c6e62c6aebdb88ee8",
+            "gitBlob": "9e02d8c89793cb4507117cee11d39cc2357e7964",
+            "mode": "100644"
+          },
+          "command": "host-transitive-lock-refresh-2"
+        }
+      ]
+    },
+    "foundationPeerReconciliation": {
+      "fms": "0.4.3",
+      "from": "4.0.2(@types/node@26.6.5)",
+      "to": "4.2.2",
+      "before": {
+        "path": "pnpm-lock.yaml",
+        "bytes": 342322,
+        "sha256": "sha256:cf911dab7a1687021d577795a1684530cfd8402cff4a9643df236593407fca75",
+        "gitBlob": "7e334a6107ac5bbd2c7ea4176162b499a5184e25",
+        "mode": "100644"
+      },
+      "packageManagerOutput": {
+        "path": "pnpm-lock.yaml",
+        "bytes": 335905,
+        "sha256": "sha256:538724b469a5883cc0cc9da67a0a2b5e8c0dbc2f79f7f61400f7d365dddd551a",
+        "gitBlob": "1b69c2ff3f88efc00917b103a76c57cf9d8a8541",
+        "mode": "100644"
+      },
+      "selected": {
+        "path": "pnpm-lock.yaml",
+        "bytes": 345260,
+        "sha256": "sha256:331bc927ab61ae130bec186ea09c1524abbc280e5f5a9f6c65bdc0a5edc017ac",
+        "gitBlob": "d2815c3e8334d3a02ee152f96437fa95bbfad5ef",
+        "mode": "100644"
+      },
+      "command": "host-foundation-peer"
+    },
+    "canonicalRuntimeClosureDigest": "sha256:ce5c20deb8ae1e6072bbb63c6f1771e3cdf040878ceb61479501abdf39e46d5e",
+    "generatedAssetsPreserved": [
+      ".github/workflows/docs-protocol.yml",
+      ".node-version",
+      "architecture/foundation/docs-consumer-integration.json",
+      "architecture/foundation/docs-protocol-managed-state.json"
+    ],
+    "mandatoryQualityContractSha256": "sha256:884b23214e93b5bd6d365b0dfc4eb3b18e4747b8aebe47c611de145e0d6a41da"
+  },
+  "remaining": [
+    "final published PR head CI",
+    "resulting main CI",
+    "central observed binding and CANARY"
+  ],
+  "limitations": [
+    "No unavailable-local-environment execution is claimed.",
+    "Archived proof copies are not live authority."
+  ]
+}

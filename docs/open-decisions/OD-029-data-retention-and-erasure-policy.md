@@ -169,6 +169,28 @@ independent durability boundary. Before that point this draft defines constraint
 only and does not justify creating a package, aggregate, or generic workflow
 engine.
 
+## Restore never revives revoked authority (2026-12-04)
+
+The archive/continuation rule above already requires current receiving
+authority. Refine its qualification for an installation restored after device
+revocation or credential rotation: historical enrollment, grants, approvals
+and credential references cannot by themselves authorize new effects.
+
+Existing identity, authority, enrollment and credential owners establish
+current applicability before the affected operation is admitted. Compare
+their existing generation/epoch, reconciliation or re-enrollment mechanisms;
+do not mandate one global revocation store or universal backup topology.
+Where fresh evidence cannot be established, refuse the affected authority
+claim while preserving permitted recovery/read-only operation. Unknown prior
+effects still follow OD-032 reconciliation, not blind replay. This record
+does not transfer authority lifecycle ownership into retention policy.
+
+A pinned audit notes that OpenClaw backup documentation discusses rolled-back
+approvals and delivery state without explaining every revocation case. That
+documentation gap motivates a recovery scenario; it does not prove a restored
+device can regain revoked authority
+([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#defects-and-risks)).
+
 ## Resolution
 
 Open for policy source selection, concrete retention classes and durations,

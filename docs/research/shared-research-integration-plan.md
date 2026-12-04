@@ -133,8 +133,9 @@ The [pinned AgentField audit](https://github.com/agent-teams-ai/engineering-rese
 records twelve positive patterns, twelve limitations/antipatterns and ten
 rejecting scenarios with immutable upstream source references. This section
 routes those findings to existing Orchestrator owners, not new accepted
-decisions. The upstream tests were inspected, not executed. Current
-implementation and conditional target guarantees remain distinct.
+decisions. That initial audit inspected upstream tests without executing them;
+the later sections retain separately dated probe and released-server evidence.
+Current implementation and conditional target guarantees remain distinct.
 
 | Priority and finding | Existing owner | Proposed refinement and rejecting evidence |
 | --- | --- | --- |
