@@ -461,6 +461,22 @@ must stay refused. LangGraph's approval middleware documents the opposite for
 its re-evaluated gate
 ([L-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/6aff0d7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-1)).
 
+## Approvals that carry modified input (2026-12-04)
+
+If the product lets a reviewer approve with changed input, that is a distinct
+decision kind, allowed only when the request's policy permits editing. The
+tool and target stay fixed. New arguments are validated against the tool
+schema and the request's scope before the decision is recorded, and they
+cannot widen it. The record keeps the requested and the executed input and the
+decider as structured facts; observation shows what actually ran. An edit the
+profile cannot express is refused rather than approximated. Runtime mapping of
+provider permission answers stays with proposed runtime ADR-0102.
+
+LangGraph's default batched mode lets an edit redirect to any other tool of
+the agent without that tool's approval rules, and records the executed call
+only as optional text
+([L-2 source audit](https://github.com/agent-teams-ai/engineering-research/blob/6aff0d7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-2)).
+
 ## Resolution
 
 Open. The first accepted ADR must be based on one complete reversible adapter
