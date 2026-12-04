@@ -643,6 +643,26 @@ The pinned Dify provider view prefers a remote-debug runtime over an installed
 plugin with the same id, and its workspace debugging key bypasses the install
 policy ([DF-2 source audit](https://github.com/agent-teams-ai/engineering-research/blob/5ba73e1910f8fa63a18587634a8a9b00457656af/docs/competitors/dify-capability-audit-2026-12-04.md#dify-df-2)).
 
+## Relayed inbound requests carry declared fields only (2026-12-04)
+
+When the Host relays an inbound interaction to extension code (an OAuth or OIDC
+callback, a provider webhook, a public endpoint the extension serves), it passes
+a typed projection of the inputs the extension's declared operation needs, such
+as the authorization code, the Host-validated state, or a payload with the
+signature headers needed to verify it. Product session cookies, authorization
+headers, CSRF tokens and other Host-issued credentials are never relayed. The
+Host checks the initiator and state binding before relaying. A client secret
+the exchange needs reaches the extension only through its explicit binding.
+The section above covers tool arguments, not inbound requests.
+
+Scenario: an administrator connects an OAuth tool, and the browser returns to
+the Host callback with its session cookies. The extension receives only the
+code and validated state.
+
+In the pinned Dify plugin OAuth flow, the API relays the whole callback request
+to the plugin that performs the token exchange
+([DF-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/5ba73e1910f8fa63a18587634a8a9b00457656af/docs/competitors/dify-capability-audit-2026-12-04.md#dify-df-3)).
+
 ## Resolution
 
 Open. Implementation must not invent these semantics implicitly.
