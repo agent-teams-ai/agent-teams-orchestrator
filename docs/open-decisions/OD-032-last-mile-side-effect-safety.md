@@ -331,7 +331,7 @@ The decision must define:
 |---|---|---|---|---|---|---|
 | Trusted bridge persists an operation identity before dispatch and reuses it through an explicit recovery binding; command receipts return retained outcomes | 7 | 6 | 8 | 800–2,000 | 600–1,500 | 6–12 |
 | Owner-specific naturally idempotent commands use a declared semantic key; additive commands retain distinct operation identities | 7 | 5 | 8 within those declared commands | 600–1,500 | 500–1,200 | 5–10 |
-| Keep ambiguous additive actions pending for reconciliation or an explicitly authorized new attempt when no recovery binding exists | 8 | 3 | 8 for preventing blind replay | 300–800 | 300–800 | 3–7 |
+| Keep ambiguous additive actions pending for reconciliation or, when no recovery binding exists, an explicitly authorized new attempt evaluated as a different business effect; ADR-0079 forbids a new effect identity merely to bypass an unknown predecessor | 8 | 3 | 8 for preventing blind replay | 300–800 | 300–800 | 3–7 |
 
 P and T are separate incremental estimates. Days assume one experienced
 engineer, existing qualified dependencies and focused review; confidence in
@@ -470,7 +470,7 @@ intent needs a new request. Validate the arguments against the selected tool
 schema and request scope before recording the decision. Retain requested and
 executed input plus the decider as structured facts, subject to their disclosure
 policy. An unsupported edit is refused rather than approximated. Provider
-permission mapping remains with [runtime proposal ADR-0102](https://github.com/agent-teams-ai/agent-runtime/pull/280).
+permission mapping remains with [proposed runtime ADR-0102](https://github.com/agent-teams-ai/agent-runtime/blob/bb17ed693c88440f4891b3eacf6edbc922633b5f/docs/decisions/0102-provider-permission-option-mapping.md).
 
 The pinned LangGraph audit contrasts permissive batched edits with a stricter
 per-call mode. This is a qualification scenario for the selected profile, not a
@@ -511,28 +511,29 @@ Only for a profile that offers a code-execution tool with host-tool callbacks.
 Each nested call passes the same grant, source-trust and approval checks as a
 direct call. The execution budget counts host-tool time. Approving a program
 names its effective nested tool set and does not cover tools added later.
-OD-052 keeps egress and containment; runtime ADR-0098 keeps host resource
-limits.
+OD-052 keeps egress and containment; proposed runtime ADR-0098 would keep host
+resource limits.
 
 The pinned Microsoft Agent Framework CodeAct proposal grants one approval to
 the whole execution, and its sandbox budget, network allow-list and labels do
 not reach nested host-tool calls ([M-6 source audit](https://github.com/agent-teams-ai/engineering-research/blob/c6abd691f5eacd1b04ef5b95cea662c48cfda2e7/docs/competitors/microsoft-agent-framework-capability-audit-2026-12-04.md#maf-m-6)).
 
-## A grant is an explicit choice (2026-12-04)
+## An approval decision is an explicit choice (2026-12-04)
 
-Items 2 and 5 name the outcome kinds; this states how a reply becomes one. Only
-an explicit, enumerated choice by an eligible decider, bound to the request,
-records a grant. An empty reply, a timeout, a default option or text that does
-not match exactly records no grant: the request stays pending under its expiry,
+Research item 5 names the outcome kinds; this states how a reply becomes one.
+Only an explicit, enumerated choice by an eligible decider, bound to the
+request, records an approval decision. An approval decision is not an authority
+grant (ADR-0028). An empty reply, a timeout, a default option or text that does
+not match exactly records no approval: the request stays pending under its expiry,
 records a non-granting outcome, or asks for an explicit choice. A model or
 parser may suggest how to read free text, but the decider confirms the
 suggested choice before it counts; the text is kept as the decider's comment.
 
 Scenario: an approval reaches a person through the OD-026 push channel. The
 reply is empty, or reads "approve once the legal line is removed". Neither
-records an approval, and the unchanged action does not dispatch. Runtime
-ADR-0102 already refuses authority from a provider option's position or label;
-this is the product-side mirror for a person's reply.
+records an approval, and the unchanged action does not dispatch. Proposed
+runtime ADR-0102 would refuse authority from a provider option's position or
+label; this is the product-side mirror for a person's reply.
 
 The pinned CrewAI generic review maps an empty reply to its default or first
 option and has a model choose an option for free text; CrewAI's own tool
@@ -541,7 +542,7 @@ approval instead accepts only the exact token and defaults to reject
 
 ## Policy fixes the approver set (2026-12-04)
 
-Refines item 1. The eligible approver set comes from the request's policy and
+Refines research item 1. The eligible approver set comes from the request's policy and
 the approvers' current grants. Run data, an event payload, a template or Agent
 output may select among eligible approvers or narrow the set; it never adds
 one. An address or handle that appears in content is not an identity, and
@@ -559,6 +560,24 @@ cannot approve it.
 The pinned Dify human-input node accepts any valid address from run variables
 as a recipient and skips unresolvable recipients with a warning
 ([DF-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/5ba73e1910f8fa63a18587634a8a9b00457656af/docs/competitors/dify-capability-audit-2026-12-04.md#dify-df-1)).
+
+## A decision lends no authority (2026-12-05)
+
+Refines research item 2. Approving, declining or resuming a held action records
+who decided; it does not change who acts. The continued action and later steps
+of the same Work run with the requester's or Agent's bound actor and delegation
+under current checks. None of the decider's grants, identity or request context
+reaches the execution.
+
+Scenario: an Agent acting under user U's delegation requests a repository write
+that needs approval, and an administrator with wider grants approves it. The
+write runs under U's delegation and is refused if it exceeds it. Later steps
+gain nothing from the administrator, and the decision record names the
+administrator as the decider.
+
+The pinned Mastra resume fills the continued run's request context from the
+resumer first, and from the starter only for keys the resumer did not send
+([MS-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/18fd76e9774dabb0f4adf90afb2316d10d8f5fe3/docs/competitors/mastra-capability-audit-2026-12-05.md#mastra-ms-1)).
 
 ## Resolution
 

@@ -128,6 +128,30 @@ path; external storage retention remains unknown
 ([original DF-6 source audit](https://github.com/agent-teams-ai/engineering-research/blob/5ba73e1910f8fa63a18587634a8a9b00457656af/docs/competitors/dify-capability-audit-2026-12-04.md#dify-df-6);
 [reviewed telemetry scope and limits](https://github.com/agent-teams-ai/engineering-research/blob/096b65dd1475712b6fa0350b51d80d72f570f546/docs/competitors/dify-capability-audit-2026-12-04.md#knowledge-connectors-and-telemetry)).
 
+## Product analytics and identifiers leaving the deployment (2026-12-05)
+
+The [reliability objectives](../architecture/reliability-objectives.md) separate
+product analytics from reliability telemetry and require a separate privacy and
+consent decision for it; no record owns that decision. Decide here, or name the
+owner, for:
+
+- whether any vendor-bound usage analytics exists, and its default per profile;
+- which identifiers may leave, if any: user, membership, tenant or resource ids,
+  or authorization-decision facts;
+- who may enable it, under OD-012's export-policy governance;
+- identity metadata sent to model providers, such as request headers,
+  separately from content.
+
+Scenario: a self-hosted deployment with default settings runs authorization
+checks and model calls. No analytics event leaves the deployment, and provider
+requests carry no tenant, user or resource identifier beyond what the selected
+provider binding declares.
+
+The pinned Mastra adds thread and resource ids as headers on every model call
+and, with its enterprise authorization, sends user and resource ids to the
+vendor's analytics unless telemetry is disabled
+([MS-5 source audit](https://github.com/agent-teams-ai/engineering-research/blob/18fd76e9774dabb0f4adf90afb2316d10d8f5fe3/docs/competitors/mastra-capability-audit-2026-12-05.md#mastra-ms-5)).
+
 ## Resolution
 
 Open. [ADR-0120](../decisions/0120-baseline-opentelemetry-profile.md) proposes

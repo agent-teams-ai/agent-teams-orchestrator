@@ -74,7 +74,7 @@ A missing delegated grant yields a typed consent-required outcome for the
 principal authorized to supply it. Calls requiring that grant and dependent
 calls are held. The existing owner decides whether the selected step is
 indivisible or whether independent authorized calls may continue. No token value
-enters agent context (runtime ADR-0101). Resume follows runtime ADR-0091 reply
+enters agent context (proposed runtime ADR-0101). Resume follows runtime ADR-0091 reply
 binding.
 
 The pinned Microsoft Agent Framework Foundry hosting turns a missing OAuth
