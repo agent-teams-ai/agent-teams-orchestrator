@@ -204,7 +204,7 @@ revisions. Browsing, undo and revert cannot reach the erased text.
 
 The pinned Letta git-backed memory keeps deleted content in history, and its
 block history copies full values
-([LT-4 source audit](https://github.com/agent-teams-ai/engineering-research/blob/e670caa8f93e410914c6c6ceb3ca72b5c62dbe9f/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-4)).
+([LT-4 source audit](https://github.com/agent-teams-ai/engineering-research/blob/f54ad6de3e77cf6b507af53e3b54cbd13f82a385/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-4)).
 
 ## Resolution
 

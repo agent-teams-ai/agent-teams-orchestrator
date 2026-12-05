@@ -80,7 +80,7 @@
     "security:validate": "node scripts/security/validate-security-architecture.mjs && node scripts/security/validate-reviewrouter-workflow.mjs",
     "specs:check": "node scripts/orchestration-specs/check-specs.mjs",
     "specs:generate": "node scripts/orchestration-specs/generate-specs.mjs",
-    "specs:model": "tsc --project scripts/orchestration-specs/tsconfig.json --noEmit --pretty false && node --test --test-concurrency=1 scripts/orchestration-specs/model.test.mjs scripts/orchestration-specs/desktop-first-slice-v1.test.ts",
+    "specs:model": "tsc --project scripts/orchestration-specs/tsconfig.json --noEmit --pretty false && node --test --test-concurrency=1 scripts/orchestration-specs/model.test.mjs scripts/orchestration-specs/desktop-first-slice-v1.test.ts && pnpm --filter @agent-teams/agent-context run test:summary-contract",
     "specs:mutation": "node --test --test-concurrency=1 scripts/orchestration-specs/mutation.test.mjs",
     "specs:property": "node --test --test-concurrency=1 scripts/orchestration-specs/property.test.mjs",
     "specs:test": "pnpm run specs:property && pnpm run specs:mutation && pnpm run specs:model",

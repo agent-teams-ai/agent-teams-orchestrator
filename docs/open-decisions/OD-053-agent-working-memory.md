@@ -273,7 +273,7 @@ follows the selected rule.
 
 The pinned Letta memory tools save from the turn-start snapshot without an
 expected revision, and a person's edit reaches the agent only at its next turn
-([LT-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/e670caa8f93e410914c6c6ceb3ca72b5c62dbe9f/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-1)).
+([LT-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/f54ad6de3e77cf6b507af53e3b54cbd13f82a385/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-1)).
 
 ## Retiring an Agent disposes of its memory (2026-12-05)
 
@@ -291,7 +291,7 @@ entries, revisions and index projections.
 Deleting an agent in the pinned Letta leaves its memory blocks, archive,
 passages, git history and message-index vectors, and does not stop a running
 background memory task
-([LT-2 source audit](https://github.com/agent-teams-ai/engineering-research/blob/e670caa8f93e410914c6c6ceb3ca72b5c62dbe9f/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-2)).
+([LT-2 source audit](https://github.com/agent-teams-ai/engineering-research/blob/f54ad6de3e77cf6b507af53e3b54cbd13f82a385/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-2)).
 
 ## A background writer's outcome is recorded (2026-12-05)
 
@@ -307,7 +307,7 @@ entry, and extraction for Run 6 does not mark Run 5 covered.
 
 The pinned Letta sleep-time manager advances its processed-message cursor
 before the in-process background run, so a failed run drops its window
-([LT-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/e670caa8f93e410914c6c6ceb3ca72b5c62dbe9f/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-3)).
+([LT-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/f54ad6de3e77cf6b507af53e3b54cbd13f82a385/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-3)).
 
 ## Resolution
 

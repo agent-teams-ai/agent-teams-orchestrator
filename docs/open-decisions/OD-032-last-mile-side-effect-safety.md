@@ -593,24 +593,29 @@ and nothing reaches the Agent as the deploy's outcome.
 
 The pinned Letta approval response may carry a tool result for any pending
 call, including an approval-gated server tool; the result is persisted and the
-tool never runs ([LT-5 source audit](https://github.com/agent-teams-ai/engineering-research/blob/e670caa8f93e410914c6c6ceb3ca72b5c62dbe9f/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-5)).
+tool never runs ([LT-5 source audit](https://github.com/agent-teams-ai/engineering-research/blob/f54ad6de3e77cf6b507af53e3b54cbd13f82a385/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-5)).
 
 ## A cut-off call reaches the Agent as unknown (2026-12-05)
 
 The request-identity section above defines what the Agent sees for a
 deduplicated call. When a mediated call times out, is cancelled or loses its
 acknowledgement inside a turn that continues, the Agent receives a typed
-"outcome unknown, being reconciled" result with no retry advice. An equal call
-in the same generation maps to the existing operation. A call refused before
-dispatch is reported as not performed and may be issued again. Runtime ADR-0006
-and ADR-0092 keep the runtime side.
+"outcome unknown, being reconciled" result with no retry advice. A repeated call
+maps to the existing operation only through a verified recovery binding to its
+durable identity; equal payload in the same generation is insufficient. Without
+that binding, an ambiguous call stays pending for reconciliation. Distinct
+admitted additive operations remain distinct. A call refused before dispatch is
+reported as not performed and may be issued again. Runtime ADR-0006 and ADR-0092
+keep the runtime side.
 
-Scenario: a mediated comment call times out after dispatch and the Agent
-repeats it. No second comment is dispatched.
+Scenario: a mediated comment call times out after dispatch. Recovery reuses its
+durable operation through the verified binding, and no second comment is
+dispatched.
 
 The pinned Letta reports a cancelled remote-sandbox call to the model as a
 transient failure to retry, and a local timeout as an ordinary error
-([LT-6 source audit](https://github.com/agent-teams-ai/engineering-research/blob/e670caa8f93e410914c6c6ceb3ca72b5c62dbe9f/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-6)).
+([LT-6 source audit](https://github.com/agent-teams-ai/engineering-research/blob/f54ad6de3e77cf6b507af53e3b54cbd13f82a385/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-6)). This route corrects LT-6's initial equality-based wording
+under the request-identity distinction above.
 
 ## Resolution
 
