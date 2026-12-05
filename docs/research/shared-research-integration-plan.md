@@ -7,8 +7,14 @@ summary: Proposed owner-local follow-through from shared competitor research, pr
 related:
   - ADR-0114
   - ADR-0115
+  - OD-013
+  - OD-021
   - OD-024
+  - OD-026
   - OD-032
+  - OD-039
+  - OD-049
+  - OD-053
 ---
 
 # Shared Research Integration Plan
@@ -374,3 +380,28 @@ new architecture decision or release gate is introduced.
 [Central source-pinned research dossier](https://github.com/agent-teams-ai/engineering-research/blob/bac02d07ee3bce3a0b4b2efd318ce0510c9597e7/docs/competitors/competitor-watchlist.md#paradev-targeted-source-audit-2026-12-02) (PD-01/02/06–09/14–18). Durable coordination, persistent agent identities, channels, task ownership and delegation, routines, attention and agent-drivable CLI/SDK/MCP. Compare existing team/task/Run ownership, consumption and event contracts before proposing changes; do not treat Temporal or local task-slot limits as an adopted orchestration or capacity mechanism.
 
 Reference only: inspected source and documented claims, no executed competitor benchmark or adoption. First reconcile current owner evidence; preserve accepted decisions, existing gates, and smallest real consumer scope. Review counterexamples and independent evidence before changing any contract. No new implementation is authorized by this link.
+
+## Always-on implementation questions (2026-12-05)
+
+The owner requested that the [shared always-on research questions](https://github.com/agent-teams-ai/engineering-research/blob/1f33e2a3c0132f82243bc24288b741923270c320/docs/studies/always-on-agents-open-questions-2026-12-05.md#questions-to-revisit)
+be retained for later implementation study. That source records the article
+review and its limitations as research evidence, not adopted architecture.
+The questions below route to existing owners; they do not select designs,
+declare implementation defects or add a readiness gate.
+
+| Topic | Existing owner and question to investigate | Observation to seek in the affected slice |
+| --- | --- | --- |
+| Triggered work | [OD-049](../open-decisions/OD-049-trigger-originated-work.md): when should an occurrence create Work, and when should it wake existing Work? How do missed fires, overlap, duplicate intake, definition changes and current authority interact? | Restart around occurrence admission and Work creation; account for every admitted occurrence through the selected policy without inferring product semantics from an engine timer. |
+| Recovery progress | [OD-013](../open-decisions/OD-013-partial-failure-and-compensation.md) and [eventing](../architecture/eventing-and-reliability.md): after a duplicate is recognized or an unsafe repeat is refused, which durable process makes the original work progress or exposes an unresolved outcome? | Lose the Host or worker after admission and before outcome recording. Observe both preserved identity and eventual progress or an explicit unresolved state; deduplication alone proves neither recovery nor completion. |
+| Deferred approval | [OD-032](../open-decisions/OD-032-last-mile-side-effect-safety.md) with [OD-026](../open-decisions/OD-026-communication-notification-and-attention.md): what pending decision, exact action basis and continuation information survive a cold restart? Which provider continuation capabilities are actually available? | Restart while an answer is pending; inspect valid, duplicate, stale and revoked answers plus unrelated work. Distinguish a recorded approval from current grants, runtime permission and successful continuation. |
+| Reusable memory | [OD-053](../open-decisions/OD-053-agent-working-memory.md#owner-direction-reusable-memory-library-2026-12-05): how should the intended universal memory SDK/library connect to existing product owners without becoming another authority for Work or instructions? | A later Run retrieves only eligible memory with its source restrictions; compare a second consumer's independence. Study the open scope, revision, materialization and erasure questions before selecting a contract. |
+| Durable results | [OD-026](../open-decisions/OD-026-communication-notification-and-attention.md) and [eventing](../architecture/eventing-and-reliability.md): which source record, dispatch intent and receiver evidence support the selected result-delivery promise? | Interrupt delivery after result commit, disconnect the client and lose a delivery acknowledgement. Distinguish outcome availability, publication, presentation and human acknowledgement; identify possible duplicate or missing notifications. |
+| Bounded consumption | [OD-024](../open-decisions/OD-024-usage-accounting-boundaries-and-exact-quantities.md): how do periodic wakeups, retries, repeated failures and descendant work consume the selected budget, including uncertain provider outcomes? | Observe concurrent admissions and recovery across the applicable owners and limits. Separate spend estimates, technical capacity and authoritative product allowance; retain deferred or refused work visibly. |
+| Local operating cost | [OD-021](../open-decisions/OD-021-local-supervisor-lifecycle-and-distribution.md), [OD-039](../open-decisions/OD-039-deployment-qualification-attestation.md) and [deployment profiles](../architecture/deployment-profiles.md#concurrent-execution-target): what does the complete selected composition cost when idle, when waking and with one executing Agent? | Measure actual processes, memory, startup, wake, recovery and shutdown on declared hardware. Parked workflows and zero model calls do not establish a low-cost or continuously available local deployment. |
+
+The selected slice should identify which questions apply, what existing evidence
+already answers them and what remains unknown. These proposed observations are
+not executed E2E results or a requirement to implement every capability at once.
+Use the existing owner records for any later decision and qualification. The
+accepted Runtime ownership, event contracts, Temporal selection and service-role
+boundaries remain the baseline; no replacement is selected by this comparison.

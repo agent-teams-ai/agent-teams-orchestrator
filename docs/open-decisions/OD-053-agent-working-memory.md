@@ -54,6 +54,29 @@ and if so define:
   [#129](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/129))
   is kept, quarantined or discarded.
 
+## Owner direction: reusable memory library (2026-12-05)
+
+The product owner intends a separate universal memory SDK/library that is
+independently usable by other products. This records the owner's direction,
+not an available package or an implemented integration. Its name, API, storage,
+engine, deployment and product integration contract remain to be decided.
+
+The [always-on implementation questions](../research/shared-research-integration-plan.md#always-on-implementation-questions-2026-12-05)
+route the related study. Before choosing the consumer integration, investigate:
+
+- which reusable mechanisms the library supplies and which memory lifecycle,
+  scope, trust and access decisions remain with the consuming product;
+- how saved memory, curated instructions, conversation history and authoritative
+  Work progress remain distinct when a new Run rebuilds its context;
+- how source provenance, current access, revisions, retention and erasure survive
+  materialization, delayed save, retrieval caching and supported offline recovery;
+- which bounded consumer scenarios can demonstrate reuse without requiring
+  another product to adopt Orchestrator, AR or an Agent Teams authority provider.
+
+These are questions for this existing decision, not additional accepted
+requirements or a new implementation gate. OD-053 remains open; ADR-0073 and
+the constraints below retain their current authority.
+
 ## Constraints
 
 - No global mutable memory store; ownership is explicit, per the extension

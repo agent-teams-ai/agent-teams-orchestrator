@@ -9,6 +9,9 @@ summary: Navigation index for time-bounded practical evidence that supports but 
 # Research Evidence
 
 - [Shared Research Integration Plan](shared-research-integration-plan.md)
+- [Always-on implementation questions, 2026-12-05](shared-research-integration-plan.md#always-on-implementation-questions-2026-12-05)
+  routes the article review to existing open decisions and preserves the planned
+  universal memory SDK/library direction without selecting an implementation.
 
 Research reports preserve dated source reviews, reconciled comparisons, and
 reproducible experiments with exact inputs, methods, evidence locations, and
