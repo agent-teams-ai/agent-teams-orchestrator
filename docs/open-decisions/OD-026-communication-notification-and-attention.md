@@ -426,6 +426,20 @@ The pinned Letta agent-to-agent tools call the API with whatever key the tool
 environment holds, so the receiving turn acts as that key's owner
 ([LT-7 source audit](https://github.com/agent-teams-ai/engineering-research/blob/e670caa8f93e410914c6c6ceb3ca72b5c62dbe9f/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-7)).
 
+## Recipients resolve under the sender's scope (2026-12-05)
+
+For a message to several recipients, the recipient set is resolved within the
+sender's Team or Project scope and current grants, never from labels that the
+recipients' owners can assign. The resolved set is recorded with the message;
+a later label change affects only later messages.
+
+Scenario: an Agent in Project Q labels itself `reviewer`. A message to all
+reviewers from Project P does not reach it.
+
+The pinned Letta broadcast tool selects recipients by agent tags across the
+whole organization, ignoring projects
+([LT-8 source audit](https://github.com/agent-teams-ai/engineering-research/blob/e670caa8f93e410914c6c6ceb3ca72b5c62dbe9f/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-8)).
+
 ## Resolution
 
 Open for tactical decisions. ADR-0068 resolves the strategic context split.
