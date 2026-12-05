@@ -293,6 +293,22 @@ passages, git history and message-index vectors, and does not stop a running
 background memory task
 ([LT-2 source audit](https://github.com/agent-teams-ai/engineering-research/blob/e670caa8f93e410914c6c6ceb3ca72b5c62dbe9f/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-2)).
 
+## A background writer's outcome is recorded (2026-12-05)
+
+Only if automatic extraction is admitted. Each extraction attempt has a
+durable, classified outcome. A crash, failure, cancellation or partial write
+neither marks its source Run as processed nor reports success before the memory
+owner commits. A later attempt for another Run does not cover an earlier Run
+that contributed nothing, and the Agent's owner can see that gap.
+
+Scenario: extraction over Run 5 fails after writing one of three entries.
+Run 5 stays not fully extracted, a bounded retry does not duplicate the written
+entry, and extraction for Run 6 does not mark Run 5 covered.
+
+The pinned Letta sleep-time manager advances its processed-message cursor
+before the in-process background run, so a failed run drops its window
+([LT-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/e670caa8f93e410914c6c6ceb3ca72b5c62dbe9f/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-3)).
+
 ## Resolution
 
 Open. When resolved, set `status: resolved`, add `resolved_by: ADR-NNNN`, and
