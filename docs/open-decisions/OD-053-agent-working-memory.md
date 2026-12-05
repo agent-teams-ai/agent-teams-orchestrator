@@ -257,6 +257,24 @@ three times. None of the rejected attempts is recalled as fact in Run 2.
 In the pinned CrewAI executor the memory save runs before task guardrails, and
 each guardrail retry saves again ([CR-7 source audit](https://github.com/agent-teams-ai/engineering-research/blob/392a45bcf090b198688a569bfd18f8a69c0e0dff/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-7)).
 
+## A memory change during an active Run (2026-12-05)
+
+Only if working memory is admitted. An edit by a person, another permitted
+writer or a restore that lands while the Agent's Run is active is not
+overwritten by the Run's later save; the expected-revision rule above already
+rejects or reconciles that save. The decision is what the active Run sees in
+the meantime: nothing until its next Run, a declared refresh at a step
+boundary, or a notice delivered as input into the running turn under runtime
+ADR-0093. The Run's context manifest records the memory revision it used.
+
+Scenario: a person corrects a note while the Agent's Run is active. The Run's
+later save does not overwrite the correction, and whether the Run saw it
+follows the selected rule.
+
+The pinned Letta memory tools save from the turn-start snapshot without an
+expected revision, and a person's edit reaches the agent only at its next turn
+([LT-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/e670caa8f93e410914c6c6ceb3ca72b5c62dbe9f/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-1)).
+
 ## Resolution
 
 Open. When resolved, set `status: resolved`, add `resolved_by: ADR-NNNN`, and
