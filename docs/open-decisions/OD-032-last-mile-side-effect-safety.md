@@ -561,6 +561,24 @@ The pinned Dify human-input node accepts any valid address from run variables
 as a recipient and skips unresolvable recipients with a warning
 ([DF-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/5ba73e1910f8fa63a18587634a8a9b00457656af/docs/competitors/dify-capability-audit-2026-12-04.md#dify-df-1)).
 
+## A decision lends no authority (2026-12-05)
+
+Refines research item 2. Approving, declining or resuming a held action records
+who decided; it does not change who acts. The continued action and later steps
+of the same Work run with the requester's or Agent's bound actor and delegation
+under current checks. None of the decider's grants, identity or request context
+reaches the execution.
+
+Scenario: an Agent acting under user U's delegation requests a repository write
+that needs approval, and an administrator with wider grants approves it. The
+write runs under U's delegation and is refused if it exceeds it. Later steps
+gain nothing from the administrator, and the decision record names the
+administrator as the decider.
+
+The pinned Mastra resume fills the continued run's request context from the
+resumer first, and from the starter only for keys the resumer did not send
+([MS-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/18fd76e9774dabb0f4adf90afb2316d10d8f5fe3/docs/competitors/mastra-capability-audit-2026-12-05.md#mastra-ms-1)).
+
 ## Resolution
 
 Open. The first accepted ADR must be based on one complete reversible adapter
