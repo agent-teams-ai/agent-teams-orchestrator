@@ -409,6 +409,23 @@ The pinned Mastra channel integration binds a thread's memory to the person who
 started the thread rather than to the author of the current message
 ([MS-2 source audit](https://github.com/agent-teams-ai/engineering-research/blob/18fd76e9774dabb0f4adf90afb2316d10d8f5fe3/docs/competitors/mastra-capability-audit-2026-12-05.md#mastra-ms-2)).
 
+## A message from another Agent binds a principal (2026-12-05)
+
+The section above settles a person addressing an Agent. When an Agent acting
+for principal U sends a message that starts a turn of an Agent bound to
+principal V, decide whether the turn runs under V's binding alone, under an
+intersection with U's current grants, or is held or refused when U and V
+differ. The record keeps requester and acting principal distinct. OD-012 keeps
+grant semantics and OD-052 keeps the message's source class.
+
+Scenario: Agent A acts for U, who cannot write repository R, and asks Agent B,
+bound to V who can, to push a patch. The push follows the selected rule, and no
+effect exceeds it.
+
+The pinned Letta agent-to-agent tools call the API with whatever key the tool
+environment holds, so the receiving turn acts as that key's owner
+([LT-7 source audit](https://github.com/agent-teams-ai/engineering-research/blob/e670caa8f93e410914c6c6ceb3ca72b5c62dbe9f/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-7)).
+
 ## Resolution
 
 Open for tactical decisions. ADR-0068 resolves the strategic context split.
