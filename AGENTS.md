@@ -5,7 +5,8 @@ copy of the architecture.
 
 ## Fast start
 
-- [Organization Foundation-first vision](https://github.com/agent-teams-ai/.github/blob/main/docs/architecture/ecosystem-vision.md) — global product and shared foundation boundaries; plan the whole system before expanding main greenfield implementation, preserve the existing module foundation and admission gates.
+- [Organization Foundation-first vision](https://github.com/agent-teams-ai/.github/blob/main/docs/architecture/ecosystem-vision.md)
+- [Universal SDK engineering standard](https://github.com/agent-teams-ai/.github/blob/main/docs/universal-sdk-standard.md) — this repository's Service profile is recorded in [SDK and Transports](docs/architecture/sdk-and-transports.md#universal-sdk-service-profile-alignment). — global product and shared foundation boundaries; plan the whole system before expanding main greenfield implementation, preserve the existing module foundation and admission gates.
 
 - [Proposed shared research integration](docs/research/shared-research-integration-plan.md)
 
