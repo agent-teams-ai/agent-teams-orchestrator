@@ -7,6 +7,7 @@ summary: Decide extension catalog governance, isolation tiers, lifecycle transit
 related:
   - ADR-0095
   - ADR-0096
+  - ADR-0121
   - architecture.extensions
   - architecture.security
   - domain.contexts.agent-context
@@ -175,20 +176,23 @@ treated as a completed product delivery by this successor observation.
 
 ### First Orchestrator adoption journey
 
-The proposed first contribution is a **read-only sandbox-manifest inspection
-summary**, a projection builder for operator inspection of already authorized
+The selected first profile in
+[ADR-0121](../decisions/0121-first-server-manifest-summary-profile.md) uses a
+**read-only sandbox-manifest inspection summary**, a projection builder for operator inspection of already authorized
 immutable metadata. Its semantic owner is the existing
 [Agent Context sandbox-manifest feature](../../packages/contexts/agent-context/src/features/sandbox-manifest/README.md)
 in `packages/contexts/agent-context`, package `@agent-teams/agent-context`.
 The current `SandboxManifestApi.getManifest` remains the authorized source.
 Placement is the selected
 [Control Host interactive composition](../architecture/deployment-profiles.md#service-role-map)
-in the catalogued server or local application; this introduces no Agent Context
+in the catalogued server application for the first Linux x64 profile; local
+materialization retains its existing gates. This introduces no Agent Context
 assembly worker or provider-formatting responsibility.
 
 This is an **implementation reservation for OD-043**, not an existing port,
-implemented plugin or extension of ADR-0103 admission. A narrow owning decision
-must admit the summary use case, contribution contract and lifecycle profile
+implemented plugin or extension of ADR-0103 admission. ADR-0121 records the
+three selected profile policies; exact contribution, authority, persistence and
+role contracts still require their owning implementation admission and evidence
 before production code. Put its port and adapter beside sandbox-manifest; do
 not materialize another package solely for this example. The adapter receives
 only reduced immutable metadata disclosed by the owning use case after current
@@ -335,9 +339,12 @@ or enablement fence must fail the committed/restarted baseline. Reuse upstream
 mechanism suites and add only these product-join witnesses; neither a model nor
 this packet closes O2-O5/O9, OD-012, OD-042 or OD-043.
 
-#### Proposed production admission for the first server journey
+#### First server profile selection and proposed implementation
 
-This packet remains proposed. The bounded candidate is a direct-human,
+The owner selected the three bounded profile policies on 2026-12-05;
+[ADR-0121](../decisions/0121-first-server-manifest-summary-profile.md) records
+their acceptance. The implementation proposals below retain their status.
+The selected intent is a direct-human,
 authorized manifest-summary read through the existing server Control Host,
 using private first-party finite trusted Linux x64 Node contributions. Preserve the
 accepted PostgreSQL/Node stack, role map, independent products, replaceable
@@ -346,15 +353,15 @@ Identity D3 directions are not reopened. No new Host, catalog writer, grant
 ledger, renderer or public SPI is selected; Fully Local and the other applicable
 product exits retain their existing owners.
 
-The owner has three concrete choices:
+The selected policies and alternatives not chosen for this first profile are:
 
-| Choice | Conditional recommendation | Credible alternative and consequence |
+| Choice | Selected first profile | Alternative not selected and consequence |
 | --- | --- | --- |
 | Disclosure | Admit the six metadata fields and 4,096/2,048-byte UTF-8 input/output bounds above, for existing `context.read` on the canonical manifest | Only `name`, `workspace`, `createdAt`; operators lose profile/policy-version explanation |
 | First lifecycle profile | One authoritative Control Host on one Linux x64 host, stable native exclusion, PostgreSQL owner fencing and durable original receipts; no overlapping replacement Hosts or automatic failover | Active-active replicas from the first increment; qualify the actual distributed routing/admission/fencing boundary before that claim |
 | Activation authority | Qualified action-bound human presence for initial activation, each new executable version and any widening; current per-invocation read authority with no reusable allow | After human acceptance, machine updates inside an unchanged, explicitly granted installation/contract/capability envelope; widening still needs fresh human authority |
 
-These are two defensible alternatives per choice within this scope.
+The alternatives remain possible separately accepted profiles.
 Restart without held-A/useful-B overlap does not satisfy the same journey.
 A new IAM stack or second lifecycle engine is not another alternative.
 The activation choice does not qualify a presence mechanism: Identity D3 alone
@@ -497,8 +504,9 @@ scope; O3/O4 rows refine their cards; authority rows count local adapters to an
 already qualified provider. Never sum alternatives or overlapping budgets.
 Exclude generated/vendor/docs code, shared IAM/presence mechanisms, upstream
 libraries, new role substrate, packaging, deployment, second-product work and
-the common foundation gate. Owner answers require a narrow owning decision
-before dependent production code; they are not executed E2E or release evidence.
+the common foundation gate. ADR-0121 records the three owner selections;
+remaining implementation contracts and gates still apply before dependent
+production code. Selection and estimates are not executed E2E or release evidence.
 
 ### Product seams to establish before dependent implementation
 

@@ -541,6 +541,11 @@
       "id": "ADR-0119",
       "path": "docs/decisions/0119-manual-after-turn-portable-continuation-design.md",
       "immutableDigest": "sha256:6eb86ec26e57f0dbabb9a325d14b6dda5ca6f749421dee80061ed195b6780c0a"
+    },
+    {
+      "id": "ADR-0121",
+      "path": "docs/decisions/0121-first-server-manifest-summary-profile.md",
+      "immutableDigest": "sha256:77337d4c9c2c6072b8b0f017d3e6ed05c64bd9d54f35ea847c63a43beee11331"
     }
   ]
 }
