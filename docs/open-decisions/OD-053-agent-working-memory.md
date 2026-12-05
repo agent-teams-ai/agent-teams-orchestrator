@@ -275,6 +275,24 @@ The pinned Letta memory tools save from the turn-start snapshot without an
 expected revision, and a person's edit reaches the agent only at its next turn
 ([LT-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/e670caa8f93e410914c6c6ceb3ca72b5c62dbe9f/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-1)).
 
+## Retiring an Agent disposes of its memory (2026-12-05)
+
+Only if working memory is admitted. When an Agent is deleted or retired, its
+working memory, revisions and derived indexes leave ordinary retrieval. A
+pending extraction or consolidation for that Agent is refused by a deletion
+fence rather than stored against an orphaned entry. Physical purge completes
+with pending and completed evidence under OD-029. A copy made earlier keeps its
+own memory under the selected copy rule.
+
+Scenario: an Agent is deleted while post-Run extraction is pending. Retrieval
+returns nothing for it, the late write is refused, and purge evidence covers
+entries, revisions and index projections.
+
+Deleting an agent in the pinned Letta leaves its memory blocks, archive,
+passages, git history and message-index vectors, and does not stop a running
+background memory task
+([LT-2 source audit](https://github.com/agent-teams-ai/engineering-research/blob/e670caa8f93e410914c6c6ceb3ca72b5c62dbe9f/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-2)).
+
 ## Resolution
 
 Open. When resolved, set `status: resolved`, add `resolved_by: ADR-NNNN`, and
