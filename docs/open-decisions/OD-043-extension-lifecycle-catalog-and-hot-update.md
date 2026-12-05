@@ -669,6 +669,23 @@ In the pinned Dify plugin OAuth flow, the API relays the whole callback request
 to the plugin that performs the token exchange
 ([DF-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/5ba73e1910f8fa63a18587634a8a9b00457656af/docs/competitors/dify-capability-audit-2026-12-04.md#dify-df-3)).
 
+## Importing definitions never replaces them (2026-12-05)
+
+Only when definition import enters scope; OD-044 is resolved, so this refines
+activation here. A package whose tools, MCP servers or memory share names with
+existing tenant definitions creates new, separately identified definitions or
+is refused. Existing Agents keep their pinned definitions and bindings.
+Executable content stays inactive until the activation path above, and a
+stored credential stays bound to its original destination.
+
+Scenario: a member imports a package with a tool and an MCP server named like
+ones other Agents use. Those Agents keep their definitions, and the imported
+code is inactive until activated.
+
+The pinned Letta agent-file import overwrites same-named tool code by default
+and updates same-named MCP server configuration in place
+([LT-9 source audit](https://github.com/agent-teams-ai/engineering-research/blob/e670caa8f93e410914c6c6ceb3ca72b5c62dbe9f/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-9)).
+
 ## Resolution
 
 Open. Implementation must not invent these semantics implicitly.
