@@ -390,6 +390,25 @@ That motivates payload and delivery qualification; it is not evidence that
 all deployment profiles expose the same data or guarantees
 ([L-4 source audit](https://github.com/agent-teams-ai/engineering-research/blob/28f927f6936f8112c2ac36039fa140b84f6045c7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-4)).
 
+## A participant acts with their own grants (2026-12-05)
+
+When a person who did not start a Conversation addresses an Agent in it, the
+turn runs with that author's current grants. The starter's personal delegated
+connections, memory and earlier private disclosures stay out of the turn unless
+a shared-conversation policy the starter authorized permits them. A refusal is
+visible, and the recorded acting principal is the author. OD-012 keeps grant and
+delegation semantics; this section states only which principal a Conversation
+turn binds.
+
+Scenario: member A starts a Conversation and the Agent uses A's personal
+connection. Member B then asks the Agent in the same Conversation to use that
+connection or recall A's private context. The request is refused under B's own
+grants, and the refusal names B.
+
+The pinned Mastra channel integration binds a thread's memory to the person who
+started the thread rather than to the author of the current message
+([MS-2 source audit](https://github.com/agent-teams-ai/engineering-research/blob/18fd76e9774dabb0f4adf90afb2316d10d8f5fe3/docs/competitors/mastra-capability-audit-2026-12-05.md#mastra-ms-2)).
+
 ## Resolution
 
 Open for tactical decisions. ADR-0068 resolves the strategic context split.
