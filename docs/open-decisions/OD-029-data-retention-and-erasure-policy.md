@@ -191,6 +191,21 @@ documentation gap motivates a recovery scenario; it does not prove a restored
 device can regain revoked authority
 ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/e99c406/docs/competitors/openclaw-capability-audit-2026-12-03.md#defects-and-risks)).
 
+## Memory revisions stay inside erasure scope (2026-12-05)
+
+If working memory (OD-053) keeps revisions, undo or a browsable history,
+every retained revision is in erasure scope. Undo, revert or re-import cannot
+reinstate erased content; a content-free provenance record may remain. A copy
+exported before erasure is reported as outside the system's control, as for
+other archives above.
+
+Scenario: a person's details are erased from a note with three earlier
+revisions. Browsing, undo and revert cannot reach the erased text.
+
+The pinned Letta git-backed memory keeps deleted content in history, and its
+block history copies full values
+([LT-4 source audit](https://github.com/agent-teams-ai/engineering-research/blob/e670caa8f93e410914c6c6ceb3ca72b5c62dbe9f/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-4)).
+
 ## Resolution
 
 Open for policy source selection, concrete retention classes and durations,
