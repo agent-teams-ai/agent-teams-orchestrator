@@ -579,6 +579,22 @@ The pinned Mastra resume fills the continued run's request context from the
 resumer first, and from the starter only for keys the resumer did not send
 ([MS-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/18fd76e9774dabb0f4adf90afb2316d10d8f5fe3/docs/competitors/mastra-capability-audit-2026-12-05.md#mastra-ms-1)).
 
+## A reply never supplies the action's outcome (2026-12-05)
+
+A reply to a pending approval records only an enumerated decision. The
+outcome of an approved action comes only from the component that executed it.
+If a profile declares a caller-executed tool kind, its result is accepted only
+from the bound executor and is labelled caller-supplied in the Agent's context
+and the audit record. Runtime ADR-0091 keeps reply validation.
+
+Scenario: an Agent requests a gated deploy, and the reply carries a "success"
+result instead of a decision. The reply is refused, the request stays pending,
+and nothing reaches the Agent as the deploy's outcome.
+
+The pinned Letta approval response may carry a tool result for any pending
+call, including an approval-gated server tool; the result is persisted and the
+tool never runs ([LT-5 source audit](https://github.com/agent-teams-ai/engineering-research/blob/e670caa8f93e410914c6c6ceb3ca72b5c62dbe9f/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-5)).
+
 ## Resolution
 
 Open. The first accepted ADR must be based on one complete reversible adapter
