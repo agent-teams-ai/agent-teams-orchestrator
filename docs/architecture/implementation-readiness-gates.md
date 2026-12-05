@@ -6,6 +6,7 @@ owner: architecture
 summary: Mandatory evidence gates that must pass before the first production orchestration vertical slice is implemented.
 related:
   - ADR-0117
+  - ADR-0121
   - ADR-0103
   - contract.migration.desktop-first-slice.v1
   - ADR-0071
@@ -136,6 +137,16 @@ Context, Run and Runtime capabilities have no implementation admission here.
 The current sandbox rows above and the five broader gate statuses are unchanged.
 Scoped implementation-start admission remains pending; an owning implementation
 must also satisfy the existing first-materialization role gate before acceptance.
+
+[ADR-0121](../decisions/0121-first-server-manifest-summary-profile.md) records the
+owner's three first-server manifest-summary selections: bounded metadata
+disclosure, one active Linux x64 Host with PostgreSQL reconciliation, and
+action-bound human confirmation for activation and executable changes.
+It does not pass an implementation gate or expand ADR-0103. Exact private
+authority/presence/freshness, O3/O4 schema/receipt/CAS/exclusion and restart
+contracts, common foundation qualification and the first-materialization role
+gate remain prerequisites. Broader OD-043, local materialization and the other
+pending ADRs retain their existing status.
 
 ## Incremental implementation route
 
