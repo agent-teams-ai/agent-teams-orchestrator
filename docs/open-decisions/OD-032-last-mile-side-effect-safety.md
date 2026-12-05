@@ -579,6 +579,44 @@ The pinned Mastra resume fills the continued run's request context from the
 resumer first, and from the starter only for keys the resumer did not send
 ([MS-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/18fd76e9774dabb0f4adf90afb2316d10d8f5fe3/docs/competitors/mastra-capability-audit-2026-12-05.md#mastra-ms-1)).
 
+## A reply never supplies the action's outcome (2026-12-05)
+
+A reply to a pending approval records only an enumerated decision. The
+outcome of an approved action comes only from the component that executed it.
+If a profile declares a caller-executed tool kind, its result is accepted only
+from the bound executor and is labelled caller-supplied in the Agent's context
+and the audit record. Runtime ADR-0091 keeps reply validation.
+
+Scenario: an Agent requests a gated deploy, and the reply carries a "success"
+result instead of a decision. The reply is refused, the request stays pending,
+and nothing reaches the Agent as the deploy's outcome.
+
+The pinned Letta approval response may carry a tool result for any pending
+call, including an approval-gated server tool; the result is persisted and the
+tool never runs ([LT-5 source audit](https://github.com/agent-teams-ai/engineering-research/blob/f54ad6de3e77cf6b507af53e3b54cbd13f82a385/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-5)).
+
+## A cut-off call reaches the Agent as unknown (2026-12-05)
+
+The request-identity section above defines what the Agent sees for a
+deduplicated call. When a mediated call times out, is cancelled or loses its
+acknowledgement inside a turn that continues, the Agent receives a typed
+"outcome unknown, being reconciled" result with no retry advice. A repeated call
+maps to the existing operation only through a verified recovery binding to its
+durable identity; equal payload in the same generation is insufficient. Without
+that binding, an ambiguous call stays pending for reconciliation. Distinct
+admitted additive operations remain distinct. A call refused before dispatch is
+reported as not performed and may be issued again. Runtime ADR-0006 and ADR-0092
+keep the runtime side.
+
+Scenario: a mediated comment call times out after dispatch. Recovery reuses its
+durable operation through the verified binding, and no second comment is
+dispatched.
+
+The pinned Letta reports a cancelled remote-sandbox call to the model as a
+transient failure to retry, and a local timeout as an ordinary error
+([LT-6 source audit](https://github.com/agent-teams-ai/engineering-research/blob/f54ad6de3e77cf6b507af53e3b54cbd13f82a385/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-6)). This route corrects LT-6's initial equality-based wording
+under the request-identity distinction above.
+
 ## Resolution
 
 Open. The first accepted ADR must be based on one complete reversible adapter
