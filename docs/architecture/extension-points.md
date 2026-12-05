@@ -8,6 +8,7 @@ related:
   - ADR-0074
   - ADR-0095
   - ADR-0096
+  - ADR-0121
   - ADR-0027
   - ADR-0116
   - ADR-0045
@@ -270,13 +271,19 @@ feature-owned extension points include:
 - projection builders;
 - SDK middleware.
 
-The first proposed Orchestrator integration is a read-only inspection summary of
+The selected first Orchestrator profile is a read-only inspection summary of
 an authorized sandbox manifest, using the projection-builder category. The
 existing Agent Context feature supplies the immutable source; a narrow proposed
 contribution port returns a bounded plain summary. OD-043 names the existing
 package, Control Host placement, implementation reservation and acceptance
-journey. This proposal does not expand ADR-0103's admitted behavior or transfer
-provider prompt formatting from AR.
+journey. [ADR-0121](../decisions/0121-first-server-manifest-summary-profile.md)
+selects six metadata fields with 4,096/2,048-byte UTF-8 input/output bounds, one
+authoritative active Linux x64 server Host with PostgreSQL reconciliation and
+human action-bound confirmation for activation, each new executable version and
+widening. Current authority remains required at every protected action.
+The remaining private contract, schema, presence/freshness and role proposals
+retain their implementation gates. This selection does not expand ADR-0103's
+admitted behavior or transfer provider prompt formatting from AR.
 
 For an independently distributed contribution, delivery includes verified
 installation, activation, useful invocation, update, disable/removal and restart
