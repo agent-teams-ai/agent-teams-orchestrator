@@ -154,6 +154,62 @@
         "source v3 rejects missing declared roots and unowned governed dist source"
       ],
       "kind": "test"
+    },
+    {
+      "file": "scripts/architecture/nested-feature-source.test.ts",
+      "names": [
+        "installed FMS Node runner qualifies real nested ownership and useful public behavior"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/architecture/nested-feature-source.test.ts",
+      "names": [
+        "nested source rejects a visible sibling importing child private implementation"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/architecture/nested-feature-source.test.ts",
+      "names": [
+        "nested source rejects external direct access to a grandchild public surface"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/architecture/nested-feature-source.test.ts",
+      "names": [
+        "nested source rejects a grandparent assembling the grandchild"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/architecture/nested-feature-source.test.ts",
+      "names": [
+        "nested source rejects republication that skips the direct child"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/architecture/nested-feature-source.test.ts",
+      "names": [
+        "nested source rejects application use of its own composition contract"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/architecture/nested-feature-source.test.ts",
+      "names": [
+        "nested source rejects an observed type-only sibling cycle without inventing a load cycle"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/architecture/nested-feature-source.test.ts",
+      "names": [
+        "nested source rejects an observed runtime load cycle between siblings"
+      ],
+      "kind": "test"
     }
   ],
   "exceptions": []
