@@ -227,6 +227,114 @@ without fabricated OCI artifacts or artifact installations. A package is not
 automatically an installed plugin; unsupported change profiles refuse or use an
 explicitly qualified controlled-restart path.
 
+#### First server experiment packet (proposed)
+
+The existing research and contract-fixture permission covers this experiment;
+it needs no additional approval to prepare its private candidate and rejecting
+fixtures. Select the existing server Control Host reservation,
+`apps/orchestrator-server`, one explicitly test-only Project and known
+first-party finite trusted Node contributions A and B. This is the first
+experiment profile, not production admission, a new Host, public SPI or a
+change to the required Fully Local scope. The pure summary owns no durable
+contribution state. Reuse the qualified EF, GM and LMU mechanisms through their
+installed exports; the experiment does not change Orchestrator's accepted pins.
+
+The [source observation at `2036153`](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/2036153d0588b2c67d4c41f00b926a7bf0f96278/packages/contexts/agent-context/src/features/sandbox-manifest/application/create-manifest-api.ts)
+has a real authorized `getManifest` implementation. Its consumer-owned
+`ManifestAuthorization` port is in
+`packages/contexts/agent-context/src/features/sandbox-manifest/application/ports/manifest-store.ts`.
+The read copies scope and input before awaiting authorization, then validates
+and copies the stored facts. It supplies no replaceable summary or final
+post-contribution disclosure check. At that source the server application is
+only a [catalog reservation](../../architecture/package-catalog.yaml), and the
+existing `agent_context.manifests` and outbox are manifest storage, not a Host
+installation/head/attempt repository.
+
+Agent Context owns the private semantic seam. Proposed source slots below are
+relative to `packages/contexts/agent-context/src/features/sandbox-manifest/`;
+they are not new public entrypoints or materialized files:
+
+| Responsibility | Proposed slot or existing integration point |
+| --- | --- |
+| Reduced input and bounded summary port | `application/ports/manifest-summary.ts` |
+| Authorized read, projection and final disclosure | `application/create-manifest-summary.ts` |
+| Mapping the admitted contribution to that private port | `adapters/outbound/extensions/manifest-summary.ts` |
+| Existing feature composition, after its foundation prerequisite | `composition/feature-module-factory.ts` |
+
+The independently assigned contract fixture uses
+`packages/contexts/agent-context/tests/features/sandbox-manifest/summary-contract.test.ts`,
+registered in the owning strict TypeScript test project and `specs:model` runner.
+It imports the same package's compiled implementation without a new public export.
+Subsequent feature tests belong in
+`packages/contexts/agent-context/tests/features/sandbox-manifest/`. Neither
+fixture placement nor a passing model admits production source slots.
+
+For the experiment, disclose only `name`, `workspace`, `agentProfileVersion`,
+`runPolicySnapshot`, optional `roleKey`, and `createdAt` from the authorized
+immutable manifest. Exclude `instructionRef`, `workSnapshotRef`, resolved
+source content, principal credentials and provider bindings. Bound the UTF-8
+encoding of the reduced JSON input to 4,096 bytes and the single plain-text
+string result to 2,048 bytes. Reject excess or malformed values without
+truncation or reinterpretation as markup; non-string results and unpaired
+Unicode surrogates are malformed. These are explicit candidate bounds
+for the fixture; the narrow production contract must accept or revise them.
+Summary text never becomes permission, activation or readiness evidence.
+
+Capture the original trusted request scope, call the existing authorized read,
+copy and freeze the reduced input, then invoke the contribution outside a
+database transaction. Validate its result and recheck current `context.read`
+through the same owning authorization port before disclosure. Bind the result
+to the original live Host request; a held A result may finish that admitted
+request while B serves new work, but cannot answer B's request or replace B's
+registration. Denied, indeterminate or unavailable authority discloses nothing.
+The required OD-012 profile still owns proof freshness, expiry and the finite
+interval between the last authority observation and disclosure; this proposal
+does not promise a zero-window revocation guarantee or a cached-allow fallback.
+
+Two useful disclosure choices remain for the owning production decision:
+
+| Choice | Benefit and principal limitation | U/N/C | P | T | Engineer-days |
+| --- | --- | --- | --- | --- | --- |
+| Versioned metadata above; selected for the experiment | Operators identify exact profile/policy inputs; those resource identifiers are disclosed | 8/8/3 | 150-300 | 200-400 | 2-4 |
+| Only `name`, `workspace`, `createdAt` | Smaller disclosure; cannot explain which profile or policy version was used | 7/8/2 | 120-250 | 150-300 | 2-3 |
+
+These are the two bounded alternatives within this reserved inspection scope.
+Scores are confidence in fitness, expected reliability within that scope and
+maintenance complexity out of ten; they are judgments, not measured uptime.
+P/T estimate only the incremental private port/use case/adapter and focused
+fixtures, with low estimate confidence. Days assume one engineer, qualified
+prerequisites and focused review. Exclude generated code, documentation,
+upstream mechanisms, IAM, O3/O4 storage, infrastructure and deployment; their
+existing owner cards remain budgeted once.
+
+Before dependent production code, the remaining owning records must resolve:
+
+| Owner | Concrete missing decision or evidence |
+| --- | --- |
+| Agent Context and OD-012 authority owners | Admit the summary disclosure fields/bounds and the exact current `context.read` authority/Target binding, proof expiry and read-freshness parameters. The sandbox synthetic authority and the separate Task-read candidate do not qualify this production read. |
+| Architecture/composition, O3/O4 | Record one Host-owned durable repository, schema/migration owner, installation scope and exact source paths within the selected app. Its protected transaction binds enablement/source incarnation, expected head revision, original attempt/payload and receipt. Do not repurpose Agent Context's manifest tables or create another grant authority. |
+| Composition and role owners | Materialize the existing server Control root and place drain/reconciliation handlers under the existing role map, with the required source/process evidence. An interactive handler cannot absorb a separately required background role. |
+| Foundation/adoption owners | Complete the selected installed dependency closure and the [common foundation gate](../architecture/implementation-readiness-gates.md#module-foundation-before-business-expansion). A private LMU fixture using newer GM packages does not adopt them in Orchestrator. |
+
+The narrow acceptance corpus uses independently authored expectations:
+
+| Case | Observable result |
+| --- | --- |
+| Fixed manifest and caller mutation during authorization | Literal expected summary, unchanged manifest, and original trusted read/disclosure scope |
+| Revoke after the read while the summary is held | No output; unavailable, expired or foreign authority also yields no disclosure |
+| Actual verified A/B overlap | Useful B serves new requests while held A remains coherent for its original request; stale A cannot replace B's exact registration |
+| Tampered, wrong-contract or substituted artifact | No candidate evaluation/effect, useful A preserved; equal GM plans cannot erase distinct artifact/configuration closure identity |
+| Lost CAS reply, racing writers or changed-payload replay | Original committed receipt or explicit conflict/unknown outcome; no second effect or independent authority |
+| Disable/remove and actual restart | No resurrection or lost unknown attempt, manifest and successor resources preserved, original drain/cleanup observed |
+
+The strongest authority counterexample is a valid initial read followed by
+revocation during contribution work: bypassing the final disclosure check must
+fail its witness after valid setup. The integration counterexample is a correct
+in-memory LMU reference with no durable Host owner: omitting the original-attempt
+or enablement fence must fail the committed/restarted baseline. Reuse upstream
+mechanism suites and add only these product-join witnesses; neither a model nor
+this packet closes O2-O5/O9, OD-012, OD-042 or OD-043.
+
 ### Product seams to establish before dependent implementation
 
 Feature-owned application ports remain independent of GM, EF, LMU, transport,
