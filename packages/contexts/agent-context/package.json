@@ -9,7 +9,7 @@
     "clean": "node -e \"const fs=require('node:fs'); for (const path of ['dist','.cache']) fs.rmSync(path, { recursive: true, force: true })\"",
     "prepack": "pnpm run clean && pnpm run build",
     "test": "tsc --project tsconfig.test.json --pretty false && node --test --test-concurrency=1",
-    "test:summary-contract": "pnpm run clean && pnpm run build && tsc --project tsconfig.test.json --pretty false && node --test --test-concurrency=1 tests/features/sandbox-manifest/summary-contract.test.ts",
+    "test:summary-contract": "pnpm run clean && pnpm run build && tsc --project tsconfig.test.json --pretty false && node --test --test-concurrency=1 tests/features/sandbox-manifest/summary-contract.test.ts tests/features/sandbox-manifest/summary-authority-contract.test.ts",
     "typecheck": "tsc --project tsconfig.json --noEmit --pretty false"
   },
   "agentTeamsArchitecture": {

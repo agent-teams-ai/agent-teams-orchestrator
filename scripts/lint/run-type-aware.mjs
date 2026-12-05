@@ -76,7 +76,10 @@ async function resolveTargets(cliArguments) {
 async function main() {
   const cliArguments = process.argv.slice(2);
   const advisory = cliArguments[0] === "--advisory";
-  const targets = await resolveTargets(advisory ? cliArguments.slice(1) : cliArguments);
+  const requestedPaths = advisory ? cliArguments.slice(1) : cliArguments;
+  const targets = await resolveTargets(
+    requestedPaths[0] === "--" ? requestedPaths.slice(1) : requestedPaths,
+  );
   let fileCount = 0;
   for (const target of targets) {
     fileCount += await countTypeScriptFiles(target);
