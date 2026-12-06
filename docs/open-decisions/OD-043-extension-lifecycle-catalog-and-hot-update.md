@@ -117,6 +117,16 @@ decision, a public SPI or production readiness. Common module migration, nested
 source enforcement and tooling activation remain with the composition/readiness
 owners and are budgeted once outside these dependent cards.
 
+The 6 December [private installed F7 qualification](../architecture/composition-and-dependency-injection.md#private-installed-nested-growth-qualification)
+passed its hosted 8/100/500 nested source, compiler and runtime series on PR #152
+source `e758fb171ea934af8e9989fe006fd65b015edcbf`. Both ordinary Linux lanes also
+completed the separate eight-entry and controlled worker-death identities.
+The composition owner retains the exact source, test merge, artifact and
+measurements, including earlier failures and the separate pending 1,000-entry
+row. This completes that private growth evidence; it does not supply F5 current
+product authority, active PostgreSQL query cancellation, an installed EF/LMU
+join, common artifact adoption or a production Host admission for these cards.
+
 ### Current upstream handoffs
 
 | Owner and source | Observed state | Orchestrator handoff |

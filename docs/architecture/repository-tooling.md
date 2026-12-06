@@ -834,9 +834,24 @@ frozen locks, inventories, receipts and raw stdout/stderr; installed
 `node_modules` directories are excluded. The 35-minute job envelope includes
 installation, the three separately bounded common rows and artifact upload;
 it does not raise any row or stage limit. A queued job or a partial artifact is
-not completed qualification. The persistent local-failure summaries, loss of
-the original temporary attempt trees and requirement for fresh results on the
-corrected source remain explicit in the owning F7 qualification record.
+not completed qualification.
+
+The selected common job `146127907623` in
+[Architecture run 47664049911](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47664049911)
+passed 8/100/500 on source `e758fb171ea934af8e9989fe006fd65b015edcbf` and clean
+test merge `0d8d2ff9c77f36845f37dbc103bfa37cbb35adc1`. The independent readback
+of artifact `15994245702` verified the exact size and stage order, recorded source
+and result hashes, native controls, runtime oracles and qualified guard cleanup.
+The owning F7 record above retains the exact tree, artifact digest and timings.
+Both ordinary Node 26 and Node 24 lanes completed the separate mandatory
+two-identity contract. Their preceding required completions were thirty quality
+identities, nine shared selector identities, two OD-043 selector identities,
+one installed Manifest outer identity enforcing its twelve-plus-two child
+contract, and eight OD-043 native identities. These counts come from the
+installed Foundation runner's exact contract validation, with no exceptions.
+The historical local failures, lost temporary attempt trees and earlier failed
+hosted artifacts remain explicit. The separate 1,000-entry route still requires
+its own passing execution and retained evidence.
 
 ### Extension lifecycle research tooling
 

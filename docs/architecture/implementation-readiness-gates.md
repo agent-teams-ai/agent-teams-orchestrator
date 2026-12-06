@@ -209,12 +209,12 @@ V1 still requires Managed, Standalone and Fully Local under ADR-0115.
 | --- | --- | --- |
 | Artifact and tool reconciliation | Proposed ADR-0118 cohort, immutable CMS/FMS identities, installed archive/peer/physical identity and complete TS >=7.0.2 closure; coherent tooling migration | Pending; current accepted 0.5.0 pins remain unchanged |
 | Real seam migration | Sandbox Manifest and every applicable materialized seam use one GM path; pure helpers classified explicitly; no Awilix or handwritten fallback graph | Pending |
-| Nested source conformance | Deepest ownership, visibility, direct-parent assembly, one-level republication, composition-only imports, type-use/load cycles and complete descriptor-map parity/conflicts | Construct activation blocked until real rejecting source fixtures pass |
-| Representative installed consumers | Same portable behavior in two independent test Hosts with their own drivers, adapters and lifetime owners; real nesting, meaningful profiles, public packed imports and independent optional/many wiring oracle | Private two-Host TEST qualification passed in PR #150 and on main; F7 nesting and common admission remain separate |
+| Nested source conformance | Deepest ownership, visibility, direct-parent assembly, one-level republication, composition-only imports, type-use/load cycles and complete descriptor-map parity/conflicts | Private F7 TEST fixture passed seven rejecting source controls, three compiler controls and the wrong-provider runtime control in PR #152; production construct adoption still requires its owning admission |
+| Representative installed consumers | Same portable behavior in two independent test Hosts with their own drivers, adapters and lifetime owners; real nesting, meaningful profiles, public packed imports and independent optional/many wiring oracle | Private two-Host TEST qualification passed in PR #150 and on main; private F7 nesting passed in PR #152; common admission remains pending |
 | Resources and repeated instances | Invalid wiring starts zero factories; runs isolate state; late setup, cancellation, borrowed inputs, raw work, original close, cleanup debt and retry retain correct ownership | Private installed TEST cases passed; common and product adoption remain pending |
 | Observation, commands and hooks | Real latest-state projection and load settlement; owner-defined hook order/failure; durable occurrences and current authorization cannot be lost through coalescing | Private projection, hook and settlement cases passed; F5 current-authority evidence remains open |
 | Native Effect | Installed native construction, typed failure/defect/interruption, provider sharing, private Layer and borrowed lifetime; dedicated native tests | Private native construction cases passed; active PostgreSQL cancellation is not qualified |
-| Representative hundreds of modules | 100- and 500-entry Orchestrator-shaped nested/complete-map source fixtures on the supported compiler, with fixed measured budgets and actual source gates | Pending; local 8/100 passed, but 500 failed during compilation and requires fresh hosted qualification |
+| Representative hundreds of modules | 100- and 500-entry Orchestrator-shaped nested/complete-map source fixtures on the supported compiler, with fixed measured budgets and actual source gates | Private installed common 8/100/500 series passed on PR #152 source `e758fb1`, with retained source, compiler, runtime and cleanup evidence; common foundation admission remains pending |
 
 The [private installed Manifest qualification](composition-and-dependency-injection.md#private-installed-manifest-qualification)
 passed the bounded F3–F6 TEST route with a distinct consumer,
@@ -228,22 +228,31 @@ the F5 current-authority row open; native construction interruption does not
 qualify cancellation of an active PostgreSQL query. This candidate does not
 close the common foundation or profile-execution gate by itself.
 
-The separate larger-growth target is 1,000 entries, with its own compiler,
-runtime/source envelope and declared limits. The
-[recorded F7 checkpoint](composition-and-dependency-injection.md#private-installed-nested-growth-qualification)
-records a failed local 500-entry compiler stage and a separate 1,000-entry
-source-stage timeout; neither is a pass for the corrected source. The explicit
-common CLI runs 8, 100 and 500 in order; `--1000` selects only the separate row.
-Its qualification remains pending. It is outside
-the common acceptance table and does not block that table's 500-entry target;
-support at 1,000 cannot be claimed until its own evidence passes.
+The [F7 qualification record](composition-and-dependency-injection.md#private-installed-nested-growth-qualification)
+binds the successful hosted common series to source
+`e758fb171ea934af8e9989fe006fd65b015edcbf`, its clean test merge, Architecture
+run `47664049911` and independently read artifact `15994245702`. The 500-entry
+row completed in 54.661 seconds, including its 23.799-second source stage;
+the original 60/180/120/600-second stage and row caps remain unchanged.
+Both ordinary Linux lanes also completed the required eight-entry and
+controlled worker-death identities. Earlier local and hosted failures remain
+recorded against their original sources.
 
-The [current source review](../research/orchestrator-full-foundation-review-2026-11-26.md#scale-and-source-enforcement)
-finds new upstream 500-entry team-map and packed 1,000-declaration evidence. It
-does not close the older difficult inherited/nested fixture that timed out at
-500. Re-run that shape with the current complete descriptor-union recipe;
-retain both the original result and the corrected receipt. No private compiler,
-wiring cast, weaker map or silently increased timeout can substitute for proof.
+The separate larger-growth target is 1,000 entries, with its own compiler,
+runtime/source envelope and declared limits. The explicit common CLI runs
+8, 100 and 500 in order; `--1000` selects only the separate row. That row
+still has only a failed local source-stage attempt and awaits its own passing
+hosted result. It is outside the common acceptance table and does not block
+that table's qualified private 500-entry target; support at 1,000 cannot be
+claimed until its own evidence passes.
+
+The [26 November source review](../research/orchestrator-full-foundation-review-2026-11-26.md#scale-and-source-enforcement)
+retains upstream 500-entry team-map and packed 1,000-declaration evidence, as
+well as the older difficult inherited/nested timeout. The later F7 result
+qualifies the maintained nested complete-descriptor-union fixture on its exact
+installed cohort; it does not turn those historical failures into passes.
+No private compiler, wiring cast, weaker map or silently increased timeout
+can substitute for the actual source, compiler and runtime evidence.
 
 Measure feature, entry, group, package, source depth, graph depth and execution
 counts separately. Reviewed Assembly limits include group depth 16, 4,096 total
