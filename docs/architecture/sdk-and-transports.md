@@ -61,6 +61,40 @@ Clients and scoped subclients are immutable and safe for concurrent use. The
 internal backend is shared by composition, but environment detection never
 silently changes transport, scope, or credential behavior.
 
+## Universal SDK Service profile alignment
+
+Orchestrator follows the **S — service SDK** profile in the
+[organization Universal SDK engineering standard](https://github.com/agent-teams-ai/.github/blob/main/docs/universal-sdk-standard.md).
+This is a local architecture/adoption record, not a claim that the proposed
+public SDK package is already released or that every transport/target is
+qualified.
+
+- **Owner:** Orchestrator owns its API semantics, command identity, operation
+  lifecycle, authorization metadata, versioning, pagination/subscription
+  behavior and idiomatic capability facade. Runtime and product domains remain
+  independently owned.
+- **Contract/generation:** feature-owned Protobuf/Buf and JSON Schema remain
+  canonical for their distinct audiences. Generated Connect/Protobuf stubs stay
+  behind feature mappers; the root SDK exposes the handwritten facade and
+  curated models. The accepted ADRs below remain authoritative.
+- **Shared development route:** the repository pins Engineering Foundation
+  `4.2.2`, FMS `0.4.3` and Stack `0.3.1` as development tooling. Foundation
+  is not imported by product runtime or exposed as a public SDK dependency.
+- **Qualification:** generated schema compatibility, actual service behavior,
+  installed packed-consumer ergonomics, Node/browser/native target claims and
+  release compatibility are separate gates. A proposed method or transport
+  table is not E2E evidence.
+- **No duplication:** use Foundation's existing package/public-API/pack and
+  applicable SDK generation observation mechanisms. Do not add a second
+  generator, generic RPC facade, common business model or per-language package
+  without a concrete owner requirement.
+
+Current stage: architecture and contract design. The public package and its
+consumer qualification remain pending the owning implementation and release
+gates. Identity's Service profile adoption demonstrates the shared generated
+output observation mechanism; it does not transfer Identity's contract or
+authentication semantics to Orchestrator.
+
 ## Responsibilities
 
 An SDK may own:
