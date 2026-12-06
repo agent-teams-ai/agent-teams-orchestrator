@@ -34,6 +34,15 @@ async function runSourceCheck(root: string, size: number, mode: "baseline" | "co
   assert.equal(result.status, 0, `${JSON.stringify({ status: result.status, signal: result.signal })}\n${await readFile(stdoutPath, "utf8")}\n${await readFile(stderrPath, "utf8")}`);
   const report = await readRecord(outputPath);
   assert.equal(report["status"], "passed");
+  const checkpoint = await readRecord(`${outputPath}.fms-checkpoint.json`);
+  assert.equal(checkpoint["schemaVersion"], 1);
+  assert.equal(checkpoint["status"], "fms-only-passed");
+  assert.equal(checkpoint["size"], size);
+  const timings = report["stageTimings"];
+  assert.ok(timings !== null && typeof timings === "object" && !Array.isArray(timings));
+  assert.equal(checkpoint["fmsWallMs"], (timings as Record<string, unknown>)["fmsWallMs"]);
+  assert.ok(typeof checkpoint["fmsWallMs"] === "number" && Number.isFinite(checkpoint["fmsWallMs"]));
+  assert.ok(typeof (timings as Record<string, unknown>)["graphWallMs"] === "number");
   assert.deepEqual(await treeIdentity(join(root, "src")), before);
   return { ...report, source: before };
 }
