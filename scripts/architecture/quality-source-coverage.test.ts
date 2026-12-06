@@ -757,12 +757,11 @@ test("installed typed gate rejects an unknown assertion bridge by default", asyn
     assert.equal(
       baseline.status,
       0,
-      JSON.stringify({
-        outcome: baselineReport["outcome"],
-        diagnosticCount: baselineDiagnostics.length,
-        diagnostics: baselineDiagnostics.slice(0, 15),
-        stderr: baseline.stderr,
-      }),
+      // The mandatory test runner truncates long assertion payloads; preserve
+      // all rule identities in a compact failure message without changing PASS.
+      `baseline:${baselineDiagnostics.length} ${[
+        ...new Set(baselineDiagnostics.map(({ ruleId }) => String(ruleId))),
+      ].join(",")}; first=${String(baselineDiagnostics[0]?.["message"] ?? "").slice(0, 90)}`,
     );
     await writeFile(
       join(root, source),
