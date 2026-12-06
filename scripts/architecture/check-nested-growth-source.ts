@@ -119,8 +119,18 @@ async function qualifySource(root: string, size: number) {
   const started = performance.now();
   const report = await checkFeatureModuleOnDisk(configuration);
   assertPositive(report, size);
+  const fmsWallMs = performance.now() - started;
+  // This checkpoint is deliberately not a successful source-stage receipt.
+  // If the external source deadline kills this child during graph observation,
+  // retained evidence still distinguishes completed FMS validation from an
+  // unfinished source graph. No timeout or acceptance criterion changes.
+  await writeFile(`${outputPath}.fms-checkpoint.json`, `${JSON.stringify({
+    schemaVersion: 1, status: "fms-only-passed", size, fmsWallMs,
+  })}\n`, { flag: "wx" });
+  const graphStarted = performance.now();
   const graph = await observeSourceGraph({ consumerRoot: root, roots: ["src"] });
   assertComplete(graph);
+  const graphWallMs = performance.now() - graphStarted;
   const expected = record(expectations["inventory"]);
   assert.deepEqual(graph.files, expectations["paths"]);
   assert.equal(graph.files.length, expected["sourceFiles"]);
@@ -129,7 +139,8 @@ async function qualifySource(root: string, size: number) {
   assert.equal(graph.external.length, expected["externalImports"]);
   assert.ok(graph.external.every((edge) => ["@get-modular/core", "@get-modular/assembly"].includes(edge.specifier)));
   const topology = observedPredecessors(graph, size);
-  return { status: "passed", size, wallMs: performance.now() - started, configuration, report, graph, topology,
+  return { status: "passed", size, wallMs: performance.now() - started,
+    stageTimings: { fmsWallMs, graphWallMs }, configuration, report, graph, topology,
     limit: "Observed nested source with the installed FMS Node runner; bare packages remain external facts until native installed compiler/runtime qualification." };
 }
 
