@@ -754,7 +754,7 @@ match the trusted base before omission. Uncommitted inputs, missing history,
 changed controls, unmatched inputs and affected inputs select the whole suite.
 Only a complete independent change may omit it.
 
-Seven required real-Git and owner-map identities exercise this selection in
+Nine required real-Git and owner-map identities exercise the shared selection in
 `pnpm quality:selection:test`, which remains part of root strict checking. The
 Manifest singleton contract is separate from the original thirty mandatory
 quality identities. Its public Foundation runner propagates nonzero exit,
@@ -762,6 +762,79 @@ signals, missing completion, skipped identities and failed tests. The selected
 outer test requires all twelve batch and two request identities and compares
 the separate installations. PostgreSQL environment failure remains a failed
 qualification, with no local transport substitution or shortened contract.
+
+### Installed nested growth tests
+
+The [private F7 qualification](composition-and-dependency-injection.md#private-installed-nested-growth-qualification)
+uses the existing Manifest archive and frozen TEST consumer templates. Maintained
+source stays in the owning package's strict test project and complete source
+census. The root-owned `scripts/architecture/check-nested-growth-source.ts`
+imports the public Foundation and FMS APIs from the root's declared development
+dependencies; the nested driver passes independent oracle expectations through
+its bounded subprocess protocol. Source, compiler and runtime controls keep
+their original owners and rejecting assertions.
+
+`pnpm qualification:nested-growth` selects two separate mandatory identities
+through the shared native selector: the original eight-entry source/compiler/
+runtime case and `nested growth guard retains group custody when its worker
+dies with a live native descendant`. The contract has no exceptions. Its
+guard witness qualifies controlled worker death and cleanup by the still-live
+Linux TEST group owner; unexpected guard death leaves cleanup unqualified.
+The two owner-map selector tests remain a separate contract. These bounded
+witnesses are separate from the explicit owning growth commands:
+
+```bash
+pnpm architecture:nested-growth /absolute/new-common-output
+pnpm architecture:nested-growth /absolute/new-thousand-output --1000
+```
+
+The first command runs 8, 100 and 500 sequentially; the second runs only 1,000.
+Each requires a fresh absolute output directory and retains every attempted
+row. A successful smaller row cannot replace a failed or unexecuted larger row.
+The supervisor enforces 60/180/120-second source/compiler/runtime stage limits
+and a 600-second whole-row limit. Tool versions, source inputs, cold output,
+incremental edits and actual process outcomes remain recorded separately.
+
+[Architecture CI](../../.github/workflows/architecture.yml) owns the hosted
+`Nested Growth (common)` job on pull requests and pushes to main. Its
+`scripts/ci/run-nested-growth-series.ts` launcher uses `selectNative` with
+`nestedGrowthSeriesInputs`. That map reuses the `nestedGrowthInputs` owner
+predicates and binds the trusted pair `nested-growth-selection.ts` and
+`run-nested-growth-series.ts`. Selection runs before the output root is created.
+An automatic change may omit execution only
+when the complete input comparison proves independence; changed controls,
+unknown inputs or incomplete history select the series. An omitted series
+records `not-affected`, never a completed common-series result.
+
+Manual `workflow_dispatch` accepts `nested_growth_target` with `common` as the
+default and `1000` as the separate choice. Manual common and
+`Nested Growth (1000)` force execution through the same launcher; the latter
+passes `--1000` to the owning measurement route for the exact selected revision.
+A selected series requires a zero child exit and successful rows in the expected
+size order. Each native result must have `completeStages: true`, a passed report,
+`custodyQualified: true` and zero worker exit. Its source head must match the
+actual checkout and its working status must be clean. `execution.json` retains
+the SHA-256 of each checked result. A failed stage cannot continue as success.
+The 1,000-entry result remains outside common acceptance.
+
+The fresh artifact root under `F7_EVIDENCE_DIRECTORY` retains `selection.json`
+and `execution.json`. A selected attempt receives a fresh child directory,
+`series`, containing `series.json` and the original attempt trees. A proven
+independent automatic change retains its selection receipt and an execution
+status of `not-affected`, without claiming that any row ran or passed.
+
+The workflow always attempts to upload
+`nested-growth-${target}-${github.sha}-${github.run_attempt}`, including after
+failure. The attempt suffix preserves previous failed-run artifacts without
+overwrite. Retention is 21 days and missing evidence fails the upload. Artifacts
+retain attempted subjects, generated sources, emitted outputs, package archives,
+frozen locks, inventories, receipts and raw stdout/stderr; installed
+`node_modules` directories are excluded. The 35-minute job envelope includes
+installation, the three separately bounded common rows and artifact upload;
+it does not raise any row or stage limit. A queued job or a partial artifact is
+not completed qualification. The persistent local-failure summaries, loss of
+the original temporary attempt trees and requirement for fresh results on the
+corrected source remain explicit in the owning F7 qualification record.
 
 ### Extension lifecycle research tooling
 

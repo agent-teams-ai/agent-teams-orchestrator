@@ -5,6 +5,16 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
+    inputs:
+      nested_growth_target:
+        description: Bounded nested growth target
+        type: choice
+        required: true
+        default: common
+        options:
+          - common
+          - "1000"
 
 permissions:
   contents: read
@@ -12,10 +22,48 @@ permissions:
 concurrency:
   # Cancel stale PR heads only. A new main commit must not erase prior
   # exact-SHA compatibility evidence while it is queued or in progress.
-  group: architecture-${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.sha }}
+  group: architecture-${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.sha }}-${{ github.event_name == 'workflow_dispatch' && inputs.nested_growth_target || 'automatic' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  nested-growth:
+    name: Nested Growth (${{ inputs.nested_growth_target || 'common' }})
+    runs-on: ubuntu-24.04
+    # Three common rows retain their individual 600-second whole-run caps.
+    # This job also allows for installation and retained-evidence upload.
+    timeout-minutes: 35
+    env:
+      F7_GROWTH_TARGET: ${{ github.event_name == 'workflow_dispatch' && inputs.nested_growth_target || 'common' }}
+      F7_EVIDENCE_DIRECTORY: ${{ runner.temp }}/f7-nested-growth
+      NATIVE_BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+      NATIVE_CANDIDATE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 11.28.10
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: bash scripts/ci/check-frozen-peer-enforcement.sh
+      - run: pnpm install --frozen-lockfile --config.engine-strict=true --strict-peer-dependencies && pnpm peers check
+      - name: Run selected bounded nested growth
+        run: node scripts/ci/run-nested-growth-series.ts "$F7_EVIDENCE_DIRECTORY" "$F7_GROWTH_TARGET"
+      - name: Retain nested growth evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nested-growth-${{ env.F7_GROWTH_TARGET }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.F7_EVIDENCE_DIRECTORY }}
+            !${{ env.F7_EVIDENCE_DIRECTORY }}/**/node_modules/**
+          if-no-files-found: error
+          retention-days: 21
+
   architecture:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

@@ -542,11 +542,27 @@ replay, and changed-payload refusal. The contention case waits for both database
 waiters before releasing the lock. Sibling installations and unrelated owner
 data remain part of the assertions.
 
-These cases still require successful execution on the exact reviewed source.
-The local 6 December attempt failed during PostgreSQL setup because the execution
-environment denied its Unix-domain socket; it did not reach the SQL assertions.
-The required runner retained all eight failures and a nonzero result. Strict
-compilation, typed lint and source review do not replace that native gate.
+The native experiment passed on 6 December 2026 in
+[PR #151](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/151),
+source `91388340fabaf6a5d3c129244744cd7474473f6f`, and again on merged main
+`1b51b7dfa2d74d574da064590950aac549bad24d`. Both have tree
+`d8fef97f02e159f89a7e175b45cf5401a94800c1`. Both Linux Node 26 and Node 24 lanes
+selected and completed all eight PostgreSQL identities and both exact OD-043
+selector identities, following the complete preceding repository gates.
+
+| Subject | Architecture | Documentation | Documentation Protocol |
+| --- | --- | --- | --- |
+| Reviewed PR source | [47654266443](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47654266443) | [47654266492](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47654266492) | [47654266723](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47654266723) |
+| Merged main | [47656066821](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47656066821) | [47656066809](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47656066809) | [47656067067](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47656067067) |
+
+All listed runs passed. The exact required contract has no exceptions; the
+installed runner validates its test events before emitting the eight and two
+completion counts. Successful stdout retains those counts rather than individual
+raw test events. The actual fixture used `/usr/lib/postgresql/16/bin`; these
+results do not qualify a bundled PostgreSQL release. The earlier local attempt
+failed during Unix-socket setup before application SQL; it supplied no native
+SQL qualification. Compilation, typed lint and source review alone would not
+replace these hosted native executions.
 
 The original request is deliberately an opaque TEST binding in this increment.
 The next actual installed-LMU join must preserve the complete public

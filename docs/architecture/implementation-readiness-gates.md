@@ -210,25 +210,31 @@ V1 still requires Managed, Standalone and Fully Local under ADR-0115.
 | Artifact and tool reconciliation | Proposed ADR-0118 cohort, immutable CMS/FMS identities, installed archive/peer/physical identity and complete TS >=7.0.2 closure; coherent tooling migration | Pending; current accepted 0.5.0 pins remain unchanged |
 | Real seam migration | Sandbox Manifest and every applicable materialized seam use one GM path; pure helpers classified explicitly; no Awilix or handwritten fallback graph | Pending |
 | Nested source conformance | Deepest ownership, visibility, direct-parent assembly, one-level republication, composition-only imports, type-use/load cycles and complete descriptor-map parity/conflicts | Construct activation blocked until real rejecting source fixtures pass |
-| Representative installed consumers | Same portable behavior in two independent test Hosts with their own drivers, adapters and lifetime owners; real nesting, meaningful profiles, public packed imports and independent optional/many wiring oracle | Pending |
-| Resources and repeated instances | Invalid wiring starts zero factories; runs isolate state; late setup, cancellation, borrowed inputs, raw work, original close, cleanup debt and retry retain correct ownership | Pending |
-| Observation, commands and hooks | Real latest-state projection and load settlement; owner-defined hook order/failure; durable occurrences and current authorization cannot be lost through coalescing | Pending |
-| Native Effect | Installed native construction, typed failure/defect/interruption, provider sharing, private Layer and borrowed lifetime; dedicated native tests | Pending; Promise smoke/isolation is not native evidence |
-| Representative hundreds of modules | 100- and 500-entry Orchestrator-shaped nested/complete-map source fixtures on the supported compiler, with fixed measured budgets and actual source gates | Pending; 500 is the proposed common-foundation target |
+| Representative installed consumers | Same portable behavior in two independent test Hosts with their own drivers, adapters and lifetime owners; real nesting, meaningful profiles, public packed imports and independent optional/many wiring oracle | Private two-Host TEST qualification passed in PR #150 and on main; F7 nesting and common admission remain separate |
+| Resources and repeated instances | Invalid wiring starts zero factories; runs isolate state; late setup, cancellation, borrowed inputs, raw work, original close, cleanup debt and retry retain correct ownership | Private installed TEST cases passed; common and product adoption remain pending |
+| Observation, commands and hooks | Real latest-state projection and load settlement; owner-defined hook order/failure; durable occurrences and current authorization cannot be lost through coalescing | Private projection, hook and settlement cases passed; F5 current-authority evidence remains open |
+| Native Effect | Installed native construction, typed failure/defect/interruption, provider sharing, private Layer and borrowed lifetime; dedicated native tests | Private native construction cases passed; active PostgreSQL cancellation is not qualified |
+| Representative hundreds of modules | 100- and 500-entry Orchestrator-shaped nested/complete-map source fixtures on the supported compiler, with fixed measured budgets and actual source gates | Pending; local 8/100 passed, but 500 failed during compilation and requires fresh hosted qualification |
 
-The [private installed Manifest candidate](composition-and-dependency-injection.md#private-installed-manifest-qualification)
-implements the bounded F3–F6 qualification route with a distinct TEST consumer,
+The [private installed Manifest qualification](composition-and-dependency-injection.md#private-installed-manifest-qualification)
+passed the bounded F3–F6 TEST route with a distinct consumer,
 two independent Host drivers, exact registry peers and a packed owning feature.
 Its strict source and frozen installation checks are separate from its required
-twelve-plus-two behavioral identities. PostgreSQL execution for the final
-candidate remains pending in the ordinary hosted gate because the local managed
-environment refuses Unix-socket creation. Synthetic TEST authorization leaves
+twelve-plus-two behavioral identities. PR #150 source `5a600d2` and merged main
+`7440638` both passed the required native PostgreSQL execution in Node 26 and
+Node 24; the linked qualification record binds the exact sources and runs.
+Synthetic TEST authorization leaves
 the F5 current-authority row open; native construction interruption does not
 qualify cancellation of an active PostgreSQL query. This candidate does not
 close the common foundation or profile-execution gate by itself.
 
 The separate larger-growth target is 1,000 entries, with its own compiler,
-runtime/source envelope and declared limits. Its status is pending. It is outside
+runtime/source envelope and declared limits. The
+[recorded F7 checkpoint](composition-and-dependency-injection.md#private-installed-nested-growth-qualification)
+records a failed local 500-entry compiler stage and a separate 1,000-entry
+source-stage timeout; neither is a pass for the corrected source. The explicit
+common CLI runs 8, 100 and 500 in order; `--1000` selects only the separate row.
+Its qualification remains pending. It is outside
 the common acceptance table and does not block that table's 500-entry target;
 support at 1,000 cannot be claimed until its own evidence passes.
 

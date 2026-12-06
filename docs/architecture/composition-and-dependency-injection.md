@@ -390,10 +390,11 @@ inventories. A module is not automatically a package, service or plugin.
 
 ### Common foundation task cards
 
-Cards below name proposed implementation work, not executed evidence. New source
-uses ordinary strictly checked `.ts`. No production path is created in this
-planning change. Each implementation PR binds exact files, test identities and
-an evidence location to its owner before materialization.
+Cards below define the required implementation scope and exits, not completion
+claims. The private qualification records below bind executed TEST evidence to
+its exact sources. New source uses ordinary strictly checked `.ts`. Each
+implementation PR binds exact files, test identities and an evidence location
+to its owner before materialization; TEST evidence does not admit production.
 
 F0–F7 form the common gate, using existing admitted seams and substantive test
 consumers. The role and dynamic cards F8/F9 below are separate dependent gates;
@@ -504,11 +505,93 @@ call, and owns no acquired process, connection or subscription. Its present
 implementation has no independently selected construction graph to migrate.
 A future owning Host composes its real adapters when that seam is materialized.
 
-The full installed Host result remains pending until the exact candidate passes
-its required PostgreSQL execution. The current local managed environment refuses
-PostgreSQL Unix-socket creation before application SQL; this is an environment
-failure. Hosted execution must close that row without changing the fixture or
-transferring unrelated PostgreSQL-version evidence.
+The bounded installed Host qualification passed on 6 December 2026 in
+[PR #150](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/150),
+source `5a600d23561c8ce374e13cedda5817bd7b3eb7d6`, and again on merged main
+`7440638957acc46ff28e36c0e7353d94b89c72f3`. Their source trees match. Both Linux
+Node 26 and Node 24 lanes completed the mandatory outer identity, which requires
+all twelve batch and two request identities without exceptions, equal archive
+and frozen-lock receipts, and distinct physical installed public roots.
+
+| Subject | Architecture | Documentation | Documentation Protocol |
+| --- | --- | --- | --- |
+| Reviewed PR source | [47652352419](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47652352419) | [47652352265](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47652352265) | [47652352586](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47652352586) |
+| Merged main | [47654142932](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47654142932) | [47654142950](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47654142950) | [47654143317](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47654143317) |
+
+All listed runs passed. Each Linux Architecture lane also completed the thirty
+quality and seven shared selector identities before the installed qualification.
+The actual native fixture used `/usr/lib/postgresql/16/bin`. The outer runner's
+success proves its child completion and receipt assertions; it does not expose
+the child stdout or diagnostic receipt JSON as independently retained CI
+artifacts. Earlier local Unix-socket setup failures remain failed attempts and
+do not replace these hosted results. This closes the private two-Host TEST row,
+while the current-authority, active PostgreSQL cancellation, production artifact
+adoption and common foundation limitations above remain in force.
+
+### Private installed nested growth qualification
+
+F7 extends the same installed TEST cohort with an Orchestrator-shaped nested
+feature tree and complete descriptor maps. The maintained fixture uses the
+public Foundation source facts and FMS checks through one repository-owned
+checker. Its independent oracle retains the whole generated source census,
+seven rejecting source controls with restoration, three rejecting compiler
+controls and the wrong-provider runtime control. No second parser or alternative
+assembly graph supplies acceptance.
+
+The [owning tooling route](repository-tooling.md#installed-nested-growth-tests)
+runs the common series in order: 8, 100, then 500 entries. The eight-entry row
+qualifies the rejecting controls; the larger rows retain the actual nested and
+complete-map shape. Compiler measurements distinguish cold output, unchanged
+incremental compilation, a leaf edit and a shared-contract edit. Source checking,
+compiler diagnostics and runtime observations remain separate evidence. Fixed
+limits are 60 seconds per source stage, 180 seconds per compiler stage,
+120 seconds per runtime stage and 600 seconds for each complete row.
+
+Two separate mandatory identities protect the eight-entry qualification and
+controlled worker-death cleanup, with no exceptions. A live Linux TEST guard
+retains ownership of its process group when the worker dies with a live native
+descendant, then terminates that same group itself. The rejecting witness
+observes the original descendant's identity and stopped heartbeat. Unexpected
+guard death or a missing cleanup handshake leaves descendant cleanup
+unqualified; this bounded mechanism does not establish product execution
+custody or external containment.
+
+The local 6 December checkpoint
+`ffe34f822ac1df783ffcacce850e5b8b49ba8b03` retained these outcomes before the
+subsequent supervisor correction. The corrected source requires fresh hosted
+qualification:
+
+| Recorded local attempt | Actual result | Qualification limit |
+| --- | --- | --- |
+| `common-ffe34f8`, 8 entries | Passed the bounded source, compiler and runtime controls | Evidence for that checkpoint only |
+| `common-ffe34f8`, 100 entries | Passed source, compiler and runtime measurements | Evidence for that checkpoint only |
+| `common-ffe34f8`, 500 entries | Source stage passed in 52.838 seconds; cold compiler ended with `SIGKILL` after 6.609 seconds | Failed; runtime was not reached |
+| `thousand-ffe34f8`, 1,000 entries | Generated 7,013 source files; source stage reached its 60-second deadline | Failed; compiler and runtime were not reached |
+
+The original attempt trees and raw logs under
+`/home/agent/f7-qualification-tmp` were lost during an environment reconnect.
+The persistent recovery summary `native-attempts-before-guard.json` records
+the observed outcomes, source bindings, timings and original record hashes,
+including the earlier 500-entry source timeout at
+`ec5de5ab379ef0841762154425d09c33a5f48b72`. These historical summaries do not
+replace complete retained native artifacts. A successful source-only diagnostic
+replay does not qualify the complete row or establish the cause of an earlier
+timeout. Fresh hosted results must bind the exact corrected source and preserve
+failure artifacts before the 500-entry common row can pass. The separate
+`--1000` route has its own result and cannot be inferred from common-series
+success. Neither route changes production pins, accepts ADR-0118 or qualifies
+a product Host.
+
+At corrected supervisor source `56d23b1807962d4d60713ca056f706b9456e04a2`, the
+standalone controlled worker-death witness passed. The full owning
+`qualification:nested-growth` attempt then ended with `SIGKILL` after
+6.670 seconds, without a completed stage for the eight-entry row. The persistent
+`required-two-56d23b1-failure.json` and `guard-independent-review.json` summaries
+retain that outcome, the original record hashes and the controlled witness
+readback; the full local attempt trees and raw logs are no longer available.
+A standalone witness does not complete the two-identity contract. Fresh hosted
+execution of both identities and the common series is still required on the
+integrated source.
 
 ### State, lifetime and upgrade boundaries designed now
 
