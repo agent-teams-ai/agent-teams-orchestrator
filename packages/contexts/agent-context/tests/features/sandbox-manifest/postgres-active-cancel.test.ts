@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import type { PoolClient } from "pg";
+import { Pool, type PoolClient } from "pg";
+import { join } from "node:path";
 import { ownedPostgres } from "./pg-fixture.ts";
 
 const delay = (ms: number): Promise<void> =>
@@ -21,6 +22,7 @@ test(
     const cluster = await ownedPostgres();
     let target: PoolClient | undefined;
     let sibling: PoolClient | undefined;
+    let foreign: Pool | undefined;
     let pending: Promise<unknown> | undefined;
     let queryInFlight = false;
     let pid: number | undefined;
@@ -31,6 +33,8 @@ test(
       pid = row?.pid;
       assert.equal(typeof pid, "number");
       assert.ok(pid !== undefined);
+      await cluster.owner.query("CREATE ROLE test_foreign LOGIN NOSUPERUSER NOBYPASSRLS NOINHERIT");
+      foreign = new Pool({ host: join(cluster.root, "socket"), user: "test_foreign", database: "postgres", max: 1 });
       assert.equal(
         (await target.query<{ role: string }>("SELECT current_user AS role")).rows[0]?.role,
         "test_runtime",
@@ -74,6 +78,16 @@ test(
       }
       assert.ok(observed, "the selected backend must be executing the tagged query");
 
+      await assert.rejects(
+        foreign.query("SELECT pg_cancel_backend($1)", [pid]),
+        { code: "42501" },
+        "unrelated role must not cancel the current runtime query",
+      );
+      assert.equal(
+        (await cluster.owner.query<{ state: string }>("SELECT state FROM pg_stat_activity WHERE pid=$1", [pid]))
+          .rows[0]?.state,
+        "active",
+      );
       assert.equal((await sibling.query<{ healthy: number }>("SELECT 7 AS healthy")).rows[0]?.healthy, 7);
       const startedCancel = performance.now();
       const cancelled = (
@@ -106,6 +120,7 @@ test(
       }
       target?.release();
       sibling?.release();
+      await foreign?.end();
       await cluster.stop([cluster.owner, cluster.runtime]);
     }
   },
