@@ -14,6 +14,10 @@ const consumerPackage = "packages/contexts/agent-context";
 const consumerPacket = `${consumerPackage}/tests/qualification/sandbox-manifest`;
 const postgresFixture = "tests/features/sandbox-manifest/pg-fixture.ts";
 
+function sha512Integrity(bytes: Buffer): string {
+  return `sha512-${createHash("sha512").update(bytes).digest("base64")}`;
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
@@ -78,9 +82,8 @@ export async function materializeManifestConsumer(root: string, artifact: string
   await cp(join(packetRoot, "consumer-package.json"), join(root, "package.json"));
   const reviewedLock = await readFile(join(packetRoot, "consumer-lock.yaml"), "utf8");
   const localArchive = join(root, "artifacts/agent-context.tgz");
-  const digest = (bytes: Buffer) => `sha512-${createHash("sha512").update(bytes).digest("base64")}`;
-  const originalIntegrity = digest(await readFile(artifact));
-  assert.equal(digest(await readFile(localArchive)), originalIntegrity);
+  const originalIntegrity = sha512Integrity(await readFile(artifact));
+  assert.equal(sha512Integrity(await readFile(localArchive)), originalIntegrity);
   // Bind only this newly packed *local* archive; retain every reviewed
   // registry integrity in the frozen private consumer lock unchanged.
   const localResolution =
