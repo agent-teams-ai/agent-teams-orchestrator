@@ -613,6 +613,50 @@ worker-death identities before emitting its completion count of two; the
 contract has no exceptions. This completes the bounded common growth and
 guard-witness evidence without changing the common foundation admission gate.
 
+#### Merged main and separate growth result — 6 December 2026
+
+[PR #152](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/152)
+merged as `d463ab75478badf8fa1ec51689cbac418b1c462e`, with tree
+`e557eaa4a76eaeac1846373519f9c8013b7fdd5f`. The final PR head
+`eb1ce811730e6cd5a4fb3619208af343cf9a6cd2` and clean test merge
+`6e4ebf40d1476ddbf8820fb32c260167c32ffc48` have that same tree.
+Its final PR common artifact `15995075470` was independently read in full,
+including after recovery from a disconnected local executor; no CI rerun was
+needed to recover the retained evidence.
+
+The merged-main common job `146136755047` in
+[Architecture run 47666874312](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47666874312)
+also passed the exact selected 8/100/500 series. The downloaded
+[artifact 15995486047](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47666874312/artifacts/15995486047)
+has SHA-256 `570b8ccc4d8da327a6b32fac0175b731c3e37911537cc884c407400fafe7e9ed`.
+Independent readback verified all source, result, stage and runtime bindings,
+the original generated and emitted bytes, rejecting controls, source restoration
+and qualified live-guard cleanup. Every row has complete stages and zero worker
+exit. The whole rows took 10.073/15.873/83.829 seconds respectively; the
+500-entry source stage took 41.332 seconds. These are separate observations
+from the earlier PR measurements, with the same unchanged limits.
+
+The separate manual `1000` target ran against that exact main in
+[Architecture run 47667108388](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47667108388),
+job `146137518490`. It failed with `source deadline: nested-source` at the
+60,000-millisecond source limit after retaining 7,013 generated source files.
+The whole attempt took 64.856 seconds; no stage completed, and compiler and
+runtime execution were not reached. Its downloaded
+[artifact 15995291478](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47667108388/artifacts/15995291478)
+has SHA-256 `dbc8062a2473e33ce090df37a9914a178cea5282fcddec70298631827062232e`.
+Original source hashes, installed cohort and failure receipts were read
+independently. The live guard completed matching process-group cleanup with
+`custodyQualified: true`; `completeStages: false` and the failed final result
+still leave the 1,000-entry row unqualified. The last worker report is a
+`running` checkpoint preserved by termination, not a successful final result.
+
+This evidence identifies the bounded source-stage deadline. It does not locate
+the elapsed time within the FMS check versus the subsequent source-graph
+observation, and it does not qualify compiler or runtime behavior at 1,000.
+The separate growth failure does not replace or invalidate the common
+500-entry result. No limit, source shape, required gate or production pin was
+changed to obtain either outcome.
+
 #### Historical failed attempts and remaining scope
 
 The local 6 December checkpoint
@@ -635,8 +679,9 @@ including the earlier 500-entry source timeout at
 replace complete retained native artifacts. A successful source-only diagnostic
 replay does not qualify the complete row or establish the cause of an earlier
 timeout. The hosted common result above qualifies its exact corrected source
-and preserves these earlier failures. The separate `--1000` route still needs
-its own passing result and cannot be inferred from common-series success.
+and preserves these earlier failures. The later hosted `--1000` attempt above
+also failed its source deadline; a passing result cannot be inferred from
+common-series success.
 Neither route changes production pins, accepts ADR-0118 or qualifies a product
 Host. F5 current authority and active PostgreSQL query cancellation remain open.
 

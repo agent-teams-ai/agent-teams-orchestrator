@@ -214,7 +214,7 @@ V1 still requires Managed, Standalone and Fully Local under ADR-0115.
 | Resources and repeated instances | Invalid wiring starts zero factories; runs isolate state; late setup, cancellation, borrowed inputs, raw work, original close, cleanup debt and retry retain correct ownership | Private installed TEST cases passed; common and product adoption remain pending |
 | Observation, commands and hooks | Real latest-state projection and load settlement; owner-defined hook order/failure; durable occurrences and current authorization cannot be lost through coalescing | Private projection, hook and settlement cases passed; F5 current-authority evidence remains open |
 | Native Effect | Installed native construction, typed failure/defect/interruption, provider sharing, private Layer and borrowed lifetime; dedicated native tests | Private native construction cases passed; active PostgreSQL cancellation is not qualified |
-| Representative hundreds of modules | 100- and 500-entry Orchestrator-shaped nested/complete-map source fixtures on the supported compiler, with fixed measured budgets and actual source gates | Private installed common 8/100/500 series passed on PR #152 source `e758fb1`, with retained source, compiler, runtime and cleanup evidence; common foundation admission remains pending |
+| Representative hundreds of modules | 100- and 500-entry Orchestrator-shaped nested/complete-map source fixtures on the supported compiler, with fixed measured budgets and actual source gates | Private installed common 8/100/500 series passed on PR #152 and merged main `d463ab7`, with independently read source, compiler, runtime and cleanup evidence; common foundation admission remains pending |
 
 The [private installed Manifest qualification](composition-and-dependency-injection.md#private-installed-manifest-qualification)
 passed the bounded F3–F6 TEST route with a distinct consumer,
@@ -238,13 +238,22 @@ Both ordinary Linux lanes also completed the required eight-entry and
 controlled worker-death identities. Earlier local and hosted failures remain
 recorded against their original sources.
 
+Merged main `d463ab75478badf8fa1ec51689cbac418b1c462e` repeated the selected
+common series in Architecture run `47666874312`. Independently read artifact
+`15995486047` binds that exact clean checkout and retained original evidence.
+The 500-entry row completed in 83.829 seconds, including its 41.332-second
+source stage, within the unchanged limits. The composition owner retains the
+final PR and main bindings, artifact digests and separate measurements.
+
 The separate larger-growth target is 1,000 entries, with its own compiler,
 runtime/source envelope and declared limits. The explicit common CLI runs
-8, 100 and 500 in order; `--1000` selects only the separate row. That row
-still has only a failed local source-stage attempt and awaits its own passing
-hosted result. It is outside the common acceptance table and does not block
-that table's qualified private 500-entry target; support at 1,000 cannot be
-claimed until its own evidence passes.
+8, 100 and 500 in order; `--1000` selects only the separate row. Its manual
+hosted run `47667108388` on that main failed at the 60-second
+`nested-source` deadline, with 7,013 source files retained in artifact
+`15995291478`. No source stage completed; compiler and runtime were not reached.
+Qualified guard cleanup does not make the row pass. The row remains outside
+the common acceptance table and does not block that table's qualified private
+500-entry target; support at 1,000 remains unqualified.
 
 The [26 November source review](../research/orchestrator-full-foundation-review-2026-11-26.md#scale-and-source-enforcement)
 retains upstream 500-entry team-map and packed 1,000-declaration evidence, as
