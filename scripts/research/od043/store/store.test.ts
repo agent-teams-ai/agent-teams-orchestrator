@@ -167,7 +167,7 @@ async function losePublicationReply(host: Awaited<ReturnType<typeof fixture>>) {
   assert.ok(witness);
   assert.equal(witness.outcome, "committed");
   assert.equal(witness.next_generation_id, "B");
-  assert.ok(witness.next_revision);
+  assert.ok(witness.next_revision !== null && witness.next_revision !== "");
   assert.notEqual(witness.next_revision, initial.head.revision);
   const expected: PublicationObservation = {
     status: "committed", command, previousHead: initial.head,
