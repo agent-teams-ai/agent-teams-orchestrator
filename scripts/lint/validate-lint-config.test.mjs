@@ -332,6 +332,27 @@ test("local type-aware runner checks explicit conformance inputs", () => {
   assert.doesNotMatch(result.diagnostics, /on 0 files/u);
 });
 
+test("type-aware runner accepts a package-manager separator without weakening input authority", () => {
+  const valid = "tooling/architecture-conformance-fixtures/valid";
+  for (const prefix of [["--"], ["--advisory", "--"]]) {
+    const result = runTypeAware(...prefix, valid);
+    assert.equal(result.status, 0, result.diagnostics);
+    assert.match(result.diagnostics, /lint inputs: [1-9][0-9]* TypeScript file\(s\)\./u);
+    assert.match(result.diagnostics, prefix[0] === "--advisory" ? /Advisory type-aware/u : /Type-aware/u);
+  }
+  for (const [targets, expected] of [
+    [["--"], /requires explicit paths/u],
+    [["--", path.join(os.tmpdir(), "TEST-outside-lint.ts")], /outside repository authority/u],
+    [["--", "tooling/architecture-conformance-fixtures/absent.ts"], /target does not exist/u],
+    [["--", "--advisory", valid], /target does not exist/u],
+    [[valid, "--"], /target does not exist/u],
+  ]) {
+    const result = runTypeAware(...targets);
+    assert.notEqual(result.status, 0);
+    assert.match(result.diagnostics, expected);
+  }
+});
+
 test("local type-aware runner requires explicit paths", () => {
   const result = runTypeAware();
   assert.notEqual(result.status, 0);

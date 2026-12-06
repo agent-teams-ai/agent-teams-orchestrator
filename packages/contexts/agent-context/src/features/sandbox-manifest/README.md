@@ -6,6 +6,9 @@ owner: agent-context
 summary: Register and read immutable sandbox context source references with current scoped authority.
 related:
   - ADR-0103
+  - ADR-0121
+  - OD-012
+  - OD-043
   - domain.contexts.agent-context
 ---
 
@@ -91,3 +94,38 @@ infrastructure suite when that environment flag is absent.
 
 These assertions establish the local PostgreSQL adapter behavior. Hosted deployment,
 public mutation Operations and broader context features remain unqualified.
+
+### Private summary authority contract
+
+[ADR-0121](../../../../../../docs/decisions/0121-first-server-manifest-summary-profile.md)
+selects the bounded first summary policies. Run
+`pnpm --filter @agent-teams/agent-context test:summary-contract` for its private
+TEST contract. The existing `specs:model` route includes this command, and the
+package's strict test project covers every colocated helper and case.
+
+The [original 14 cases](../../../tests/features/sandbox-manifest/summary-contract.test.ts)
+retain their complete corpus. A [shared TEST helper](../../../tests/features/sandbox-manifest/summary-candidate.ts)
+preserves the same maintained summary function and real `getManifest` path.
+The [authority cases](../../../tests/features/sandbox-manifest/summary-authority-contract.test.ts)
+exercise a private adapter to the existing `ManifestAuthorization` port.
+It captures the trusted invocation before suspension and matches the returned
+invocation, receiver, Target, authority incarnation, caller, scope and resource.
+Source and projection evidence must agree with a separate current source
+observation; refusals, uncertainty and elapsed original deadlines withhold output.
+Provider-held objects cannot change an already captured decision during an await.
+
+The final-disclosure cases first complete the real read and contribution, then
+return a foreign binding from either the final decision or its current-source
+observation. Every invocation component is checked against a literal
+no-disclosure expectation. The actual read and final authority calls remain
+observable through the existing feature API.
+
+Candidate field names and arbitrary clock ticks are TEST vocabulary, not an
+accepted wire schema or a production freshness duration. Observations come from
+controlled test callbacks; no authentication, grant source, provider transport,
+atomic cross-owner disclosure or human-presence mechanism is qualified. Caller
+human/session labels cannot replace a current grant. Selecting B in the fixture
+tests original A request affinity only, not canonical publication or owner fencing.
+The remaining [OD-012 contracts](../../../../../../docs/open-decisions/OD-012-identity-authorization-tenant-isolation.md),
+[OD-043 implementation](../../../../../../docs/open-decisions/OD-043-extension-lifecycle-catalog-and-hot-update.md)
+and common foundation, role, presence and production profile gates remain open.

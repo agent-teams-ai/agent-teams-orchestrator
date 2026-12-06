@@ -686,6 +686,13 @@ with repository-relative paths, so the exact consumer override selectors apply
 to focused inputs as they do to the full typed route. There is no implicit
 whole-repository fallback when paths are absent.
 
+The explicit-path runner consumes one optional leading `--` separator after
+selecting an optional leading `--advisory` mode. This supports pnpm forwarding,
+for example `pnpm run lint:type-aware:files -- path/to/input.ts`, without treating
+the separator as a filename. `--advisory` after the separator is not a mode
+switch. All remaining arguments must still satisfy the explicit input and
+containment rules above; a separator alone cannot produce a successful check.
+
 Inline suppressions are exceptional evidence, not a local configuration surface.
 `eslint-disable`, file-wide disables, unexplained exceptions, and local
 suppression of architecture rules are rejected. A permitted exception uses one
