@@ -212,7 +212,8 @@ the real typed baseline, rejection, and repaired-source pass.
 
 The separate [F5 Manifest cancellation candidate](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/157)
 keeps its private installed consumer bound to the archive built from tested
-source. Its preparation checks the original and copied tarball SHA-512 values,
+source. Its preparation computes the original and copied tarball SHA-512 values through
+one shared pure helper, preserving byte-for-byte integrity verification,
 then changes **only** the one local `file:artifacts/agent-context.tgz` integrity
 in the disposable consumer lock before the existing frozen/offline install.
 Every reviewed registry integrity, public package pin and source ownership rule
