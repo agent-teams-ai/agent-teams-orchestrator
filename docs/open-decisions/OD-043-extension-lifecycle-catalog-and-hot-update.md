@@ -508,6 +508,54 @@ the common foundation gate. ADR-0121 records the three owner selections;
 remaining implementation contracts and gates still apply before dependent
 production code. Selection and estimates are not executed E2E or release evidence.
 
+#### Private durable-store experiment
+
+The disposable [PostgreSQL store](../../scripts/research/od043/store/postgres.ts)
+experiment exercises the proposed O3/O4 transaction boundary. Its `od043_extension_host`
+schema belongs to the TEST fixture. It does not materialize the proposed app
+feature, its production migration or an accepted installation contract.
+
+The store captures an installation's five-part scope before its first asynchronous
+operation: installation identity, Tenant, Project, Target and source incarnation.
+Each operation locks that exact installation and reads its current head after
+the lock is acquired. The transaction explicitly selects `READ COMMITTED`, so
+a connection's different default cannot retain a snapshot from before a competing
+owner's commit. Head publication and the immutable original-attempt receipt
+commit together. A matching replay returns that receipt; a different command
+under the same attempt refuses, while absence or failed lookup remains unknown.
+
+Owner claims retain their original expected owner and epoch. Retrying a prior
+claim cannot revive an earlier owner. Logical head revision and executable
+identity are separate from the physical acquisition used by a restarted owner.
+Recovery requires the exact prepared executable reference. Cleanup addresses
+the original acquisition and owner epoch, retains its first failure evidence,
+and cannot release a successor acquisition. Disabled and removed installations
+retain their state across actual database restart; removal is terminal within
+that installation scope. The store borrows its PostgreSQL pool; the fixture
+owns database and process cleanup.
+
+The required test contract covers eight cases: retained cleanup debt and new
+physical recovery, caller mutation after scope capture, owner-claim and
+acquisition fencing, receipt-write rollback, disable/remove across database
+restart, competing publications after an actual row-lock wait, concurrent exact
+replay, and changed-payload refusal. The contention case waits for both database
+waiters before releasing the lock. Sibling installations and unrelated owner
+data remain part of the assertions.
+
+These cases still require successful execution on the exact reviewed source.
+The local 6 December attempt failed during PostgreSQL setup because the execution
+environment denied its Unix-domain socket; it did not reach the SQL assertions.
+The required runner retained all eight failures and a nonzero result. Strict
+compilation, typed lint and source review do not replace that native gate.
+
+The original request is deliberately an opaque TEST binding in this increment.
+The next actual installed-LMU join must preserve the complete public
+`PublicationRequest` and its durable acquisition relation, including lookup after
+restart without a RAM-only attempt map. Actual commit-before-lost-reply behavior,
+native single-owner exclusion, current product authority, human action-bound
+confirmation and the product Host remain separate required witnesses. This
+experiment supplies neither a second update coordinator nor product admission.
+
 ### Product seams to establish before dependent implementation
 
 Feature-owned application ports remain independent of GM, EF, LMU, transport,

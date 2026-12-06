@@ -763,6 +763,36 @@ outer test requires all twelve batch and two request identities and compares
 the separate installations. PostgreSQL environment failure remains a failed
 qualification, with no local transport substitution or shortened contract.
 
+### Extension lifecycle research tooling
+
+[OD-043](../open-decisions/OD-043-extension-lifecycle-catalog-and-hot-update.md#private-durable-store-experiment)
+owns the disposable installation/publication store experiment under
+`scripts/research/od043`. It uses the already pinned development PostgreSQL
+distribution and driver. Its private schema and fixtures do not introduce a
+production package, migration, transport or runtime dependency.
+
+One development loader resolves the fixed repository-owned PostgreSQL TEST
+fixture URL and validates the pool pair and the restart/stop results it consumes.
+Its dynamic loading permission applies only to that file. The fixture retains
+process ownership and its original implementation; no test-only production
+export or cross-package relative source import is introduced.
+
+`research:od043:check` strictly compiles the maintained TypeScript and runs the
+protected research typed-lint profile. Root `typecheck:root` includes this route;
+the files remain covered by source-dependency and suppression governance.
+`research:od043:test` invokes the installed Foundation required-test runner for
+the eight fixed PostgreSQL identities. It checks the reviewed contract digest
+and all eight completions. Missing, skipped, failed or interrupted selected
+cases cannot produce a successful result.
+
+The architecture gate includes this native suite. Local invocation selects the
+whole suite. CI may omit it only when the complete source change is proven
+independent under the reviewed input map and shared native-selection mechanism.
+Selector changes, uncommitted inputs, unknown inputs or incomplete Git history
+select the whole suite. The decision retains the exact base, candidate, checkout
+and changed-path census. A database setup failure is a failed qualification,
+even when compilation and source review succeed.
+
 ### Durable workflow research tooling
 
 [OD-035](../open-decisions/OD-035-local-durable-workflow-engine.md) owns the

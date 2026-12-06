@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "required": [
+    {
+      "file": "scripts/research/od043/store/store.test.ts",
+      "names": [
+        "OD-043 PostgreSQL keeps original cleanup debt separate from a recovered acquisition"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/research/od043/store/store.test.ts",
+      "names": [
+        "OD-043 PostgreSQL captures the original command before awaiting a database lock"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/research/od043/store/store.test.ts",
+      "names": [
+        "OD-043 PostgreSQL binds owner claim retries and each physical acquisition separately"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/research/od043/store/store.test.ts",
+      "names": [
+        "OD-043 PostgreSQL rolls the head back when the original receipt cannot commit"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/research/od043/store/store.test.ts",
+      "names": [
+        "OD-043 PostgreSQL retains committed history and disable tombstones across a real restart"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/research/od043/store/store.test.ts",
+      "names": [
+        "OD-043 PostgreSQL serializes waiting publishers against the exact previous head"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/research/od043/store/store.test.ts",
+      "names": [
+        "OD-043 PostgreSQL retains an immutable original publication receipt"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/research/od043/store/store.test.ts",
+      "names": [
+        "OD-043 PostgreSQL refuses changed original request bindings without rewriting history"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/research/od043/native-selection.test.ts",
+      "names": [
+        "OD-043 native inputs include its store, shared tooling and borrowed PostgreSQL fixture"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/research/od043/native-selection.test.ts",
+      "names": [
+        "OD-043 native omission is limited to independently owned inputs"
+      ],
+      "kind": "test"
+    }
+  ],
+  "exceptions": []
+}

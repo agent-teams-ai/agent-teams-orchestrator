@@ -45,6 +45,79 @@ boundaries:
         - node:url
       runtimeReferences:
         - dynamic
+  - id: research.od043.store
+    dependencyMode: development
+    roots:
+      - scripts/research/od043/store/model.ts
+      - scripts/research/od043/store/schema.ts
+      - scripts/research/od043/store/postgres.ts
+    entrypoints:
+      - scripts/research/od043/store/model.ts
+      - scripts/research/od043/store/schema.ts
+      - scripts/research/od043/store/postgres.ts
+    allow:
+      boundaries: []
+      packages:
+        - pg
+      builtins:
+        - node:crypto
+      runtimeReferences: []
+  - id: research.od043.execution
+    dependencyMode: development
+    roots:
+      - scripts/research/od043/native-selection.ts
+      - scripts/research/od043/run-native.ts
+    entrypoints:
+      - scripts/research/od043/native-selection.ts
+      - scripts/research/od043/run-native.ts
+    allow:
+      boundaries:
+        - tooling.ci
+      packages:
+        - "@agent-teams/engineering-foundation"
+      builtins:
+        - node:assert/strict
+        - node:child_process
+        - node:crypto
+        - node:fs/promises
+        - node:path
+        - node:url
+      runtimeReferences:
+        - dynamic
+  - id: research.od043.postgres-fixture
+    dependencyMode: development
+    roots:
+      - scripts/research/od043/store/postgres-fixture-loader.ts
+    entrypoints:
+      - scripts/research/od043/store/postgres-fixture-loader.ts
+    allow:
+      boundaries: []
+      packages:
+        - pg
+      builtins:
+        - node:assert/strict
+      runtimeReferences:
+        - dynamic
+  - id: research.od043.tests
+    dependencyMode: development
+    roots:
+      - scripts/research/od043/store/fixture.ts
+      - scripts/research/od043/store/store.test.ts
+      - scripts/research/od043/native-selection.test.ts
+    entrypoints:
+      - scripts/research/od043/store/store.test.ts
+    allow:
+      boundaries:
+        - research.od043.store
+        - research.od043.execution
+        - research.od043.postgres-fixture
+      packages:
+        - pg
+      builtins:
+        - node:assert/strict
+        - node:test
+        - node:timers/promises
+      runtimeReferences: []
   - id: research.od035.bootstrap
     dependencyMode: development
     roots:
