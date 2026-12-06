@@ -210,6 +210,16 @@ and blocking routes remain in force. The assertion-bridge fixture queries the
 root install's effective pnpm store and retains frozen, offline installation and
 the real typed baseline, rejection, and repaired-source pass.
 
+The separate [F5 Manifest cancellation candidate](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/157)
+keeps its private installed consumer bound to the archive built from tested
+source. Its preparation checks the original and copied tarball SHA-512 values,
+then changes **only** the one local `file:artifacts/agent-context.tgz` integrity
+in the disposable consumer lock before the existing frozen/offline install.
+Every reviewed registry integrity, public package pin and source ownership rule
+is retained. This is TEST archive/lock reconciliation, not a changed product
+lockfile, release publication or product Host admission; exact native cancellation
+and main checks must be qualified independently.
+
 Foundation issue
 [#363](https://github.com/agent-teams-ai/engineering-foundation/issues/363), the
 public Node CLI failure when launched from a Node test parent, was fixed and
