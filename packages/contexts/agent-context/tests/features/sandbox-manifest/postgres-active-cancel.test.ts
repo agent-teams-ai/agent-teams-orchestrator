@@ -39,9 +39,11 @@ test(
       void pending.then(
         () => {
           queryInFlight = false;
+          return null;
         },
         () => {
           queryInFlight = false;
+          return null;
         },
       );
 
