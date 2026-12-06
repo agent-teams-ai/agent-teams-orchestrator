@@ -1,0 +1,81 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { setTimeout as delay } from "node:timers/promises";
+import { ownedPostgres } from "./pg-fixture.ts";
+
+const enabled = process.env.RUN_CONTEXT_OBSERVATION_PG === "1";
+
+/**
+ * Native provider diagnostic only: proves the server can stop work on an
+ * already checked-out backend. It does not implement F5 request cancellation.
+ */
+test(
+  "a separately owned PostgreSQL cancel stops the exact active backend without affecting another client",
+  { skip: !enabled, timeout: 90000 },
+  async () => {
+    const cluster = await ownedPostgres();
+    const target = await cluster.runtime.connect();
+    const sibling = await cluster.runtime.connect();
+    let pending: Promise<unknown> | undefined;
+    let pid: number | undefined;
+    try {
+      const row = (await target.query<{ pid: number }>("SELECT pg_backend_pid() AS pid")).rows[0];
+      pid = row?.pid;
+      assert.equal(typeof pid, "number");
+      assert.ok(pid !== undefined);
+
+      const statement = "SELECT pg_sleep(15) /* TEST_f5_active_owned_cancel */";
+      pending = target.query(statement);
+      // Prevent an unhandled rejection while the owner witnesses live work.
+      void pending.catch(() => {});
+
+      let observed = false;
+      for (let attempt = 0; attempt < 120; attempt += 1) {
+        const current = (
+          await cluster.owner.query<{ state: string; query: string }>(
+            "SELECT state, query FROM pg_stat_activity WHERE pid=$1",
+            [pid],
+          )
+        ).rows[0];
+        if (current?.state === "active" && current.query === statement) {
+          observed = true;
+          break;
+        }
+        await delay(25);
+      }
+      assert.ok(observed, "the selected backend must be executing the tagged query");
+
+      assert.equal((await sibling.query<{ healthy: number }>("SELECT 7 AS healthy")).rows[0]?.healthy, 7);
+      const startedCancel = performance.now();
+      const cancelled = (
+        await cluster.owner.query<{ cancelled: boolean }>(
+          "SELECT pg_cancel_backend($1) AS cancelled",
+          [pid],
+        )
+      ).rows[0]?.cancelled;
+      assert.equal(cancelled, true, "PostgreSQL must receive cancellation for this owned backend");
+      await assert.rejects(pending, (error: unknown) =>
+        error instanceof Error && "code" in error && error.code === "57014");
+      assert.ok(performance.now() - startedCancel < 5000, "cancellation must settle before the existing statement timeout");
+      const after = (
+        await cluster.owner.query<{ state: string }>(
+          "SELECT state FROM pg_stat_activity WHERE pid=$1",
+          [pid],
+        )
+      ).rows[0];
+      assert.equal(after?.state, "idle", "the cancelled backend must no longer execute SQL");
+      assert.equal((await target.query<{ alive: number }>("SELECT 1 AS alive")).rows[0]?.alive, 1);
+      assert.equal((await sibling.query<{ healthy: number }>("SELECT 9 AS healthy")).rows[0]?.healthy, 9);
+    } finally {
+      if (pending !== undefined) {
+        if (pid !== undefined) {
+          await cluster.owner.query("SELECT pg_cancel_backend($1)", [pid]).catch(() => {});
+        }
+        await pending.catch(() => {});
+      }
+      target.release();
+      sibling.release();
+      await cluster.stop([cluster.owner, cluster.runtime]);
+    }
+  },
+);
