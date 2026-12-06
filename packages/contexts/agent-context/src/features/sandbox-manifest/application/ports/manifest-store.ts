@@ -1,5 +1,5 @@
 import type { ManifestFacts } from "../../domain/manifest.js";
-import type { ManifestRequestContext } from "../api.js";
+import type { ManifestReadOptions, ManifestRequestContext } from "../api.js";
 export interface ManifestAuthorization {
   assertAuthorized(
     context: ManifestRequestContext,
@@ -8,6 +8,10 @@ export interface ManifestAuthorization {
   ): Promise<void>;
 }
 export interface ManifestStore {
-  read(context: ManifestRequestContext, name: string): Promise<ManifestFacts | undefined>;
+  read(
+    context: ManifestRequestContext,
+    name: string,
+    options?: ManifestReadOptions,
+  ): Promise<ManifestFacts | undefined>;
   seed(context: ManifestRequestContext, manifest: ManifestFacts): Promise<void>;
 }
