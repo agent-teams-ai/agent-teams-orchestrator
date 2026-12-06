@@ -44,22 +44,6 @@ async function main() {
   );
   const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
   const cli = join(dirname(manifestPath), manifest.bin["agent-teams-node-test"]);
-  // Temporary in-scope diagnostic for the exact F5 candidate: oxlint's
-  // native rule output is more specific than Foundation's summarized lint
-  // violations. It adds a strict test, never changes or skips the review gate.
-  const lintDiagnostic = spawnSync(
-    process.execPath,
-    [
-      "scripts/lint/run-type-aware.mjs",
-      "packages/contexts/agent-context/src/features/sandbox-manifest/adapters/outbound/persistence/cancel-owned-manifest-read.ts",
-      "packages/contexts/agent-context/src/features/sandbox-manifest/application/create-manifest-api.ts",
-    ],
-    { stdio: "inherit", timeout: 60_000 },
-  );
-  if (lintDiagnostic.error) {
-    throw lintDiagnostic.error;
-  }
-  assert.equal(lintDiagnostic.status, 0, "F5 typed-lint diagnostic failed.");
   const result = spawnSync(process.execPath, [cli, "--contract", contractPath, "--", ...files], {
     stdio: "inherit",
     timeout: 300_000,
