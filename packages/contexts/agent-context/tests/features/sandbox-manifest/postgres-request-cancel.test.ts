@@ -38,6 +38,8 @@ test(
     });
     let blocker: Awaited<ReturnType<typeof cluster.owner.connect>> | undefined;
     let blocked: Promise<unknown> | undefined;
+    let sibling: Awaited<ReturnType<typeof cluster.runtime.connect>> | undefined;
+    let siblingQuery: Promise<unknown> | undefined;
     try {
       await feature.migrate();
       await cluster.owner.query("GRANT USAGE ON SCHEMA agent_context TO test_runtime");
@@ -69,6 +71,34 @@ test(
       }
       assert.equal(typeof targetPid, "number", "the exact Manifest SQL must be active first");
 
+      // A second same-role connection must keep its active statement. The
+      // cancellation guard is tied to the borrowed Manifest PID and SQL, not
+      // to every query sharing the PostgreSQL role or pool.
+      sibling = await cluster.runtime.connect();
+      const siblingPid = (await sibling.query<{ pid: number }>("SELECT pg_backend_pid() AS pid"))
+        .rows[0]?.pid;
+      assert.equal(typeof siblingPid, "number");
+      assert.notEqual(siblingPid, targetPid);
+      siblingQuery = sibling.query("SELECT pg_sleep(6)");
+      void siblingQuery.catch(() => {});
+      let siblingActive = false;
+      for (let attempt = 0; attempt < 120; attempt += 1) {
+        const observed = (
+          await cluster.owner.query<{ query: string; state: string }>(
+            "SELECT query,state FROM pg_stat_activity WHERE pid=$1",
+            [siblingPid],
+          )
+        ).rows[0];
+        if (observed?.state === "active" && observed.query === "SELECT pg_sleep(6)") {
+          siblingActive = true;
+          break;
+        }
+        await new Promise<void>((resolve) => {
+          setTimeout(resolve, 20);
+        });
+      }
+      assert.equal(siblingActive, true, "unrelated same-role SQL must be active before abort");
+
       const beganAbort = performance.now();
       controller.abort();
       await assert.rejects(blocked, { code: "UNAVAILABLE" });
@@ -83,6 +113,16 @@ test(
         0,
         "the original backend must no longer be running the blocked read",
       );
+      assert.deepEqual(
+        (
+          await cluster.owner.query<{ query: string; state: string }>(
+            "SELECT query,state FROM pg_stat_activity WHERE pid=$1",
+            [siblingPid],
+          )
+        ).rows[0],
+        { query: "SELECT pg_sleep(6)", state: "active" },
+        "cancelling the Manifest must leave unrelated SQL running",
+      );
       await blocker.query("ROLLBACK");
       blocker.release();
       blocker = undefined;
@@ -91,6 +131,9 @@ test(
         (await cancellationPool.query<{ alive: number }>("SELECT 1 AS alive")).rows[0]?.alive,
         1,
       );
+
+      await siblingQuery;
+      siblingQuery = undefined;
 
       const alreadyCancelled = new AbortController();
       alreadyCancelled.abort();
@@ -106,6 +149,10 @@ test(
       if (blocked !== undefined) {
         await blocked.catch(() => {});
       }
+      if (siblingQuery !== undefined) {
+        await siblingQuery.catch(() => {});
+      }
+      sibling?.release();
       await cancellationPool.end();
       await cluster.stop([cluster.owner, cluster.runtime]);
     }
