@@ -7,6 +7,7 @@
   "packageRoots": [
     ".",
     "packages/contexts/agent-context",
+    "packages/contexts/agent-context/tests/qualification/sandbox-manifest",
     "packages/platform/local-host-control"
   ],
   "sourceRoots": [
@@ -36,8 +37,12 @@
       "sha256": "f89748f47c8f325a52eeacd22d406d558e43f6387159c79068e6df0496c86bef"
     },
     {
+      "path": "packages/contexts/agent-context/tests/qualification/sandbox-manifest/package.json",
+      "sha256": "c2cd4acda036f8d1b09b99f4f20ec16f25582156c0b3becbd0742c885be2a53f"
+    },
+    {
       "path": "scripts/architecture/validate-quality-topology.ts",
-      "sha256": "b625f9441bfc2ad2a2f322ee7d551630e84312c543ff07439ae40b3a30f17489"
+      "sha256": "f3e6b0e70f1b2de11cf8bfdad6078552996e0b8d08e58fdf30c0c2caf6bb99cd"
     }
   ]
 }

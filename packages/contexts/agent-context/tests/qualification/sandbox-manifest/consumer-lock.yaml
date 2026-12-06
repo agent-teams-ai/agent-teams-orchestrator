@@ -46,7 +46,7 @@ importers:
 packages:
 
   '@agent-teams/agent-context@file:artifacts/agent-context.tgz':
-    resolution: {integrity: sha512-//pB6iJGbxM/72wz8p0qTe6jmnzEPpeNGorTrcz86zjXbT09t5yZchurTpbrLUCThFh12wMb5uBlCj7Mj2QlQg==, tarball: file:artifacts/agent-context.tgz}
+    resolution: {integrity: sha512-DSH1YfpzMdi3S5xDAUUzk0TZACQgRCd8Dp+hRwBKOnYPVp6iT+xZiDBvglrXoggQIxzc/3fCNZLsEzPOEBlx4Q==, tarball: file:artifacts/agent-context.tgz}
     version: 0.0.0
     engines: {node: '>=24.21.0 <25 || >=26.0.0 <27'}
 

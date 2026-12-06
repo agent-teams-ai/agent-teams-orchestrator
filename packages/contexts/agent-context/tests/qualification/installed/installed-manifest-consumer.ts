@@ -4,7 +4,7 @@ import { cp, mkdir, readFile, readdir, realpath, writeFile } from "node:fs/promi
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const qualificationRoot = dirname(fileURLToPath(import.meta.url));
+const qualificationRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const packageRoot = resolve(qualificationRoot, "../..");
 const repositoryRoot = resolve(packageRoot, "../../..");
 const packetRoot = join(qualificationRoot, "sandbox-manifest");
@@ -67,9 +67,9 @@ export async function materializeManifestConsumer(root: string, artifact: string
   }
   await mkdir(dirname(join(root, consumerPackage, postgresFixture)), { recursive: true });
   await cp(join(packageRoot, postgresFixture), join(root, consumerPackage, postgresFixture));
-  await cp(join(packetRoot, "package.json"), join(root, "package.json"));
-  await cp(join(packetRoot, "pnpm-lock.yaml"), join(root, "pnpm-lock.yaml"));
-  await cp(join(packetRoot, "pnpm-workspace.yaml"), join(root, "pnpm-workspace.yaml"));
+  await cp(join(packetRoot, "consumer-package.json"), join(root, "package.json"));
+  await cp(join(packetRoot, "consumer-lock.yaml"), join(root, "pnpm-lock.yaml"));
+  await cp(join(packetRoot, "consumer-workspace.yaml"), join(root, "pnpm-workspace.yaml"));
   const metadata = record(JSON.parse(await readFile(resolve(repositoryRoot, "node_modules/typescript/package.json"), "utf8")));
   assert.equal(metadata["version"], "7.0.2");
   const config = record(JSON.parse(run([compiler, "--project", "tsconfig.test.json", "--showConfig"], packageRoot)));

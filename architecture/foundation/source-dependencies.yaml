@@ -9,7 +9,10 @@ packageRoots:
   - tooling/architecture-conformance
 rootPackage: true
 governedRoots:
-  - packages/contexts/agent-context
+  - packages/contexts/agent-context/src
+  - packages/contexts/agent-context/tests/features
+  - packages/contexts/agent-context/tests/qualification/installed
+  - packages/contexts/agent-context/tests/qualification/sandbox-manifest
   - packages/platform/local-host-control
   - scripts
   - tooling/architecture-conformance
@@ -607,8 +610,7 @@ boundaries:
     dependencyMode: development
     roots:
       - packages/contexts/agent-context/tests/features
-      - packages/contexts/agent-context/tests/qualification/installed-manifest-consumer.ts
-      - packages/contexts/agent-context/tests/qualification/installed-foundation.case.ts
+      - packages/contexts/agent-context/tests/qualification/installed
     entrypoints: []
     allow:
       boundaries:

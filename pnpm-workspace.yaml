@@ -1,7 +1,6 @@
 packages:
   - "apps/*"
   - "packages/**"
-  - "!packages/contexts/agent-context/tests/qualification/sandbox-manifest"
   - "tooling/*"
 
 catalogMode: strict

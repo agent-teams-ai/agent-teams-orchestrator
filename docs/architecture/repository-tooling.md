@@ -718,13 +718,14 @@ Stage 0 remains active through every later stage. Nx does not replace it.
 
 The [private F3–F6 consumer](composition-and-dependency-injection.md#private-installed-manifest-qualification)
 uses maintained TypeScript under the owning package's qualification tests. Its
-real TEST manifest and frozen archive dependency establish a separate source
-owner for public imports of the Manifest package. The fixture is outside the
-production workspace package set and remains explicitly covered by Foundation's
-v3 package roots, source boundaries, suppression rules and the existing strict
-test project. Owning test and summary-contract commands install this small
-frozen fixture graph before compilation. They do not execute the expensive
-two-Host PostgreSQL suite through automatic test discovery.
+real TEST workspace manifest declares the source dependency on the Manifest
+package. The root frozen workspace installation supplies declarations before
+compilation. Separate consumer manifest, lock and workspace templates retain the
+archive dependency for the independent external installations. The fixture and
+installed-consumer helpers have disjoint governed directories and remain covered
+by Foundation's v3 package roots, source boundaries, suppression rules and the
+existing strict test project. Owning test and summary-contract commands do not
+execute the expensive two-Host PostgreSQL suite through automatic test discovery.
 
 The private installed-consumer helper retains only native pack, materialization
 and frozen offline installation. Materialization preserves repository-relative

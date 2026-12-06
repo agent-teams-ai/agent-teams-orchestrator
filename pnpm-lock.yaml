@@ -337,6 +337,43 @@ importers:
         specifier: catalog:foundation-test
         version: 4.1.4
 
+  packages/contexts/agent-context/tests/qualification/sandbox-manifest:
+    dependencies:
+      '@agent-teams/agent-context':
+        specifier: workspace:*
+        version: link:../../..
+      '@get-modular/assembly':
+        specifier: catalog:foundation-test
+        version: 0.8.0
+      '@get-modular/conformance':
+        specifier: catalog:foundation-test
+        version: 0.5.2(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(@get-modular/resources@0.2.2)
+      '@get-modular/core':
+        specifier: catalog:foundation-test
+        version: 0.8.0
+      '@get-modular/effect':
+        specifier: catalog:foundation-test
+        version: 0.1.1(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(effect@4.1.4)
+      '@get-modular/observation':
+        specifier: catalog:foundation-test
+        version: 0.2.1(@get-modular/resources@0.2.2)
+      '@get-modular/resources':
+        specifier: catalog:foundation-test
+        version: 0.2.2
+      effect:
+        specifier: catalog:foundation-test
+        version: 4.1.4
+      pg:
+        specifier: 'catalog:'
+        version: 8.23.1
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.5
+      '@types/pg':
+        specifier: 'catalog:'
+        version: 8.23.1
+
   packages/platform/local-host-control: {}
 
   tooling/architecture-conformance:

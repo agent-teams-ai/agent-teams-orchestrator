@@ -8,8 +8,8 @@ import { manifestFoundationInputs } from "./manifest-foundation-selection.ts";
 import { selectNative } from "./native-selection.ts";
 
 const contract = "architecture/foundation/manifest-foundation-tests.json";
-const contractSha256 = "52d643ff66a7877d32ea1b9d52786f9fb81cc341527f9677ea3657b620cce105";
-const file = "packages/contexts/agent-context/tests/qualification/installed-foundation.case.ts";
+const contractSha256 = "26add57603d495a1693ba9c5406e06062ddff3c7b44105787b3f0341e08e5c1d";
+const file = "packages/contexts/agent-context/tests/qualification/installed/installed-foundation.case.ts";
 const selection = process.env.GITHUB_ACTIONS === "true"
   ? selectNative(process.cwd(), process.env.NATIVE_BASE_SHA ?? "", process.env.NATIVE_CANDIDATE_SHA ?? "", manifestFoundationInputs)
   : { selected: true, reason: "complete-local-qualification" };

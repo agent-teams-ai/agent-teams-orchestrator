@@ -439,12 +439,15 @@ must be tested from the installed artifacts, not inferred from workspace tests.
 ### Private installed Manifest qualification
 
 The F3–F6 candidate lives in the owning package's
-[private fixture](../../packages/contexts/agent-context/tests/qualification/sandbox-manifest/package.json).
-Its real manifest gives the external consumer a distinct TEST owner. The
-maintained TypeScript remains in the existing package test compiler project and
-the complete source-dependency census. A frozen fixture install supplies its
-actual public declarations before strict checking. This private package is not
-a production workspace package or an application Host.
+[private test workspace](../../packages/contexts/agent-context/tests/qualification/sandbox-manifest/package.json).
+Its declared workspace dependencies supply the public declarations for strict
+source checking. The maintained TypeScript remains in the existing package test
+compiler project and the complete source-dependency census. The separate
+[consumer manifest](../../packages/contexts/agent-context/tests/qualification/sandbox-manifest/consumer-package.json),
+frozen lock and workspace templates define each independently installed TEST
+Host. The materializer copies those reviewed templates into each external
+consumer before its frozen installation. This fixture does not establish
+production package adoption or an application Host.
 
 The named `foundation-test` development catalog selects Core and Assembly
 `0.8.0`, Resources `0.2.2`, Observation `0.2.1`, Conformance `0.5.2`, the native

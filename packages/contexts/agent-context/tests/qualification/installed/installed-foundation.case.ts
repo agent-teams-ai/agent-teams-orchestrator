@@ -9,7 +9,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { installManifestConsumer, materializeManifestConsumer, packManifest } from "./installed-manifest-consumer.ts";
 
-const qualificationRoot = dirname(fileURLToPath(import.meta.url));
+const qualificationRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const packetRoot = join(qualificationRoot, "sandbox-manifest");
 const packageRoot = resolve(qualificationRoot, "../..");
 const repositoryRoot = resolve(packageRoot, "../../..");
