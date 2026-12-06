@@ -75,7 +75,8 @@ test(
           [pid],
         )
       ).rows[0];
-      assert.equal(cancelled?.role, "test_runtime", "cancel uses the same non-superuser runtime role");
+      assert.ok(cancelled, "cancel backend result must be present");
+      assert.equal(cancelled.role, "test_runtime", "cancel uses the same non-superuser runtime role");
       assert.equal(cancelled.cancelled, true, "PostgreSQL must receive cancellation for this owned backend");
       await assert.rejects(pending, (error: unknown) =>
         error instanceof Error && "code" in error && error.code === "57014");
