@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { setTimeout as delay } from "node:timers/promises";
+import type { PoolClient } from "pg";
 import { ownedPostgres } from "./pg-fixture.ts";
 
 const enabled = process.env.RUN_CONTEXT_OBSERVATION_PG === "1";
@@ -14,11 +15,14 @@ test(
   { skip: !enabled, timeout: 90000 },
   async () => {
     const cluster = await ownedPostgres();
-    const target = await cluster.runtime.connect();
-    const sibling = await cluster.runtime.connect();
+    let target: PoolClient | undefined;
+    let sibling: PoolClient | undefined;
     let pending: Promise<unknown> | undefined;
+    let queryInFlight = false;
     let pid: number | undefined;
     try {
+      target = await cluster.runtime.connect();
+      sibling = await cluster.runtime.connect();
       const row = (await target.query<{ pid: number }>("SELECT pg_backend_pid() AS pid")).rows[0];
       pid = row?.pid;
       assert.equal(typeof pid, "number");
@@ -26,8 +30,12 @@ test(
 
       const statement = "SELECT pg_sleep(15) /* TEST_f5_active_owned_cancel */";
       pending = target.query(statement);
-      // Prevent an unhandled rejection while the owner witnesses live work.
-      void pending.catch(() => {});
+      queryInFlight = true;
+      // Preserve the original promise and mark its lifetime without losing a rejection.
+      void pending.then(
+        () => { queryInFlight = false; },
+        () => { queryInFlight = false; },
+      );
 
       let observed = false;
       for (let attempt = 0; attempt < 120; attempt += 1) {
@@ -68,13 +76,13 @@ test(
       assert.equal((await sibling.query<{ healthy: number }>("SELECT 9 AS healthy")).rows[0]?.healthy, 9);
     } finally {
       if (pending !== undefined) {
-        if (pid !== undefined) {
+        if (queryInFlight && pid !== undefined) {
           await cluster.owner.query("SELECT pg_cancel_backend($1)", [pid]).catch(() => {});
         }
         await pending.catch(() => {});
       }
-      target.release();
-      sibling.release();
+      target?.release();
+      sibling?.release();
       await cluster.stop([cluster.owner, cluster.runtime]);
     }
   },
