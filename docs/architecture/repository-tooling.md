@@ -736,6 +736,13 @@ metadata and README changes, must match the native frozen lock. Regenerate the
 archive and lock through the owning commands when those inputs change; never
 edit a lock integrity value to match different bytes.
 
+The external consumer workspace explicitly retains the repository's accepted
+`minimumReleaseAge: 0` install profile. This keeps frozen offline installation
+independent of cached registry publication timestamps. Archive integrity,
+exact versions, strict peers and engine checks remain required. Failed native
+commands report their command context and captured output before the required
+runner summarizes the assertion; capture remains bounded by the helper's buffer.
+
 `pnpm qualification:manifest` is part of the full architecture check. Local full
 checking always selects it. The existing Linux Node 26 and Node 24 CI jobs select
 its fixed required identity from the complete affected inputs. The shared

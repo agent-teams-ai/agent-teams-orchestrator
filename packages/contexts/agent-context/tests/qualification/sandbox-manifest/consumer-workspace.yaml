@@ -2,3 +2,4 @@ packages: []
 strictPeerDependencies: true
 engineStrict: true
 autoInstallPeers: false
+minimumReleaseAge: 0

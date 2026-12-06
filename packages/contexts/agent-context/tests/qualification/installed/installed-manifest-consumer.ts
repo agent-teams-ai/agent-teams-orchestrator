@@ -24,7 +24,14 @@ function run(args: readonly string[], cwd: string): string {
   const result = spawnSync(process.execPath, [...args], {
     cwd, encoding: "utf8", timeout: 180_000, maxBuffer: 4 * 1024 * 1024,
   });
-  assert.equal(result.status, 0, `${JSON.stringify({ status: result.status, signal: result.signal, error: result.error?.message })}\n${result.stdout}\n${result.stderr}`);
+  if (result.error !== undefined) {
+    throw result.error;
+  }
+  const context = JSON.stringify({ command: [process.execPath, ...args], cwd, status: result.status, signal: result.signal });
+  if (result.status !== 0) {
+    process.stderr.write(`${context}\n${result.stdout}\n${result.stderr}`);
+  }
+  assert.equal(result.status, 0, context);
   return result.stdout;
 }
 function pnpm(args: readonly string[], cwd: string): string {
