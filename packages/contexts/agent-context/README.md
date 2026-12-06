@@ -17,3 +17,11 @@ this slice.
 ## Features
 
 - [Sandbox Manifest](src/features/sandbox-manifest/README.md)
+
+## Private foundation qualification
+
+The [installed Manifest candidate](../../../docs/architecture/composition-and-dependency-injection.md#private-installed-manifest-qualification)
+qualifies the existing public feature through separately authored batch and
+request TEST Hosts. Its private fixture owns its frozen dependency graph and
+stays in the package's strict test coverage. Production adoption and the complete
+foundation gates retain their separate required evidence.

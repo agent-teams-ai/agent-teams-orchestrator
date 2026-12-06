@@ -42,6 +42,10 @@ code_anchors:
     enforcement: required
   - pattern: scripts/lint/**
     enforcement: required
+  - pattern: scripts/ci/**
+    enforcement: required
+  - pattern: packages/contexts/agent-context/tests/qualification/**
+    enforcement: required
   - pattern: scripts/security/validate-reviewrouter-workflow.mjs
     enforcement: required
   - pattern: pnpm-workspace.yaml
@@ -709,6 +713,55 @@ Source classes remain distinct:
   source v3 as `fixture.lint`, and exercised directly by conformance tests.
 
 Stage 0 remains active through every later stage. Nx does not replace it.
+
+### Installed Manifest foundation tests
+
+The [private F3–F6 consumer](composition-and-dependency-injection.md#private-installed-manifest-qualification)
+uses maintained TypeScript under the owning package's qualification tests. Its
+real TEST workspace manifest declares the source dependency on the Manifest
+package. The root frozen workspace installation supplies declarations before
+compilation. Separate consumer manifest, lock and workspace templates retain the
+archive dependency for the independent external installations. The fixture and
+installed-consumer helpers have disjoint governed directories and remain covered
+by Foundation's v3 package roots, source boundaries, suppression rules and the
+existing strict test project. Owning test and summary-contract commands do not
+execute the expensive two-Host PostgreSQL suite through automatic test discovery.
+
+The private installed-consumer helper retains only native pack, materialization
+and frozen offline installation. Materialization preserves repository-relative
+source paths and copies the unchanged PostgreSQL TEST helper. It retains the
+effective owning strict compiler options and checks the copied TypeScript against
+physically installed public exports. Candidate archive bytes, including packaged
+metadata and README changes, must match the native frozen lock. Regenerate the
+archive and lock through the owning commands when those inputs change; never
+edit a lock integrity value to match different bytes.
+
+The external consumer workspace explicitly retains the repository's accepted
+`minimumReleaseAge: 0` install profile. This keeps frozen offline installation
+independent of cached registry publication timestamps. Archive integrity,
+exact versions, strict peers and engine checks remain required. Failed native
+commands report their command context and captured output before the required
+runner summarizes the assertion; capture remains bounded by the helper's buffer.
+
+`pnpm qualification:manifest` is part of the full architecture check. Local full
+checking always selects it. The existing Linux Node 26 and Node 24 CI jobs select
+its fixed required identity from the complete affected inputs. The shared
+`scripts/ci/native-selection.ts` mechanism checks the base and candidate commits,
+the actual candidate or merge checkout, and all three changes from merge base to
+candidate, merge base to checkout, and event base to checkout. Deletions and both
+sides of a rename are retained. The helper and each owner's map and runner must
+match the trusted base before omission. Uncommitted inputs, missing history,
+changed controls, unmatched inputs and affected inputs select the whole suite.
+Only a complete independent change may omit it.
+
+Seven required real-Git and owner-map identities exercise this selection in
+`pnpm quality:selection:test`, which remains part of root strict checking. The
+Manifest singleton contract is separate from the original thirty mandatory
+quality identities. Its public Foundation runner propagates nonzero exit,
+signals, missing completion, skipped identities and failed tests. The selected
+outer test requires all twelve batch and two request identities and compares
+the separate installations. PostgreSQL environment failure remains a failed
+qualification, with no local transport substitution or shortened contract.
 
 ### Durable workflow research tooling
 

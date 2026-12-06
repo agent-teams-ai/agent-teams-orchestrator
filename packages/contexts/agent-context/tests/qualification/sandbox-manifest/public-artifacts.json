@@ -1,0 +1,65 @@
+[
+  {
+    "package": "@get-modular/core",
+    "version": "0.8.0",
+    "source": "npm-registry",
+    "tarball": "https://registry.npmjs.org/@get-modular/core/-/core-0.8.0.tgz",
+    "sha256": "39a20572753b73713b9af8dc52946ed14cef3554e69b489e86956b90578bf419",
+    "integrity": "sha512-c2zLxvmvSAZPtHXbURkT4LNydqVY2YGRbcoF58hc2tvNe/JzH/6cVZbpO3XEQZXJ2z4W3eBPK9vpN8U9wmXMMQ==",
+    "gitHead": null
+  },
+  {
+    "package": "@get-modular/assembly",
+    "version": "0.8.0",
+    "source": "npm-registry",
+    "tarball": "https://registry.npmjs.org/@get-modular/assembly/-/assembly-0.8.0.tgz",
+    "sha256": "3720cacffc00385e5dbcba86423e643351dc3b971839279a77b0ace2a911a479",
+    "integrity": "sha512-UJjGxv+sXY6BzKXm+ffGAFC9gBK1CehDKQwz24LeLthUdhKT6WkZCjRPj8/Gr8XbFVx83pxdhxNtAXAdN/G5DQ==",
+    "gitHead": null
+  },
+  {
+    "package": "@get-modular/resources",
+    "version": "0.2.2",
+    "source": "npm-registry",
+    "tarball": "https://registry.npmjs.org/@get-modular/resources/-/resources-0.2.2.tgz",
+    "sha256": "1851b36614f4a7f7ff896dba25754e6b5b053db725bb58f6f68c1173c6041707",
+    "integrity": "sha512-gqBT2h3hz33hpKxuP21kqoP+JgMpAp735nWFqnNgCkkCxwtTE3rZdGzS2a5Oxlj0loo9t3R+2J0cODQ4ZX7D7w==",
+    "gitHead": null
+  },
+  {
+    "package": "@get-modular/observation",
+    "version": "0.2.1",
+    "source": "npm-registry",
+    "tarball": "https://registry.npmjs.org/@get-modular/observation/-/observation-0.2.1.tgz",
+    "sha256": "b3da996eef13034b3f814f17da078749091d6baf5a87bc8756aa9e7333306837",
+    "integrity": "sha512-84zVj+ZMLHZZIw6a3CJhgKlDKZygcBxwVTlmXk8NT9OyOPP3HRqNMva0S3rmVhTH6sCA8wV6+AoxX10RFXVVRw==",
+    "gitHead": null
+  },
+  {
+    "package": "@get-modular/conformance",
+    "version": "0.5.2",
+    "source": "npm-registry",
+    "tarball": "https://registry.npmjs.org/@get-modular/conformance/-/conformance-0.5.2.tgz",
+    "sha256": "5203f6b71083e536fb24fea53fd09289b7a5243800599146d712fbfe30c5e608",
+    "integrity": "sha512-phBRU1FLri+nd/mkrity16d20el7doKA9oO8aomcGQcJnhdVkygcBOdNdlPB1BFLkAphONJSu2tCuzZkXsKN4Q==",
+    "gitHead": null
+  },
+  {
+    "package": "@get-modular/effect",
+    "version": "0.1.1",
+    "source": "npm-registry",
+    "tarball": "https://registry.npmjs.org/@get-modular/effect/-/effect-0.1.1.tgz",
+    "sha256": "42b6950b41230686335f1ae072a2d3326a03c4e10235460415d794984c05e29e",
+    "integrity": "sha512-4aXowsB0rhJXS3xnDzbdUdvC7gnKK0vuK1/ItVmaDkI3N/9ybZnSDbJpTDjixd0a7tnuACCKSBNHaw8zNtRxjQ==",
+    "gitHead": null
+  },
+  {
+    "package": "effect",
+    "version": "4.1.4",
+    "source": "npm-registry",
+    "tarball": "https://registry.npmjs.org/effect/-/effect-4.1.4.tgz",
+    "sha256": "e140e6a59cd40cc34d761ca72c66d9df32af1bd7c9988286fab93ee2c46ddd44",
+    "integrity": "sha512-Tgrv/9FN+TZYyOn8XSli+fVqAfwDrDAkiX5Uu9vztINb675VTQdhD0gWI5Kzvhlh9QqzjZvw72iugqw5pwoghQ==",
+    "gitHead": null
+  }
+]

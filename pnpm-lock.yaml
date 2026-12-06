@@ -126,6 +126,28 @@ catalogs:
     yaml:
       specifier: 2.9.0
       version: 2.9.0
+  foundation-test:
+    '@get-modular/assembly':
+      specifier: 0.8.0
+      version: 0.8.0
+    '@get-modular/conformance':
+      specifier: 0.5.2
+      version: 0.5.2
+    '@get-modular/core':
+      specifier: 0.8.0
+      version: 0.8.0
+    '@get-modular/effect':
+      specifier: 0.1.1
+      version: 0.1.1
+    '@get-modular/observation':
+      specifier: 0.2.1
+      version: 0.2.1
+    '@get-modular/resources':
+      specifier: 0.2.2
+      version: 0.2.2
+    effect:
+      specifier: 4.1.4
+      version: 4.1.4
 
 overrides:
   js-yaml: 5.4.3
@@ -290,6 +312,65 @@ importers:
         specifier: 'catalog:'
         version: 8.23.1
       pg:
+        specifier: 'catalog:'
+        version: 8.23.1
+    devDependencies:
+      '@get-modular/assembly':
+        specifier: catalog:foundation-test
+        version: 0.8.0
+      '@get-modular/conformance':
+        specifier: catalog:foundation-test
+        version: 0.5.2(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(@get-modular/resources@0.2.2)
+      '@get-modular/core':
+        specifier: catalog:foundation-test
+        version: 0.8.0
+      '@get-modular/effect':
+        specifier: catalog:foundation-test
+        version: 0.1.1(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(effect@4.1.4)
+      '@get-modular/observation':
+        specifier: catalog:foundation-test
+        version: 0.2.1(@get-modular/resources@0.2.2)
+      '@get-modular/resources':
+        specifier: catalog:foundation-test
+        version: 0.2.2
+      effect:
+        specifier: catalog:foundation-test
+        version: 4.1.4
+
+  packages/contexts/agent-context/tests/qualification/sandbox-manifest:
+    dependencies:
+      '@agent-teams/agent-context':
+        specifier: workspace:*
+        version: link:../../..
+      '@get-modular/assembly':
+        specifier: catalog:foundation-test
+        version: 0.8.0
+      '@get-modular/conformance':
+        specifier: catalog:foundation-test
+        version: 0.5.2(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(@get-modular/resources@0.2.2)
+      '@get-modular/core':
+        specifier: catalog:foundation-test
+        version: 0.8.0
+      '@get-modular/effect':
+        specifier: catalog:foundation-test
+        version: 0.1.1(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(effect@4.1.4)
+      '@get-modular/observation':
+        specifier: catalog:foundation-test
+        version: 0.2.1(@get-modular/resources@0.2.2)
+      '@get-modular/resources':
+        specifier: catalog:foundation-test
+        version: 0.2.2
+      effect:
+        specifier: catalog:foundation-test
+        version: 4.1.4
+      pg:
+        specifier: 'catalog:'
+        version: 8.23.1
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.5
+      '@types/pg':
         specifier: 'catalog:'
         version: 8.23.1
 
@@ -924,6 +1005,40 @@ packages:
     peerDependenciesMeta:
       '@noble/hashes':
         optional: true
+
+  '@get-modular/assembly@0.8.0':
+    resolution: {integrity: sha512-UJjGxv+sXY6BzKXm+ffGAFC9gBK1CehDKQwz24LeLthUdhKT6WkZCjRPj8/Gr8XbFVx83pxdhxNtAXAdN/G5DQ==}
+    engines: {node: '>=24.18.0 <25 || >=26.10.0 <27'}
+
+  '@get-modular/conformance@0.5.2':
+    resolution: {integrity: sha512-phBRU1FLri+nd/mkrity16d20el7doKA9oO8aomcGQcJnhdVkygcBOdNdlPB1BFLkAphONJSu2tCuzZkXsKN4Q==}
+    engines: {node: '>=24.18.0 <25 || >=26.10.0 <27'}
+    peerDependencies:
+      '@get-modular/assembly': ^0.8.0
+      '@get-modular/core': ^0.8.0
+      '@get-modular/resources': ^0.2.2
+
+  '@get-modular/core@0.8.0':
+    resolution: {integrity: sha512-c2zLxvmvSAZPtHXbURkT4LNydqVY2YGRbcoF58hc2tvNe/JzH/6cVZbpO3XEQZXJ2z4W3eBPK9vpN8U9wmXMMQ==}
+    engines: {node: '>=24.18.0 <25 || >=26.10.0 <27'}
+
+  '@get-modular/effect@0.1.1':
+    resolution: {integrity: sha512-4aXowsB0rhJXS3xnDzbdUdvC7gnKK0vuK1/ItVmaDkI3N/9ybZnSDbJpTDjixd0a7tnuACCKSBNHaw8zNtRxjQ==}
+    engines: {node: '>=24.18.0 <25 || >=26.10.0 <27'}
+    peerDependencies:
+      '@get-modular/assembly': ^0.8.0
+      '@get-modular/core': ^0.8.0
+      effect: 4.1.4
+
+  '@get-modular/observation@0.2.1':
+    resolution: {integrity: sha512-84zVj+ZMLHZZIw6a3CJhgKlDKZygcBxwVTlmXk8NT9OyOPP3HRqNMva0S3rmVhTH6sCA8wV6+AoxX10RFXVVRw==}
+    engines: {node: '>=24.18.0 <25 || >=26.10.0 <27'}
+    peerDependencies:
+      '@get-modular/resources': ^0.2.2
+
+  '@get-modular/resources@0.2.2':
+    resolution: {integrity: sha512-gqBT2h3hz33hpKxuP21kqoP+JgMpAp735nWFqnNgCkkCxwtTE3rZdGzS2a5Oxlj0loo9t3R+2J0cODQ4ZX7D7w==}
+    engines: {node: '>=24.18.0 <25 || >=26.10.0 <27'}
 
   '@grpc/grpc-js@1.14.6':
     resolution: {integrity: sha512-SgC/B3/VZ8lTyOZ4Cwk6f1skWhmkNAaVfiX90qd5u1rRXGKk1//8FTUEN9GvOUq7rfWIqAYkA3CoyumYVpOS6g==}
@@ -3239,6 +3354,9 @@ packages:
   dunder-proto@1.0.1:
     resolution: {integrity: sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==}
     engines: {node: '>= 0.4'}
+
+  effect@4.1.4:
+    resolution: {integrity: sha512-Tgrv/9FN+TZYyOn8XSli+fVqAfwDrDAkiX5Uu9vztINb675VTQdhD0gWI5Kzvhlh9QqzjZvw72iugqw5pwoghQ==}
 
   ejs@5.0.1:
     resolution: {integrity: sha512-COqBPFMxuPTPspXl2DkVYaDS3HtrD1GpzOGkNTJ1IYkifq/r9h8SVEFrjA3D9/VJGOEoMQcrlhpntcSUrM8k6A==}
@@ -5653,6 +5771,30 @@ snapshots:
 
   '@exodus/bytes@1.15.1': {}
 
+  '@get-modular/assembly@0.8.0':
+    dependencies:
+      '@get-modular/core': 0.8.0
+
+  '@get-modular/conformance@0.5.2(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(@get-modular/resources@0.2.2)':
+    dependencies:
+      '@get-modular/assembly': 0.8.0
+      '@get-modular/core': 0.8.0
+      '@get-modular/resources': 0.2.2
+
+  '@get-modular/core@0.8.0': {}
+
+  '@get-modular/effect@0.1.1(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(effect@4.1.4)':
+    dependencies:
+      '@get-modular/assembly': 0.8.0
+      '@get-modular/core': 0.8.0
+      effect: 4.1.4
+
+  '@get-modular/observation@0.2.1(@get-modular/resources@0.2.2)':
+    dependencies:
+      '@get-modular/resources': 0.2.2
+
+  '@get-modular/resources@0.2.2': {}
+
   '@grpc/grpc-js@1.14.6':
     dependencies:
       '@grpc/proto-loader': 0.8.1
@@ -7556,6 +7698,8 @@ snapshots:
       call-bind-apply-helpers: 1.0.2
       es-errors: 1.3.0
       gopd: 1.2.0
+
+  effect@4.1.4: {}
 
   ejs@5.0.1: {}
 
