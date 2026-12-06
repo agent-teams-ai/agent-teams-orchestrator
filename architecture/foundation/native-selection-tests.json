@@ -49,6 +49,20 @@
         "Manifest native omission is limited to independently owned inputs"
       ],
       "kind": "test"
+    },
+    {
+      "file": "scripts/ci/nested-growth-selection.test.ts",
+      "names": [
+        "nested growth selection includes generated-source tooling and the actual installed cohort"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/ci/nested-growth-selection.test.ts",
+      "names": [
+        "nested growth omission retains complete independently owned change limits"
+      ],
+      "kind": "test"
     }
   ],
   "exceptions": []

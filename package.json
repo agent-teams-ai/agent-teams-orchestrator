@@ -15,7 +15,7 @@
     "pnpm": "11.28.10"
   },
   "scripts": {
-    "architecture:check": "pnpm run architecture:feature-module-profile && pnpm run architecture:feature-module-profile:test && pnpm run specs:check && pnpm run specs:test && pnpm run architecture:topology && pnpm run architecture:topology:test && pnpm run architecture:nx:check && pnpm run architecture:model:check && pnpm run architecture:model:test && pnpm run security:check && pnpm run reliability:check && pnpm run architecture:dependencies && pnpm run lint && pnpm run architecture:conformance && pnpm run architecture:graph:advisory && pnpm qualification:manifest && pnpm research:od043:test",
+    "architecture:check": "pnpm run architecture:feature-module-profile && pnpm run architecture:feature-module-profile:test && pnpm run specs:check && pnpm run specs:test && pnpm run architecture:topology && pnpm run architecture:topology:test && pnpm run architecture:nx:check && pnpm run architecture:model:check && pnpm run architecture:model:test && pnpm run security:check && pnpm run reliability:check && pnpm run architecture:dependencies && pnpm run lint && pnpm run architecture:conformance && pnpm run architecture:graph:advisory && pnpm qualification:manifest && pnpm research:od043:test && pnpm qualification:nested-growth",
     "architecture:conformance": "pnpm --filter @agent-teams/architecture-conformance run check:conformance",
     "architecture:graph:advisory": "pnpm --filter @agent-teams/architecture-conformance run check:graph",
     "architecture:dependencies": "node scripts/architecture/validate-dependency-specifiers.mjs",
@@ -96,11 +96,14 @@
     "lint:typed": "agent-teams-foundation quality check --consumer .",
     "quality:coverage:test": "node scripts/architecture/run-required-quality-tests.mjs",
     "qualification:manifest": "node scripts/ci/run-manifest-foundation.ts",
-    "quality:selection:test": "agent-teams-node-test --contract architecture/foundation/native-selection-tests.json -- scripts/ci/native-selection.test.ts scripts/ci/manifest-foundation-selection.test.ts",
+    "quality:selection:test": "agent-teams-node-test --contract architecture/foundation/native-selection-tests.json -- scripts/ci/native-selection.test.ts scripts/ci/manifest-foundation-selection.test.ts scripts/ci/nested-growth-selection.test.ts",
     "research:od043:typecheck": "tsc --project scripts/research/od043/tsconfig.json --noEmit --pretty false",
     "research:od043:check": "pnpm research:od043:typecheck && oxlint --config .oxlintrc.research.json --deny-warnings --disable-nested-config scripts/research/od043 && pnpm research:od043:selection-test",
     "research:od043:test": "node scripts/research/od043/run-native.ts",
-    "research:od043:selection-test": "agent-teams-node-test --contract scripts/research/od043/required-tests.json -- scripts/research/od043/native-selection.test.ts"
+    "research:od043:selection-test": "agent-teams-node-test --contract scripts/research/od043/required-tests.json -- scripts/research/od043/native-selection.test.ts",
+    "architecture:nested-growth": "node packages/contexts/agent-context/tests/qualification/nested-growth/measure.ts",
+    "qualification:nested-growth": "node scripts/ci/run-nested-growth.ts",
+    "qualification:nested-growth:series": "node scripts/ci/run-nested-growth-series.ts"
   },
   "devDependencies": {
     "@agent-teams/docs-protocol": "0.7.1",

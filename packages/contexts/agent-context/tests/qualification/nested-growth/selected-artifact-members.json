@@ -1,0 +1,65 @@
+[
+  {
+    "package": "@get-modular/core",
+    "archiveSha256": "39a20572753b73713b9af8dc52946ed14cef3554e69b489e86956b90578bf419",
+    "selectedMembers": {
+      "package/package.json": "38808ac90c588386ea00e742b17978bbf5234ab8e5af374b73a77be27c925970",
+      "package/dist/index.js": "957b0b510435788f66a2112805aedc194f5e4619a10cac0e5bf2bd06ea1b95ef",
+      "package/dist/index.d.ts": "399999340720e59b1d44cc98155edee9ac9b9cdd1ef1a33bf12811f3fe0cadfb"
+    }
+  },
+  {
+    "package": "@get-modular/assembly",
+    "archiveSha256": "3720cacffc00385e5dbcba86423e643351dc3b971839279a77b0ace2a911a479",
+    "selectedMembers": {
+      "package/package.json": "c8a44e0bb7c4468a3362898ea9ade3a9070b4ad0d89620359bcb03ef847a2819",
+      "package/dist/index.js": "6b916f2d437911b861976ffba593a1ef0db9d8d9509ef9afc21932c353ca9b6e",
+      "package/dist/index.d.ts": "b9fa44f4d626b651aacbf3fed2d954103cdbdb97a76e2509179d402a675456db"
+    }
+  },
+  {
+    "package": "@get-modular/resources",
+    "archiveSha256": "1851b36614f4a7f7ff896dba25754e6b5b053db725bb58f6f68c1173c6041707",
+    "selectedMembers": {
+      "package/package.json": "23e26f650af54d8eed37132ff5a3259fb17093eaf55afe01ac94102129cedb7f",
+      "package/dist/index.js": "b7f636c0944add3e5926e0eda6c48e2847a09bf460e879fc59a45ab6b31010bb",
+      "package/dist/index.d.ts": "73b2e6eb35dcdf88cb040715495b8160a96f099a03b6c096d4b25a5b37141afa"
+    }
+  },
+  {
+    "package": "@get-modular/observation",
+    "archiveSha256": "b3da996eef13034b3f814f17da078749091d6baf5a87bc8756aa9e7333306837",
+    "selectedMembers": {
+      "package/package.json": "41f4d8627449fa9bdf3019d4344b1e8eebd923387d1affab3186145a5b307a10",
+      "package/dist/index.js": "41ed0de3425e2d60afbf8a6bdca3570b0471e01e2b178b53040afed3ee45b8c6",
+      "package/dist/index.d.ts": "361fc5b4b73384358acd32ab4c9e31e1120de9c70194710092f89bda1f270ca6"
+    }
+  },
+  {
+    "package": "@get-modular/conformance",
+    "archiveSha256": "5203f6b71083e536fb24fea53fd09289b7a5243800599146d712fbfe30c5e608",
+    "selectedMembers": {
+      "package/package.json": "57b2b88218ca7b3f5cae9dbb8371d5155adfcdec994ec46123e8b764608ec040",
+      "package/dist/index.js": "458ed4134f1bc663cc36a6a772e1c820fedfad363797c2ad29f07cded52c2891",
+      "package/dist/index.d.ts": "e7ba8d9a3973ab59cba2c376c03da5247f7f23c5b75627c2f92e234c5491223c"
+    }
+  },
+  {
+    "package": "@get-modular/effect",
+    "archiveSha256": "42b6950b41230686335f1ae072a2d3326a03c4e10235460415d794984c05e29e",
+    "selectedMembers": {
+      "package/package.json": "ab200a437fc40f4769779c56fb948fff8225928b0af20caeba26f18d7f81dcd3",
+      "package/dist/index.js": "163fbccafb6795c3ea1db781fbdf5dafaf9b4db67b102d0a9e2c158a3fdae1fb",
+      "package/dist/index.d.ts": "a0c631afe30fb6d9d14c3624eb2ad2313ab977dedc14958752b4e09f77f39995"
+    }
+  },
+  {
+    "package": "effect",
+    "archiveSha256": "e140e6a59cd40cc34d761ca72c66d9df32af1bd7c9988286fab93ee2c46ddd44",
+    "selectedMembers": {
+      "package/package.json": "c25c5cec1df1befc27ae354843dc57534e22b76cb93488ddf8042ef520dda9d0",
+      "package/dist/index.js": "666a1cafc4447a83bfd1459067b5f6af2c3fd40f24d5d778c4165a65be322878",
+      "package/dist/index.d.ts": "52e4549b94a22f433ec0d774fcfd36f207e70b4c3911a26970188c305eca00fd"
+    }
+  }
+]

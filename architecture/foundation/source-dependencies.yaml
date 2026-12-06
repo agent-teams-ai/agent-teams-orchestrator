@@ -12,6 +12,7 @@ governedRoots:
   - packages/contexts/agent-context/src
   - packages/contexts/agent-context/tests/features
   - packages/contexts/agent-context/tests/qualification/installed
+  - packages/contexts/agent-context/tests/qualification/nested-growth
   - packages/contexts/agent-context/tests/qualification/sandbox-manifest
   - packages/platform/local-host-control
   - scripts
@@ -684,6 +685,7 @@ boundaries:
     roots:
       - packages/contexts/agent-context/tests/features
       - packages/contexts/agent-context/tests/qualification/installed
+      - packages/contexts/agent-context/tests/qualification/nested-growth
     entrypoints: []
     allow:
       boundaries:
