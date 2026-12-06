@@ -34,7 +34,6 @@ jobs:
     timeout-minutes: 35
     env:
       F7_GROWTH_TARGET: ${{ github.event_name == 'workflow_dispatch' && inputs.nested_growth_target || 'common' }}
-      F7_EVIDENCE_DIRECTORY: ${{ runner.temp }}/f7-nested-growth
       NATIVE_BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
       NATIVE_CANDIDATE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
     steps:
@@ -52,15 +51,15 @@ jobs:
       - run: bash scripts/ci/check-frozen-peer-enforcement.sh
       - run: pnpm install --frozen-lockfile --config.engine-strict=true --strict-peer-dependencies && pnpm peers check
       - name: Run selected bounded nested growth
-        run: node scripts/ci/run-nested-growth-series.ts "$F7_EVIDENCE_DIRECTORY" "$F7_GROWTH_TARGET"
+        run: node scripts/ci/run-nested-growth-series.ts "$RUNNER_TEMP/f7-nested-growth" "$F7_GROWTH_TARGET"
       - name: Retain nested growth evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: nested-growth-${{ env.F7_GROWTH_TARGET }}-${{ github.sha }}-${{ github.run_attempt }}
           path: |
-            ${{ env.F7_EVIDENCE_DIRECTORY }}
-            !${{ env.F7_EVIDENCE_DIRECTORY }}/**/node_modules/**
+            ${{ runner.temp }}/f7-nested-growth
+            !${{ runner.temp }}/f7-nested-growth/**/node_modules/**
           if-no-files-found: error
           retention-days: 21
 
