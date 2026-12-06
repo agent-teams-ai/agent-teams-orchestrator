@@ -748,24 +748,7 @@ test("installed typed gate rejects an unknown assertion bridge by default", asyn
       });
     const baseline = runTyped();
     assert.equal(baseline.error, undefined, baseline.stderr);
-    // Keep the fail-closed baseline assertion. Report only rule diagnostics:
-    // the full Foundation JSON exceeds Node's per-failure output limit.
-    const baselineReport = record(JSON.parse(baseline.stdout));
-    const baselineDiagnostics = records(baselineReport["capabilities"]).flatMap((capability) =>
-      records(capability["diagnostics"]),
-    );
-    // Report one violation per line as test diagnostics. The mandatory runner
-    // truncates multi-kilobyte assertion messages before CI can display them.
-    if (baseline.status !== 0) {
-      for (const diagnostic of baselineDiagnostics) {
-        process.stderr.write(`QSC_BASELINE ${JSON.stringify(diagnostic)}\n`);
-      }
-    }
-    assert.equal(
-      baseline.status,
-      0,
-      String(baselineDiagnostics[0]?.["message"] ?? "unknown quality failure").slice(-110),
-    );
+    assert.equal(baseline.status, 0, `${baseline.stdout}${baseline.stderr}`);
     await writeFile(
       join(root, source),
       `${original}\nexport const unsafeBridge = ('unchecked' as unknown) as { value: string };\n`,
