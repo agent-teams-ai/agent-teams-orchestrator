@@ -97,7 +97,7 @@ before a high-cost boundary violation.
   consumer-owned port plus ACL. Never deep-import another context or write its
   tables.
 - NATS, Temporal, AR, PostgreSQL, Electron, HTTP, provider SDKs, Dapr, and
-  Drizzle remain adapters or composition concerns. Get Modular imports and
+  MikroORM remain adapters or composition concerns. Get Modular imports and
   descriptors remain in composition and tests.
 - Public transport models, integration events, domain events, application models,
   and provider contracts are separate surfaces. See
@@ -348,4 +348,19 @@ or certify existing code as conformant.
 
 ## Required persistence stack
 
-Follow the organization [MikroORM-first rule](https://github.com/agent-teams-ai/.github/blob/main/docs/backend-stack.md#orm-first-persistence-and-direct-driver-exceptions) and its [current stable family and qualification evidence](https://github.com/agent-teams-ai/.github/blob/main/docs/backend-stack-versions.md#mikroorm--selected-stable-orm). **All new TypeScript/PostgreSQL application persistence uses MikroORM**, not Drizzle, Prisma, TypeORM, a standalone query builder or direct pg CRUD. Qualify and pin the newest compatible stable package family; do not add an unqualified version. Keep ORM types and explicit entity metadata inside the owning persistence adapter, with operation-scoped EntityManager and Host-owned connections. Existing native/legacy adapters are retained for essential maintenance only until their qualified replacement; do not expand them or broaden source-policy permissions to make a new feature pass. Direct driver operations require a narrow owner-approved exception with evidence and an exit condition. Follow [the repository adoption task #161](https://github.com/agent-teams-ai/agent-teams-orchestrator/issues/161); preserve existing migrations, ports, behavior and required tests. A new ORM choice does not authorize unrelated implementation or toolchain upgrades.
+Follow the organization [MikroORM-first
+rule](https://github.com/agent-teams-ai/.github/blob/main/docs/backend-stack.md#orm-first-persistence-and-direct-driver-exceptions)
+and its [current stable family and qualification
+evidence](https://github.com/agent-teams-ai/.github/blob/main/docs/backend-stack-versions.md#mikroorm--selected-stable-orm).
+**All new TypeScript/PostgreSQL application persistence uses MikroORM**, not Drizzle,
+Prisma, TypeORM, a standalone query builder or direct pg CRUD. Qualify and pin the
+newest compatible stable package family; do not add an unqualified version. Keep ORM
+types and explicit entity metadata inside the owning persistence adapter, with
+operation-scoped EntityManager and Host-owned connections. Existing native/legacy
+adapters are retained for essential maintenance only until their qualified replacement;
+do not expand them or broaden source-policy permissions to make a new feature pass.
+Direct driver operations require a narrow owner-approved exception with evidence and an
+exit condition. Follow [the repository adoption task
+#161](https://github.com/agent-teams-ai/agent-teams-orchestrator/issues/161); preserve
+existing migrations, ports, behavior and required tests. A new ORM choice does not
+authorize unrelated implementation or toolchain upgrades.
