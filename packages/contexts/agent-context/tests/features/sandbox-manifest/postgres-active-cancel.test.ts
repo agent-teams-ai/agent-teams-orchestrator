@@ -35,6 +35,13 @@ test(
         (await target.query<{ role: string }>("SELECT current_user AS role")).rows[0]?.role,
         "test_runtime",
       );
+      assert.deepEqual(
+        (await target.query<{ rolsuper: boolean; rolbypassrls: boolean }>(
+          "SELECT rolsuper, rolbypassrls FROM pg_roles WHERE rolname=current_user",
+        )).rows[0],
+        { rolsuper: false, rolbypassrls: false },
+        "cancellation subject is not privileged by role attributes",
+      );
 
       const statement = "SELECT pg_sleep(15) /* TEST_f5_active_owned_cancel */";
       pending = target.query(statement);
