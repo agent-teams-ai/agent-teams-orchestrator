@@ -1,8 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { setTimeout as delay } from "node:timers/promises";
 import type { PoolClient } from "pg";
 import { ownedPostgres } from "./pg-fixture.ts";
+
+const delay = (ms: number): Promise<void> =>
+  new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
 
 const enabled = process.env.RUN_CONTEXT_OBSERVATION_PG === "1";
 
