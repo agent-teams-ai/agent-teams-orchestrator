@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { Pool } from "pg";
+import { Pool, type PoolClient } from "pg";
 import { createSandboxManifestFeature } from "../../../dist/index.js";
 import { ownedPostgres } from "./pg-fixture.ts";
 
@@ -36,9 +36,9 @@ test(
       cancellationPool,
       authorization: { async assertAuthorized() {} },
     });
-    let blocker: Awaited<ReturnType<typeof cluster.owner.connect>> | undefined;
+    let blocker: PoolClient | undefined;
     let blocked: Promise<unknown> | undefined;
-    let sibling: Awaited<ReturnType<typeof cluster.runtime.connect>> | undefined;
+    let sibling: PoolClient | undefined;
     let siblingQuery: Promise<unknown> | undefined;
     try {
       await feature.migrate();
@@ -79,8 +79,9 @@ test(
         .rows[0]?.pid;
       assert.equal(typeof siblingPid, "number");
       assert.notEqual(siblingPid, targetPid);
-      siblingQuery = sibling.query("SELECT pg_sleep(6)");
-      void siblingQuery.catch(() => {});
+      const pendingSibling = sibling.query("SELECT pg_sleep(6)");
+      siblingQuery = pendingSibling;
+      void pendingSibling.catch(() => {});
       let siblingActive = false;
       for (let attempt = 0; attempt < 120; attempt += 1) {
         const observed = (
