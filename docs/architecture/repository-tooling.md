@@ -849,9 +849,21 @@ identities, nine shared selector identities, two OD-043 selector identities,
 one installed Manifest outer identity enforcing its twelve-plus-two child
 contract, and eight OD-043 native identities. These counts come from the
 installed Foundation runner's exact contract validation, with no exceptions.
-The historical local failures, lost temporary attempt trees and earlier failed
-hosted artifacts remain explicit. The separate 1,000-entry route still requires
-its own passing execution and retained evidence.
+The final PR artifact `15995075470` and merged-main common artifact
+`15995486047` were also independently read in full. Main
+`d463ab75478badf8fa1ec51689cbac418b1c462e`, Architecture run `47666874312`,
+completed the same exact 8/100/500 order with complete stages, source/result
+bindings and qualified cleanup. The composition record retains the separate
+timings and digests rather than reusing an earlier source's measurements.
+
+The separate manual 1,000-entry run `47667108388` selected that same main and
+retained artifact `15995291478` after the actual failure. Its `execution.json`
+and final native result report failure at `source deadline: nested-source`;
+the 60-second source cap was unchanged. No source stage completed, and compiler
+and runtime did not start. The last worker `running` checkpoint is not the
+final outcome. Matching live-guard cleanup was qualified, while the complete
+1,000-entry row remains unqualified. The historical local failures, lost
+temporary attempt trees and earlier failed hosted artifacts remain explicit.
 
 ### Extension lifecycle research tooling
 

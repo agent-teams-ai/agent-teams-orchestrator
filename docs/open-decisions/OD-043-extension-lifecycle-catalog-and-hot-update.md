@@ -121,11 +121,16 @@ The 6 December [private installed F7 qualification](../architecture/composition-
 passed its hosted 8/100/500 nested source, compiler and runtime series on PR #152
 source `e758fb171ea934af8e9989fe006fd65b015edcbf`. Both ordinary Linux lanes also
 completed the separate eight-entry and controlled worker-death identities.
-The composition owner retains the exact source, test merge, artifact and
-measurements, including earlier failures and the separate pending 1,000-entry
-row. This completes that private growth evidence; it does not supply F5 current
-product authority, active PostgreSQL query cancellation, an installed EF/LMU
-join, common artifact adoption or a production Host admission for these cards.
+The final PR and merged main `d463ab75478badf8fa1ec51689cbac418b1c462e`
+repeated the common qualification with independently read original artifacts.
+The separate hosted 1,000-entry attempt on that main failed at the unchanged
+60-second source deadline; compiler and runtime were not reached. The
+composition owner retains the exact source, test merge, artifacts and
+measurements, including earlier failures. This completes the private common
+growth evidence and records the unqualified larger target; it does not supply
+F5 current product authority, active PostgreSQL query cancellation, an installed
+EF/LMU join, common artifact adoption or a production Host admission for these
+cards.
 
 ### Current upstream handoffs
 
@@ -183,6 +188,30 @@ The assigned first artifact profile is trusted finite Node with one signed
 self-contained ESM bundle and declared data assets. It supplies no arbitrary
 graph loader, durable installation or hostile containment. Neither shared PR is
 treated as a completed product delivery by this successor observation.
+
+#### Upstream checkpoint — 6 December 2026
+
+The November inspections above remain historical source observations. EF main
+[`d1a711d8772c2c7498c1710d7837552ef3fc0975`](https://github.com/agent-teams-ai/extension-foundation/tree/d1a711d8772c2c7498c1710d7837552ef3fc0975)
+now includes merged [#70](https://github.com/agent-teams-ai/extension-foundation/pull/70)
+and [#75](https://github.com/agent-teams-ai/extension-foundation/pull/75): the
+packaged foundation and independently owned copies of verified captured content
+for the trusted process handoff. The owning
+[A6 handoff](https://github.com/agent-teams-ai/extension-foundation/blob/d1a711d8772c2c7498c1710d7837552ef3fc0975/docs/architecture/plugin-delivery-plan.md#a6-verified-artifact-handoff)
+retains its exact artifact, authority and target limits.
+
+LMU main
+[`00c016643237934f529f48fa6131a474c155c569`](https://github.com/agent-teams-ai/live-module-updates/tree/00c016643237934f529f48fa6131a474c155c569)
+includes merged [#24](https://github.com/agent-teams-ai/live-module-updates/pull/24),
+[#34](https://github.com/agent-teams-ai/live-module-updates/pull/34) and
+[#36](https://github.com/agent-teams-ai/live-module-updates/pull/36): private
+process-cohort qualification, the signed Format artifact through the GM/LMU
+Configure reference, and the native Electron window-release driver repair.
+These delivered upstream references replace the earlier plan-only observation
+for their own sources. They do not execute the Orchestrator O2/O5 join or admit
+its product Host, durable installation, current receiver authority or lifecycle
+journey. Each downstream claim still needs its actual installed source and
+owning acceptance evidence.
 
 ### First Orchestrator adoption journey
 
