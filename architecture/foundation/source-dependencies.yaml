@@ -555,7 +555,9 @@ boundaries:
   - id: context.agent-context.sandbox-manifest.outbound
     dependencyMode: runtime
     roots:
-      - packages/contexts/agent-context/src/features/sandbox-manifest/adapters/outbound
+      # Legacy raw PostgreSQL adapter: exact existing sources only.
+      - packages/contexts/agent-context/src/features/sandbox-manifest/adapters/outbound/persistence/migrations/0001-sandbox-manifest.ts
+      - packages/contexts/agent-context/src/features/sandbox-manifest/adapters/outbound/persistence/postgres-manifest-store.ts
     entrypoints:
       - packages/contexts/agent-context/src/features/sandbox-manifest/adapters/outbound/persistence/migrations/0001-sandbox-manifest.ts
       - packages/contexts/agent-context/src/features/sandbox-manifest/adapters/outbound/persistence/postgres-manifest-store.ts
@@ -636,7 +638,8 @@ boundaries:
   - id: context.agent-context.sandbox-manifest.composition
     dependencyMode: runtime
     roots:
-      - packages/contexts/agent-context/src/features/sandbox-manifest/composition
+      # Existing native connection/migration composition, not a new CRUD allowance.
+      - packages/contexts/agent-context/src/features/sandbox-manifest/composition/feature-module-factory.ts
     entrypoints:
       - packages/contexts/agent-context/src/features/sandbox-manifest/composition/feature-module-factory.ts
     packageExports:
