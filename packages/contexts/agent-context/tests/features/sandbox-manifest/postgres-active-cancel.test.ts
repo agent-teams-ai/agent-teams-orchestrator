@@ -56,7 +56,7 @@ test(
       assert.equal(cancelled, true, "PostgreSQL must receive cancellation for this owned backend");
       await assert.rejects(pending, (error: unknown) =>
         error instanceof Error && "code" in error && error.code === "57014");
-      assert.ok(performance.now() - startedCancel < 5000, "cancellation must settle before the existing statement timeout");
+      assert.ok(performance.now() - startedCancel < 5000, "server cancellation must settle in the native five-second budget");
       const after = (
         await cluster.owner.query<{ state: string }>(
           "SELECT state FROM pg_stat_activity WHERE pid=$1",
