@@ -13,10 +13,14 @@ export interface SandboxManifest {
   readonly workSnapshotRef?: string;
   readonly createdAt: string;
 }
+export interface ManifestReadOptions {
+  readonly signal?: AbortSignal;
+}
 export interface SandboxManifestApi {
   getManifest(
     context: ManifestRequestContext,
     input: { readonly name: string },
+    options?: ManifestReadOptions,
   ): Promise<SandboxManifest>;
 }
 export class SandboxManifestError extends Error {
