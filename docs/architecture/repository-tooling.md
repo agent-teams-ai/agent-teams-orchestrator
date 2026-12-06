@@ -863,6 +863,8 @@ the 60-second source cap was unchanged. No source stage completed, and compiler
 and runtime did not start. The last worker `running` checkpoint is not the
 final outcome. Matching live-guard cleanup was qualified, while the complete
 1,000-entry row remains unqualified. The historical local failures, lost
+temporary attempt trees and earlier failed hosted artifacts remain explicit.
+
 For a later separate diagnostic attempt, the source child now writes
 `nested-source-result.json.fms-checkpoint.json` after the installed FMS disk
 check and positive assertions, **before** the independent source-graph
@@ -871,8 +873,6 @@ source-stage or 1,000-row PASS. A completed source result must match that
 checkpoint and reports FMS and graph elapsed times separately. Absence of a
 checkpoint on deadline does not establish which substep consumed the time;
 all original source, compiler, runtime and whole-row deadlines remain unchanged.
-
-temporary attempt trees and earlier failed hosted artifacts remain explicit.
 
 ### Extension lifecycle research tooling
 
