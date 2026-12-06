@@ -14,6 +14,8 @@ import { sandboxManifestMigration } from "../adapters/outbound/persistence/migra
 export interface SandboxManifestOptions {
   readonly pool: Pool;
   readonly migrationPool: Pool;
+  /** Same-role pool for cancelling this Host's active read statements only. */
+  readonly cancellationPool?: Pool;
   readonly authorization: ManifestAuthorization;
   readonly nextId?: () => string;
 }
@@ -26,7 +28,11 @@ export interface SandboxManifestFeature {
 export function createSandboxManifestFeature(
   options: SandboxManifestOptions,
 ): SandboxManifestFeature {
-  const store = createPostgresManifestStore(options.pool, options.nextId ?? randomUUID);
+  const store = createPostgresManifestStore(
+    options.pool,
+    options.nextId ?? randomUUID,
+    options.cancellationPool,
+  );
   return Object.freeze({
     api: createManifestApi({ store, authorization: options.authorization }),
     async migrate() {

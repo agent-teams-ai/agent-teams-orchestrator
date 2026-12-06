@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { cp, mkdir, readFile, readdir, realpath, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -75,7 +76,26 @@ export async function materializeManifestConsumer(root: string, artifact: string
   await mkdir(dirname(join(root, consumerPackage, postgresFixture)), { recursive: true });
   await cp(join(packageRoot, postgresFixture), join(root, consumerPackage, postgresFixture));
   await cp(join(packetRoot, "consumer-package.json"), join(root, "package.json"));
-  await cp(join(packetRoot, "consumer-lock.yaml"), join(root, "pnpm-lock.yaml"));
+  const reviewedLock = await readFile(join(packetRoot, "consumer-lock.yaml"), "utf8");
+  const localArchive = join(root, "artifacts/agent-context.tgz");
+  const digest = (bytes: Buffer) => `sha512-${createHash("sha512").update(bytes).digest("base64")}`;
+  const originalIntegrity = digest(await readFile(artifact));
+  assert.equal(digest(await readFile(localArchive)), originalIntegrity);
+  // Bind only this newly packed *local* archive; retain every reviewed
+  // registry integrity in the frozen private consumer lock unchanged.
+  const localResolution =
+    /^    resolution: \{integrity: sha512-[A-Za-z0-9+/=]+, tarball: file:artifacts\/agent-context\.tgz\}$/gm;
+  const matches = [...reviewedLock.matchAll(localResolution)];
+  assert.equal(matches.length, 1, "Exactly one owned local archive must be present in the lock");
+  const original = matches[0];
+  assert.ok(original !== undefined);
+  await writeFile(
+    join(root, "pnpm-lock.yaml"),
+    reviewedLock.replace(
+      original[0],
+      `    resolution: {integrity: ${originalIntegrity}, tarball: file:artifacts/agent-context.tgz}`,
+    ),
+  );
   await cp(join(packetRoot, "consumer-workspace.yaml"), join(root, "pnpm-workspace.yaml"));
   const metadata = record(JSON.parse(await readFile(resolve(repositoryRoot, "node_modules/typescript/package.json"), "utf8")));
   assert.equal(metadata["version"], "7.0.2");

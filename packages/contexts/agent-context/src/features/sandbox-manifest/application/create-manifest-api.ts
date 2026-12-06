@@ -7,16 +7,34 @@ export function createManifestApi(dependencies: {
   readonly authorization: ManifestAuthorization;
 }): SandboxManifestApi {
   return {
-    async getManifest(context, input) {
+    async getManifest(context, input, options) {
+      // Capture the original signal separately: AbortSignal is not a plain
+      // structured-clone record, and callers may mutate the options object.
+      const signal = options?.signal;
+      if (signal !== undefined && !(signal instanceof AbortSignal)) {
+        throw new SandboxManifestError("INVALID_ARGUMENT", "Invalid Manifest cancellation signal");
+      }
+      const assertNotAborted = () => {
+        if (signal?.aborted) {
+          throw new SandboxManifestError("UNAVAILABLE", "Manifest read was cancelled");
+        }
+      };
       context = structuredClone(context);
       input = structuredClone(input);
       assertManifestResource(context, input.name, "contextManifests");
+      assertNotAborted();
       await dependencies.authorization.assertAuthorized(context, "context.read", input.name);
-      const manifest = await dependencies.store.read(context, input.name);
+      assertNotAborted();
+      const manifest =
+        signal === undefined
+          ? await dependencies.store.read(context, input.name)
+          : await dependencies.store.read(context, input.name, { signal });
+      assertNotAborted();
       if (!manifest) {
         throw new SandboxManifestError("NOT_FOUND", "Manifest is not registered");
       }
       assertManifest(context, manifest);
+      assertNotAborted();
       return structuredClone(manifest);
     },
   };

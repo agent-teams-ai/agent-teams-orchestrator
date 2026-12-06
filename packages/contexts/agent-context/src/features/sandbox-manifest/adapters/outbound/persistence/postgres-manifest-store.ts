@@ -6,6 +6,7 @@ import { assertManifest } from "../../../application/manifest-validation.js";
 import { manifestFingerprint } from "../../../domain/manifest.js";
 
 import type { ManifestFacts } from "../../../domain/manifest.js";
+import { queryOwnedManifestRead } from "./cancel-owned-manifest-read.js";
 /** Keep the socket error guard until PostgreSQL pool custody is transferred. */
 export function releaseManifestClient(
   client: PoolClient,
@@ -120,14 +121,21 @@ function storedManifest(value: unknown): value is ManifestFacts {
     (!("workSnapshotRef" in value) || typeof value.workSnapshotRef === "string")
   );
 }
-export function createPostgresManifestStore(pool: Pool, nextId: () => string): ManifestStore {
+export function createPostgresManifestStore(
+  pool: Pool,
+  nextId: () => string,
+  cancellationPool?: Pool,
+): ManifestStore {
   return {
-    read: (context, name) =>
+    read: (context, name, options) =>
       transaction(
         pool,
         context,
         async (client) => {
-          const { rows } = await client.query<{ facts: unknown; fingerprint: string }>(
+          const { rows } = await queryOwnedManifestRead<{ facts: unknown; fingerprint: string }>(
+            client,
+            cancellationPool,
+            options?.signal,
             "SELECT facts,fingerprint FROM agent_context.manifests WHERE tenant_id=$1 AND project_id=$2 AND name=$3",
             [context.tenantId, context.projectId, name],
           );
