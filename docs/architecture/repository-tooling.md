@@ -871,7 +871,7 @@ check and positive assertions, **before** the independent source-graph
 observation. Its `fms-only-passed` status is partial evidence, never a
 source-stage or 1,000-row PASS. A completed source result must match that
 checkpoint and reports FMS and graph elapsed times separately. Absence of a
-checkpoint on deadline does not establish which substep consumed the time;
+checkpoint on deadline does not establish which operation consumed the time;
 all original source, compiler, runtime and whole-row deadlines remain unchanged.
 
 ### Extension lifecycle research tooling
