@@ -12,7 +12,7 @@ const enabled = process.env.RUN_CONTEXT_OBSERVATION_PG === "1";
 
 /**
  * Native provider diagnostic only: proves the server can stop work on an
- * already checked-out backend. It does not implement F5 request cancellation.
+ * already checked-out backend using the same non-superuser runtime role.\n * It does not implement F5 request cancellation.
  */
 test(
   "a separately owned PostgreSQL cancel stops the exact active backend without affecting another client",
@@ -31,6 +31,10 @@ test(
       pid = row?.pid;
       assert.equal(typeof pid, "number");
       assert.ok(pid !== undefined);
+      assert.equal(
+        (await target.query<{ role: string }>("SELECT current_user AS role")).rows[0]?.role,
+        "test_runtime",
+      );
 
       const statement = "SELECT pg_sleep(15) /* TEST_f5_active_owned_cancel */";
       pending = target.query(statement);
@@ -66,12 +70,13 @@ test(
       assert.equal((await sibling.query<{ healthy: number }>("SELECT 7 AS healthy")).rows[0]?.healthy, 7);
       const startedCancel = performance.now();
       const cancelled = (
-        await cluster.owner.query<{ cancelled: boolean }>(
-          "SELECT pg_cancel_backend($1) AS cancelled",
+        await cluster.runtime.query<{ cancelled: boolean; role: string }>(
+          "SELECT pg_cancel_backend($1) AS cancelled, current_user AS role",
           [pid],
         )
-      ).rows[0]?.cancelled;
-      assert.equal(cancelled, true, "PostgreSQL must receive cancellation for this owned backend");
+      ).rows[0];
+      assert.equal(cancelled?.role, "test_runtime", "cancel uses the same non-superuser runtime role");
+      assert.equal(cancelled.cancelled, true, "PostgreSQL must receive cancellation for this owned backend");
       await assert.rejects(pending, (error: unknown) =>
         error instanceof Error && "code" in error && error.code === "57014");
       assert.ok(performance.now() - startedCancel < 5000, "server cancellation must settle in the native five-second budget");
@@ -87,7 +92,7 @@ test(
     } finally {
       if (pending !== undefined) {
         if (queryInFlight && pid !== undefined) {
-          await cluster.owner.query("SELECT pg_cancel_backend($1)", [pid]).catch(() => {});
+          await cluster.runtime.query("SELECT pg_cancel_backend($1)", [pid]).catch(() => {});
         }
         await pending.catch(() => {});
       }
