@@ -6,6 +6,21 @@ import { ownedPostgres } from "./pg-fixture.ts";
 
 const enabled = process.env.RUN_CONTEXT_OBSERVATION_PG === "1";
 
+// Cleanup must also handle an exception before the normal-path release.
+// Keep the checked-out value as a parameter: TypeScript's local narrowing
+// cannot assume successful completion of a try block.
+async function releaseUnsettledBlocker(client: PoolClient | undefined): Promise<void> {
+  if (client === undefined) {
+    return;
+  }
+  await client.query("ROLLBACK").catch(() => {});
+  client.release();
+}
+
+function releaseUnsettledSibling(client: PoolClient | undefined): void {
+  client?.release();
+}
+
 test(
   "aborting an owned Manifest read stops its blocked PostgreSQL query without cancelling another client",
   { skip: !enabled, timeout: 90000 },
@@ -173,17 +188,14 @@ test(
         { code: "UNAVAILABLE" },
       );
     } finally {
-      if (blocker !== undefined) {
-        await blocker.query("ROLLBACK").catch(() => {});
-        blocker.release();
-      }
+      await releaseUnsettledBlocker(blocker);
       if (blocked !== undefined) {
         await blocked.catch(() => {});
       }
       if (siblingQuery !== undefined) {
         await siblingQuery.catch(() => {});
       }
-      sibling?.release();
+      releaseUnsettledSibling(sibling);
       await cancellationPool.end();
       await cluster.stop([cluster.owner, cluster.runtime]);
     }
