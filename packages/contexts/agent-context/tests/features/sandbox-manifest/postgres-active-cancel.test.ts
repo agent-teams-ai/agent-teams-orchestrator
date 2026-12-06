@@ -33,8 +33,12 @@ test(
       queryInFlight = true;
       // Preserve the original promise and mark its lifetime without losing a rejection.
       void pending.then(
-        () => { queryInFlight = false; },
-        () => { queryInFlight = false; },
+        () => {
+          queryInFlight = false;
+        },
+        () => {
+          queryInFlight = false;
+        },
       );
 
       let observed = false;
