@@ -166,7 +166,7 @@ async function fixture(
         .map((packageRoot) => `${packageRoot}/package.json`),
       ...strings(topology["sourceRoots"]),
       ...strings(topology["testRoots"]),
-      ...strings(topology["sourceRoots"]).map((sourceRoot) => `${dirname(sourceRoot)}/tsconfig.json`),
+      ...strings(topology["sourceRoots"]).map((moduleSourceRoot) => `${dirname(moduleSourceRoot)}/tsconfig.json`),
     ].filter((candidate, index, names) => names.indexOf(candidate) === index)) {
       const source = await safeRepositorySource(sourceRoot, name);
       const destination = canonicalRelativePath(destinationRoot, name, "Fixture destination path");
