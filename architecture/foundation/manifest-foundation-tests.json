@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "required": [
+    {
+      "file": "packages/contexts/agent-context/tests/qualification/installed-foundation.case.ts",
+      "names": [
+        "installed private Manifest foundation cohort qualifies two independently wired Hosts"
+      ],
+      "kind": "test"
+    }
+  ],
+  "exceptions": []
+}

@@ -6,6 +6,7 @@ governedRoots:
   - packages/platform/local-host-control/src
   - packages/platform/local-host-control/tests
   - scripts/architecture
+  - scripts/ci
   - scripts/docs
   - scripts/foundation
   - scripts/reliability

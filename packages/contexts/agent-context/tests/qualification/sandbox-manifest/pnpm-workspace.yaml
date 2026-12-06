@@ -1,0 +1,4 @@
+packages: []
+strictPeerDependencies: true
+engineStrict: true
+autoInstallPeers: false

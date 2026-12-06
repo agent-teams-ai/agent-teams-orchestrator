@@ -216,6 +216,17 @@ V1 still requires Managed, Standalone and Fully Local under ADR-0115.
 | Native Effect | Installed native construction, typed failure/defect/interruption, provider sharing, private Layer and borrowed lifetime; dedicated native tests | Pending; Promise smoke/isolation is not native evidence |
 | Representative hundreds of modules | 100- and 500-entry Orchestrator-shaped nested/complete-map source fixtures on the supported compiler, with fixed measured budgets and actual source gates | Pending; 500 is the proposed common-foundation target |
 
+The [private installed Manifest candidate](composition-and-dependency-injection.md#private-installed-manifest-qualification)
+implements the bounded F3–F6 qualification route with a distinct TEST consumer,
+two independent Host drivers, exact registry peers and a packed owning feature.
+Its strict source and frozen installation checks are separate from its required
+twelve-plus-two behavioral identities. PostgreSQL execution for the final
+candidate remains pending in the ordinary hosted gate because the local managed
+environment refuses Unix-socket creation. Synthetic TEST authorization leaves
+the F5 current-authority row open; native construction interruption does not
+qualify cancellation of an active PostgreSQL query. This candidate does not
+close the common foundation or profile-execution gate by itself.
+
 The separate larger-growth target is 1,000 entries, with its own compiler,
 runtime/source envelope and declared limits. Its status is pending. It is outside
 the common acceptance table and does not block that table's 500-entry target;

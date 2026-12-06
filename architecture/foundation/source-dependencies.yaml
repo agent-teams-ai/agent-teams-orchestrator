@@ -4,6 +4,7 @@ workspace:
   manifest: pnpm-workspace.yaml
 packageRoots:
   - packages/contexts/agent-context
+  - packages/contexts/agent-context/tests/qualification/sandbox-manifest
   - packages/platform/local-host-control
   - tooling/architecture-conformance
 rootPackage: true
@@ -19,6 +20,28 @@ governedRoots:
   - tooling/architecture-conformance-fixtures/valid
   - tooling/lint-fixtures
 boundaries:
+  - id: tooling.ci
+    dependencyMode: development
+    roots:
+      - scripts/ci
+    entrypoints:
+      - scripts/ci/native-selection.ts
+    allow:
+      boundaries: []
+      packages:
+        - "@agent-teams/engineering-foundation"
+      builtins:
+        - node:assert/strict
+        - node:child_process
+        - node:crypto
+        - node:fs
+        - node:fs/promises
+        - node:os
+        - node:path
+        - node:test
+        - node:url
+      runtimeReferences:
+        - dynamic
   - id: research.od035.bootstrap
     dependencyMode: development
     roots:
@@ -583,7 +606,9 @@ boundaries:
   - id: context.agent-context.sandbox-manifest.tests
     dependencyMode: development
     roots:
-      - packages/contexts/agent-context/tests
+      - packages/contexts/agent-context/tests/features
+      - packages/contexts/agent-context/tests/qualification/installed-manifest-consumer.ts
+      - packages/contexts/agent-context/tests/qualification/installed-foundation.case.ts
     entrypoints: []
     allow:
       boundaries:
@@ -596,6 +621,14 @@ boundaries:
         - context.agent-context.sandbox-manifest.domain
         - context.agent-context.sandbox-manifest.public-api
       packages:
+        - "@agent-teams/engineering-foundation"
+        - "@get-modular/assembly"
+        - "@get-modular/conformance"
+        - "@get-modular/core"
+        - "@get-modular/effect"
+        - "@get-modular/observation"
+        - "@get-modular/resources"
+        - "effect"
         - pg
         - "@bufbuild/protobuf"
         - "@connectrpc/connect"
@@ -615,3 +648,59 @@ boundaries:
         - node:https
         - node:util
       runtimeReferences: []
+  - id: fixture.manifest-foundation
+    dependencyMode: development
+    roots:
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/batch-host.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/batch.case.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/contracts.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/installed-identity.case.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/manifest-fixture.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/manifest-module.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/manifest-projection.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/manifest.wiring.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/native-manifest.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/native.case.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/preparation.case.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/registration-module.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/request-host.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/request.case.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/resources.case.ts
+    entrypoints: []
+    allow:
+      boundaries:
+        - fixture.manifest-postgres-loader
+      packages:
+        - "@agent-teams/agent-context"
+        - "@get-modular/assembly"
+        - "@get-modular/conformance"
+        - "@get-modular/core"
+        - "@get-modular/effect"
+        - "@get-modular/observation"
+        - "@get-modular/resources"
+        - effect
+        - pg
+      builtins:
+        - node:assert/strict
+        - node:crypto
+        - node:fs/promises
+        - node:module
+        - node:os
+        - node:path
+        - node:test
+        - node:url
+      runtimeReferences: []
+  - id: fixture.manifest-postgres-loader
+    dependencyMode: development
+    roots:
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/postgres-fixture-loader.ts
+    entrypoints:
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/postgres-fixture-loader.ts
+    allow:
+      boundaries: []
+      packages:
+        - pg
+      builtins:
+        - node:assert/strict
+      runtimeReferences:
+        - dynamic

@@ -8,8 +8,9 @@
     "check": "pnpm run clean && pnpm run typecheck && pnpm run build && pnpm run test",
     "clean": "node -e \"const fs=require('node:fs'); for (const path of ['dist','.cache']) fs.rmSync(path, { recursive: true, force: true })\"",
     "prepack": "pnpm run clean && pnpm run build",
-    "test": "tsc --project tsconfig.test.json --pretty false && node --test --test-concurrency=1",
-    "test:summary-contract": "pnpm run clean && pnpm run build && tsc --project tsconfig.test.json --pretty false && node --test --test-concurrency=1 tests/features/sandbox-manifest/summary-contract.test.ts tests/features/sandbox-manifest/summary-authority-contract.test.ts",
+    "test": "pnpm run test:foundation:install && tsc --project tsconfig.test.json --pretty false && node --test --test-concurrency=1",
+    "test:foundation:install": "pnpm --dir tests/qualification/sandbox-manifest install --frozen-lockfile --offline --ignore-scripts --strict-peer-dependencies",
+    "test:summary-contract": "pnpm run clean && pnpm run build && pnpm run test:foundation:install && tsc --project tsconfig.test.json --pretty false && node --test --test-concurrency=1 tests/features/sandbox-manifest/summary-contract.test.ts tests/features/sandbox-manifest/summary-authority-contract.test.ts",
     "typecheck": "tsc --project tsconfig.json --noEmit --pretty false"
   },
   "agentTeamsArchitecture": {
@@ -42,5 +43,13 @@
   "engines": {
     "node": ">=24.21.0 <25 || >=26.0.0 <27"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "@get-modular/assembly": "catalog:foundation-test",
+    "@get-modular/conformance": "catalog:foundation-test",
+    "@get-modular/core": "catalog:foundation-test",
+    "@get-modular/effect": "catalog:foundation-test",
+    "@get-modular/observation": "catalog:foundation-test",
+    "@get-modular/resources": "catalog:foundation-test",
+    "effect": "catalog:foundation-test"
+  }
 }

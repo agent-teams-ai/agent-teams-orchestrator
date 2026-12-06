@@ -436,6 +436,77 @@ Packed consumers use built public exports and installed declarations. Runtime
 and type identity, absence of deep imports and deliberate rejecting mutations
 must be tested from the installed artifacts, not inferred from workspace tests.
 
+### Private installed Manifest qualification
+
+The F3–F6 candidate lives in the owning package's
+[private fixture](../../packages/contexts/agent-context/tests/qualification/sandbox-manifest/package.json).
+Its real manifest gives the external consumer a distinct TEST owner. The
+maintained TypeScript remains in the existing package test compiler project and
+the complete source-dependency census. A frozen fixture install supplies its
+actual public declarations before strict checking. This private package is not
+a production workspace package or an application Host.
+
+The named `foundation-test` development catalog selects Core and Assembly
+`0.8.0`, Resources `0.2.2`, Observation `0.2.1`, Conformance `0.5.2`, the native
+Effect adapter `0.1.1`, and Effect `4.1.4`. The
+[archive record](../../packages/contexts/agent-context/tests/qualification/sandbox-manifest/public-artifacts.json)
+binds the published registry bytes and integrity values. In particular, Core's
+registry archive digest beginning `39a20572` is an archive identity, not a source
+revision or the identity of a source-built archive with the same version.
+The accepted production Core/Assembly `0.5.0` adoption record remains unchanged.
+
+`pnpm qualification:manifest` packs the existing Manifest implementation through
+its native clean/build/prepack route and materializes two consumers outside the
+checkout. Both install the same candidate archive and frozen dependency closure.
+The batch and request Hosts are separately authored: each owns its PostgreSQL
+pools, driver and lifetime. Their typed entries call the unchanged public
+`createSandboxManifestFeature` factory. Handwritten Conformance expectations
+check roots, optional selection and ordered `many` providers independently of the
+compiled plan. Negative instants retain the existing Manifest contract.
+
+The [batch contract](../../packages/contexts/agent-context/tests/qualification/sandbox-manifest/batch.required.json)
+requires twelve identities; the
+[request contract](../../packages/contexts/agent-context/tests/qualification/sandbox-manifest/request.required.json)
+requires two. The installed public required runner rejects missing, skipped and
+failed selected identities. Receipts compare the archive, frozen lock, package
+metadata and distinct physical public roots of the two installations. The
+[tooling route](repository-tooling.md#installed-manifest-foundation-tests) owns
+CI selection and strict preparation; the original thirty quality identities
+retain their own unchanged contract.
+
+Resources cases require useful file acquisition and release, aborted and failed
+startup, late raw setup, independent instances, original close results, pending
+and failed cleanup debt, and retry. Each Host reuses the canonical owned
+PostgreSQL TEST fixture through a fixed source URL and a runtime-checked consumed
+pool/cleanup port. The adapter keeps the original cleanup receiver; it introduces
+no alternate PostgreSQL lifecycle.
+
+Observation drives an actual Manifest query projection while registration still
+writes durable outbox occurrences. The cases require ordered policies,
+coalescing, owned subscriptions, listener failure reporting and settlement of an
+aborted load before its borrowed pools close. Both Hosts use synthetic TEST
+authorization. F5's current-authority disclosure and revocation obligation
+remains open and needs its owning authorization evidence.
+
+Native Effect uses installed `implement` and `effectFor`, shared capabilities,
+a private Layer and an acquired PostgreSQL connection. Its cases require typed
+failure, defect and interruption to remain distinct and dependency finalization
+to follow dependent finalization. Interruption is exercised during suspended
+native construction. Cancellation of an already running PostgreSQL Promise or
+query remains outside this evidence.
+
+Local Host Discovery retains its existing ordinary application factory. It
+borrows one source, one clock and immutable freshness policy, reads once per
+call, and owns no acquired process, connection or subscription. Its present
+implementation has no independently selected construction graph to migrate.
+A future owning Host composes its real adapters when that seam is materialized.
+
+The full installed Host result remains pending until the exact candidate passes
+its required PostgreSQL execution. The current local managed environment refuses
+PostgreSQL Unix-socket creation before application SQL; this is an environment
+failure. Hosted execution must close that row without changing the fixture or
+transferring unrelated PostgreSQL-version evidence.
+
 ### State, lifetime and upgrade boundaries designed now
 
 Stable operation ports hide replaceable instances. Supported continuations,
