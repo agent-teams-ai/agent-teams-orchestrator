@@ -104,9 +104,11 @@ boundaries:
     roots:
       - scripts/research/od043/store/fixture.ts
       - scripts/research/od043/store/store.test.ts
+      - scripts/research/od043/store/lost-reply-worker.ts
       - scripts/research/od043/native-selection.test.ts
     entrypoints:
       - scripts/research/od043/store/store.test.ts
+      - scripts/research/od043/store/lost-reply-worker.ts
     allow:
       boundaries:
         - research.od043.store
@@ -116,8 +118,10 @@ boundaries:
         - pg
       builtins:
         - node:assert/strict
+        - node:child_process
         - node:test
         - node:timers/promises
+        - node:url
       runtimeReferences: []
   - id: research.od035.bootstrap
     dependencyMode: development
