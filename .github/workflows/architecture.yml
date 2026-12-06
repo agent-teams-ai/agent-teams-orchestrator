@@ -51,7 +51,7 @@ jobs:
       - run: bash scripts/ci/check-frozen-peer-enforcement.sh
       - run: pnpm install --frozen-lockfile --config.engine-strict=true --strict-peer-dependencies && pnpm peers check
       - name: Run selected bounded nested growth
-        run: node scripts/ci/run-nested-growth-series.ts "$RUNNER_TEMP/f7-nested-growth" "$F7_GROWTH_TARGET"
+        run: pnpm qualification:nested-growth:series "$RUNNER_TEMP/f7-nested-growth" "$F7_GROWTH_TARGET"
       - name: Retain nested growth evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -7,7 +7,9 @@ import { measureNestedGrowth } from "./supervise.ts";
 import { isRecord, readRecord, record, writeRecord } from "./evidence.ts";
 import { launchGuardedWorker } from "./guarded-worker.ts";
 
-const delay = (milliseconds: number) => new Promise<void>((resolve) => setTimeout(resolve, milliseconds));
+const delay = (milliseconds: number) => new Promise<void>((resolve) => {
+  setTimeout(resolve, milliseconds);
+});
 
 async function processIdentity(pid: number) {
   try {

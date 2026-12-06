@@ -796,7 +796,9 @@ and a 600-second whole-row limit. Tool versions, source inputs, cold output,
 incremental edits and actual process outcomes remain recorded separately.
 
 [Architecture CI](../../.github/workflows/architecture.yml) owns the hosted
-`Nested Growth (common)` job on pull requests and pushes to main. Its
+`Nested Growth (common)` job on pull requests and pushes to main. It invokes
+`pnpm qualification:nested-growth:series` so the launcher and its native children
+inherit the owning pinned pnpm environment. The
 `scripts/ci/run-nested-growth-series.ts` launcher uses `selectNative` with
 `nestedGrowthSeriesInputs`. That map reuses the `nestedGrowthInputs` owner
 predicates and binds the trusted pair `nested-growth-selection.ts` and
@@ -817,7 +819,7 @@ actual checkout and its working status must be clean. `execution.json` retains
 the SHA-256 of each checked result. A failed stage cannot continue as success.
 The 1,000-entry result remains outside common acceptance.
 
-The fresh artifact root under `F7_EVIDENCE_DIRECTORY` retains `selection.json`
+The fresh artifact root at `$RUNNER_TEMP/f7-nested-growth` retains `selection.json`
 and `execution.json`. A selected attempt receives a fresh child directory,
 `series`, containing `series.json` and the original attempt trees. A proven
 independent automatic change retains its selection receipt and an execution

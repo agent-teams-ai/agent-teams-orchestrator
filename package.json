@@ -102,7 +102,8 @@
     "research:od043:test": "node scripts/research/od043/run-native.ts",
     "research:od043:selection-test": "agent-teams-node-test --contract scripts/research/od043/required-tests.json -- scripts/research/od043/native-selection.test.ts",
     "architecture:nested-growth": "node packages/contexts/agent-context/tests/qualification/nested-growth/measure.ts",
-    "qualification:nested-growth": "node scripts/ci/run-nested-growth.ts"
+    "qualification:nested-growth": "node scripts/ci/run-nested-growth.ts",
+    "qualification:nested-growth:series": "node scripts/ci/run-nested-growth-series.ts"
   },
   "devDependencies": {
     "@agent-teams/docs-protocol": "0.7.1",
