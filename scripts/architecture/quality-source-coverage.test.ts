@@ -754,14 +754,17 @@ test("installed typed gate rejects an unknown assertion bridge by default", asyn
     const baselineDiagnostics = records(baselineReport["capabilities"]).flatMap((capability) =>
       records(capability["diagnostics"]),
     );
+    // Report one violation per line as test diagnostics. The mandatory runner
+    // truncates multi-kilobyte assertion messages before CI can display them.
+    if (baseline.status !== 0) {
+      for (const diagnostic of baselineDiagnostics) {
+        process.stderr.write(`QSC_BASELINE ${JSON.stringify(diagnostic)}\n`);
+      }
+    }
     assert.equal(
       baseline.status,
       0,
-      // The mandatory test runner truncates long assertion payloads; preserve
-      // all rule identities in a compact failure message without changing PASS.
-      `baseline:${baselineDiagnostics.length} ${[
-        ...new Set(baselineDiagnostics.map(({ ruleId }) => String(ruleId))),
-      ].join(",")}; first=${String(baselineDiagnostics[0]?.["message"] ?? "").slice(0, 90)}`,
+      String(baselineDiagnostics[0]?.["message"] ?? "unknown quality failure").slice(-110),
     );
     await writeFile(
       join(root, source),
