@@ -15,7 +15,7 @@ export function createManifestApi(dependencies: {
         throw new SandboxManifestError("INVALID_ARGUMENT", "Invalid Manifest cancellation signal");
       }
       const assertNotAborted = () => {
-        if (signal?.aborted) {
+        if (signal !== undefined && signal.aborted) {
           throw new SandboxManifestError("UNAVAILABLE", "Manifest read was cancelled");
         }
       };
