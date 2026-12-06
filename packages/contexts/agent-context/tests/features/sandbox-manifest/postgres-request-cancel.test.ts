@@ -135,6 +135,36 @@ test(
       await siblingQuery;
       siblingQuery = undefined;
 
+      // An AbortSignal from an already completed request must not cancel the
+      // next statement on a pooled connection or revise the settled result.
+      const completed = new AbortController();
+      assert.deepEqual(
+        await feature.api.getManifest(context, { name: manifest.name }, { signal: completed.signal }),
+        manifest,
+      );
+      completed.abort();
+      assert.deepEqual(
+        await feature.api.getManifest(context, { name: manifest.name }),
+        manifest,
+      );
+
+      // If a supported same-role cancel pool was not supplied, refuse a
+      // cancellable read rather than silently running it as uncancellable.
+      const withoutCancel = createSandboxManifestFeature({
+        pool: cluster.runtime,
+        migrationPool: cluster.owner,
+        authorization: { async assertAuthorized() {} },
+      });
+      await assert.rejects(
+        () => withoutCancel.api.getManifest(
+          context,
+          { name: manifest.name },
+          { signal: new AbortController().signal },
+        ),
+        { code: "UNAVAILABLE" },
+      );
+      assert.deepEqual(await withoutCancel.api.getManifest(context, { name: manifest.name }), manifest);
+
       const alreadyCancelled = new AbortController();
       alreadyCancelled.abort();
       await assert.rejects(
