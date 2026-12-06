@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { cp, mkdir, readFile, readdir, realpath, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -84,7 +84,7 @@ export async function materializeManifestConsumer(root: string, artifact: string
   // Bind only this newly packed *local* archive; retain every reviewed
   // registry integrity in the frozen private consumer lock unchanged.
   const localResolution =
-    /^    resolution: \\{integrity: sha512-[A-Za-z0-9+/=]+, tarball: file:artifacts\\/agent-context\\.tgz\\}$/gm;
+    /^    resolution: \{integrity: sha512-[A-Za-z0-9+/=]+, tarball: file:artifacts\/agent-context\.tgz\}$/gm;
   const matches = [...reviewedLock.matchAll(localResolution)];
   assert.equal(matches.length, 1, "Exactly one owned local archive must be present in the lock");
   const original = matches[0];
