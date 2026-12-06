@@ -748,7 +748,22 @@ test("installed typed gate rejects an unknown assertion bridge by default", asyn
       });
     const baseline = runTyped();
     assert.equal(baseline.error, undefined, baseline.stderr);
-    assert.equal(baseline.status, 0, `${baseline.stdout}${baseline.stderr}`);
+    // Keep the fail-closed baseline assertion. Report only rule diagnostics:
+    // the full Foundation JSON exceeds Node's per-failure output limit.
+    const baselineReport = record(JSON.parse(baseline.stdout));
+    const baselineDiagnostics = records(baselineReport["capabilities"]).flatMap((capability) =>
+      records(capability["diagnostics"]),
+    );
+    assert.equal(
+      baseline.status,
+      0,
+      JSON.stringify({
+        outcome: baselineReport["outcome"],
+        diagnosticCount: baselineDiagnostics.length,
+        diagnostics: baselineDiagnostics.slice(0, 15),
+        stderr: baseline.stderr,
+      }),
+    );
     await writeFile(
       join(root, source),
       `${original}\nexport const unsafeBridge = ('unchecked' as unknown) as { value: string };\n`,
