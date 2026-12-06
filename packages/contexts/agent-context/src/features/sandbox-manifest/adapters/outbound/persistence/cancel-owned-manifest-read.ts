@@ -5,6 +5,12 @@ function unavailable(): SandboxManifestError {
   return new SandboxManifestError("UNAVAILABLE", "Manifest read cancellation requires reconciliation");
 }
 
+// Re-read cancellation state after each asynchronous boundary. TypeScript's
+// local narrowing does not model another task aborting a signal during await.
+function wasAborted(signal: AbortSignal): boolean {
+  return signal.aborted;
+}
+
 /**
  * Cancel only the borrowed client's currently active read. The pool must use
  * the same PostgreSQL role; it is never the privileged migration pool.
@@ -20,7 +26,7 @@ export async function queryOwnedManifestRead<T extends QueryResultRow>(
   if (signal === undefined) {
     return client.query<T>(text, values);
   }
-  if (signal.aborted || cancellationPool === undefined) {
+  if (wasAborted(signal) || cancellationPool === undefined) {
     throw unavailable();
   }
 
@@ -30,7 +36,7 @@ export async function queryOwnedManifestRead<T extends QueryResultRow>(
     )
   ).rows[0];
   if (
-    signal.aborted ||
+    wasAborted(signal) ||
     identity === undefined ||
     typeof identity.pid !== "number" ||
     typeof identity.backend_start !== "string"
@@ -40,7 +46,7 @@ export async function queryOwnedManifestRead<T extends QueryResultRow>(
 
   let inFlight = true;
   let cancellation: Promise<void> | undefined;
-  let cancellationFailed = false;
+  const cancellationState: { failed: boolean } = { failed: false };
   const cancel = () => {
     if (!inFlight || cancellation !== undefined) {
       return;
@@ -54,10 +60,10 @@ export async function queryOwnedManifestRead<T extends QueryResultRow>(
           [identity.pid, identity.backend_start, text],
         );
         if (rows[0]?.cancelled !== true) {
-          cancellationFailed = true;
+          cancellationState.failed = true;
         }
       } catch {
-        cancellationFailed = true;
+        cancellationState.failed = true;
       }
     })();
   };
@@ -66,7 +72,7 @@ export async function queryOwnedManifestRead<T extends QueryResultRow>(
   let result: QueryResult<T> | undefined;
   let queryError: unknown;
   try {
-    if (signal.aborted) {
+    if (wasAborted(signal)) {
       throw unavailable();
     }
     result = await client.query<T>(text, values);
@@ -82,7 +88,7 @@ export async function queryOwnedManifestRead<T extends QueryResultRow>(
     }
   }
 
-  if (signal.aborted || cancellationFailed) {
+  if (wasAborted(signal) || cancellationState.failed) {
     throw unavailable();
   }
   if (queryError !== undefined) {
