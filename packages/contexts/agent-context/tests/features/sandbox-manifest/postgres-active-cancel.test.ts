@@ -114,16 +114,19 @@ test(
       assert.equal((await target.query<{ alive: number }>("SELECT 1 AS alive")).rows[0]?.alive, 1);
       assert.equal((await sibling.query<{ healthy: number }>("SELECT 9 AS healthy")).rows[0]?.healthy, 9);
     } finally {
-      if (pending !== undefined) {
-        if (queryInFlight && pid !== undefined) {
-          await cancellationPool?.query("SELECT pg_cancel_backend($1)", [pid]).catch(() => {});
+      try {
+        if (pending !== undefined) {
+          if (queryInFlight && pid !== undefined) {
+            await cancellationPool?.query("SELECT pg_cancel_backend($1)", [pid]).catch(() => {});
+          }
+          await pending.catch(() => {});
         }
-        await pending.catch(() => {});
+        target?.release();
+        sibling?.release();
+        await foreign?.end();
+      } finally {
+        await cluster.stop();
       }
-      target?.release();
-      sibling?.release();
-      await foreign?.end();
-      await cluster.stop();
     }
   },
 );
