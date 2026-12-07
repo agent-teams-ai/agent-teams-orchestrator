@@ -150,30 +150,28 @@ test(
       const lostOrm = await cluster.createRuntimeOrm({
         onPoolCreated(pool: Pool) {
           pool.on("connect", (client: PoolClient) => {
-            const mutable = client as unknown as {
-              query: (...args: unknown[]) => Promise<unknown>;
-            };
-            const originalQuery = mutable.query.bind(client);
-            mutable.query = async (...args: unknown[]) => {
-              const first = args[0];
-              const queryText =
-                typeof first === "string"
-                  ? first
-                  : first !== null &&
-                      typeof first === "object" &&
-                      "text" in first &&
-                      typeof first.text === "string"
-                    ? first.text
-                    : "";
-              const result = await originalQuery(...args);
-              if (queryText.trim().toUpperCase() === "COMMIT" && loseCommit) {
-                loseCommit = false;
-                const error = new Error("TEST committed response lost");
-                client.emit("error", error);
-                throw error;
-              }
-              return result;
-            };
+            client.query = new Proxy(client.query, {
+              apply: async (target, thisArg, args: unknown[]) => {
+                const first = args[0];
+                const queryText =
+                  typeof first === "string"
+                    ? first
+                    : first !== null &&
+                        typeof first === "object" &&
+                        "text" in first &&
+                        typeof first.text === "string"
+                      ? first.text
+                      : "";
+                const result: unknown = await Reflect.apply(target, thisArg, args);
+                if (queryText.trim().toUpperCase() === "COMMIT" && loseCommit) {
+                  loseCommit = false;
+                  const error = new Error("TEST committed response lost");
+                  client.emit("error", error);
+                  throw error;
+                }
+                return result;
+              },
+            });
           });
         },
       });
