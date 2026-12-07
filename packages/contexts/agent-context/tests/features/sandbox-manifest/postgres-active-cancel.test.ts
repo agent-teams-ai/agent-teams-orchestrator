@@ -116,7 +116,7 @@ test(
     } finally {
       if (pending !== undefined) {
         if (queryInFlight && pid !== undefined) {
-          await runtime?.query("SELECT pg_cancel_backend($1)", [pid]).catch(() => {});
+          await cancellationPool?.query("SELECT pg_cancel_backend($1)", [pid]).catch(() => {});
         }
         await pending.catch(() => {});
       }
