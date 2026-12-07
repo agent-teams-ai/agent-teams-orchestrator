@@ -761,29 +761,7 @@ test("installed typed gate rejects an unknown assertion bridge by default", asyn
       });
     const baseline = runTyped();
     assert.equal(baseline.error, undefined, baseline.stderr);
-    let baselineFailure = `${baseline.stdout}${baseline.stderr}`;
-    if (baseline.status !== 0) {
-      try {
-        const report = record(JSON.parse(baseline.stdout));
-        const diagnostics = records(report["capabilities"]).flatMap((capability) =>
-          records(capability["diagnostics"]),
-        );
-        const firstDiagnostic = diagnostics[0];
-        baselineFailure = JSON.stringify({
-          outcome: report["outcome"],
-          diagnosticCount: diagnostics.length,
-          rule: String(firstDiagnostic?.["ruleId"] ?? firstDiagnostic?.["id"] ?? "").slice(0, 80),
-          path: String(firstDiagnostic?.["path"] ?? firstDiagnostic?.["file"] ?? "").slice(0, 100),
-          message: String(firstDiagnostic?.["message"] ?? "").slice(0, 80),
-        });
-      } catch {
-        baselineFailure = `${baseline.stdout.slice(0, 3000)}${baseline.stderr.slice(0, 1200)}`;
-      }
-    }
-    if (baseline.status !== 0) {
-      console.error(`BASELINE_TYPED_GATE ${baselineFailure}`);
-    }
-    assert.equal(baseline.status, 0, baselineFailure);
+    assert.equal(baseline.status, 0, `${baseline.stdout}${baseline.stderr}`);
     await writeFile(
       join(root, source),
       `${original}\nexport const unsafeBridge = ('unchecked' as unknown) as { value: string };\n`,
