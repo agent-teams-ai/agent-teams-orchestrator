@@ -48,7 +48,7 @@ export async function ownedPostgres() {
     // Pool.end() can resolve before its clients finish disconnecting; include
     // connections that were still being established when shutdown began.
     while (ends.size > 0) {
-      await Promise.all([...ends]);
+      await Promise.all(ends);
     }
   };
   const closeOrms = async () => {
