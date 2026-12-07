@@ -54,7 +54,8 @@ export async function ownedPostgres() {
       current.map(async (orm) => {
         const pool = await orm.em.getConnection().getNativeClient();
         if (pool.ended) {
-          orm.em.clear();
+          // The Host-owned pool has already ended; operation-scoped forks clear
+          // themselves, and touching the global EntityManager is forbidden.
           return;
         }
         await orm.close(true);
