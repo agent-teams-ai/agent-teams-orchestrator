@@ -83,20 +83,11 @@ export async function measureNestedGrowth(input: {
     && stages.every((stage, index) => stage.stage === expectedStages[index]);
   const passed = failure === undefined && active === undefined && completion.worker?.code === 0 && completion.custodyQualified
     && report["status"] === "passed" && completeStages && supervision.wallMs <= caps.whole;
-  const reportFailure = isRecord(report["failure"])
-    ? {
-        name: report["failure"]["name"],
-        message: typeof report["failure"]["message"] === "string"
-          ? report["failure"]["message"].slice(0, 600)
-          : report["failure"]["message"],
-      }
-    : report["failure"];
   const failureContext = {
-    worker: { code: supervision.code, signal: supervision.signal },
-    custodyQualified: supervision.custodyQualified,
-    supervisorFailure: supervision.failure,
+    reportKeys: Object.keys(report),
     reportStatus: report["status"],
-    reportFailure,
+    reportFailure: report["failure"],
+    supervision,
     expectedStages,
     observedStages: stages.map(({ stage, kind, wallMs }) => ({
       stage,
