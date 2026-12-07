@@ -20,7 +20,7 @@ test(
   { skip: !enabled, timeout: 90000 },
   async () => {
     const cluster = await ownedPostgres();
-    let runtime: Pool | undefined;
+    let cancellationPool: Pool | undefined;
     let target: PoolClient | undefined;
     let sibling: PoolClient | undefined;
     let foreign: Pool | undefined;
@@ -28,9 +28,9 @@ test(
     let queryInFlight = false;
     let pid: number | undefined;
     try {
-      runtime = cluster.createRuntimePool();
-      target = await runtime.connect();
-      sibling = await runtime.connect();
+      cancellationPool = cluster.createCancellationPool();
+      target = await cancellationPool.connect();
+      sibling = await cancellationPool.connect();
       const row = (await target.query<{ pid: number }>("SELECT pg_backend_pid() AS pid")).rows[0];
       pid = row?.pid;
       assert.equal(typeof pid, "number");
@@ -93,7 +93,7 @@ test(
       assert.equal((await sibling.query<{ healthy: number }>("SELECT 7 AS healthy")).rows[0]?.healthy, 7);
       const startedCancel = performance.now();
       const cancelled = (
-        await runtime.query<{ cancelled: boolean; role: string }>(
+        await cancellationPool.query<{ cancelled: boolean; role: string }>(
           "SELECT pg_cancel_backend($1) AS cancelled, current_user AS role",
           [pid],
         )
