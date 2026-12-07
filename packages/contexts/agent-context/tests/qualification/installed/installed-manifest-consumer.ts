@@ -74,6 +74,8 @@ export async function materializeManifestConsumer(root: string, artifact: string
   }
   await mkdir(dirname(join(root, consumerPackage, postgresFixture)), { recursive: true });
   await cp(join(packageRoot, postgresFixture), join(root, consumerPackage, postgresFixture));
+  // The copied fixture imports the built Host module exactly as the packed package does.
+  await cp(join(packageRoot, "dist"), join(root, consumerPackage, "dist"), { recursive: true });
   await cp(join(packetRoot, "consumer-package.json"), join(root, "package.json"));
   await cp(join(packetRoot, "consumer-lock.yaml"), join(root, "pnpm-lock.yaml"));
   await cp(join(packetRoot, "consumer-workspace.yaml"), join(root, "pnpm-workspace.yaml"));
