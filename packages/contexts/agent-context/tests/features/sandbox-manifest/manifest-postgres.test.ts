@@ -113,6 +113,23 @@ test(
         code: "INVALID_ARGUMENT",
       });
 
+      // Reuse one physical connection across tenants: the next transaction must
+      // receive its own tenant context rather than inheriting the prior one.
+      let reusedConnections = 0;
+      const reusedOrm = await cluster.createRuntimeOrm({
+        onPoolCreated(pool: Pool) {
+          pool.on("connect", () => { reusedConnections += 1; });
+        },
+      }, false, 1);
+      const reusedFeature = make(reusedOrm);
+      const foreignName = `${foreign.projectId}/contextManifests/foreign`;
+      await assert.rejects(
+        () => reusedFeature.api.getManifest(foreign, { name: foreignName }),
+        { code: "NOT_FOUND" },
+      );
+      assert.deepEqual(await reusedFeature.api.getManifest(context, { name: manifest.name }), manifest);
+      assert.equal(reusedConnections, 1, "both tenant transactions must reuse the same PostgreSQL connection");
+
       // Verify RLS and transaction-local state reset on the ORM's own pooled connection.
       const ormPool = await orm.em.getConnection().getNativeClient();
       const client = await ormPool.connect();
