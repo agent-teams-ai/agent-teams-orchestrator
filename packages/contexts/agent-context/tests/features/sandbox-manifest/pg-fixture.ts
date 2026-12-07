@@ -110,27 +110,23 @@ export async function ownedPostgres() {
     started = true;
     let owner = createPool({ host: socket, user: "TEST_owner", database: "postgres", max: 5 });
     await owner.query("CREATE ROLE test_runtime LOGIN NOSUPERUSER NOBYPASSRLS NOINHERIT");
-    let runtime = createPool({ host: socket, user: "test_runtime", database: "postgres", max: 5 });
     return {
       root,
       owner,
-      runtime,
       createRuntimeOrm,
       async restart() {
         await closeOrms();
-        await drain(runtime);
         await drain(owner);
         control("-l", join(root, "postgres.log"), "-m", "fast", "-w", "restart");
         owner = createPool({ host: socket, user: "TEST_owner", database: "postgres" });
-        runtime = createPool({ host: socket, user: "test_runtime", database: "postgres" });
-        return { owner, runtime };
+        return { owner };
       },
-      async stop(pools: readonly Pool[]) {
+      async stop() {
         try {
           await closeOrms();
         } finally {
           try {
-            await Promise.all(pools.map(drain));
+            await drain(owner);
           } finally {
             try {
               if (started) {
