@@ -721,6 +721,18 @@ test("published coverage rejects missing and non-regular declared inputs", async
 
 test("installed typed gate rejects an unknown assertion bridge by default", async () => {
   await fixture(async (root) => {
+    const build = spawnSync(
+      "pnpm",
+      ["--filter", "@agent-teams/agent-context", "build"],
+      { cwd: repositoryRoot, encoding: "utf8", timeout: 180_000 },
+    );
+    assert.equal(build.error, undefined, build.stderr);
+    assert.equal(build.status, 0, `${build.stdout}${build.stderr}`);
+    await cp(
+      join(repositoryRoot, "packages/contexts/agent-context/dist"),
+      join(root, "packages/contexts/agent-context/dist"),
+      { recursive: true },
+    );
     for (const name of ["pnpm-lock.yaml", "tsconfig.json"]) {
       await cp(join(repositoryRoot, name), join(root, name));
     }
