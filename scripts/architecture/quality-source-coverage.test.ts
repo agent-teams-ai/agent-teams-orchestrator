@@ -168,6 +168,8 @@ async function fixture(
       ...strings(topology["sourceRoots"]),
       ...strings(topology["testRoots"]),
       ...strings(topology["sourceRoots"]).map((moduleSourceRoot) => `${dirname(moduleSourceRoot)}/tsconfig.json`),
+      // The isolated typed gate must use the same test project as the real workspace.
+      "packages/contexts/agent-context/tsconfig.test.json",
     ].filter((candidate, index, names) => names.indexOf(candidate) === index)) {
       const source = await safeRepositorySource(sourceRoot, name);
       const destination = canonicalRelativePath(destinationRoot, name, "Fixture destination path");
