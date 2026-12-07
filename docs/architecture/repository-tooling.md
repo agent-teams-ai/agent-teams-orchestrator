@@ -19,6 +19,7 @@ related:
   - ADR-0103
   - ADR-0113
   - ADR-0114
+  - ADR-0122
   - architecture.deployment-profiles
   - architecture.dependency-rules
   - architecture.feature-module-standard
@@ -208,7 +209,10 @@ regression covers unclassified selectors, weaker protection, canonical path
 aliases, and stronger inherited ceilings. Existing budgets, roots, rule payloads,
 and blocking routes remain in force. The assertion-bridge fixture queries the
 root install's effective pnpm store and retains frozen, offline installation and
-the real typed baseline, rejection, and repaired-source pass.
+the real typed baseline, rejection, and repaired-source pass. Its isolated
+package fixture also materializes the owning Agent Context `tsconfig.test.json`
+alongside the production project configuration; the fixture preserves the real
+project closure rather than silently inventing a weaker test program.
 
 Foundation issue
 [#363](https://github.com/agent-teams-ai/engineering-foundation/issues/363), the
@@ -714,45 +718,73 @@ Source classes remain distinct:
 
 Stage 0 remains active through every later stage. Nx does not replace it.
 
-### Installed Manifest foundation tests
+### Installed Manifest and MikroORM persistence qualification
 
 The [private F3–F6 consumer](composition-and-dependency-injection.md#private-installed-manifest-qualification)
-uses maintained TypeScript under the owning package's qualification tests. Its
-real TEST workspace manifest declares the source dependency on the Manifest
-package. The root frozen workspace installation supplies declarations before
-compilation. Separate consumer manifest, lock and workspace templates retain the
-archive dependency for the independent external installations. The fixture and
-installed-consumer helpers have disjoint governed directories and remain covered
-by Foundation's v3 package roots, source boundaries, suppression rules and the
-existing strict test project. Owning test and summary-contract commands do not
-execute the expensive two-Host PostgreSQL suite through automatic test discovery.
+uses maintained TypeScript under the owning Agent Context qualification tests.
+Its fixed TEST workspace declares the packed Manifest package and uses separate
+consumer package, workspace and frozen-lock templates. The external consumer
+imports the public `@agent-teams/agent-context/api` and
+`@agent-teams/agent-context/module` exports; it does not import private source
+files. The module factory is the Host composition seam, not a second public
+domain SDK.
 
-The private installed-consumer helper retains only native pack, materialization
-and frozen offline installation. Materialization preserves repository-relative
-source paths and copies the unchanged PostgreSQL TEST helper. It retains the
-effective owning strict compiler options and checks the copied TypeScript against
-physically installed public exports. Candidate archive bytes, including packaged
-metadata and README changes, must match the native frozen lock. Regenerate the
-archive and lock through the owning commands when those inputs change; never
-edit a lock integrity value to match different bytes.
+[ADR-0122](../decisions/0122-mikroorm-postgresql-persistence.md) selects the
+matched stable `@mikro-orm/core` and `@mikro-orm/postgresql` 7.2.13 family.
+Both exact versions are pinned through the workspace catalog and frozen lock.
+The narrow `patches/@mikro-orm__core@7.2.13.patch` changes only the published
+type declaration for `CleanTypeConfig` so the strict TypeScript 7.0.2 consumer
+can compile with library checking enabled; it does not patch runtime or SQL
+behavior. Keep the patch bound to this exact package version and re-evaluate it
+when a compatible stable upstream release removes the need.
 
-The external consumer workspace explicitly retains the repository's accepted
-`minimumReleaseAge: 0` install profile. This keeps frozen offline installation
-independent of cached registry publication timestamps. Archive integrity,
-exact versions, strict peers and engine checks remain required. Failed native
-commands report their command context and captured output before the required
-runner summarizes the assertion; capture remains bounded by the helper's buffer.
+The Host supplies one long-lived MikroORM instance and a separate Host-owned
+elevated `pg.Pool` for the immutable owner-role DDL migration. The feature does
+not create, close, or own either pool. Ordinary manifest reads and writes use
+the MikroORM adapter with an operation-scoped EntityManager; transaction-scoped
+session context carries the authenticated tenant and timeouts. Reads retain
+repeatable-read/read-only isolation, mutations retain read-committed isolation,
+and immutable manifest insertion, fingerprint reconciliation and outbox intent
+remain one atomic transaction. Exact `timestamptz(6)` values remain lossless
+strings. No direct-pg CRUD adapter remains beside MikroORM.
 
-`pnpm qualification:manifest` is part of the full architecture check. Local full
-checking always selects it. The existing Linux Node 26 and Node 24 CI jobs select
-its fixed required identity from the complete affected inputs. The shared
-`scripts/ci/native-selection.ts` mechanism checks the base and candidate commits,
-the actual candidate or merge checkout, and all three changes from merge base to
-candidate, merge base to checkout, and event base to checkout. Deletions and both
-sides of a rename are retained. The helper and each owner's map and runner must
-match the trusted base before omission. Uncommitted inputs, missing history,
-changed controls, unmatched inputs and affected inputs select the whole suite.
-Only a complete independent change may omit it.
+The remaining direct `pg` path is intentionally narrow: the Host-owned elevated
+pool executes the existing immutable DDL migration, and independent PostgreSQL
+tests control real backend processes and inspect database invariants. The
+`agent-context` package retains its Pool contract for that migration seam and
+the PostgreSQL driver; root `pg` and `postgres` development dependencies also
+remain inputs to TEST qualification and OD-035/OD-043 research. Their presence
+does not authorize new direct-pg application CRUD or a second transaction owner.
+
+The native package prepack is installed in a disposable consumer using the
+effective pnpm store, frozen offline lock, strict peers and engine checks. The
+consumer typechecks against the physically installed public exports with strict
+TypeScript 7.0.2 and the same MikroORM package pair. Its batch and request Host
+fixtures receive the ORM and migration pool through explicit Host inputs; they
+do not create a substitute registry, connection owner or network route. Archive
+bytes, packaged metadata, export declarations, patch and lock integrity must
+agree. Regenerate the archive and lock through the owning commands when inputs
+change; never edit an integrity value to match different bytes.
+
+The real PostgreSQL 16 integration suite is independent of the installed-package
+compile check. Architecture CI sets `RUN_CONTEXT_OBSERVATION_PG=1` and
+`TEST_POSTGRES_BIN` on both Linux Node 26 and Node 24 lanes. The suite verifies
+tenant RLS and cross-tenant denial, transaction-local context on reused pooled
+connections, concurrent same-identity writes, exactly-once outbox behavior,
+rollback, exact microseconds, restart, lost COMMIT acknowledgement and
+same-identity reconciliation, disabled SQL logging, and backend termination
+and recovery for both runtime transactions and the migration pool. A missing
+PostgreSQL binary or skipped required identity is a failed qualification, not a
+reason to substitute mocks or shorten the contract.
+
+`pnpm qualification:manifest` is part of the full architecture check. The
+shared `scripts/ci/native-selection.ts` mechanism checks the base and candidate
+commits, the actual candidate or merge checkout, and all three changes from
+merge base to candidate, merge base to checkout, and event base to checkout.
+Deletions and both sides of a rename are retained. The helper and each owner's
+map and runner must match the trusted base before omission. Uncommitted inputs,
+missing history, changed controls, unmatched inputs and affected inputs select
+the whole suite. Only a complete independent change may omit it.
 
 Nine required real-Git and owner-map identities exercise the shared selection in
 `pnpm quality:selection:test`, which remains part of root strict checking. The
@@ -968,6 +1000,16 @@ and non-exact catalog versions.
 Package release-age waiting is intentionally disabled for delivery speed. Supply-chain
 safety remains covered by exact catalog versions, lockfile review, audit tooling, and
 the repository quality gates.
+
+The first TypeScript/PostgreSQL application-persistence adoption is the bounded
+Agent Context Manifest migration in ADR-0122. It uses one exact, matching stable
+MikroORM 7.2.13 core/PostgreSQL pair. Direct `pg` remains only at the Host-owned
+immutable DDL migration boundary and in independent PostgreSQL tests/research;
+it is not an alternative application CRUD implementation. Do not remove
+`pg` or `postgres` from the research/test toolchain merely because ordinary
+Manifest CRUD moved to MikroORM, and do not use that exception for new raw-pg
+persistence. The declaration-only MikroORM patch is version-bound and must be
+requalified with the exact frozen consumer lock.
 
 Adding a dependency requires:
 
