@@ -777,7 +777,6 @@ test("installed typed gate rejects an unknown assertion bridge by default", asyn
         diagnostics: diagnostics.slice(0, 5).map((diagnostic) => ({
           ruleId: diagnostic["ruleId"],
           file: diagnostic["file"] ?? diagnostic["filePath"] ?? diagnostic["path"],
-          line: diagnostic["line"] ?? (isRecord(diagnostic["location"]) ? diagnostic["location"]["line"] : undefined),
         })),
       });
     }
