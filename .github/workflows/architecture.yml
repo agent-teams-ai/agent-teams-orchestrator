@@ -153,3 +153,132 @@ jobs:
       - run: pnpm architecture:scaffolding:check
       - name: Verify quality topology filesystem confinement
         run: node --test --test-name-pattern="^(fixture paths reject traversal, absolute paths, and symlink escapes|quality topology rejects package catalog paths outside the repository|quality topology refuses external projection inputs and production roots)$" scripts/architecture/quality-source-coverage.test.ts
+
+
+  temporary-mikroorm-lockfile:
+    if: github.event_name == 'pull_request' && github.head_ref == 'work/mikroorm-sandbox-manifest-20261207'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.head_ref }}
+          persist-credentials: true
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 11.28.10
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - name: Resolve the exact MikroORM family and strict workspace peers
+        shell: bash
+        run: |
+          set -euo pipefail
+          pnpm install --no-frozen-lockfile --ignore-scripts --config.engine-strict=true --strict-peer-dependencies
+          pnpm peers check
+      - name: Promote the reviewed ADR catalog through Foundation governance
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import { createRequire } from "node:module";
+          import { dirname, join } from "node:path";
+          import { pathToFileURL } from "node:url";
+          const require = createRequire(import.meta.url);
+          const packagePath = require.resolve("@agent-teams/engineering-foundation/package.json");
+          const root = dirname(packagePath);
+          const { promoteArchitectureDecisionBaseline } = await import(
+            pathToFileURL(join(root, "dist/capabilities/governance-architecture-decisions/module.js")).href
+          );
+          const { assertSchema } = await import(pathToFileURL(join(root, "dist/schema-catalog.js")).href);
+          const result = await promoteArchitectureDecisionBaseline({
+            consumerRoot: process.cwd(),
+            configPath: "architecture/foundation/governance-architecture-decisions.yaml",
+          }, assertSchema);
+          process.stdout.write(JSON.stringify({
+            writeResult: result.writeResult,
+            decisionCount: result.baseline.decisions.length,
+            newDecision: result.baseline.decisions.find((decision) => decision.id === "ADR-0122"),
+          }, null, 2) + "\n");
+          NODE
+      - name: Build and exercise the real PostgreSQL 16 adapter
+        shell: bash
+        run: |
+          set -euo pipefail
+          pnpm --filter @agent-teams/agent-context pack --pack-destination "$RUNNER_TEMP"
+          sudo apt-get update
+          sudo apt-get install -y postgresql-16
+          export TEST_POSTGRES_BIN="$(pg_config --bindir)"
+          test -x "$TEST_POSTGRES_BIN/initdb"
+          RUN_CONTEXT_OBSERVATION_PG=1 TEST_POSTGRES_BIN="$TEST_POSTGRES_BIN" pnpm --filter @agent-teams/agent-context test
+      - name: Regenerate the installed-consumer lock from the packed feature
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$(find "$RUNNER_TEMP" -maxdepth 1 -type f -name '*.tgz' -print -quit)"
+          test -n "$archive"
+          consumer="$RUNNER_TEMP/manifest-consumer"
+          mkdir -p "$consumer/artifacts" "$consumer/patches"
+          cp packages/contexts/agent-context/tests/qualification/sandbox-manifest/consumer-package.json "$consumer/package.json"
+          cp packages/contexts/agent-context/tests/qualification/sandbox-manifest/consumer-workspace.yaml "$consumer/pnpm-workspace.yaml"
+          cp patches/@mikro-orm__core@7.2.13.patch "$consumer/patches/@mikro-orm__core@7.2.13.patch"
+          cp "$archive" "$consumer/artifacts/agent-context.tgz"
+          pnpm --dir "$consumer" install --lockfile-only --no-frozen-lockfile --ignore-scripts --config.engine-strict=true --strict-peer-dependencies
+          cp "$consumer/pnpm-lock.yaml" packages/contexts/agent-context/tests/qualification/sandbox-manifest/consumer-lock.yaml
+      - name: Commit generated lockfiles and accepted-decision baseline
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add pnpm-lock.yaml packages/contexts/agent-context/tests/qualification/sandbox-manifest/consumer-lock.yaml architecture/decisions/accepted-decisions.json
+          if ! git diff --cached --quiet; then
+            git -c user.name="Илия" -c user.email="iliyazelenkog@gmail.com" commit -m "build: lock MikroORM consumers and promote ADR-0122 baseline"
+            git fetch origin "refs/heads/${GITHUB_HEAD_REF}:refs/remotes/origin/${GITHUB_HEAD_REF}"
+            git rebase "origin/${GITHUB_HEAD_REF}"
+            git push origin "HEAD:${GITHUB_HEAD_REF}"
+          fi
+
+  inspect-mikroorm-declarations:
+    if: github.event_name == 'pull_request' && github.head_ref == 'work/mikroorm-sandbox-manifest-20261207'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 11.28.10
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - name: Inspect the exact published MikroORM declaration files
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const path = "pnpm-workspace.yaml";
+          const lines = fs.readFileSync(path, "utf8").split("\n");
+          const start = lines.indexOf("patchedDependencies:");
+          if (start >= 0) {
+            let end = start + 1;
+            while (end < lines.length && (lines[end].startsWith(" ") || lines[end] === "")) end += 1;
+            lines.splice(start, end - start);
+            fs.writeFileSync(path, lines.join("\n"));
+          }
+          NODE
+          pnpm install --no-frozen-lockfile --ignore-scripts --config.engine-strict=true --strict-peer-dependencies
+          core="$(find node_modules/.pnpm -type d -path '*/node_modules/@mikro-orm/core' -print -quit)"
+          test -n "$core"
+          printf 'MikroORM package root: %s\n' "$core"
+          for file in "$core/typings.d.ts" "$core/serialization/EntitySerializer.d.ts" "$core/src/typings.ts"; do
+            if test -f "$file"; then
+              printf '\n--- %s ---\n' "$file"
+              grep -n -B4 -A8 'CleanTypeConfig\|forceObject' "$file" || true
+            fi
+          done

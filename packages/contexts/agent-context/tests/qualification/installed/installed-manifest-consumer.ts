@@ -77,6 +77,9 @@ export async function materializeManifestConsumer(root: string, artifact: string
   await cp(join(packetRoot, "consumer-package.json"), join(root, "package.json"));
   await cp(join(packetRoot, "consumer-lock.yaml"), join(root, "pnpm-lock.yaml"));
   await cp(join(packetRoot, "consumer-workspace.yaml"), join(root, "pnpm-workspace.yaml"));
+  const patch = "patches/@mikro-orm__core@7.2.13.patch";
+  await mkdir(join(root, "patches"), { recursive: true });
+  await cp(join(repositoryRoot, patch), join(root, patch));
   const metadata = record(JSON.parse(await readFile(resolve(repositoryRoot, "node_modules/typescript/package.json"), "utf8")));
   assert.equal(metadata["version"], "7.0.2");
   const config = record(JSON.parse(run([compiler, "--project", "tsconfig.test.json", "--showConfig"], packageRoot)));

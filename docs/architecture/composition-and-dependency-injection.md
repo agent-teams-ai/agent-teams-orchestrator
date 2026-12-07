@@ -406,7 +406,7 @@ requiring a new role feature to exist before its own foundation can qualify.
 | F0 — architecture/composition | Inventory actual composition seams, capability owners, process profiles, borrowed/owned resources, contribution/update boundaries and exact source/artifact states in the adoption record | Full table above and OD-043 target rows have owners, failure contracts and evidence; proposed ADR-0118 transition contains no invented public API or implicitly upgraded pin |
 | F1 — engineering/tooling | Execute the [coherent tooling migration](repository-tooling.md#full-foundation-tooling-adoption), including old embedded compilers, quality v5, FMS/Stack and managed Docs dependencies | Exact installed closure respects TS >=7.0.2; frozen/strict-peer profiles and original rejecting quality gates pass; rollout and rollback preserve recovery state |
 | F2 — architecture/tooling | Extend `architecture/feature-module-standard-profile.json`, existing source/topology profiles and `tooling/architecture-conformance` through shared source facts and FMS/CMS kernels; register tests in `architecture/foundation/required-quality-tests.json` | A real nested consumer and source-derived forbidden child access, indirect parent assembly, skipped republication, type/load cycles and composition-import failures run in required gates; activate constructs only with this proof |
-| F3 — feature and Host composition | Migrate the existing Sandbox Manifest seam in `packages/contexts/agent-context/src/features/sandbox-manifest/composition/feature-module-factory.ts`; classify Local Host discovery without turning pure code into artificial modules; add curated entries/groups/roots in the owning package | Same portable behavior through two independently wired test Hosts with their own drivers, adapters and lifetime owners; installed public roots, meaningful profiles, exact optional/many rows and wrong-wiring oracle; keep application semantics |
+| F3 — feature and Host composition | Migrate the existing Sandbox Manifest seam in `packages/contexts/agent-context/src/features/sandbox-manifest/composition/feature-module-factory.ts`; classify Local Host discovery without turning pure code into artificial modules; add curated entries/groups/roots in the owning package | Same portable behavior through two independently wired test Hosts with their own Host-owned MikroORM instances, elevated DDL migration pools, adapters and lifetime owners; installed public roots, meaningful profiles, exact optional/many rows and wrong-wiring oracle; keep application semantics |
 | F4 — Host and resource owners | Integrate Resources around actual acquisition, inbound subscription/session and repeated-instance boundaries; original factory remains implementation code | Failed/aborted partial startup closes owned resources, late setup is retained, raw unsettled work cannot release borrowed dependencies, close reentry/debt/retry are witnessed independently |
 | F5 — projection and hook owners | Connect one real latest-state projection, one ordered policy capability collection and existing command/durable-event ports | Coalescing is observed without losing durable work; hook order/failure/denial is explicit; latest-only load settles before release; disclosure and revocation use current owning authority |
 | F6 — integration and composition | Qualify a native Effect version of a representative resource-owning integration graph, using installed GM/Effect roots and shared source/typed diagnostics | Native success, typed failure, defect, interruption, private Layer finalization, sharing and borrowed lifetime pass; Promise `isolate`/`smoke` is not claimed as native evidence |
@@ -462,9 +462,10 @@ The accepted production Core/Assembly `0.5.0` adoption record remains unchanged.
 `pnpm qualification:manifest` packs the existing Manifest implementation through
 its native clean/build/prepack route and materializes two consumers outside the
 checkout. Both install the same candidate archive and frozen dependency closure.
-The batch and request Hosts are separately authored: each owns its PostgreSQL
-pools, driver and lifetime. Their typed entries call the unchanged public
-`createSandboxManifestFeature` factory. Handwritten Conformance expectations
+The batch and request Hosts are separately authored: each owns its MikroORM
+instance and underlying node-postgres pool, a separate elevated DDL migration
+pool, and the complete lifetime. Their typed entries call the Host-only
+`createSandboxManifestFeature` module factory. Handwritten Conformance expectations
 check roots, optional selection and ordered `many` providers independently of the
 compiled plan. Negative instants retain the existing Manifest contract.
 
@@ -481,8 +482,7 @@ retain their own unchanged contract.
 Resources cases require useful file acquisition and release, aborted and failed
 startup, late raw setup, independent instances, original close results, pending
 and failed cleanup debt, and retry. Each Host reuses the canonical owned
-PostgreSQL TEST fixture through a fixed source URL and a runtime-checked consumed
-pool/cleanup port. The adapter keeps the original cleanup receiver; it introduces
+PostgreSQL TEST fixture through a fixed source URL and a runtime-checked consumed ORM, migration-pool and cleanup ports. The adapter keeps the original cleanup receiver; it introduces
 no alternate PostgreSQL lifecycle.
 
 Observation drives an actual Manifest query projection while registration still

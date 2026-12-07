@@ -50,10 +50,11 @@ export async function createBatchHost() {
       name: "postgres", setup: ownedPostgres,
       cleanup: (owned) => owned.stop([owned.runtime, owned.owner]),
     });
+    const orm = await cluster.createRuntimeOrm();
     const outcome = await preparation.prepared.run({
       scope: lifetime.resources,
       inputs: { database: {
-        [RuntimeDatabase.id]: cluster.runtime, [MigrationDatabase.id]: cluster.owner,
+        [RuntimeDatabase.id]: orm, [MigrationDatabase.id]: cluster.owner,
         [Authorization.id]: { async assertAuthorized() {} },
       } },
     });

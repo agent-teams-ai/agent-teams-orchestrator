@@ -35,10 +35,11 @@ export async function createRequestHost() {
       name: "postgres", setup: ownedPostgres,
       cleanup: (owned) => owned.stop([owned.owner, owned.runtime]),
     });
+    const orm = await cluster.createRuntimeOrm();
     const outcome = await preparation.prepared.run({
       scope: lifetime.resources,
       inputs: { connections: {
-        [RuntimeDatabase.id]: cluster.runtime, [MigrationDatabase.id]: cluster.owner,
+        [RuntimeDatabase.id]: orm, [MigrationDatabase.id]: cluster.owner,
         [Authorization.id]: { async assertAuthorized() {} },
       } },
     });
