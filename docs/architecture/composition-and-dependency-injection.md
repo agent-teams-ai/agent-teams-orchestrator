@@ -475,7 +475,7 @@ requires twelve identities; the
 requires two. The installed public required runner rejects missing, skipped and
 failed selected identities. Receipts compare the archive, frozen lock, package
 metadata and distinct physical public roots of the two installations. The
-[tooling route](repository-tooling.md#installed-manifest-foundation-tests) owns
+[tooling route](repository-tooling.md#installed-manifest-and-mikroorm-persistence-qualification) owns
 CI selection and strict preparation; the original thirty quality identities
 retain their own unchanged contract.
 
