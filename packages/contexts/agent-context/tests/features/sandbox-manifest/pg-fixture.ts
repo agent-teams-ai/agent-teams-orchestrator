@@ -113,7 +113,8 @@ export async function ownedPostgres() {
     return {
       root,
       owner,
-      createRuntimePool: () =>
+      /** Only the independent active-cancellation test uses a direct pg pool; Manifest IO uses MikroORM. */
+      createCancellationPool: () =>
         createPool({ host: socket, user: "test_runtime", database: "postgres", max: 5 }),
       createRuntimeOrm,
       async restart() {
