@@ -774,10 +774,13 @@ test("installed typed gate rejects an unknown assertion bridge by default", asyn
       baselineMessage = JSON.stringify({
         outcome: report["outcome"],
         diagnosticCount: diagnostics.length,
-        diagnostics: diagnostics.slice(0, 5).map((diagnostic) => ({
-          ruleId: diagnostic["ruleId"],
-          file: diagnostic["file"] ?? diagnostic["filePath"] ?? diagnostic["path"],
-        })),
+        diagnostics: diagnostics.slice(0, 5).map((diagnostic) => {
+          const path = diagnostic["file"] ?? diagnostic["filePath"] ?? diagnostic["path"];
+          return {
+            ruleId: diagnostic["ruleId"],
+            file: typeof path === "string" ? path.split("/").slice(-2).join("/") : undefined,
+          };
+        }),
       });
     }
     assert.equal(baseline.status, 0, baselineMessage);
