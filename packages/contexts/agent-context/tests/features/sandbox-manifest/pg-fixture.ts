@@ -59,7 +59,14 @@ export async function ownedPostgres() {
           // themselves, and touching the global EntityManager is forbidden.
           return;
         }
-        await orm.close(true);
+        try {
+          await orm.close(true);
+        } finally {
+          // Preserve cleanup even if ORM shutdown rejects after acquiring its pool.
+          if (!pool.ended) {
+            await pool.end();
+          }
+        }
       }),
     );
     const failures = results.filter((result) => result.status === "rejected");
