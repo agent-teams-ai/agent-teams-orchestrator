@@ -751,10 +751,11 @@ strings. No direct-pg CRUD adapter remains beside MikroORM.
 The remaining direct `pg` path is intentionally narrow: the Host-owned elevated
 pool executes the existing immutable DDL migration, and independent PostgreSQL
 tests control real backend processes and inspect database invariants. The
-`agent-context` package retains its Pool contract for that migration seam and
-the PostgreSQL driver; root `pg` and `postgres` development dependencies also
-remain inputs to TEST qualification and OD-035/OD-043 research. Their presence
-does not authorize new direct-pg application CRUD or a second transaction owner.
+`agent-context` package retains its Pool contract for that migration
+seam, and `@mikro-orm/postgresql` brings its PostgreSQL driver dependency. Root
+`pg` remains a development dependency for real PostgreSQL TEST qualification;
+root `postgres` remains for OD-035/OD-043 research. Their presence does not
+authorize new direct-pg application CRUD or a second transaction owner.
 
 The native package prepack is installed in a disposable consumer using the
 effective pnpm store, frozen offline lock, strict peers and engine checks. The
