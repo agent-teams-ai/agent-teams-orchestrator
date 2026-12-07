@@ -780,6 +780,9 @@ test("installed typed gate rejects an unknown assertion bridge by default", asyn
         baselineFailure = `${baseline.stdout.slice(0, 3000)}${baseline.stderr.slice(0, 1200)}`;
       }
     }
+    if (baseline.status !== 0) {
+      console.error(`BASELINE_TYPED_GATE ${baselineFailure}`);
+    }
     assert.equal(baseline.status, 0, baselineFailure);
     await writeFile(
       join(root, source),
