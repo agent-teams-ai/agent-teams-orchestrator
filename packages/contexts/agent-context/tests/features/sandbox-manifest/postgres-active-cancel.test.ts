@@ -20,7 +20,7 @@ test(
   { skip: !enabled, timeout: 90000 },
   async () => {
     const cluster = await ownedPostgres();
-    const runtime = cluster.createRuntimePool();
+    let runtime: Pool | undefined;
     let target: PoolClient | undefined;
     let sibling: PoolClient | undefined;
     let foreign: Pool | undefined;
@@ -28,6 +28,7 @@ test(
     let queryInFlight = false;
     let pid: number | undefined;
     try {
+      runtime = cluster.createRuntimePool();
       target = await runtime.connect();
       sibling = await runtime.connect();
       const row = (await target.query<{ pid: number }>("SELECT pg_backend_pid() AS pid")).rows[0];
@@ -115,7 +116,7 @@ test(
     } finally {
       if (pending !== undefined) {
         if (queryInFlight && pid !== undefined) {
-          await runtime.query("SELECT pg_cancel_backend($1)", [pid]).catch(() => {});
+          await runtime?.query("SELECT pg_cancel_backend($1)", [pid]).catch(() => {});
         }
         await pending.catch(() => {});
       }
