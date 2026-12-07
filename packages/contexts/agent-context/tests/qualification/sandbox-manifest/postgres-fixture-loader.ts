@@ -23,7 +23,6 @@ export async function ownedPostgres() {
   assert.ok(original !== null && typeof original === "object");
   assert.ok("root" in original && typeof original.root === "string");
   assert.ok("owner" in original && original.owner instanceof Pool);
-  assert.ok("runtime" in original && original.runtime instanceof Pool);
   assert.ok("createRuntimeOrm" in original && callable(original.createRuntimeOrm));
   assert.ok("stop" in original && callable(original.stop));
   const create = original.createRuntimeOrm;
@@ -31,14 +30,13 @@ export async function ownedPostgres() {
   return {
     root: original.root,
     owner: original.owner,
-    runtime: original.runtime,
     async createRuntimeOrm(driverOptions: MikroOrmPoolConfig = {}, debug: MikroOrmDebug = false): Promise<MikroORM> {
       const orm: unknown = await create.call(original, driverOptions, debug);
       assert.ok(orm !== null && typeof orm === "object");
       return orm as MikroORM;
     },
-    async stop(current: readonly Pool[]): Promise<void> {
-      assert.equal(await stop.call(original, current), undefined);
+    async stop(): Promise<void> {
+      assert.equal(await stop.call(original), undefined);
     },
   };
 }
