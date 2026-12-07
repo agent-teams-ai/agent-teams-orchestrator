@@ -763,6 +763,20 @@ test("installed typed gate rejects an unknown assertion bridge by default", asyn
       });
     const baseline = runTyped();
     assert.equal(baseline.error, undefined, baseline.stderr);
+    if (baseline.status !== 0) {
+      const report = record(JSON.parse(baseline.stdout));
+      const capabilities = records(report["capabilities"]);
+      const diagnostics = capabilities.flatMap((value) => {
+        const raw = record(value)["diagnostics"];
+        return Array.isArray(raw) ? raw.filter(isRecord) : [];
+      });
+      process.stderr.write(
+        `Installed typed gate clean-baseline diagnostics: ${JSON.stringify({
+          outcome: report["outcome"],
+          diagnostics: diagnostics.slice(0, 30),
+        })}\n`,
+      );
+    }
     assert.equal(baseline.status, 0, `${baseline.stdout}${baseline.stderr}`);
     await writeFile(
       join(root, source),
