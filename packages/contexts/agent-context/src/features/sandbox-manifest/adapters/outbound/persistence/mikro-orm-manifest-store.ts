@@ -180,7 +180,7 @@ export function createMikroOrmManifestStore(
           .onConflict("name")
           .ignore()
           .returning(["name"])
-          .execute("all");
+          .execute<{ name: string }[]>("all");
 
         const existing = await em.findOne(
           ManifestRow,
