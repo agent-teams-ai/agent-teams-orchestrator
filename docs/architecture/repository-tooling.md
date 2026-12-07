@@ -1010,7 +1010,7 @@ it is not an alternative application CRUD implementation. Do not remove
 `pg` or `postgres` from the research/test toolchain merely because ordinary
 Manifest CRUD moved to MikroORM, and do not use that exception for new raw-pg
 persistence. The declaration-only MikroORM patch is version-bound and must be
-requalified with the exact frozen consumer lock.
+checked again against the exact frozen consumer lock.
 
 Adding a dependency requires:
 
