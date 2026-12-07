@@ -33,7 +33,7 @@ export async function createRequestHost() {
   try {
     const cluster = await lifetime.resources.setup({
       name: "postgres", setup: ownedPostgres,
-      cleanup: (owned) => owned.stop([owned.owner, owned.runtime]),
+      cleanup: (owned) => owned.stop(),
     });
     const orm = await cluster.createRuntimeOrm();
     const outcome = await preparation.prepared.run({
