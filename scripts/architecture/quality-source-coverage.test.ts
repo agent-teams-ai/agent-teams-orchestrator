@@ -149,6 +149,7 @@ async function fixture(
     for (const name of [
       "package.json",
       "pnpm-workspace.yaml",
+      "patches/@mikro-orm__core@7.2.13.patch",
       "foundation.config.yaml",
       "architecture/feature-module-standard-profile.json",
       "architecture/package-catalog.yaml",
