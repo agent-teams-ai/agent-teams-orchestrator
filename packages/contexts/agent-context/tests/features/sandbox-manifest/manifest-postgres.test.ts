@@ -84,16 +84,22 @@ test(
         () => feature.seedManifest(context, { ...manifest, workspace: "/real/user/project" }),
         { code: "INVALID_ARGUMENT" },
       );
+      const missingInstruction = { ...manifest };
+      Object.defineProperty(missingInstruction, "instructionRef", {
+        value: undefined,
+        enumerable: true,
+      });
       await assert.rejects(
-        () => feature.seedManifest(context, { ...manifest, instructionRef: undefined } as never),
+        () => feature.seedManifest(context, missingInstruction),
         { code: "INVALID_ARGUMENT" },
       );
+      const extraField = { ...manifest };
+      Object.defineProperty(extraField, "rawPrompt", {
+        value: "must never become manifest content",
+        enumerable: true,
+      });
       await assert.rejects(
-        () =>
-          feature.seedManifest(context, {
-            ...manifest,
-            rawPrompt: "must never become manifest content",
-          } as never),
+        () => feature.seedManifest(context, extraField),
         { code: "INVALID_ARGUMENT" },
       );
       denied = true;
