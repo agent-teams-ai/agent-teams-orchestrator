@@ -75,7 +75,7 @@ await test("installed batch Host preserves Manifest behavior and independent opt
     assert.equal((await host.lifetime.control.close()).complete, true);
     assert.equal(liveSubscriptions(host.registration.selection), 0);
     assert.equal(host.cluster.owner.ended, true);
-    assert.equal(host.cluster.runtime.ended, true);
+    assert.equal(host.runtimePool.ended, true);
     await assert.rejects(stat(host.cluster.root), { code: "ENOENT" });
   }
 });
@@ -164,14 +164,14 @@ await test("Observation drains an aborted Manifest query before its Host release
     assert.equal(snapshot.debts.some((debt) => debt.state === "pending" && debt.path.includes("load:manifest-view/pending-query")), true);
     assert.equal(signal.aborted, true);
     assert.equal(host.cluster.owner.ended, false);
-    assert.equal(host.cluster.runtime.ended, false);
+    assert.equal(host.runtimePool.ended, false);
     assert.equal(liveSubscriptions(selection), 0);
     release.resolve(null);
     assert.equal((await original).complete, true);
     assert.deepEqual(finished, [value.name]);
     assert.deepEqual(results, []);
     assert.equal(host.cluster.owner.ended, true);
-    assert.equal(host.cluster.runtime.ended, true);
+    assert.equal(host.runtimePool.ended, true);
   } finally {
     release.resolve(null);
     assert.equal((await host.lifetime.control.close()).complete, true);
