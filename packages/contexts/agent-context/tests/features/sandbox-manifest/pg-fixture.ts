@@ -4,7 +4,6 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { MikroORM, PostgreSqlDriver } from "@mikro-orm/postgresql";
 import { Pool, type PoolConfig } from "pg";
-import { sandboxManifestEntities } from "../../../dist/features/sandbox-manifest/composition/feature-module-factory.js";
 
 type MikroOrmPoolConfig = PoolConfig & {
   onPoolCreated?: (pool: Pool) => unknown;
@@ -13,6 +12,15 @@ type MikroOrmDebugNamespace = "query" | "query-params" | "schema" | "discovery" 
 type MikroOrmDebug = boolean | MikroOrmDebugNamespace[];
 
 export async function ownedPostgres() {
+  // Resolve the built feature only when the real PostgreSQL fixture runs.
+  // Static imports make source-only architecture fixtures require an absent dist/ tree.
+  const featureModuleUrl = new URL(
+    "../../../dist/features/sandbox-manifest/composition/feature-module-factory.js",
+    import.meta.url,
+  );
+  const { sandboxManifestEntities } = (await import(featureModuleUrl.href)) as {
+    readonly sandboxManifestEntities: NonNullable<Parameters<typeof MikroORM.init>[0]["entities"]>;
+  };
   const root = await mkdtemp(
     join(process.platform === "darwin" ? "/private/tmp" : tmpdir(), "TEST-co-pg-"),
   );
