@@ -113,10 +113,12 @@ export async function ownedPostgres() {
     return {
       root,
       owner,
+      createRuntimePool: () =>
+        createPool({ host: socket, user: "test_runtime", database: "postgres", max: 5 }),
       createRuntimeOrm,
       async restart() {
         await closeOrms();
-        await drain(owner);
+        await Promise.all([...connectionEnds.keys()].map(drain));
         control("-l", join(root, "postgres.log"), "-m", "fast", "-w", "restart");
         owner = createPool({ host: socket, user: "TEST_owner", database: "postgres" });
         return { owner };
@@ -126,7 +128,7 @@ export async function ownedPostgres() {
           await closeOrms();
         } finally {
           try {
-            await drain(owner);
+            await Promise.all([...connectionEnds.keys()].map(drain));
           } finally {
             try {
               if (started) {
