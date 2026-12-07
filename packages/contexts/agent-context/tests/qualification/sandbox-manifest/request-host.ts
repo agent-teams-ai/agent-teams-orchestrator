@@ -36,6 +36,7 @@ export async function createRequestHost() {
       cleanup: (owned) => owned.stop(),
     });
     const orm = await cluster.createRuntimeOrm();
+    const runtimePool = await orm.em.getConnection().getNativeClient();
     const outcome = await preparation.prepared.run({
       scope: lifetime.resources,
       inputs: { connections: {
@@ -51,7 +52,7 @@ export async function createRequestHost() {
     return {
       preparation, declarations: [...entriesOf(modules).map((entry) => entry.declaration), connections.declaration],
       feature: outcome.roots.manifest, registration: outcome.roots.registration,
-      cluster, lifetime, reports, sessions,
+      cluster, runtimePool, lifetime, reports, sessions,
       accept: async (request: { readonly id: string; readonly manifest: SandboxManifest }) => {
         assert.equal(sessions.has(request.id), false);
         const session = lifetime.resources.child({ name: request.id });
