@@ -775,13 +775,10 @@ test("installed typed gate rejects an unknown assertion bridge by default", asyn
         outcome: report["outcome"],
         diagnosticCount: diagnostics.length,
         diagnostics: diagnostics.slice(0, 5).map((diagnostic) => ({
-          keys: Object.keys(diagnostic),
           ruleId: diagnostic["ruleId"],
           file: diagnostic["file"] ?? diagnostic["filePath"] ?? diagnostic["path"],
           line: diagnostic["line"] ?? (isRecord(diagnostic["location"]) ? diagnostic["location"]["line"] : undefined),
-          message: typeof diagnostic["message"] === "string"
-            ? diagnostic["message"].slice(0, 180)
-            : undefined,
+          message: typeof diagnostic["message"] === "string" ? diagnostic["message"].slice(0, 80) : undefined,
         })),
       });
     }
