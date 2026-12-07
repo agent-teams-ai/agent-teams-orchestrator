@@ -51,6 +51,7 @@ export async function createBatchHost() {
       cleanup: (owned) => owned.stop(),
     });
     const orm = await cluster.createRuntimeOrm();
+    const runtimePool = await orm.em.getConnection().getNativeClient();
     const outcome = await preparation.prepared.run({
       scope: lifetime.resources,
       inputs: { database: {
@@ -66,7 +67,7 @@ export async function createBatchHost() {
     return {
       preparation, declarations: [...entriesOf(modules).map((entry) => entry.declaration), database.declaration],
       feature: outcome.roots.manifest, registration: outcome.roots.registration,
-      cluster, lifetime, reports, policies,
+      cluster, runtimePool, lifetime, reports, policies,
       importAll: async (values: readonly SandboxManifest[]) => {
         const receipts: ("committed" | "denied")[] = [];
         for (const value of values) {
