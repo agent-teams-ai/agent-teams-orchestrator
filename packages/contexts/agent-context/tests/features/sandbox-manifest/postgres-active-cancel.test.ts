@@ -20,6 +20,7 @@ test(
   { skip: !enabled, timeout: 90000 },
   async () => {
     const cluster = await ownedPostgres();
+    const runtime = cluster.createRuntimePool();
     let target: PoolClient | undefined;
     let sibling: PoolClient | undefined;
     let foreign: Pool | undefined;
@@ -27,8 +28,8 @@ test(
     let queryInFlight = false;
     let pid: number | undefined;
     try {
-      target = await cluster.runtime.connect();
-      sibling = await cluster.runtime.connect();
+      target = await runtime.connect();
+      sibling = await runtime.connect();
       const row = (await target.query<{ pid: number }>("SELECT pg_backend_pid() AS pid")).rows[0];
       pid = row?.pid;
       assert.equal(typeof pid, "number");
@@ -91,7 +92,7 @@ test(
       assert.equal((await sibling.query<{ healthy: number }>("SELECT 7 AS healthy")).rows[0]?.healthy, 7);
       const startedCancel = performance.now();
       const cancelled = (
-        await cluster.runtime.query<{ cancelled: boolean; role: string }>(
+        await runtime.query<{ cancelled: boolean; role: string }>(
           "SELECT pg_cancel_backend($1) AS cancelled, current_user AS role",
           [pid],
         )
@@ -114,14 +115,14 @@ test(
     } finally {
       if (pending !== undefined) {
         if (queryInFlight && pid !== undefined) {
-          await cluster.runtime.query("SELECT pg_cancel_backend($1)", [pid]).catch(() => {});
+          await runtime.query("SELECT pg_cancel_backend($1)", [pid]).catch(() => {});
         }
         await pending.catch(() => {});
       }
       target?.release();
       sibling?.release();
       await foreign?.end();
-      await cluster.stop([cluster.owner, cluster.runtime]);
+      await cluster.stop();
     }
   },
 );
