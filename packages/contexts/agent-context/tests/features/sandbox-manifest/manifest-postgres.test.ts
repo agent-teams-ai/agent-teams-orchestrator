@@ -163,8 +163,8 @@ test(
       let loseCommit = true;
       const lostOrm = await cluster.createRuntimeOrm({
         onPoolCreated(pool: Pool) {
-          pool.on("connect", (client: PoolClient) => {
-            client.query = new Proxy(client.query, {
+          pool.on("connect", (poolClient: PoolClient) => {
+            poolClient.query = new Proxy(poolClient.query, {
               apply: async (target, thisArg, args: unknown[]) => {
                 const first = args[0];
                 const queryText =
@@ -180,7 +180,7 @@ test(
                 if (queryText.trim().toUpperCase() === "COMMIT" && loseCommit) {
                   loseCommit = false;
                   const error = new Error("TEST committed response lost");
-                  client.emit("error", error);
+                  poolClient.emit("error", error);
                   throw error;
                 }
                 return result;
