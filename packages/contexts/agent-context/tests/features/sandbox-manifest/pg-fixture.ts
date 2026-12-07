@@ -23,8 +23,7 @@ export async function ownedPostgres() {
   const bin = process.env.TEST_POSTGRES_BIN ?? "/opt/homebrew/bin";
   const connectionEnds = new Map<Pool, Set<Promise<null>>>();
   const orms = new Set<MikroORM>();
-  const createPool = (options: PoolConfig) => {
-    const pool = new Pool(options);
+  const trackPool = (pool: Pool) => {
     const ends = new Set<Promise<null>>();
     connectionEnds.set(pool, ends);
     pool.on("connect", (client) => {
@@ -37,6 +36,7 @@ export async function ownedPostgres() {
     });
     return pool;
   };
+  const createPool = (options: PoolConfig) => trackPool(new Pool(options));
   const drain = async (pool: Pool) => {
     const ends = connectionEnds.get(pool);
     if (!ends) {
@@ -62,10 +62,8 @@ export async function ownedPostgres() {
         try {
           await orm.close(true);
         } finally {
-          // Preserve cleanup even if ORM shutdown rejects after acquiring its pool.
-          if (!pool.ended) {
-            await pool.end();
-          }
+          // Pool.end() can resolve before checked-out clients finish disconnecting.
+          await drain(pool);
         }
       }),
     );
@@ -78,6 +76,7 @@ export async function ownedPostgres() {
     }
   };
   const createRuntimeOrm = async (driverOptions: MikroOrmPoolConfig = {}, debug: MikroOrmDebug = false) => {
+    const userOnPoolCreated = driverOptions.onPoolCreated;
     const orm = await MikroORM.init({
       driver: PostgreSqlDriver,
       entities: sandboxManifestEntities,
@@ -87,7 +86,13 @@ export async function ownedPostgres() {
       sessionContext: "transaction",
       implicitTransactions: true,
       pool: { max: 5 },
-      driverOptions: driverOptions as PoolConfig,
+      driverOptions: {
+        ...driverOptions,
+        onPoolCreated: (pool: Pool) => {
+          trackPool(pool);
+          userOnPoolCreated?.(pool);
+        },
+      } as PoolConfig,
       debug,
     });
     orms.add(orm);
