@@ -12,7 +12,7 @@ test(
   { skip: !enabled, timeout: 90000 },
   async () => {
     const cluster = await ownedPostgres();
-    let pools = { owner: cluster.owner, runtime: cluster.runtime };
+    let owner = cluster.owner;
     try {
       let orm = await cluster.createRuntimeOrm();
       let denied = false;
@@ -29,7 +29,7 @@ test(
         },
       };
       const make = (runtimeOrm = orm) =>
-        createSandboxManifestFeature({ orm: runtimeOrm, migrationPool: pools.owner, authorization });
+        createSandboxManifestFeature({ orm: runtimeOrm, migrationPool: owner, authorization });
       let feature = make();
       const unsafeLoggingOrm = await cluster.createRuntimeOrm({}, ["query", "query-params"]);
       assert.throws(() => make(unsafeLoggingOrm), /SQL logging/);
@@ -43,8 +43,8 @@ test(
       };
 
       await feature.migrate();
-      await pools.owner.query("GRANT USAGE ON SCHEMA agent_context TO test_runtime");
-      await pools.owner.query(
+      await owner.query("GRANT USAGE ON SCHEMA agent_context TO test_runtime");
+      await owner.query(
         "GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA agent_context TO test_runtime",
       );
       await Promise.all([
@@ -60,13 +60,13 @@ test(
         .read(hostileContext, manifest.name);
       assert.equal(hostileRead, undefined, "formatted tenant values must be safely escaped and denied by RLS");
       assert.equal(
-        (await pools.owner.query("SELECT count(*)::text AS count FROM agent_context.outbox"))
+        (await owner.query("SELECT count(*)::text AS count FROM agent_context.outbox"))
           .rows[0].count,
         "1",
       );
       assert.equal(
         (
-          await pools.owner.query(
+          await owner.query(
             "SELECT to_char(created_at AT TIME ZONE 'UTC','YYYY-MM-DD HH24:MI:SS.US') AS instant FROM agent_context.manifests",
           )
         ).rows[0].instant,
@@ -131,13 +131,13 @@ test(
       }
 
       // Close all Host-owned ORM instances before restarting the database process.
-      pools = await cluster.restart();
+      owner = (await cluster.restart()).owner;
       orm = await cluster.createRuntimeOrm();
       feature = make();
       assert.deepEqual(await feature.api.getManifest(context, { name: manifest.name }), manifest);
       await feature.seedManifest(context, manifest);
       assert.equal(
-        (await pools.owner.query("SELECT count(*)::text AS count FROM agent_context.outbox"))
+        (await owner.query("SELECT count(*)::text AS count FROM agent_context.outbox"))
           .rows[0].count,
         "1",
       );
@@ -182,16 +182,16 @@ test(
       await feature.seedManifest(context, committed);
       assert.deepEqual(await feature.api.getManifest(context, { name: committed.name }), committed);
       assert.equal(
-        (await pools.owner.query("SELECT count(*)::text AS count FROM agent_context.outbox"))
+        (await owner.query("SELECT count(*)::text AS count FROM agent_context.outbox"))
           .rows[0].count,
         "2",
       );
 
       // An outbox failure must roll back the manifest insert in the same transaction.
-      await pools.owner.query(
+      await owner.query(
         "CREATE FUNCTION agent_context.test_reject() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'TEST rollback'; END $$",
       );
-      await pools.owner.query(
+      await owner.query(
         "CREATE TRIGGER test_rollback BEFORE INSERT ON agent_context.outbox FOR EACH ROW EXECUTE FUNCTION agent_context.test_reject()",
       );
       const next = { ...manifest, name: `${context.projectId}/contextManifests/failure` };
@@ -200,7 +200,7 @@ test(
         code: "NOT_FOUND",
       });
     } finally {
-      await cluster.stop([pools.owner, pools.runtime]);
+      await cluster.stop();
     }
   },
 );
