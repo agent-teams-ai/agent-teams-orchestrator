@@ -57,12 +57,8 @@ test(
         tenantId: "TEST_tenant' OR 1=1 --",
       };
       const hostileRead = await createMikroOrmManifestStore(orm, () => "TEST_event")
-        .read(hostileContext, manifest.name)
-        .catch((error: unknown) => {
-          assert.equal((error as { code?: string }).code, "UNAVAILABLE");
-          return undefined;
-        });
-      assert.equal(hostileRead, undefined, "formatted tenant values must not escape into SQL");
+        .read(hostileContext, manifest.name);
+      assert.equal(hostileRead, undefined, "formatted tenant values must be safely escaped and denied by RLS");
       assert.equal(
         (await pools.owner.query("SELECT count(*)::text AS count FROM agent_context.outbox"))
           .rows[0].count,
@@ -124,6 +120,7 @@ test(
         await client.query("BEGIN");
         await client.query("SELECT set_config('app.tenant_id','foreign',true)");
         assert.equal((await client.query("SELECT * FROM agent_context.manifests")).rowCount, 0);
+        assert.equal((await client.query("SELECT * FROM agent_context.outbox")).rowCount, 0);
         await client.query("ROLLBACK");
         const reset = await client.query<{ tenant: string | null }>(
           "SELECT current_setting('app.tenant_id',true) AS tenant",
