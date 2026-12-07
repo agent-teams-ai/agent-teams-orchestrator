@@ -753,16 +753,17 @@ test("installed typed gate rejects an unknown assertion bridge by default", asyn
     if (baseline.status !== 0) {
       try {
         const report = record(JSON.parse(baseline.stdout));
+        const diagnostics = records(report["capabilities"]).flatMap((capability) =>
+          records(capability["diagnostics"]),
+        );
         baselineFailure = JSON.stringify({
           outcome: report["outcome"],
-          capabilities: records(report["capabilities"]).map((capability) => ({
-            id: capability["id"] ?? capability["capability"] ?? capability["name"],
-            status: capability["status"],
-            diagnostics: records(capability["diagnostics"]).map((diagnostic) =>
-              `${String(diagnostic["ruleId"])}: ${String(diagnostic["message"])}`.slice(0, 240),
-            ).slice(0, 5),
+          diagnostics: diagnostics.slice(0, 5).map((diagnostic) => ({
+            keys: Object.keys(diagnostic),
+            rule: diagnostic["ruleId"] ?? diagnostic["id"],
+            path: diagnostic["path"] ?? diagnostic["file"],
+            message: String(diagnostic["message"] ?? "").slice(0, 120),
           })),
-          stderr: baseline.stderr.slice(0, 300),
         });
       } catch {
         baselineFailure = `${baseline.stdout.slice(0, 3000)}${baseline.stderr.slice(0, 1200)}`;
