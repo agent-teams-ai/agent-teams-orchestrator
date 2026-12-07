@@ -25,7 +25,7 @@ await test("independently installed request Host preserves the same Manifest con
     assert.equal((await host.lifetime.control.close()).complete, true);
     assert.equal(liveSubscriptions(host.registration.selection), 0);
     assert.equal(host.cluster.owner.ended, true);
-    assert.equal(host.cluster.runtime.ended, true);
+    assert.equal(host.runtimePool.ended, true);
     await assert.rejects(stat(host.cluster.root), { code: "ENOENT" });
   }
 });
