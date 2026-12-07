@@ -104,6 +104,7 @@ infrastructure suite when that environment flag is absent.
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | Unique admission | Concurrent identical seeds produce one row and one outbox intent; changed facts conflict                                  |
 | Authority        | Raw-path and undeclared payload rejection; current authorization and forced RLS; held authorization preserves entry scope |
+| Tenant reuse     | One ORM connection runs a foreign-tenant read followed by an authorized-tenant read without leaking transaction context |
 | Durability       | Actual PostgreSQL restart retains exact facts and timestamp                                                               |
 | Faults           | Outbox trigger failure rolls back; applied COMMIT with lost acknowledgement reconciles without another event              |
 
