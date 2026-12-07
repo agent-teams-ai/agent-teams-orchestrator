@@ -12,7 +12,7 @@ function queryText(value: unknown): string {
 }
 
 function startsTransaction(value: unknown): boolean {
-  return /^(?:BEGIN\\b|START\\s+TRANSACTION\\b)/iu.test(queryText(value).trim());
+  return /^(?:BEGIN\b|START\s+TRANSACTION\b)/iu.test(queryText(value).trim());
 }
 
 /** Terminate the real PostgreSQL backend after BEGIN while the ORM owns the transaction. */
