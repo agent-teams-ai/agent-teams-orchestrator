@@ -78,7 +78,11 @@ export async function ownedPostgres() {
       );
     }
   };
-  const createRuntimeOrm = async (driverOptions: MikroOrmPoolConfig = {}, debug: MikroOrmDebug = false) => {
+  const createRuntimeOrm = async (
+    driverOptions: MikroOrmPoolConfig = {},
+    debug: MikroOrmDebug = false,
+    poolMax = 5,
+  ) => {
     const userOnPoolCreated = driverOptions.onPoolCreated;
     const orm = await MikroORM.init({
       driver: PostgreSqlDriver,
@@ -88,7 +92,7 @@ export async function ownedPostgres() {
       user: "test_runtime",
       sessionContext: "transaction",
       implicitTransactions: true,
-      pool: { max: 5 },
+      pool: { max: poolMax },
       driverOptions: {
         ...driverOptions,
         onPoolCreated: (pool: Pool) => {
