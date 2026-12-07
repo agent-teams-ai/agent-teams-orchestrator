@@ -45,8 +45,11 @@ export async function ownedPostgres() {
     if (!pool.ended) {
       await pool.end();
     }
-    // Pool.end() can resolve before its clients finish disconnecting.
-    await Promise.all(ends);
+    // Pool.end() can resolve before its clients finish disconnecting; include
+    // connections that were still being established when shutdown began.
+    while (ends.size > 0) {
+      await Promise.all([...ends]);
+    }
   };
   const closeOrms = async () => {
     const current = [...orms];
