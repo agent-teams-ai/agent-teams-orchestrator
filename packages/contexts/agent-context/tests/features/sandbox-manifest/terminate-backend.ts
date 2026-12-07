@@ -57,21 +57,23 @@ export async function terminateOwnedCheckout(
               return;
             }
             void (async () => {
-              const result = (await Reflect.apply(target, thisArg, [
-                "SELECT pg_backend_pid() AS pid",
-              ])) as { rows: readonly { pid?: unknown }[] };
-              const pid = result.rows[0]?.pid;
-              assert.equal(typeof pid, "number");
-              if (typeof pid !== "number") {
-                throw new Error("TEST backend PID missing");
+              try {
+                const result = (await Reflect.apply(target, thisArg, [
+                  "SELECT pg_backend_pid() AS pid",
+                ])) as { rows: readonly { pid?: unknown }[] };
+                const pid = result.rows[0]?.pid;
+                assert.equal(typeof pid, "number");
+                if (typeof pid !== "number") {
+                  throw new Error("TEST backend PID missing");
+                }
+                ready.resolve(pid);
+                await resume.promise;
+                callback(...callbackArgs);
+              } catch (cause: unknown) {
+                ready.reject(cause);
+                callback(cause);
               }
-              ready.resolve(pid);
-              await resume.promise;
-              callback(...callbackArgs);
-            })().catch((error: unknown) => {
-              ready.reject(error);
-              callback(error);
-            });
+            })();
           };
           return Reflect.apply(target, thisArg, forwarded);
         }
@@ -108,11 +110,13 @@ export async function terminateOwnedCheckout(
       if (!held) {
         ready.reject(new Error("TEST operation completed before a transaction backend was observed"));
       }
+      return null;
     },
-    (error: unknown) => {
+    (cause: unknown) => {
       if (!held) {
-        ready.reject(error);
+        ready.reject(cause);
       }
+      return null;
     },
   );
 
@@ -140,7 +144,9 @@ export async function terminateOwnedCheckout(
       if (active.rows[0]?.active === false) {
         break;
       }
-      await new Promise((resolve) => setTimeout(resolve, 10));
+      await new Promise<void>((resolve) => {
+        setTimeout(resolve, 10);
+      });
     }
     const stillActive = await control.query<{ active: boolean }>(
       "SELECT EXISTS (SELECT 1 FROM pg_stat_activity WHERE pid = $1) AS active",
