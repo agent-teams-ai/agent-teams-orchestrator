@@ -86,7 +86,7 @@ test(
         "1",
       );
     } finally {
-      await cluster.stop([cluster.owner, cluster.runtime]);
+      await cluster.stop();
     }
   },
 );
