@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtemp, mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
+import { createRequire } from "node:module";
 import { MikroORM, PostgreSqlDriver } from "@mikro-orm/postgresql";
 import { Pool, type PoolConfig } from "pg";
 
@@ -13,13 +14,12 @@ type MikroOrmDebug = boolean | MikroOrmDebugNamespace[];
 
 export async function ownedPostgres() {
   // Resolve the built feature only when the real PostgreSQL fixture runs.
-  // Static imports make source-only architecture fixtures require an absent dist/ tree.
-  const featureModuleUrl = new URL(
+  // The literal require keeps source-only architecture fixtures independent of dist/.
+  const require = createRequire(import.meta.url);
+  const { sandboxManifestEntities } = require(
     "../../../dist/features/sandbox-manifest/composition/feature-module-factory.js",
-    import.meta.url,
-  );
-  const { sandboxManifestEntities } = (await import(featureModuleUrl.href)) as {
-    readonly sandboxManifestEntities: NonNullable<Parameters<typeof MikroORM.init>[0]["entities"]>;
+  ) as {
+    readonly sandboxManifestEntities: NonNullable<Parameters<typeof MikroORM.init>[0]["entities"]>[number][];
   };
   const root = await mkdtemp(
     join(process.platform === "darwin" ? "/private/tmp" : tmpdir(), "TEST-co-pg-"),
