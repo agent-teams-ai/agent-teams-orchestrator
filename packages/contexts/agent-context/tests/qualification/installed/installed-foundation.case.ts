@@ -23,7 +23,6 @@ function record(value: unknown): Record<string, unknown> {
 }
 function run(args: readonly string[], cwd: string, env = process.env): string {
   const result = spawnSync(process.execPath, [...args], { cwd, env, encoding: "utf8", timeout: 180_000, maxBuffer: 4 * 1024 * 1024 });
-  const context = JSON.stringify({ args, cwd, status: result.status, signal: result.signal, error: result.error?.message });
   if (result.status !== 0) {
     const output = `${result.stdout}\n${result.stderr}`;
     const lines = output.split(/\r?\n/u);
