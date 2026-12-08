@@ -42,10 +42,11 @@ function installedFailure(output: string): Error {
     }
     if (isRecord(details)) {
       const message = typeof details["message"] === "string" ? details["message"] : lines[failedAt];
+      const databaseFailure = lines.find((line) => line.startsWith("TEST_MANIFEST_DB_FAILURE "));
       const failure = new Error(message, { cause: details["cause"] });
       Object.assign(failure, {
         code: typeof details["code"] === "string" ? details["code"] : "INSTALLED_CHILD_FAILED",
-        actual: scalar(details["actual"], typeof details["name"] === "string" ? details["name"] : (lines[failedAt] ?? "child failure")),
+        actual: scalar(databaseFailure ?? details["actual"], typeof details["name"] === "string" ? details["name"] : (lines[failedAt] ?? "child failure")),
         expected: scalar(details["expected"], "installed consumer success"),
         ...(typeof details["operator"] === "string" ? { operator: details["operator"] } : {}),
       });
