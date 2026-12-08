@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { cp, mkdir, readFile, readdir, realpath, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, readdir, realpath, symlink, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -124,5 +124,12 @@ export async function installManifestConsumer(root: string): Promise<void> {
   }
   pnpm(["install", "--frozen-lockfile", "--offline", "--ignore-scripts", "--strict-peer-dependencies", "--store-dir", store], root);
   assert.equal(await readFile(join(root, "pnpm-lock.yaml"), "utf8"), before);
+  // Resolve fixture metadata through the exact installed package instance used by the Host.
+  const installedPackage = await realpath(join(root, "node_modules/@agent-teams/agent-context"));
+  await symlink(
+    join(installedPackage, "dist"),
+    join(root, consumerPackage, "dist"),
+    process.platform === "win32" ? "junction" : "dir",
+  );
   run([compiler, "--project", join(root, "tsconfig.json"), "--pretty", "false"], root);
 }
