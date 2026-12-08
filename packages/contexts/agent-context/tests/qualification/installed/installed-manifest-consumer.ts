@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { cp, mkdir, readFile, readdir, realpath, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
@@ -77,7 +78,17 @@ export async function materializeManifestConsumer(root: string, artifact: string
   // The copied fixture imports the built Host module exactly as the packed package does.
   await cp(join(packageRoot, "dist"), join(root, consumerPackage, "dist"), { recursive: true });
   await cp(join(packetRoot, "consumer-package.json"), join(root, "package.json"));
-  await cp(join(packetRoot, "consumer-lock.yaml"), join(root, "pnpm-lock.yaml"));
+  const lockTemplate = await readFile(join(packetRoot, "consumer-lock.yaml"), "utf8");
+  const artifactIntegrity = `sha512-${createHash("sha512").update(await readFile(artifact)).digest("base64")}`;
+  const lock = lockTemplate.replace(
+    /(^  '@agent-teams\\/agent-context@file:artifacts\\/agent-context\\.tgz':\\n    resolution: \\{integrity: )sha512-[^,]+(, tarball: file:artifacts\\/agent-context\\.tgz\\})$/mu,
+    `$1${artifactIntegrity}$2`,
+  );
+  assert.ok(
+    lock.includes(`resolution: {integrity: ${artifactIntegrity}, tarball: file:artifacts/agent-context.tgz}`),
+    "The private consumer lock must bind the exact locally packed artifact",
+  );
+  await writeFile(join(root, "pnpm-lock.yaml"), lock);
   await cp(join(packetRoot, "consumer-workspace.yaml"), join(root, "pnpm-workspace.yaml"));
   const patch = "patches/@mikro-orm__core@7.2.13.patch";
   await mkdir(join(root, "patches"), { recursive: true });
@@ -96,6 +107,8 @@ export async function materializeManifestConsumer(root: string, artifact: string
 export async function installManifestConsumer(root: string): Promise<void> {
   const store = await realpath(pnpm(["store", "path"], packageRoot).trim());
   const before = await readFile(join(root, "pnpm-lock.yaml"), "utf8");
+  const artifactIntegrity = `sha512-${createHash("sha512").update(await readFile(join(root, "artifacts/agent-context.tgz"))).digest("base64")}`;
+  assert.ok(before.includes(artifactIntegrity), "The frozen lock must bind the exact local package artifact");
   const artifacts: unknown = JSON.parse(await readFile(join(packetRoot, "public-artifacts.json"), "utf8"));
   assert.ok(Array.isArray(artifacts));
   for (const artifact of artifacts) {
