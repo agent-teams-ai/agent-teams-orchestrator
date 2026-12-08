@@ -21,17 +21,56 @@ function record(value: unknown): Record<string, unknown> {
   assert.ok(isRecord(value));
   return value;
 }
+function scalar(value: unknown, fallback: string): string | number | boolean {
+  if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
+    return value;
+  }
+  if (value === null) {
+    return "null";
+  }
+  return JSON.stringify(value) ?? fallback;
+}
+function installedFailure(output: string): Error {
+  const lines = output.split(/\r?\n/u);
+  const failedAt = lines.findIndex((line) => line.startsWith("FAIL "));
+  if (failedAt >= 0) {
+    let details: unknown;
+    try {
+      details = JSON.parse(lines[failedAt + 1] ?? "");
+    } catch {
+      details = undefined;
+    }
+    if (isRecord(details)) {
+      const message = typeof details["message"] === "string" ? details["message"] : lines[failedAt];
+      const failure = new Error(message, { cause: details["cause"] });
+      Object.assign(failure, {
+        code: typeof details["code"] === "string" ? details["code"] : "INSTALLED_CHILD_FAILED",
+        actual: scalar(details["actual"], typeof details["name"] === "string" ? details["name"] : lines[failedAt]),
+        expected: scalar(details["expected"], "installed consumer success"),
+        ...(typeof details["operator"] === "string" ? { operator: details["operator"] } : {}),
+      });
+      const location = Array.isArray(details["location"])
+        ? details["location"].find((item): item is string => typeof item === "string")
+        : undefined;
+      if (location !== undefined) {
+        failure.stack = `${failure.name}: ${failure.message}\n    at ${location}`;
+      }
+      return failure;
+    }
+  }
+  const summary = lines.slice(-10).join("\n");
+  const failure = new Error(summary.slice(-48) || "installed consumer failed");
+  Object.assign(failure, {
+    code: "INSTALLED_CHILD_FAILED",
+    actual: summary.slice(-40),
+    expected: "installed consumer success",
+  });
+  return failure;
+}
 function run(args: readonly string[], cwd: string, env = process.env): string {
   const result = spawnSync(process.execPath, [...args], { cwd, env, encoding: "utf8", timeout: 180_000, maxBuffer: 4 * 1024 * 1024 });
   if (result.status !== 0) {
-    const output = `${result.stdout}\n${result.stderr}`;
-    const lines = output.split(/\r?\n/u);
-    const relevant = lines.filter((line) =>
-      /not ok|FAIL|AssertionError|ERR_TEST_FAILURE|Error:|TypeError:|ReferenceError:|ECONN|timeout|PostgreSQL|actual:|expected:|operator:/iu.test(line),
-    );
-    const diagnostic = (relevant.length > 0 ? relevant : lines).slice(-100).join("\n").slice(-16000);
-    process.stderr.write(`\nINSTALLED CONSUMER DIAGNOSTIC (exit=${result.status}, signal=${result.signal})\n${diagnostic}\n`);
-    throw new Error(`Installed consumer exit=${result.status} signal=${result.signal}\n${diagnostic.slice(-1200)}`);
+    throw installedFailure(`${result.stdout}\n${result.stderr}`);
   }
   return result.stdout;
 }
