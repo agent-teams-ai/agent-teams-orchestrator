@@ -75,8 +75,6 @@ export async function materializeManifestConsumer(root: string, artifact: string
   }
   await mkdir(dirname(join(root, consumerPackage, postgresFixture)), { recursive: true });
   await cp(join(packageRoot, postgresFixture), join(root, consumerPackage, postgresFixture));
-  // The copied fixture imports the built Host module exactly as the packed package does.
-  await cp(join(packageRoot, "dist"), join(root, consumerPackage, "dist"), { recursive: true });
   await cp(join(packetRoot, "consumer-package.json"), join(root, "package.json"));
   const lockTemplate = await readFile(join(packetRoot, "consumer-lock.yaml"), "utf8");
   const artifactIntegrity = `sha512-${createHash("sha512").update(await readFile(artifact)).digest("base64")}`;
