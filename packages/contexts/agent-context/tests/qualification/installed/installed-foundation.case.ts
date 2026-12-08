@@ -45,7 +45,7 @@ function installedFailure(output: string): Error {
       const failure = new Error(message, { cause: details["cause"] });
       Object.assign(failure, {
         code: typeof details["code"] === "string" ? details["code"] : "INSTALLED_CHILD_FAILED",
-        actual: scalar(details["actual"], typeof details["name"] === "string" ? details["name"] : lines[failedAt]),
+        actual: scalar(details["actual"], typeof details["name"] === "string" ? details["name"] : (lines[failedAt] ?? "child failure")),
         expected: scalar(details["expected"], "installed consumer success"),
         ...(typeof details["operator"] === "string" ? { operator: details["operator"] } : {}),
       });
