@@ -31,7 +31,7 @@ function run(args: readonly string[], cwd: string, env = process.env): string {
       /not ok|FAIL|AssertionError|ERR_TEST_FAILURE|Error:|TypeError:|ReferenceError:|ECONN|timeout|PostgreSQL/iu.test(line),
     );
     const diagnostic = (relevant.length > 0 ? relevant : lines).slice(-30).join("\n").slice(-2400);
-    throw new Error(`Installed consumer command failed: ${context}\n${diagnostic}`);
+    throw new Error(`Installed consumer exit=${result.status} signal=${result.signal}\n${diagnostic}`);
   }
   return result.stdout;
 }
