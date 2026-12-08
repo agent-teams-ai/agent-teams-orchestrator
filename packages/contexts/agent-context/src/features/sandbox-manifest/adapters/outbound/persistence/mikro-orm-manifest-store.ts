@@ -42,6 +42,38 @@ const OutboxRow = defineEntity({
 });
 type OutboxRowType = InferEntity<typeof OutboxRow>;
 
+function databaseErrorCode(value: unknown, depth = 0): string | undefined {
+  if (depth > 2 || value === null || typeof value !== "object") {
+    return undefined;
+  }
+  const code = Object.getOwnPropertyDescriptor(value, "code");
+  if (code !== undefined && "value" in code && typeof code.value === "string") {
+    return code.value;
+  }
+  const nested = Object.getOwnPropertyDescriptor(value, "driverException")
+    ?? Object.getOwnPropertyDescriptor(value, "cause");
+  return nested !== undefined && "value" in nested
+    ? databaseErrorCode(nested.value, depth + 1)
+    : undefined;
+}
+
+/** Preserve safe driver identity for host-side diagnostics without exposing SQL or bound values. */
+function safeDatabaseCause(error: unknown): Error {
+  const cause = new Error("Database operation failed");
+  if (error instanceof Error) {
+    cause.name = error.name;
+    const frames = error.stack?.split("\n").slice(1);
+    if (frames && frames.length > 0) {
+      cause.stack = `${cause.name}: ${cause.message}\n${frames.join("\n")}`;
+    }
+  }
+  const code = databaseErrorCode(error);
+  if (code !== undefined) {
+    Object.defineProperty(cause, "code", { value: code, enumerable: true });
+  }
+  return cause;
+}
+
 /** Explicit metadata consumed by the Host-owned MikroORM instance. */
 export const sandboxManifestEntities = [ManifestRow, OutboxRow];
 
@@ -114,6 +146,7 @@ async function inManifestTransaction<T>(
     throw new SandboxManifestError(
       "UNAVAILABLE",
       "Manifest persistence requires same-identity reconciliation",
+      { cause: safeDatabaseCause(error) },
     );
   } finally {
     em.clear();
