@@ -1,5 +1,7 @@
 # Agent Navigation and Guardrails
 
+**Live-update-first:** before applicable module design, implementation or review, read the [organization rule and maintained executable examples](https://github.com/agent-teams-ai/.github/blob/main/docs/engineering-quality-standard.md#live-update-first-start-here). Check the current example sources and qualification status before copying them; use LMU only for qualified target profiles and keep any temporary fallback explicit in the owning plan/ADR.
+
 This file routes coding agents to canonical project knowledge. It is not a second
 copy of the architecture.
 
