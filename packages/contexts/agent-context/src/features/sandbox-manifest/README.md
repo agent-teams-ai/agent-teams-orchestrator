@@ -97,8 +97,10 @@ qualification are outside this bounded implementation.
 
 Run `RUN_CONTEXT_OBSERVATION_PG=1 pnpm --filter @agent-teams/agent-context test`
 after building the package. The typed tests own an isolated PostgreSQL 16 cluster,
-restart it, and remove only their own state. Default tests skip the explicit
-infrastructure suite when that environment flag is absent.
+restart it, and remove only their own state. Each private consumer binds the exact
+locally packed tarball SHA-512 into its file lock before a frozen offline install;
+registry dependency integrities remain committed and unchanged. Default tests skip
+the explicit infrastructure suite when that environment flag is absent.
 
 | Evidence         | Executable assertion                                                                                                      |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------- |
