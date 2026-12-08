@@ -27,9 +27,9 @@ function run(args: readonly string[], cwd: string, env = process.env): string {
     const output = `${result.stdout}\n${result.stderr}`;
     const lines = output.split(/\r?\n/u);
     const relevant = lines.filter((line) =>
-      /not ok|FAIL|AssertionError|ERR_TEST_FAILURE|Error:|TypeError:|ReferenceError:|ECONN|timeout|PostgreSQL/iu.test(line),
+      /not ok|FAIL|AssertionError|ERR_TEST_FAILURE|Error:|TypeError:|ReferenceError:|ECONN|timeout|PostgreSQL|actual:|expected:|operator:/iu.test(line),
     );
-    const diagnostic = (relevant.length > 0 ? relevant : lines).slice(-30).join("\n").slice(-2400);
+    const diagnostic = (relevant.length > 0 ? relevant : lines).slice(-12).join("\n").slice(-800);
     throw new Error(`Installed consumer exit=${result.status} signal=${result.signal}\n${diagnostic}`);
   }
   return result.stdout;
