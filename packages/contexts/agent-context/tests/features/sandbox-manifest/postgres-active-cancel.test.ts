@@ -28,7 +28,7 @@ test(
     let queryInFlight = false;
     let pid: number | undefined;
     try {
-      cancellationPool = cluster.createCancellationPool();
+      cancellationPool = cluster.createDirectPool();
       target = await cancellationPool.connect();
       sibling = await cancellationPool.connect();
       const row = (await target.query<{ pid: number }>("SELECT pg_backend_pid() AS pid")).rows[0];
