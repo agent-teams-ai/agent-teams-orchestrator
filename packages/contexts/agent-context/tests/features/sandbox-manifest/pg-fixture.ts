@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { MikroORM, PostgreSqlDriver } from "@mikro-orm/postgresql";
 import { Pool, type PoolConfig } from "pg";
-import { sandboxManifestEntities } from "@agent-teams/agent-context/module";
+import { sandboxManifestEntities } from "../../../dist/features/sandbox-manifest/composition/feature-module-factory.js";
 
 type MikroOrmPoolConfig = PoolConfig & {
   onPoolCreated?: (pool: Pool) => unknown;
