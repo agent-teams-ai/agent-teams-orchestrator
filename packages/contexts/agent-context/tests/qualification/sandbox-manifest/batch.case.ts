@@ -61,7 +61,21 @@ await test("installed batch Host preserves Manifest behavior and independent opt
     assert.throws(() => checkWiring(host.preparation.composition, [wrongOrder], { declarations: host.declarations }), { code: "conformance.wiring.mismatch" });
     const first = manifest("TEST_batch_first");
     const second = { ...manifest("TEST_batch_second"), createdAt: "-1" };
-    assert.deepEqual(await host.importAll([first, first, second]), ["committed", "committed", "committed"]);
+    try {
+      assert.deepEqual(await host.importAll([first, first, second]), ["committed", "committed", "committed"]);
+    } catch (error) {
+      const cause = error !== null && typeof error === "object"
+        ? Object.getOwnPropertyDescriptor(error, "cause")?.value
+        : undefined;
+      const code = cause !== null && typeof cause === "object"
+        ? Object.getOwnPropertyDescriptor(cause, "code")?.value
+        : undefined;
+      const name = cause !== null && typeof cause === "object"
+        ? Object.getOwnPropertyDescriptor(cause, "name")?.value
+        : undefined;
+      process.stderr.write(`TEST_MANIFEST_DB_FAILURE code=${typeof code === "string" ? code : "missing"} cause=${typeof name === "string" ? name : "unknown"}\n`);
+      throw error;
+    }
     assert.deepEqual(await host.feature.api.getManifest(context, { name: first.name }), first);
     assert.deepEqual(await host.feature.api.getManifest(context, { name: second.name }), second);
     assert.deepEqual(await durableEvents(host.cluster.owner), ["TEST-batch-event-1", "TEST-batch-event-2"]);
