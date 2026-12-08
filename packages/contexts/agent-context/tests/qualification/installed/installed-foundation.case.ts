@@ -23,12 +23,16 @@ function record(value: unknown): Record<string, unknown> {
 }
 function run(args: readonly string[], cwd: string, env = process.env): string {
   const result = spawnSync(process.execPath, [...args], { cwd, env, encoding: "utf8", timeout: 180_000, maxBuffer: 4 * 1024 * 1024 });
+  const context = JSON.stringify({ args, cwd, status: result.status, signal: result.signal, error: result.error?.message });
   if (result.status !== 0) {
-    process.stderr.write(`TEST installed consumer failed: ${JSON.stringify({ args, cwd, status: result.status, signal: result.signal, error: result.error?.message })}\n`);
-    process.stderr.write(result.stdout);
-    process.stderr.write(result.stderr);
+    const output = `${result.stdout}\n${result.stderr}`;
+    const lines = output.split(/\\r?\\n/u);
+    const relevant = lines.filter((line) =>
+      /not ok|FAIL|AssertionError|ERR_TEST_FAILURE|Error:|TypeError:|ReferenceError:|ECONN|timeout|PostgreSQL/iu.test(line),
+    );
+    const diagnostic = (relevant.length > 0 ? relevant : lines).slice(-30).join("\\n").slice(-2400);
+    throw new Error(`Installed consumer command failed: ${context}\\n${diagnostic}`);
   }
-  assert.equal(result.status, 0, `${JSON.stringify({ status: result.status, signal: result.signal, error: result.error?.message })}`);
   return result.stdout;
 }
 async function postgresReceipt() {
