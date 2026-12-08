@@ -28,8 +28,9 @@ export class SandboxManifestError extends Error {
       | "CONFLICT"
       | "UNAVAILABLE",
     message: string,
+    options?: ErrorOptions,
   ) {
-    super(message);
+    super(message, options);
     this.name = "SandboxManifestError";
   }
 }
