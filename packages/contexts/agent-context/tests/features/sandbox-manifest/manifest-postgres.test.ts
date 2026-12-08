@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import type { Pool, PoolClient } from "pg";
+import { SandboxManifestError } from "../../../dist/features/sandbox-manifest/application/api.js";
 import { createSandboxManifestFeature } from "../../../dist/features/sandbox-manifest/composition/feature-module-factory.js";
 import { createMikroOrmManifestStore } from "../../../dist/features/sandbox-manifest/adapters/outbound/persistence/mikro-orm-manifest-store.js";
 import { ownedPostgres } from "./pg-fixture.ts";
@@ -212,7 +213,17 @@ test(
         "CREATE TRIGGER test_rollback BEFORE INSERT ON agent_context.outbox FOR EACH ROW EXECUTE FUNCTION agent_context.test_reject()",
       );
       const next = { ...manifest, name: `${context.projectId}/contextManifests/failure` };
-      await assert.rejects(() => feature.seedManifest(context, next), { code: "UNAVAILABLE" });
+      await assert.rejects(
+        () => feature.seedManifest(context, next),
+        (error: unknown) => {
+          assert.ok(error instanceof SandboxManifestError);
+          assert.equal(error.code, "UNAVAILABLE");
+          assert.ok(error.cause instanceof Error);
+          assert.equal(error.cause.message, "Database operation failed");
+          assert.notEqual(error.cause.message, "TEST rollback");
+          return true;
+        },
+      );
       await assert.rejects(() => feature.api.getManifest(context, { name: next.name }), {
         code: "NOT_FOUND",
       });
