@@ -9,7 +9,7 @@
     "outDir": "dist",
     "rootDir": "src",
     "tsBuildInfoFile": ".cache/tsconfig.tsbuildinfo",
-    "lib": ["ES2024", "DOM"]
+    "lib": ["ES2024", "ESNext.Temporal", "DOM"]
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.mts", "src/**/*.cts"]
 }

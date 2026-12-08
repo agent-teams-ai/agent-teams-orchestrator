@@ -11,6 +11,7 @@ related:
   - ADR-0050
   - ADR-0080
   - ADR-0114
+  - ADR-0122
   - architecture.context-map
   - architecture.persistence
   - architecture.extensions
@@ -29,7 +30,7 @@ Within the ADR-0045 and ADR-0046 baseline, decide:
 - attribution evidence, disputes, rate tiers, FX, and period closing;
 - budget, alert, soft-limit, hard-limit, reservation, and reconciliation rules;
 - exact aggregate boundaries, commands, events, feeds, and retention policies;
-- Drizzle codecs and projection strategies preserving local/server PostgreSQL
+- MikroORM codecs and projection strategies preserving local/server PostgreSQL
   semantic parity.
 
 ## Confirmed requirements
@@ -146,7 +147,7 @@ manual and company holds are independent
   overflow;
 - conformance suites cover provider semantics, corrections, rating, budgets,
   reservations, recovery, and persistence parity;
-- Drizzle codec and representative workload spikes validate the accepted
+- MikroORM codec and representative workload spikes validate the accepted
   arithmetic baseline before production schema materialization.
 - a Team hard-limit breach with three Runs mid-turn, followed by an owner
   raising the limit, yields one continuation per eligible reconciled Run, none

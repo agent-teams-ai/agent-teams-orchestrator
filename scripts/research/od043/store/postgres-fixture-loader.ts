@@ -6,11 +6,10 @@ interface Pools {
   readonly runtime: Pool;
 }
 
-function pools(value: unknown): Pools {
-  assert.ok(value !== null && typeof value === "object");
-  assert.ok("owner" in value && value.owner instanceof Pool);
-  assert.ok("runtime" in value && value.runtime instanceof Pool);
-  return { owner: value.owner, runtime: value.runtime };
+function pools(owner: unknown, runtime: unknown): Pools {
+  assert.ok(owner instanceof Pool);
+  assert.ok(runtime instanceof Pool);
+  return { owner, runtime };
 }
 
 function callable(value: unknown): value is (...args: readonly unknown[]) => unknown {
@@ -28,19 +27,25 @@ export async function ownedPostgres() {
   const start = loaded.ownedPostgres;
   assert.ok(callable(start));
   const original = await start();
-  const initial = pools(original);
   assert.ok(original !== null && typeof original === "object");
-  assert.ok("restart" in original && "stop" in original);
+  assert.ok("owner" in original && original.owner instanceof Pool);
+  assert.ok("createDirectPool" in original && callable(original.createDirectPool));
+  assert.ok("restart" in original && callable(original.restart));
+  assert.ok("stop" in original && callable(original.stop));
+  const createDirectPool = original.createDirectPool;
   const restart = original.restart;
   const stop = original.stop;
-  assert.ok(callable(restart) && callable(stop));
+  let current = pools(original.owner, createDirectPool.call(original));
   return {
-    ...initial,
+    ...current,
     async restart(): Promise<Pools> {
-      return pools(await restart.call(original));
+      const restarted = await restart.call(original);
+      assert.ok(restarted !== null && typeof restarted === "object" && "owner" in restarted);
+      current = pools(restarted.owner, createDirectPool.call(original));
+      return current;
     },
-    async stop(current: readonly Pool[]): Promise<void> {
-      assert.equal(await stop.call(original, current), undefined);
+    async stop(_current: readonly Pool[]): Promise<void> {
+      assert.equal(await stop.call(original), undefined);
     },
   };
 }

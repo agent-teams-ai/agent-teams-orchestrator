@@ -61,7 +61,21 @@ await test("installed batch Host preserves Manifest behavior and independent opt
     assert.throws(() => checkWiring(host.preparation.composition, [wrongOrder], { declarations: host.declarations }), { code: "conformance.wiring.mismatch" });
     const first = manifest("TEST_batch_first");
     const second = { ...manifest("TEST_batch_second"), createdAt: "-1" };
-    assert.deepEqual(await host.importAll([first, first, second]), ["committed", "committed", "committed"]);
+    try {
+      assert.deepEqual(await host.importAll([first, first, second]), ["committed", "committed", "committed"]);
+    } catch (error) {
+      const cause = error !== null && typeof error === "object"
+        ? Object.getOwnPropertyDescriptor(error, "cause")?.value
+        : undefined;
+      const code = cause !== null && typeof cause === "object"
+        ? Object.getOwnPropertyDescriptor(cause, "code")?.value
+        : undefined;
+      const name = cause !== null && typeof cause === "object"
+        ? Object.getOwnPropertyDescriptor(cause, "name")?.value
+        : undefined;
+      process.stderr.write(`TEST_MANIFEST_DB_FAILURE code=${typeof code === "string" ? code : "missing"} cause=${typeof name === "string" ? name : "unknown"}\n`);
+      throw error;
+    }
     assert.deepEqual(await host.feature.api.getManifest(context, { name: first.name }), first);
     assert.deepEqual(await host.feature.api.getManifest(context, { name: second.name }), second);
     assert.deepEqual(await durableEvents(host.cluster.owner), ["TEST-batch-event-1", "TEST-batch-event-2"]);
@@ -75,7 +89,7 @@ await test("installed batch Host preserves Manifest behavior and independent opt
     assert.equal((await host.lifetime.control.close()).complete, true);
     assert.equal(liveSubscriptions(host.registration.selection), 0);
     assert.equal(host.cluster.owner.ended, true);
-    assert.equal(host.cluster.runtime.ended, true);
+    assert.equal(host.runtimePool.ended, true);
     await assert.rejects(stat(host.cluster.root), { code: "ENOENT" });
   }
 });
@@ -164,14 +178,14 @@ await test("Observation drains an aborted Manifest query before its Host release
     assert.equal(snapshot.debts.some((debt) => debt.state === "pending" && debt.path.includes("load:manifest-view/pending-query")), true);
     assert.equal(signal.aborted, true);
     assert.equal(host.cluster.owner.ended, false);
-    assert.equal(host.cluster.runtime.ended, false);
+    assert.equal(host.runtimePool.ended, false);
     assert.equal(liveSubscriptions(selection), 0);
     release.resolve(null);
     assert.equal((await original).complete, true);
     assert.deepEqual(finished, [value.name]);
     assert.deepEqual(results, []);
     assert.equal(host.cluster.owner.ended, true);
-    assert.equal(host.cluster.runtime.ended, true);
+    assert.equal(host.runtimePool.ended, true);
   } finally {
     release.resolve(null);
     assert.equal((await host.lifetime.control.close()).complete, true);

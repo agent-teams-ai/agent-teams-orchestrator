@@ -37,7 +37,9 @@
     "@bufbuild/protobuf": "catalog:",
     "@connectrpc/connect": "catalog:",
     "pg": "catalog:",
-    "@types/pg": "catalog:"
+    "@types/pg": "catalog:",
+    "@mikro-orm/core": "catalog:",
+    "@mikro-orm/postgresql": "catalog:"
   },
   "engines": {
     "node": ">=24.21.0 <25 || >=26.0.0 <27"

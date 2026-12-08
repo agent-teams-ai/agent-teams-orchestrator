@@ -6,6 +6,8 @@ packages:
 catalogMode: strict
 
 catalog:
+  "@mikro-orm/core": 7.2.13
+  "@mikro-orm/postgresql": 7.2.13
   "@dbos-inc/dbos-sdk": 5.3.0
   "@temporalio/client": 1.24.0
   "@temporalio/worker": 1.24.0
@@ -58,6 +60,9 @@ catalogs:
     "effect": 4.1.4
 
 minimumReleaseAge: 0
+
+patchedDependencies:
+  "@mikro-orm/core@7.2.13": patches/@mikro-orm__core@7.2.13.patch
 
 overrides:
   "js-yaml": "5.4.3"

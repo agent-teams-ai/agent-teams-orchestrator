@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { cp, mkdir, readFile, readdir, realpath, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, readdir, realpath, symlink, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -75,8 +76,26 @@ export async function materializeManifestConsumer(root: string, artifact: string
   await mkdir(dirname(join(root, consumerPackage, postgresFixture)), { recursive: true });
   await cp(join(packageRoot, postgresFixture), join(root, consumerPackage, postgresFixture));
   await cp(join(packetRoot, "consumer-package.json"), join(root, "package.json"));
-  await cp(join(packetRoot, "consumer-lock.yaml"), join(root, "pnpm-lock.yaml"));
+  const lockTemplate = await readFile(join(packetRoot, "consumer-lock.yaml"), "utf8");
+  const artifactIntegrity = `sha512-${createHash("sha512").update(await readFile(artifact)).digest("base64")}`;
+  const entry = "  '@agent-teams/agent-context@file:artifacts/agent-context.tgz':\n    resolution: {integrity: ";
+  const suffix = ", tarball: file:artifacts/agent-context.tgz}";
+  const start = lockTemplate.indexOf(entry);
+  assert.notEqual(start, -1, "The private consumer lock must contain one local package resolution");
+  assert.equal(lockTemplate.indexOf(entry, start + entry.length), -1, "The private consumer lock must contain exactly one local package resolution");
+  const integrityStart = start + entry.length;
+  const end = lockTemplate.indexOf(suffix, integrityStart);
+  assert.ok(end > integrityStart, "The local package resolution must contain a tarball integrity");
+  const lock = `${lockTemplate.slice(0, integrityStart)}${artifactIntegrity}${lockTemplate.slice(end)}`;
+  assert.ok(
+    lock.includes(`resolution: {integrity: ${artifactIntegrity}, tarball: file:artifacts/agent-context.tgz}`),
+    "The private consumer lock must bind the exact locally packed artifact",
+  );
+  await writeFile(join(root, "pnpm-lock.yaml"), lock);
   await cp(join(packetRoot, "consumer-workspace.yaml"), join(root, "pnpm-workspace.yaml"));
+  const patch = "patches/@mikro-orm__core@7.2.13.patch";
+  await mkdir(join(root, "patches"), { recursive: true });
+  await cp(join(repositoryRoot, patch), join(root, patch));
   const metadata = record(JSON.parse(await readFile(resolve(repositoryRoot, "node_modules/typescript/package.json"), "utf8")));
   assert.equal(metadata["version"], "7.0.2");
   const config = record(JSON.parse(run([compiler, "--project", "tsconfig.test.json", "--showConfig"], packageRoot)));
@@ -91,6 +110,8 @@ export async function materializeManifestConsumer(root: string, artifact: string
 export async function installManifestConsumer(root: string): Promise<void> {
   const store = await realpath(pnpm(["store", "path"], packageRoot).trim());
   const before = await readFile(join(root, "pnpm-lock.yaml"), "utf8");
+  const artifactIntegrity = `sha512-${createHash("sha512").update(await readFile(join(root, "artifacts/agent-context.tgz"))).digest("base64")}`;
+  assert.ok(before.includes(artifactIntegrity), "The frozen lock must bind the exact local package artifact");
   const artifacts: unknown = JSON.parse(await readFile(join(packetRoot, "public-artifacts.json"), "utf8"));
   assert.ok(Array.isArray(artifacts));
   for (const artifact of artifacts) {
@@ -103,5 +124,12 @@ export async function installManifestConsumer(root: string): Promise<void> {
   }
   pnpm(["install", "--frozen-lockfile", "--offline", "--ignore-scripts", "--strict-peer-dependencies", "--store-dir", store], root);
   assert.equal(await readFile(join(root, "pnpm-lock.yaml"), "utf8"), before);
+  // Resolve fixture metadata through the exact installed package instance used by the Host.
+  const installedPackage = await realpath(join(root, "node_modules/@agent-teams/agent-context"));
+  await symlink(
+    join(installedPackage, "dist"),
+    join(root, consumerPackage, "dist"),
+    process.platform === "win32" ? "junction" : "dir",
+  );
   run([compiler, "--project", join(root, "tsconfig.json"), "--pretty", "false"], root);
 }

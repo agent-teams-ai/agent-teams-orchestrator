@@ -17,7 +17,7 @@ export const manifestEntry = implement<ManifestMap>()(declareModule({
   ],
 }), async ({ runtime, migration, authorization, ids }) => {
   const instance = createSandboxManifestFeature({
-    pool: runtime,
+    orm: runtime,
     migrationPool: migration,
     authorization,
     ...(ids === undefined ? {} : { nextId: () => ids.next() }),

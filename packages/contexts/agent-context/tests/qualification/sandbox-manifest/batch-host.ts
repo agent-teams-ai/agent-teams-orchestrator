@@ -48,12 +48,14 @@ export async function createBatchHost() {
   try {
     const cluster = await lifetime.resources.setup({
       name: "postgres", setup: ownedPostgres,
-      cleanup: (owned) => owned.stop([owned.runtime, owned.owner]),
+      cleanup: (owned) => owned.stop(),
     });
+    const orm = await cluster.createRuntimeOrm();
+    const runtimePool = await orm.em.getConnection().getNativeClient();
     const outcome = await preparation.prepared.run({
       scope: lifetime.resources,
       inputs: { database: {
-        [RuntimeDatabase.id]: cluster.runtime, [MigrationDatabase.id]: cluster.owner,
+        [RuntimeDatabase.id]: orm, [MigrationDatabase.id]: cluster.owner,
         [Authorization.id]: { async assertAuthorized() {} },
       } },
     });
@@ -65,7 +67,7 @@ export async function createBatchHost() {
     return {
       preparation, declarations: [...entriesOf(modules).map((entry) => entry.declaration), database.declaration],
       feature: outcome.roots.manifest, registration: outcome.roots.registration,
-      cluster, lifetime, reports, policies,
+      cluster, runtimePool, lifetime, reports, policies,
       importAll: async (values: readonly SandboxManifest[]) => {
         const receipts: ("committed" | "denied")[] = [];
         for (const value of values) {

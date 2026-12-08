@@ -135,7 +135,7 @@ by application composition or aggregate inputs; policy selection itself remains
 business behavior when the domain requires it.
 
 A specification is a named business predicate used to explain or compose a rule.
-It is not a generic ORM query builder and cannot carry SQL, Drizzle expressions,
+It is not a generic ORM query builder and cannot carry SQL, ORM expressions,
 pagination, or transport filters.
 
 Factories are used when aggregate creation requires several value objects,

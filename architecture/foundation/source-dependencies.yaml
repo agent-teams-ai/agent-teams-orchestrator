@@ -94,6 +94,7 @@ boundaries:
     allow:
       boundaries: []
       packages:
+        - "@mikro-orm/postgresql"
         - pg
       builtins:
         - node:assert/strict
@@ -555,12 +556,9 @@ boundaries:
   - id: context.agent-context.sandbox-manifest.outbound
     dependencyMode: runtime
     roots:
-      # Legacy raw PostgreSQL adapter: exact existing sources only.
-      - packages/contexts/agent-context/src/features/sandbox-manifest/adapters/outbound/persistence/migrations/0001-sandbox-manifest.ts
-      - packages/contexts/agent-context/src/features/sandbox-manifest/adapters/outbound/persistence/postgres-manifest-store.ts
+      - packages/contexts/agent-context/src/features/sandbox-manifest/adapters/outbound/persistence/mikro-orm-manifest-store.ts
     entrypoints:
-      - packages/contexts/agent-context/src/features/sandbox-manifest/adapters/outbound/persistence/migrations/0001-sandbox-manifest.ts
-      - packages/contexts/agent-context/src/features/sandbox-manifest/adapters/outbound/persistence/postgres-manifest-store.ts
+      - packages/contexts/agent-context/src/features/sandbox-manifest/adapters/outbound/persistence/mikro-orm-manifest-store.ts
     allow:
       boundaries:
         - context.agent-context.sandbox-manifest.application
@@ -568,9 +566,25 @@ boundaries:
         - context.agent-context.sandbox-manifest.models
         - context.agent-context.sandbox-manifest.domain
       packages:
+        - "@mikro-orm/core"
+        - "@mikro-orm/postgresql"
+      builtins: []
+      runtimeReferences: []
+  - id: context.agent-context.sandbox-manifest.migrations
+    dependencyMode: runtime
+    roots:
+      - packages/contexts/agent-context/src/features/sandbox-manifest/adapters/outbound/persistence/migrations/0001-sandbox-manifest.ts
+      - packages/contexts/agent-context/src/features/sandbox-manifest/adapters/outbound/persistence/migrations/pg-migration-client.ts
+      - packages/contexts/agent-context/src/features/sandbox-manifest/adapters/outbound/persistence/migrations/postgres-migrator.ts
+    entrypoints:
+      - packages/contexts/agent-context/src/features/sandbox-manifest/adapters/outbound/persistence/migrations/postgres-migrator.ts
+    allow:
+      boundaries:
+        - context.agent-context.sandbox-manifest.application
+        - context.agent-context.sandbox-manifest.models
+      packages:
         - pg
-      builtins:
-        - node:crypto
+      builtins: []
       runtimeReferences: []
   - id: context.agent-context.sandbox-manifest.feature-api
     dependencyMode: runtime
@@ -588,7 +602,6 @@ boundaries:
         - context.agent-context.sandbox-manifest.ports
         - context.agent-context.sandbox-manifest.models
         - context.agent-context.sandbox-manifest.domain
-        - context.agent-context.sandbox-manifest.composition
       packages: []
       builtins: []
       runtimeReferences: []
@@ -638,7 +651,7 @@ boundaries:
   - id: context.agent-context.sandbox-manifest.composition
     dependencyMode: runtime
     roots:
-      # Existing native connection/migration composition, not a new CRUD allowance.
+      # Host-owned ORM and the narrow elevated DDL migration pool.
       - packages/contexts/agent-context/src/features/sandbox-manifest/composition/feature-module-factory.ts
     entrypoints:
       - packages/contexts/agent-context/src/features/sandbox-manifest/composition/feature-module-factory.ts
@@ -647,12 +660,14 @@ boundaries:
     allow:
       boundaries:
         - context.agent-context.sandbox-manifest.outbound
+        - context.agent-context.sandbox-manifest.migrations
         - context.agent-context.sandbox-manifest.feature-api
         - context.agent-context.sandbox-manifest.models
         - context.agent-context.sandbox-manifest.application
         - context.agent-context.sandbox-manifest.ports
         - context.agent-context.sandbox-manifest.domain
       packages:
+        - "@mikro-orm/postgresql"
         - pg
       builtins:
         - node:crypto
@@ -679,7 +694,6 @@ boundaries:
     allow:
       boundaries:
         - context.agent-context.sandbox-manifest.feature-api
-        - context.agent-context.sandbox-manifest.composition
       packages: []
       builtins: []
       runtimeReferences: []
@@ -693,6 +707,7 @@ boundaries:
     allow:
       boundaries:
         - context.agent-context.sandbox-manifest.outbound
+        - context.agent-context.sandbox-manifest.migrations
         - context.agent-context.sandbox-manifest.feature-api
         - context.agent-context.sandbox-manifest.models
         - context.agent-context.sandbox-manifest.application
@@ -708,6 +723,8 @@ boundaries:
         - "@get-modular/effect"
         - "@get-modular/observation"
         - "@get-modular/resources"
+        - "@mikro-orm/core"
+        - "@mikro-orm/postgresql"
         - "effect"
         - pg
         - "@bufbuild/protobuf"
@@ -758,6 +775,7 @@ boundaries:
         - "@get-modular/effect"
         - "@get-modular/observation"
         - "@get-modular/resources"
+        - "@mikro-orm/postgresql"
         - effect
         - pg
       builtins:
@@ -779,6 +797,7 @@ boundaries:
     allow:
       boundaries: []
       packages:
+        - "@mikro-orm/postgresql"
         - pg
       builtins:
         - node:assert/strict

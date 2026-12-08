@@ -87,6 +87,7 @@ SQLite
 SQLSTATE
 Starlight
 subclients
+timestamptz
 tsgolint
 TypeScript
 Ubiquitous
