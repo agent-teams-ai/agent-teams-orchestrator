@@ -189,8 +189,8 @@ importers:
         specifier: 4.2.2
         version: 4.2.2
       '@agent-teams/feature-module-standard':
-        specifier: 0.4.3
-        version: 0.4.3(@agent-teams/engineering-foundation@4.2.2)
+        specifier: 0.4.10
+        version: 0.4.10(@agent-teams/engineering-foundation@4.2.2)
       '@dbos-inc/dbos-sdk':
         specifier: 'catalog:'
         version: 5.3.0
@@ -427,8 +427,8 @@ packages:
     engines: {node: ^24.18.0 || ^26.0.0, pnpm: '>=11.17.0 <12'}
     hasBin: true
 
-  '@agent-teams/feature-module-standard@0.4.3':
-    resolution: {integrity: sha512-O7I7f4GxVQFS18VsrbxtomNla+Taw/KEif2tlneYlzMYnO7QJS25X5BL5+dIe8+p6LLXIOR5i+mijC7Wta6O0g==}
+  '@agent-teams/feature-module-standard@0.4.10':
+    resolution: {integrity: sha512-S11szTAqjQX+6cduHu2bU4RJrqW70LdGExiNoKemowIucWYR7w/dzajOFy7Jn9qLAi6lhxd44wRpld2X6alAhw==}
     engines: {node: ^24.18.0 || ^26.0.0, pnpm: '>=11.17.0 <12'}
     peerDependencies:
       '@agent-teams/engineering-foundation': ^1.8.0 || ^2.0.0 || ^3.0.0 || ^4.0.0
@@ -5348,7 +5348,7 @@ snapshots:
       typescript: 7.0.2
       yaml: 2.9.0
 
-  '@agent-teams/feature-module-standard@0.4.3(@agent-teams/engineering-foundation@4.2.2)':
+  '@agent-teams/feature-module-standard@0.4.10(@agent-teams/engineering-foundation@4.2.2)':
     optionalDependencies:
       '@agent-teams/engineering-foundation': 4.2.2
 
