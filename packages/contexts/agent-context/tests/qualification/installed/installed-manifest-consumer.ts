@@ -80,10 +80,15 @@ export async function materializeManifestConsumer(root: string, artifact: string
   await cp(join(packetRoot, "consumer-package.json"), join(root, "package.json"));
   const lockTemplate = await readFile(join(packetRoot, "consumer-lock.yaml"), "utf8");
   const artifactIntegrity = `sha512-${createHash("sha512").update(await readFile(artifact)).digest("base64")}`;
-  const lock = lockTemplate.replace(
-    /(^  '@agent-teams\\/agent-context@file:artifacts\\/agent-context\\.tgz':\\n    resolution: \\{integrity: )sha512-[^,]+(, tarball: file:artifacts\\/agent-context\\.tgz\\})$/mu,
-    `$1${artifactIntegrity}$2`,
-  );
+  const entry = "  '@agent-teams/agent-context@file:artifacts/agent-context.tgz':\n    resolution: {integrity: ";
+  const suffix = ", tarball: file:artifacts/agent-context.tgz}";
+  const start = lockTemplate.indexOf(entry);
+  assert.notEqual(start, -1, "The private consumer lock must contain one local package resolution");
+  assert.equal(lockTemplate.indexOf(entry, start + entry.length), -1, "The private consumer lock must contain exactly one local package resolution");
+  const integrityStart = start + entry.length;
+  const end = lockTemplate.indexOf(suffix, integrityStart);
+  assert.ok(end > integrityStart, "The local package resolution must contain a tarball integrity");
+  const lock = `${lockTemplate.slice(0, integrityStart)}${artifactIntegrity}${lockTemplate.slice(end)}`;
   assert.ok(
     lock.includes(`resolution: {integrity: ${artifactIntegrity}, tarball: file:artifacts/agent-context.tgz}`),
     "The private consumer lock must bind the exact locally packed artifact",
