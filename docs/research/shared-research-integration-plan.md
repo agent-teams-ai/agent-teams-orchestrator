@@ -864,7 +864,7 @@ main remains `e53033ba354cb7d312a15e2d409695b46f641e01`.
 | [Working memory in coding agents, 2026-08-31](https://arxiv.org/abs/2608.31057v1) | The study uses 55 archived trajectories and reports that different semantic object types have different retention and compression behavior. Calibration gains did not always transfer to held-out tasks. Equal nominal token budgets can produce different delivered context and management cost. Replay is not a fresh live task outcome. | NH-06/07/12: distinguish storage, delivered context, processing cost and task outcome. Evaluate source facts, instructions, tool results and generated scratch data separately. Preserve the reusable Memory SDK direction; neither retained bytes nor model-visible retrieval proves good recall. |
 | [Budget-constrained agent selection, 2026-11-16](https://arxiv.org/abs/2611.21515v1) | Historical HAL replay of 58,197 run/task records reports many unresolved accuracy/cost trade-offs and discrepancies in reported cost. Its favorable adaptive selection result relies partly on advance knowledge of task cost; lack of a significant difference is not proof of equal accuracy. | NH-02/05/07: use a small paired pilot to choose which optional variations merit more evaluation, track evaluation spend separately from deployment spend, and use an explicit acceptable-loss margin. No automatic selector, new pricing store or universal score follows. |
 
-[March 10 note on passing patches from METR](https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/)
+[March 10 note on passing patches](https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/)
 finds a substantial gap between passing the benchmark and maintainer
 acceptance for its sampled earlier agents without feedback iterations.
 Its [time-horizon limitations](https://metr.org/notes/2026-01-22-time-horizon-limitations/)
@@ -1038,6 +1038,76 @@ messages is not a success if the agent ignores the person. A turn-based
 simulation does not establish mid-turn provider support. Use existing
 Runtime and Work owner tests for control races and compare live behavior
 only after an exact profile and resources are authorized.
+
+### Actual Desktop guidance and skill selection
+
+Additional source review on 2026-12-09. The inspected Desktop main is
+`938a9cc18edaff7f156952748bb471ff59faaa97`, not the greenfield Runtime.
+The [persistent lead context](https://github.com/777genius/agent-teams-ai/blob/938a9cc18edaff7f156952748bb471ff59faaa97/src/main/services/team/provisioning/TeamProvisioningPromptBuilders.ts#L824-L895)
+contains a general TodoWrite restriction, a delegation-first rule for
+future lead turns, exceptions for solo work and explicit personal
+execution, and an instruction not to investigate before delegating.
+It includes board-first and progress rules for solo work and is used
+for launch and post-compaction context. The
+[action modes](https://github.com/777genius/agent-teams-ai/blob/938a9cc18edaff7f156952748bb471ff59faaa97/src/main/services/team/actionModeInstructions.ts#L8-L36)
+separately allow useful native helpers in DO and restrict execution in
+ASK and DELEGATE. This is actual prompt construction, not merely an
+architecture hypothesis.
+
+For NH-01/08/10/11/12, distinguish an explicitly selected coordinator
+workflow from a default instruction that prevents useful personal work.
+The potential interaction between DO and the persistent lead rule,
+including after compaction, needs an effective-input and behavior check.
+The code alone does not establish which rule the model follows or whether
+the user wanted a coordination-only lead. Conditional risk 7/10 for
+the legacy lead experience; medium confidence in impact, high confidence
+in the inspected text. This does not change NH-11's 2/10 estimate for
+the target ADR-0101 topology. Do not inherit the legacy default merely
+to preserve compatibility; preserve explicit modes and real ownership.
+
+There is strong contrary evidence to indiscriminate prompt deletion.
+The [roster rules](https://github.com/777genius/agent-teams-ai/blob/938a9cc18edaff7f156952748bb471ff59faaa97/src/main/services/team/provisioning/TeamProvisioningRosterPrompt.ts#L78-L92)
+avoid duplicate product participants; the
+[OpenCode bootstrap](https://github.com/777genius/agent-teams-ai/blob/938a9cc18edaff7f156952748bb471ff59faaa97/src/main/services/team/runtime/OpenCodeMemberBootstrapPrompt.ts#L7-L52)
+marks a replayed launch objective as historical to avoid starting work
+twice. Keep those guarantees with their owners. The compact roster and
+existing action-mode distinction are useful reductions. A product task
+board need not prohibit a private cognitive checklist, but scratch
+state must not become a second canonical Work lifecycle.
+
+The following studies were checked on 2026-12-09. Their conditions are
+not interchangeable and none measures the Agent Teams product:
+
+| Evidence | What to test in our existing risk matrix |
+| --- | --- |
+| [Instruction following across surfaces](https://arxiv.org/abs/2608.11727): 60 multi-turn coding items and 256 scored rules; performance is lower for rules that conflict with unprompted defaults. The conflict experiment does not find a simple prompt-depth ordering. | NH-12/13: test actual required actions and forbidden effects, not a model's claim of obedience. Distinguish a rule that changes behavior from a rule the model would follow anyway. Keep deterministic authority checks. |
+| [Repository context files](https://arxiv.org/abs/2602.11988): the reported coding tasks show no consistent success benefit and over 20 percent additional inference cost, with more exploration and testing. | NH-06/09/12: test redundant navigation and generic explanations separately from required project rules and test commands. Do not generalize a coding-patch benchmark to architectural work across our ecosystem. |
+| [Skills benchmark publication](https://www.microsoft.com/en-us/research/publication/skillsbench-benchmarking-how-well-agent-skills-work-across-diverse-tasks/): the current summary reports a 16.6-point average gain with curated skills over 87 tasks and 18 configurations. The earlier [paper](https://arxiv.org/abs/2602.12670) reports a different corpus and a much smaller software-engineering gain. | NH-05/08/12: keep source revision and task domain explicit; compare focused skills, no optional skill and existing native discovery. No universal gain or removal policy follows. |
+| [Software engineering skills](https://arxiv.org/abs/2603.15401) and [web development skills](https://arxiv.org/abs/2608.23067): many injected public skills add cost without improving the selected coding outcome; stale guidance and irrelevant context can harm. The latter tests eager text injection, not all native progressive loading. | NH-06/08/12: compare correct and irrelevant optional guidance of similar size, then matching and outdated skill versions; count actual invocation and effect. Do not equate installed skills with eagerly loaded prompt bytes. |
+| [Executable skill reuse](https://arxiv.org/abs/2603.00718) and [compiled skill interfaces](https://arxiv.org/abs/2605.15215): the reported experiments find savings from reusing executable procedures instead of repeating model planning. Their task and runtime boundaries differ from our own. | NH-07/08/12: reusable deterministic libraries and bounded tools can reduce cognitive work. This supports the Foundation-first direction, not an obligation to compile every skill or build a new engine. Measure total authoring, validation and reuse cost. |
+
+The organization [documentation guide](https://github.com/agent-teams-ai/.github/blob/ced908bed7c4ef6b7f256c057b789f7e2af78c65/docs/architecture/documentation-model-and-agent-context.md)
+already defines owner-local discovery and bounded reading rather than a
+universal injected document body. The
+[skill installer](https://github.com/777genius/universal-agent-plugins/blob/005cf5e8a5ba46fa1af7978f160ecfea03d4cf8e/docs/AGENT_SKILLS_INSTALLER.md)
+preserves installed source, scope and pinned bytes; install does not
+execute the scripts. Installation, discovery, selection, instruction
+delivery and execution are distinct facts. Do not replace that installer
+or turn it into a model router. For the selected installed version,
+compare native on-demand discovery with eager optional injection,
+including project compatibility and instruction provenance. A skill
+does not itself grant permission to call tools.
+
+For the existing paired pilot, add a disposable small fix in a non-solo
+team with an explicit DO request, a genuine delegation request, a solo
+task and a restored session with an already acted-on objective. Inspect
+the delivered instruction surfaces and actual owner/effect traces, then
+compare optional scratch guidance, a useful specialist, and redundant
+guidance without changing required policy. Observe task ownership,
+unnecessary waiting, duplicate work, correct user-visible status,
+instruction conflicts, review outcomes and total model/tool cost.
+Use existing tests and owner routes; no legacy code change, new plugin
+registry, skill optimizer, live spend or new release gate is selected.
 
 ### Concrete evidence order before spending on models
 
