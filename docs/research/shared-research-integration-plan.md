@@ -1109,6 +1109,87 @@ instruction conflicts, review outcomes and total model/tool cost.
 Use existing tests and owner routes; no legacy code change, new plugin
 registry, skill optimizer, live spend or new release gate is selected.
 
+### Instruction delivery, compaction and process compliance
+
+Additional source review, 2026-12-09, at Desktop main
+`938a9cc18edaff7f156952748bb471ff59faaa97`. This is legacy behavior
+evidence, not a V3 implementation baseline. The previous prompt review
+identified text constraints; this review traces the actual delivery
+mechanisms and distinguishes confirmed source facts from measured harm.
+
+| Observed path | Refined question and conditional risk |
+| --- | --- |
+| [Mode selection](https://github.com/777genius/agent-teams-ai/blob/938a9cc18edaff7f156952748bb471ff59faaa97/src/renderer/components/team/messages/useAutoDelegateActionMode.ts#L20-L47) can change DO to DELEGATE on address or eligibility changes. [Message assembly](https://github.com/777genius/agent-teams-ai/blob/938a9cc18edaff7f156952748bb471ff59faaa97/src/main/services/team/messageDeliveryText.ts#L17-L102) places the selected mode block before user text, alongside product routing guidance. The persistent lead context also contains a delegation default. | NH-10/11/12, 7/10 for legacy usability: distinguish the displayed draft mode, actually submitted mode, active turn scope, and standing coordinator preference. DO permits delegation; it does not necessarily demand personal execution. No proven mode violation. Test explicit personal execution, a restored draft and roster changes. Preserve ASK and user-selected DELEGATE. |
+| [Compaction event](https://github.com/777genius/agent-teams-ai/blob/938a9cc18edaff7f156952748bb471ff59faaa97/src/main/services/team/provisioning/TeamProvisioningStreamEvents.ts#L999-L1037) schedules a reminder; [idle injection](https://github.com/777genius/agent-teams-ai/blob/938a9cc18edaff7f156952748bb471ff59faaa97/src/main/services/team/provisioning/TeamProvisioningIdlePromptInjection.ts#L70-L230) serializes a separate user-role message containing the standing context and board snapshot, marks the lead active and suppresses its plain-text status output. [Result handling](https://github.com/777genius/agent-teams-ai/blob/938a9cc18edaff7f156952748bb471ff59faaa97/src/main/services/team/provisioning/TeamProvisioningStreamEvents.ts#L862-L905) allows a pending reminder after a further compaction. | NH-04/06/12, 7/10 if redundant: an additional submitted turn is confirmed in this path, not just a longer prompt. It may spend model resources and delay useful work; actual cost and recurrence frequency are unknown. Guards, one-shot attempt and error handling already exist. Do not infer an infinite loop or remove recovery without proving context preservation. |
+| The same injection reads current configuration, but keeps the launch roster when the observed teammate list is empty or configuration cannot be read. The documented rationale is a pre-created incomplete configuration. It derives solo mode from the selected list. | NH-06/11/13, 7/10 conditional: determine whether the configuration owner permits a valid later lead-only roster, and whether its observation is distinguishable from incomplete or unavailable data. If so, an old nonempty list could provide stale guidance after the last teammate is removed. Do not treat empty as missing automatically. No reproduced defect or new roster authority is claimed. |
+| [Board snapshot](https://github.com/777genius/agent-teams-ai/blob/938a9cc18edaff7f156952748bb471ff59faaa97/src/main/services/team/provisioning/TeamProvisioningPromptBuilders.ts#L975-L1014) filters actionable work, shortens descriptions and includes task identity, owner and dependencies. The builder has no local item-count or token cap. | NH-06/08, 6/10 conditional: inspect upstream bounds and actual rendered size before claiming unbounded cost. Test a busy board and a changed owner or dependency between read and submission. Distinguish a partial summary from absence of Work. Prefer existing scoped queries and the required context spine to copying an entire board by default. |
+| [Prompt diagnostics](https://github.com/777genius/agent-teams-ai/blob/938a9cc18edaff7f156952748bb471ff59faaa97/src/main/services/team/provisioning/TeamProvisioningRuntimeDiagnostics.ts#L167-L173) count characters and lines, while provider stream handling separately observes reported usage. | NH-02/05: character counts are useful sizing signals, not token accounting. Compare actual incremental input, cache reads, compaction, recovery turns and useful-task latency. Hidden output is not free inference or evidence of model understanding. |
+
+Existing [idle injection tests](https://github.com/777genius/agent-teams-ai/blob/938a9cc18edaff7f156952748bb471ff59faaa97/src/main/services/team/provisioning/__tests__/TeamProvisioningIdlePromptInjection.test.ts#L84-L154)
+assert deferred delivery, one write, active state, output suppression and
+write-error cleanup using doubles. This is positive evidence of intended
+delivery behavior, not executed model-quality or cost evidence from this
+review. Keep the user-mode and recovery behaviors separate from product
+authorization. A user-role transport envelope for internal context is not
+a newly authenticated human command; preserve source and purpose through
+the target typed admission and disclosure boundaries.
+
+The current [Claude customization guide](https://claude.com/resources/articles/steering-claude-code-skills-hooks-rules-subagents-and-more)
+distinguishes persistent files, path-scoped rules, on-demand skills and
+their different compaction behavior; some invoked skills can be dropped
+when the shared budget fills. [Codex instruction discovery](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+describes layered instruction sources and startup discovery. These
+provider documents were read on 2026-12-09; they do not qualify the
+installed Desktop CLI or establish a common provider no-turn API.
+A useful replacement for a service reminder must be proven to deliver
+current required contributions at the actual next action boundary.
+If no supported context-only route exists, retain the bounded turn or
+compare attaching the necessary context to the next eligible turn, with
+the existing safety and freshness requirements intact.
+
+The evidence for deleting context files is mixed. The January
+[paired Codex study](https://arxiv.org/abs/2601.20404v1) reports a 28.64
+percent lower median runtime and 16.58 percent lower output-token use
+with root AGENTS.md on 124 PR tasks in ten selected repositories. It
+uses one model and a particular root-file sample, unlike the February
+study linked above; neither proves universal total-token savings.
+The [May file-structure study](https://arxiv.org/abs/2605.10039) finds no
+detectable main structural contrast in its narrow annotation task
+despite 1,650 sessions. Its observed within-session degradation is
+exploratory; it does not show that size, ordering or contradictions
+never matter. The [November context-file study](https://arxiv.org/abs/2611.13709)
+finds variable artifact-level adherence and lacks a no-instruction
+counterfactual. Keep useful project navigation, local conventions and
+mandatory rules; test changes to real behavior, not just prompt length.
+
+The December 8 [process requirements paper](https://arxiv.org/html/2612.12229v1)
+extracts 771 rules but evaluates only 14 selected mandatory rules on
+100 coding tasks with four models. Reported original adherence is
+38.4 to 52.5 percent. Its judge counts a rule not triggered as adhered
+and human validation covers a sample, so this is not a measured
+failure rate for every applicable instruction. [HANDBOOK.md](https://arxiv.org/abs/2607.25398)
+uses deterministic required/prohibited action checks for 65 enterprise
+tasks and reports a low strict all-criteria success rate. These
+different benchmarks motivate separate measures of task success and
+process compliance. Do not turn all guidance into hooks or add a
+model reviewer to every tool call.
+
+For the existing model-free evidence packet, first record the actual
+launch, message and compaction route, current mode and source revision.
+Exercise a live roster changing to a valid empty set if supported,
+unavailable configuration, unchanged and changed board state, a
+second compaction during a reminder, a user message during recovery,
+and an explicit stop. Assert the correct visible status and no duplicate
+work; keep required current authority and provenance checks. Compare
+the existing reminder with a qualified native context-only mechanism
+or a contribution delivered with the next eligible turn, if available.
+Record actual submitted turns, useful work, extra context and required
+facts lost or retained. Measure model behavior only in a later approved
+paired campaign. Report applicable rules separately from rules not
+triggered, and use independent effect and artifact oracles. This
+refines NH-04/06/10/11/12/13 without selecting a new context owner,
+release gate, mandatory hook framework or change to the legacy code.
+
 ### Concrete evidence order before spending on models
 
 Use the previous risk matrix and existing qualification owners. These

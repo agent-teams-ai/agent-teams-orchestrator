@@ -357,6 +357,16 @@ progressive retrieval spine of OD-028. Test both stable no-op bursts and a
 real revocation/changed objective; neither a no-op cache nor a model report
 may suppress necessary safety work. See the ten-pass review and OD-052/053.
 
+The [legacy delivery trace](../research/shared-research-integration-plan.md#instruction-delivery-compaction-and-process-compliance)
+confirms a separate post-compaction reminder turn in the inspected Desktop
+path. Its cost is not yet measured. Compare preserving required context
+through the existing native capability or the next eligible turn, when
+qualified, against that bounded reminder. A provider context update is
+not a new authenticated Work request. Reconcile a valid empty roster
+with unavailable data, and retain freshness, stop and effect safeguards.
+This remains an open design question; no general no-turn mechanism or
+new gate is selected.
+
 ## Decisions still open
 
 1. Exact aggregate and process boundary for Run-owned context activation.
