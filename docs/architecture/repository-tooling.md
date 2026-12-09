@@ -796,6 +796,17 @@ outer test requires all twelve batch and two request identities and compares
 the separate installations. PostgreSQL environment failure remains a failed
 qualification, with no local transport substitution or shortened contract.
 
+The installed batch Host retains the original delayed-load drain case and
+also observes an actual MikroORM Manifest read blocked on a PostgreSQL lock.
+The test binds the waiting relation lock to its owned blocker, exact Manifest,
+backend PID and query start time before Host close and after the caller abandons
+its close wait. The owner and actual ORM pools must remain open until the blocker
+is released and the original load settles. No stale result may be published;
+the original close must finish and both pools must end. This uses the existing
+required batch identity and unchanged database deadlines. It qualifies raw
+work settlement, not cancellation of the server statement or product Host
+admission.
+
 ### Installed nested growth tests
 
 The [private F7 qualification](composition-and-dependency-injection.md#private-installed-nested-growth-qualification)
