@@ -174,6 +174,15 @@ continuation. Compare accurate, unknown and stale advice with the same
 enforced limits; keep elapsed active time distinct from queued/wait time.
 See the ten-pass review in the shared research plan for falsifiers.
 
+Runtime's existing proposed
+[ADR-0099](https://github.com/agent-teams-ai/agent-runtime/blob/7960ced3c4bd3d7d367ea42e311045c677c01ba4/docs/decisions/0099-published-provider-allowance-window-observation.md)
+already defines an optional read-only provider-window observation, and
+proposed ADR-0094 covers actionable provider failure. Neither is a real
+reservation or accepted production contract. Compare shared-binding use,
+stale window and missing reported values; a reset instant is not permission
+to retry or proof of sufficient remaining allowance. Reuse the owning
+proposal if selected rather than creating another read API or poller.
+
 Risk if neglected: 7/10, medium confidence; source-level interface gap is
 observed, user-visible harm and the appropriate mechanism are unmeasured.
 Consumption Governance retains allowance authority; Run Orchestration owns

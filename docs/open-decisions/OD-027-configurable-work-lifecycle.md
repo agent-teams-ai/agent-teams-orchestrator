@@ -264,6 +264,15 @@ recovery or deterministic/required review. Evaluate marginal useful evidence
 and false blocks rather than count reviews. The ten-pass research matrix
 contains matched comparison and independent-oracle guidance.
 
+A later [coding-agent study](https://arxiv.org/abs/2610.23782v1)
+reports benefits from targeted patch and edge-case checks. A passing test
+suite may also miss maintainer acceptance requirements. Treat a repeated
+unchanged lookup, a targeted independent check, a required approval and
+a final artifact assessment as different interventions. Compare actual
+marginal evidence under the selected completion policy. The
+[coding-agent follow-up](../research/shared-research-integration-plan.md#coding-agent-evidence-and-exact-profile-follow-through-2026-12-09)
+records the study limits and local evidence sequence.
+
 ## Transition and automation draft
 
 ```text

@@ -91,6 +91,15 @@ plan revision and user-required process before selecting any default.
 Existing explicit product workflow remains a first-class option. See the
 ten-pass research matrix; no universal planning policy is inferred.
 
+Two coding-agent studies, [matched component experiments](https://arxiv.org/html/2609.20804v1)
+and [repository-level harness effects](https://arxiv.org/html/2609.32459v1),
+find that planning, tools and specialist context can benefit some models
+or task classes. The benefit of a native cognitive plan does not establish
+a need for a durable product Plan aggregate or a mandatory human approval.
+Measure both separately; a simple change, a larger repository construction
+task and a changed approved revision should not be conflated.
+See the [coding-agent follow-up](../research/shared-research-integration-plan.md#coding-agent-evidence-and-exact-profile-follow-through-2026-12-09).
+
 ## Options
 
 | Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Production/integration TS LOC (P) | Test/fixture TS LOC (T) | Engineer-days |

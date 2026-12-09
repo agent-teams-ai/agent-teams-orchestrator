@@ -325,6 +325,14 @@ a rejected attempt as a verified fact. Test cross-consumer portability
 without requiring a provider-specific transcript or new service. No storage,
 extraction default, API or release gate selected.
 
+A [coding-agent working-memory study](https://arxiv.org/abs/2608.31057v1)
+reports differences between semantic object types and between calibration
+and held-out tasks. Compare stored state, delivered authorized context,
+management work and actual task outcome separately. A retrieved token
+count cannot prove successful recall or necessary context. This supports
+testing the reusable memory library and product context boundaries without
+requiring the provider transcript to become a second authoritative store.
+
 ## Resolution
 
 Open. When resolved, set `status: resolved`, add `resolved_by: ADR-NNNN`, and

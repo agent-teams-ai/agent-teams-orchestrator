@@ -843,3 +843,122 @@ memory. Reuse existing owner-local review and rollback; do not introduce a
 self-modifying production harness, new adaptive service or second lifecycle
 owner. The question belongs to the existing NH-05/07/12 evaluation and
 OD-043/052/053 review routes, not a new mandatory capability.
+
+## Coding-agent evidence and exact-profile follow-through (2026-12-09)
+
+This second follow-up refines the thirteen NH questions rather than adding
+a new risk list, service or mandatory workstream. The earlier article is a
+useful hypothesis source, but coding and collaboration studies are closer to
+the actual Agent Teams use case. These are inspected sources and proposed
+comparisons, not executed product evaluations or newly accepted decisions.
+Runtime main remains `7960ced3c4bd3d7d367ea42e311045c677c01ba4`; Orchestrator
+main remains `e53033ba354cb7d312a15e2d409695b46f641e01`.
+
+### More directly applicable empirical studies
+
+| Source and evidence scope | Result and limits | Consequence for the existing questions |
+| --- | --- | --- |
+| [Coding harness design, 2026-09-17, v1](https://arxiv.org/html/2609.20804v1), 176 matched settings on SWE-Bench Verified and Terminal-Bench 2.1 | A fixed agent loop varies planning, shell versus predefined tools, and five context policies at four window sizes. Under the tested 128k setting, planning raised the weakest model's SWE-Bench success by 11.6 percentage points; two larger models spent less with planning while their success decreased slightly. Context control mainly prevented overflow. The four models, fixed safety/stuck rules, estimated prices and capped loop do not represent all native agents. | NH-02/06/08/09/10/12: test planning as an optional capability, not only as imposed steps. Test context pressure separately from instruction quality. Do not assume a larger model always benefits from fewer tools or no planning. |
+| [Software-engineering harness effects, 2026-09-26, v1](https://arxiv.org/html/2609.32459v1) | Ten Qwen and DeepSeek models, mini-SWE-agent and OpenCode, then a modular component comparison. Larger models still benefit from structure on some repository-creation tasks; task-specific subagents and the tool registry had positive component effects on the ProgramBench cases, while general subagents and context compression could hurt. Component tests cover two models and mainly one benchmark. | NH-01/05/08/10/11: include open-ended multi-module construction, not only issue repair. Preserve explicit roles and specializations when they serve a real task or user workflow. Native skills, structured tool discovery and bounded specialist context are candidates, not interchangeable mechanisms. |
+| [Code reasoning during issue resolution, 2026-10-16](https://arxiv.org/abs/2610.23782v1) | DeskCheck reports improved patch resolution on 731 SWE-bench-Pro cases using targeted root-cause, patch and edge-case checks. The paper's significance and repeat comparisons support a conditional benefit, not an obligation to run its sequence on every model or task. Test success and written reasoning do not by themselves prove maintainability or policy compliance. | NH-09/12: distinguish an unchanged reread, an independent regression test, a targeted causal check and a second model reviewing a different artifact. Removing all intermediate checks is not justified. Prefer specific failing evidence and task-dependent checks over a blanket extra-review count. |
+| [Working memory in coding agents, 2026-08-31](https://arxiv.org/abs/2608.31057v1) | The study uses 55 archived trajectories and reports that different semantic object types have different retention and compression behavior. Calibration gains did not always transfer to held-out tasks. Equal nominal token budgets can produce different delivered context and management cost. Replay is not a fresh live task outcome. | NH-06/07/12: distinguish storage, delivered context, processing cost and task outcome. Evaluate source facts, instructions, tool results and generated scratch data separately. Preserve the reusable Memory SDK direction; neither retained bytes nor model-visible retrieval proves good recall. |
+| [Budget-constrained agent selection, 2026-11-16](https://arxiv.org/abs/2611.21515v1) | Historical HAL replay of 58,197 run/task records reports many unresolved accuracy/cost trade-offs and discrepancies in reported cost. Its favorable adaptive selection result relies partly on advance knowledge of task cost; lack of a significant difference is not proof of equal accuracy. | NH-02/05/07: use a small paired pilot to choose which optional variations merit more evaluation, track evaluation spend separately from deployment spend, and use an explicit acceptable-loss margin. No automatic selector, new pricing store or universal score follows. |
+
+[METR's March 10 note on passing patches](https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/)
+finds a substantial gap between passing the benchmark and maintainer
+acceptance for its sampled earlier agents without feedback iterations.
+Its [time-horizon limitations](https://metr.org/notes/2026-01-22-time-horizon-limitations/)
+also distinguish human task duration from agent execution time and caution
+against applying self-contained task results to multi-month collaborative
+projects. A high score or estimated time horizon is not evidence of safe
+autonomous project delivery. Include review of an exact patch, integration
+target movement, subsequent feedback, handoff and actual accepted result in
+the appropriate product scenario. Do not infer an agent timeout from human
+task duration or a success probability from its model generation.
+
+The organization's existing
+[collaboration and enterprise benchmark study](https://github.com/agent-teams-ai/engineering-research/blob/7817b6bb1383bf7b6ae0809d13a2777ef069b0b7/docs/studies/agent-collaboration-and-enterprise-agent-benchmarks-2026-12-01.md)
+already covers human interactions, task ownership, stateful tools and
+handoffs. Reuse those scenario ideas in the existing evaluation method:
+a support-desk benchmark and a coding benchmark cannot measure team
+ownership and real human interruption costs on their own. A private
+or gated benchmark described in a paper is not a reusable test fixture.
+
+### Resolve the disputed architecture mappings
+
+- **NH-01/08/11:** the actual ordinary Codex Host selects the exact
+  restricted ADR-0090 profile, not only the earlier Claude experiment.
+  The source has a fixed model, disabled native feature set and ephemeral
+  thread. Runtime's S5 release record already proposes consolidating
+  qualification-specific settings. Distinguish that deliberate scope
+  from the capability envelope of later qualified profiles. An optional
+  specialist may be a native technical child, a product Agent or a human
+  participant; these are different identities and effect/occupancy rules.
+  Preserve ADR-0101's optional coordinator and ordinary peer collaboration.
+- **NH-02/13:** Runtime already proposes
+  [ADR-0099](https://github.com/agent-teams-ai/agent-runtime/blob/7960ced3c4bd3d7d367ea42e311045c677c01ba4/docs/decisions/0099-published-provider-allowance-window-observation.md)
+  and [ADR-0094](https://github.com/agent-teams-ai/agent-runtime/blob/7960ced3c4bd3d7d367ea42e311045c677c01ba4/docs/decisions/0094-published-person-actionable-failure-classification.md).
+  Both are proposed, not accepted or delivered. The first is a checked,
+  binding-specific read of provider allowance; the second is a bounded
+  failure classification. Neither creates new authority. Reuse these
+  decision routes and OD-024 rather than inventing model-facing quota or
+  error services. Separate business reservation, provider window
+  observation, actual metered usage and optional pacing guidance.
+- **NH-03/04:** steering, context-only insertion and a new user turn
+  differ. A native session may acknowledge insertion while still
+  executing a tool, or finish foreground work while children remain
+  active. Preserve exact provider capability negotiation, receiver
+  authorization, Work and generation correlation, and current cancellation
+  evidence. Do not route untrusted observation text as a user instruction.
+  The ordinary wake policy may be cheaper without becoming a second
+  model loop; prove that from actual owner traces, not the diagram.
+- **NH-06/12:** context overflow protection and semantic context
+  selection address different failures. The native provider can manage
+  its history while Agent Context protects source basis and required
+  facts. Compare only optional material handling; retained history
+  available for audit does not need to be inserted into every request.
+  Neither external memory nor native compaction replaces required evidence.
+- **NH-05/09/10:** the new coding studies are direct contrary evidence
+  to an unconditional removal of planning, structured tools or targeted
+  review. Compare a native scratch plan separately from a durable
+  approved product plan and a fixed task procedure. Test final independent
+  verification plus a targeted intermediate check when the failure
+  class warrants it. Retain explicit user and repository requirements.
+- **NH-07:** the shared foundation has its own independent consumer,
+  performance and lifecycle evidence. For example, the
+  [Get Modular growth review](https://github.com/agent-teams-ai/get-modular/blob/7ff3706f2dcd8ecba903b088c2ff4012f05fb991/docs/qualification/growth-and-release-readiness-review.md)
+  already separates exact compatibility from migration choreography.
+  The [Extension Foundation performance record](https://github.com/agent-teams-ai/extension-foundation/blob/6acc7bb5c34b21e5fbf28dd95d37c65b0261ce71/docs/qualification/universal-module-extension-system/performance-and-slo.md)
+  is expressly historical, not a current budget or achieved performance.
+  Check current admitted profiles and actual consumer evidence; do not
+  turn historical targets into an overhead claim. Library reuse and
+  model behavior are independent evaluation dimensions.
+
+### Concrete evidence order before spending on models
+
+Use the previous risk matrix and existing qualification owners. These
+are proposed bounded checks, not a new CI gate.
+
+| Packet | Small model-free evidence check | Later comparison only if still unresolved |
+| --- | --- | --- |
+| A: Profile identity and capability (NH-01/03/08/11) | Read actual selected launch configuration and declared capability mapping; compare a deliberately restricted profile with a qualified broader profile when one exists. Inventory unsupported tools, skill loading, output, child and control semantics. Existing provider/session suites supply negative controls for stale generations, unknown handoff and late effects. | Same-model native and wrapped task with an exact capability difference; test genuinely useful child work rather than mandatory delegation. |
+| B: Resource and stop truth (NH-02/13) | Use existing owner fixtures for stale provider window, missing value, late usage, shared binding and exhausted allowance. Distinguish technical deadline, business hold, explicit user stop and unknown outcome. Do not derive available credit from local tokens or a provider reset instant. | Compare no guidance, accurate guidance and deliberately inaccurate advice at the same real limits; score partial work and actual continuation rather than a handoff message. |
+| C: Information and activation (NH-04/06/12) | Inspect the actual required/advisory manifest, source revision and delivery boundary. Trace unchanged input, changed objective, revocation, duplicate message, unknown materialization. Count calls at existing seams; use no real project secrets. | Compare optional retrieval, context reduction and native defaults under tight and comfortable context pressure; test preserved facts after resume and a separately held-out task. |
+| D: Task quality and process (NH-05/09/10/11) | Pin an immutable disposable task, failing baseline, independently authored checks, forbidden effects and review rubric. Include one serial change, one independent multi-module change and one ambiguous request needing a person. | Compare matched A/B/C compositions first, then one optional process intervention. Use independent review of a real patch, not model self-grading or arbitrary reviewer count. |
+| E: Ecosystem economics (NH-07) | Use existing runtime, deployment and foundation evidence to separate cold setup, warm readiness, durable admission, provider execution, tool work and cleanup. Include installed artifact and independent consumer evidence where claimed. | Measure incremental cost and benefit for the smallest admitted real consumer; scale and different deployment guarantees are separate profiles. |
+
+Do not equate a model-free contract check with measured model behavior.
+Do not execute a paid or production campaign from this note. A bounded
+test may disprove a mechanism's safety but cannot establish general task
+quality. Only after the relevant owner approves a profile and resources,
+size a paired experiment from its observed variation. Keep rejected and
+unknown outcomes in the denominator, record actual spend or explicit
+unavailable cost, and preserve independently observed negative outcomes.
+
+The new studies strengthen the need for conditional, model- and task-aware
+evaluation. They establish neither a universal requirement for more
+structure nor a universal requirement for less. The existing severity
+matrix remains advisory; NH-01 now has stronger direct source evidence
+of scoped restrictions, NH-02/13 have existing proposed owner routes,
+and no current production incident or mandatory architecture change has
+been established.
