@@ -309,6 +309,22 @@ The pinned Letta sleep-time manager advances its processed-message cursor
 before the in-process background run, so a failed run drops its window
 ([LT-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/f54ad6de3e77cf6b507af53e3b54cbd13f82a385/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-3)).
 
+## Open research: native context versus reusable memory (2026-12-09)
+
+See the [ten-pass harness review](../research/shared-research-integration-plan.md#ten-pass-critical-follow-up-2026-12-09).
+The separately planned universal Memory SDK/library remains an owner
+direction; provider-native context management is not a replacement for
+durable scoped memory. Investigate whether optional eager memory retrieval,
+repeated summarization or background extraction adds useful recall or
+duplicates native compaction. Compare authorized progressive retrieval with
+eager optional contributions on a stable and changed task; measure retrieval
+and cache costs, recalled verified facts, rejected/stale material, privacy
+and correct behavior after revocation/erasure. Preserve required context
+evidence and source authority. Do not count a summary as provider state or
+a rejected attempt as a verified fact. Test cross-consumer portability
+without requiring a provider-specific transcript or new service. No storage,
+extraction default, API or release gate selected.
+
 ## Resolution
 
 Open. When resolved, set `status: resolved`, add `resolved_by: ADR-NNNN`, and

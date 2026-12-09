@@ -457,6 +457,13 @@ Do not equate a provider acknowledgement with model consumption or cancel
 in-flight effects merely to deliver a note. Risk 7/10 for interactive use,
 medium confidence about impact until measured.
 
+Further provider review: distinguish Codex turn-bound steering, ACP versioned
+insertion/queue semantics and provider-native continuation. A new prompt may
+be a new operation rather than a steer; never substitute one after an
+ambiguous result. Record delivery/consumption uncertainty, stop and pending
+approval independently. Include late delivery after user stop and a
+correction arriving during a long-running tool. See the ten-pass review.
+
 Second, optional peer coordination, shared project artifacts and native
 technical children should not automatically become canonical Work, Run or
 Team records. Compare ordinary peer messages, agent-selected delegation and

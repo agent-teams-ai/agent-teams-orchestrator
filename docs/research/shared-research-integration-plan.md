@@ -488,3 +488,298 @@ each independently qualified profile and require evidence for additional
 optional cognitive control. It is a research hypothesis, not new architecture
 authority. This annotation changes no behavior or accepted ADR.
 
+## Ten-pass critical follow-up (2026-12-09)
+
+**Advisory source review, not ten independent reviewers, ten experimental
+campaigns, a selected architecture or a new release gate.** The owner requested
+ten rounds across all thirteen NH findings. The passes below re-examine the
+same findings through different failure lenses and incorporate counterevidence.
+Inspected Orchestrator main `e53033ba354cb7d312a15e2d409695b46f641e01`,
+Runtime main `7960ced3c4bd3d7d367ea42e311045c677c01ba4` and the
+initial annotations in Orchestrator PR #171 / Runtime PR #289. Public source
+documents were consulted on 2026-12-09; vendor documentation is moving and
+does not establish availability in an installed SDK/CLI tuple. No live model,
+load or end-to-end experiment was executed. Search coverage is incomplete;
+an empty index response is not proof of absence.
+
+### Pass 1 — Source and causal attribution
+
+Re-read the original [Unhobbling article](https://claude.dev/blog/unhobbling-agent-harnesses/)
+and its [underlying 1,000-agent experiment](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/).
+The article tests intentionally planted interventions, not an audit of our
+system. Its verification example uses 44 tickets; the time-budget example
+uses an advisory countdown rather than enforcement. In the later Lean run,
+the team had pre-proved lemmas, defined milestones, a changed model, a
+lead/helper hierarchy, deadline reminders, deterministic proof checking,
+separate sandboxes and external monitoring. Earlier structured coordination
+had actually rescued failing runs. The experiment therefore supports
+autonomy inside an engineered boundary, not elimination of coordination,
+specialization, safety reviews or durable state. Compare both article claims
+and their controls before transferring NH-01/02/04/08/09/10/11/12.
+In particular, its 1,000 sandboxes are not our fleet capacity evidence.
+
+### Pass 2 — Independent and adverse evidence
+
+- [Sulat's 9 Dec reproduction](https://news.sulat.com/2026/12/09/anthropic-unhobbling-agent-harnesses/)
+  reports similar redundant lookup and per-tool review overhead across seven
+  models but little booster effect. This is independent exploratory evidence,
+  not a statistical replication: mock tools, 16 tickets, one trial per
+  condition, all-perfect baselines and token counts rather than matched
+  monetary costs. The reviewer prompt itself caused failures. Do not infer
+  that all checks or emphatic instructions are harmful.
+- [Freehand](https://arxiv.org/abs/2612.02442) and its
+  [public implementation](https://github.com/microsoft/FreeHand) compare a
+  minimal shell/memory/meter harness against several native ones. Reported
+  frontier-model gains reverse for some weaker models; the reference explicitly
+  lacks a sandbox by default. The abstract and project page also give different
+  aggregate cost reductions, so no percentage becomes a product target.
+  This strengthens the case for testing model/profile-specific cognitive
+  scaffolding (NH-01/02/05/06/08/10/12), not replacing our permission,
+  custody, lifecycle or orchestration platform with a minimal harness.
+- [Scaling Agent Systems](https://arxiv.org/abs/2512.08296) compares five
+  topologies under controlled budgets in 180 configurations; parallelizable
+  tasks benefited, sequential tasks often degraded, and communication
+  topology affected error propagation. Its thresholds are workload-specific,
+  not a rule for our coding tasks. [MAST](https://papers.nips.cc/paper_files/paper/2025/hash/b1041e52d3be19f0a9bc491657488e4a-Abstract-Datasets_and_Benchmarks_Track.html)
+  identifies specification, inter-agent alignment and verification/termination
+  failures. [Communication failure study](https://arxiv.org/abs/2610.32060)
+  additionally motivates testing disagreement retention; it studies failed
+  trajectories, not a population failure rate. These support configurable
+  topology, useful independent checks and bounded feedback (NH-04/05/09/11),
+  not automatic maximum parallelism or consensus by vote.
+- [Harness Sensitivity Audit](https://arxiv.org/abs/2612.06911), a recent
+  preprint, examines one-setting changes and unchanged-harness reruns across
+  models; tool decoys, ambiguous empty results and targeted re-query rules
+  have heterogeneous effects. This is a direct counterexample to removing
+  all retry/verification guidance. It strengthens NH-05/08/09/12/13 as
+  evaluation questions, not as measured defects in Agent Teams.
+
+### Pass 3 — Current source, accepted authority and scope
+
+Re-read ADR-0072, ADR-0073, ADR-0101, OD-024/026/027/028/033/052/053/055,
+the sandbox manifest read feature, the [runtime boundary](../architecture/runtime-boundary.md)
+and the [testing strategy](../architecture/testing-strategy.md). ADR-0101
+explicitly permits coordinator selection NONE and independent peer communication;
+exclusive occupancy is about a canonical product Agent, not a blanket ban on
+native technical children. OD-028 already separates provider compaction and
+caching from product provenance and has a progressive retrieval spine.
+ADR-0072 has transaction-local completion. The actual sandbox feature does not
+compile general prompts. OD-033 already separates no-op, source reconciliation,
+safety and activation lanes. OD-052/053 already cover untrusted derivations,
+scope, stale memory and source acceptance. Do not count an accepted safeguard
+as a missing mechanism or treat a proposed dossier as shipped code.
+The [shared methodology](https://github.com/agent-teams-ai/engineering-research/blob/7817b6bb1383bf7b6ae0809d13a2777ef069b0b7/docs/methodology/evaluation-methodology.md)
+already distinguishes modeled, inspected and observed evidence.
+Extend that route rather than create another evaluation authority.
+
+### Pass 4 — Provider and execution semantics
+
+The interactive profile's serial handoff is an accepted constraint, while the
+frozen contained-turn path explicitly uses a one-turn limit and a restricted
+tool set. Neither proves a universal V3 limitation. Runtime's prior Claude
+tests show queued input survives an interrupt and child handlers can outlive
+parent abort. Codex's public [turn steering](https://learn.chatgpt.com/docs/app-server)
+requires the expected active turn; [ACP v1](https://github.com/agentclientprotocol/agent-client-protocol/blob/main/docs/protocol/v1/prompt-turn.mdx)
+and [ACP v2 migration](https://github.com/agentclientprotocol/agent-client-protocol/blob/main/docs/protocol/v2/migration.mdx)
+give different insertion, cancellation and completion semantics. Do not
+equate insertion, queued delivery, model incorporation, abort request and
+settled effects. The Runtime companion plan records the provider-specific
+matrix and required exact-version probes. NH-01/03 are concrete scoped
+limits with conditional risks on broader profiles, not fixes to the frozen
+paths. NH-11 must preserve product and technical child identity separation.
+
+### Pass 5 — Resource, progress and stop semantics
+
+[Claude task budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets)
+warn against double-decrementing remaining budget when resending full
+history; [Managed Agents session budgets](https://platform.claude.com/docs/en/managed-agents/budgets)
+have separate session, thread and workflow outcomes and permit settlement
+events at the cap. These are not interchangeable with Agent SDK options,
+subscription usage or authoritative Consumption Governance reservations.
+Study NH-02 and NH-13 together: truthful signals are useful only if their
+basis, age, authority, limits and continuation owner are clear. Distinguish
+actual execution time, queue/wait time, wall deadline, local monotonic time,
+remaining context, output allowance, effort and spend. A provider usage
+estimate is not the real remaining subscription quota. A handoff note alone
+does not schedule a successor; budget exhaustion, context limit, a human stop,
+approval wait, provider refusal, normal turn end, unknown effect and Work
+completion must remain separate. Bound retries; never override a human stop
+or pressure an agent to bypass safety/approval. Test native counters first.
+
+### Pass 6 — Context, memory, instructions and observation
+
+[Tool context management](https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context)
+distinguishes definition loading, intermediate results, caching and context
+editing; one optimization cannot fix all four. OD-028 already has required
+versus advisory content and permits authorized retrieval handles. OD-053's
+memory direction is a reusable library, not a second runtime transcript.
+For NH-06/08/12 measure actual model-visible prompt segments, contribution
+source and applicable scope, stable prefix/cache hit rate, tool schema bytes,
+compaction frequency, lost facts, repeated retrieval and outcome. Separate
+organizational AGENTS/ADR authoring guidance from text actually supplied to
+agents. Inspect native skills, configured instructions, plugin contributions
+and SDK/provider defaults; do not load personal secrets into telemetry.
+Retain authority/provenance, erasure and required-content rules; never drop
+a security constraint or a user-requested procedure merely to save tokens.
+Test stale/superseded memory, contradictory instructions, newly revoked
+retrieval and required evidence during provider switch. Provider cache and
+opaque checkpoints are not shared memory or portable semantic truth.
+
+### Pass 7 — Tool surfaces and threat model
+
+[AgentDojo](https://arxiv.org/abs/2406.13352) demonstrates that untrusted
+tool output can compromise agent behavior even without directly changing
+instructions. The FLT experiment uses an unprivileged collaboration DB
+through a gateway, not unrestricted access to a multi-tenant product DB.
+Use separate categories: general scratch/analysis capabilities, narrow
+product commands, technical/native execution and explicit policy gates.
+General tools can reduce cognitive friction while still requiring scoped
+resource permissions and receiver enforcement. A shell, SQL or code-mode
+bridge must not become an escape from tenant/RLS, approval, audit, budgets,
+idempotency, revocation or plugin trust. Neither hiding a tool schema nor
+an LLM reviewer is authorization. For NH-01/06/08/12/13 compare native
+tool search, scoped on-demand discovery and a small cohesive catalog;
+exercise unknown tool, fabricated inputs, empty success, duplicate effects,
+stale capability after update, injected instructions in tool output and
+cross-scope retrieval. Reuse OD-052 and OD-043; no new universal tool broker,
+database or security model selected.
+
+### Pass 8 — Planning, verification, teams and recovery
+
+Separate (a) cognitive strategy, (b) explicit user workflow, (c) irreversible
+effect preconditions, (d) independently checkable completion evidence and
+(e) durable coordination. The [Claude verification discussion](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)
+and [dynamic workflow documentation](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration)
+are themselves counterevidence to a blanket ban on structured work.
+For NH-04/09/10/11 compare no required plan, agent-selected planning,
+explicit approved plan, simple completion, final review and risk-triggered
+review. Use identical acceptance criteria and enforce required review
+independently. Include naturally serial work, independent files, shared
+conflicting state, ambiguous requirements, partial failure, orphan child
+and a reviewer catching a real defect. An agent-selected specialist may
+reduce context load; duplicated parent/child work and correlated model
+errors can negate that. Do not change saved roles, force role replacement,
+invent a product coordinator, require every native child to be a product
+Task, or silently accept stale plans. Record disagreements and evidence,
+not majority approval as truth.
+
+### Pass 9 — Ecosystem, scale and economic trade-offs
+
+The owner explicitly builds a broad, reusable ecosystem. Foundation-first,
+DDD, independent SDKs, accepted role boundaries and future fleet envelopes
+are intentional and not cognitive scaffolding. Existing
+[reliability objectives](../architecture/reliability-objectives.md)
+already require measuring cold start, ready/parked idle, first useful
+execution, loaded profiles, control progress and resource use. NH-07 is
+therefore a low-to-moderate feedback-loop risk, not architecture criticism.
+For NH-04/06/07/08/13 measure avoidable per-model-call overhead separately
+from necessary durable/control cost. Instrument existing boundaries:
+installation (cold), Host boot, session attach, admission, context
+composition, provider time, tool time, delivery/reconcile and cleanup.
+Use the same exact release and hardware; compare idle/single-agent and
+declared multi-agent loads, local and server separately. Track p50/p95,
+queue delay, DB/broker/resource load, useful completed tasks and cancellation
+progress. A count of stored Agents or parked runs is not active fleet scale.
+Do not remove required roles, change Temporal, bypass accepted qualification
+or duplicate a library to improve a demo. Reuse realistic disposable
+consumers and the earliest admitted real product journey in parallel.
+
+### Pass 10 — Falsification and decision convergence
+
+Reconcile all NH rows with counterevidence and owner boundaries. The
+[Anthropic eval guide](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+and the existing [Task Verification experiment plan](https://github.com/agent-teams-ai/task-verification/blob/main/docs/experiments/2026-11-12-stage-a-b-experiment-plan.md)
+emphasize actual environment outcome, independent oracle, exact artifact
+and distinction between whole-profile and single-factor comparison.
+Task Verification is not a second orchestrator or yet a live effectiveness
+benchmark. Keep severity conditional and confidence qualitative. The matrix
+below is the updated disposition for every prior risk, not thirteen proposed
+features. No evidence justifies removing accepted invariants or assigning
+a new implementation today. Review the final patch for changes to accepted
+bytes, source authority, unsupported claims and duplicated research.
+
+### Risk-by-risk questions, evidence and disposition
+
+Severity is impact if the hypothesized problem materializes; confidence
+refers to applicability to the inspected target, not a statistical probability.
+A scoped limitation can be confirmed while its adverse effect remains
+unmeasured. Retain the earlier notes as the first review; this table is the
+latest calibration, superseding their risk estimates only, not architecture.
+
+| ID | Revised risk / confidence | What to study and how to decide objectively |
+| --- | --- | --- |
+| NH-01 | 8/10 / medium; scoped restrictions confirmed | Inventory exact runtime profile, native capability, exposure vs auto-approval vs enforcing authority. Test scratch/planning, skill discovery, read-only and effectful children separately, against actual native baseline; qualify scope/child accounting/custody/late effects. Keep contained and TEST guards; change only an admitted profile when capability loss and safe mapping are demonstrated. |
+| NH-02 | 7/10 / medium; interface omission scoped | Find actual native effort/meter, provider response usage, subscription limits and owner signals; verify no duplicated decrement or invented remaining allowance. Compare none/native/on-demand/stale/undersized under equal enforced limits. Inspect stop reasons and whether continuation exists; reject premature handoff or overspend. |
+| NH-03 | 7/10 / medium-high for scoped API, impact unmeasured | Exact native Codex/Claude/OpenCode/ACP versions and semantics; classify steering vs insertion vs next-turn queue vs cancellation. Test useful correction during long tool and pending approval, concurrent stop, lost ACK/reconnect and old generation. No broad fallback or unsupported claim. |
+| NH-04 | 7/10 / medium | Trace an authorized native turn to count actual cognitive, persistence and wake work. Compare stable same-source events versus genuine invalidation, noisy tenant and late revoke. Optimize only redundant assembly/triage, not last-mile safety or durable receipt. |
+| NH-05 | 8/10 / high for reviewed scope | Inventory existing empirical campaigns, then run matched comparisons and one-factor ablations (method below). Keep outcome quality, effect safety and platform costs distinct. Negative/uncertain evidence retained; no private-research absence assertion. |
+| NH-06 | 6/10 / medium-low | Inspect real prompt/profile bytes and native compaction ownership before assuming duplicated context. Compare minimal required spine, scoped retrieval and eager optional context; test required fact survival and cache/retrieval cost. Existing ADR-0073/OD-028 already address much of risk. |
+| NH-07 | 4/10 / medium | Check existing foundation fixtures and independent consumer journeys, time from model capability change to useful behavioral evidence, cold/warm costs and portability. Reuse ecosystem and accepted gates; neither package count nor architectural completeness measures overengineering. Do not reduce foundation scope. |
+| NH-08 | 6/10 / medium-low | Census actual tools per selected profile, overlapping semantics and schema cost. Compare discoverable typed tools, cohesive generic scratch tools and a catalog with decoys; count wrong selection, missing capabilities, privilege escapes and cost. No product SQL bypass. |
+| NH-09 | 6/10 / medium | Distinguish final evidence, mandatory policy, optional quality reviewer and repeated unchanged reads. Measure marginal true defects caught, false blocks, token/time cost and downstream rework against known bad artifact plus transient empty/error data. Retain required independent review. |
+| NH-10 | 5/10 / medium | Compare direct, agent-chosen, user-selected and risk-required planning. Separate planning output from approved exact revision and actual effect admission. Test stale plans and re-planning with changed scope; do not require a separate Plan service absent unmet guarantee. |
+| NH-11 | 2/10 / high confidence in existing counterevidence | Current coordinator NONE/peer model already prevents forced hierarchy. Test solo, naturally parallel and dependent tasks; compare optional delegation, user team and specialized roles under equal aggregate budget, including correlated errors and duplicate effects. No need to change ADR-0101 now. |
+| NH-12 | 6/10 / low; no production prompt census | Inventory actual injected contributions per provider/version, not engineering source docs. Classify true invariants, user preference, task requirements and obsolete model aids. Compare rule removal, scope clarification and supported effort; retain explicit failure/recovery instructions shown beneficial. |
+| NH-13 | 6/10 / low | Inspect existing diagnostics, Work, Attention and recovery routes for agent-reported environment/problem evidence. Test ambiguous tool result, missing dependency, stale credential, explicit stop, repeated no progress and successful report without new effect. Prefer typed existing outcomes; distinguish reported vs observed failures, dedupe and avoid automated loops. |
+
+### Proposed bounded evaluation protocol
+
+Use the existing research methodology and owner qualification route.
+No numerical product SLO, model account or spend is authorized here.
+
+1. **Inventory and classify first (model-free).** Pin code, model/harness
+   version, profile/effort, effective tools and grants, environment, task
+   revision, initial checkpoint, budget semantics and oracle. Classify each
+   intervention as cognitive, product authority, execution reliability or
+   user-configured workflow. Never ablate a necessary invariant to make a
+   baseline faster. Compare exact native vs wrapped when capabilities match;
+   when security guarantees or tools differ, label a whole-profile comparison.
+2. **Construct a small independent corpus before changing prompts.** Use
+   disposable versioned repositories/tasks: localized edit with tests,
+   cross-module change, naturally parallel independent work, serialized
+   dependency, ambiguous goal, stale plan, external effect/recovery and
+   untrusted tool output. Seal hidden checks and expected forbidden outcomes;
+   allow multiple correct solutions. Record explicit stop and blocked/unknown
+   outcomes. Avoid public benchmark contamination and same-model self-grading;
+   deterministic checks first, blinded human/independent reviewer for semantic
+   dimensions. Reuse Task Verification only within its qualified scope.
+3. **Run a pilot, not a leaderboard.** Start with a small paired subset and
+   unchanged-harness repetitions to estimate variance. Match model, effort,
+   effective capabilities, task state, resource envelope and cold/warm setup.
+   Randomize condition order and isolate runs/workspaces/cache assumptions.
+   Compare native A vs Runtime B vs minimal Orchestrator C; only then add
+   optional coordination D and selected workflow/review E. Do not run a
+   combinatorial Cartesian product before identifying the largest uncertainty.
+   Include at least one weaker and one frontier capability profile when
+   authorized; evaluate provider/version strata rather than averaging them.
+4. **One factor at a time.** On the same admitted baseline separately change
+   optional context selection, budget advice, discovery, planning mandate,
+   delegation policy, reviewer placement or obsolete instruction. Steering
+   and recovery need their own matched failure schedules. Record actual
+   tool/agent/model calls, grounded evidence, stop reason, changed file/SCM
+   state and authoritative outcome, not private reasoning traces. A targeted
+   retry with proof of non-delivery differs from unsafe duplicate mutation.
+5. **Score outcomes and costs separately.** Include every assigned task in the
+   denominator (timeouts, aborts, refusals, unsupported and unknown are not
+   discarded). Report pass@1, success by task class, safety violations, false
+   accept/reject, useful completions per spend and time, total input/output/
+   cached/reasoning usage where observable, duplicated reads, control delay,
+   wall/cpu time and lifecycle resource costs. Cost per success must account
+   for failed attempts. Do not compare token counts as dollars across providers.
+6. **Convergence, not arbitrary thresholds.** Predeclare meaningful
+   non-inferiority/effect margins and the hard invariant checks for the
+   chosen scope, then size follow-up from pilot variance and budget. Report
+   paired differences and uncertainty clustered by task/repository (retries
+   and tool calls are not independent samples), retain individual failures
+   and separate exploratory from confirmation runs. Avoid optimizing on the
+   holdout. Small pilots can reveal obvious counterexamples but cannot prove
+   universal parity. Select only a demonstrated improvement or explicit
+   product trade-off. If inconclusive, retain the current behavior and list
+   the missing evidence. Rerun only affected profiles after meaningful
+   changes, not all foundation checks due to model churn.
+
+No new evaluator service, universal agent loop, context engine, mandatory
+multi-agent workflow, broad provider allowlist or quota authority is selected.
+The next action is to inspect and select a bounded applicable evidence
+campaign when the owning slice and approved resources permit it. Local
+source reviews and this document are not executed E2E or live-model results.

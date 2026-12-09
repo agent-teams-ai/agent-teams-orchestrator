@@ -83,6 +83,14 @@ tokens and completed Work. Prefer existing Work/artifact/approval ownership
 unless a concrete unsupported guarantee requires more. The alternatives
 below remain open; this annotation selects no lifecycle, default or ADR.
 
+Further review: [Scaling Agent Systems](https://arxiv.org/abs/2512.08296)
+suggests planning/delegation benefits depend on task dependencies and
+aggregate budgets; provider-native dynamic workflows also deliberately
+structure certain work. Test dependent versus independent tasks, stale
+plan revision and user-required process before selecting any default.
+Existing explicit product workflow remains a first-class option. See the
+ten-pass research matrix; no universal planning policy is inferred.
+
 ## Options
 
 | Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Production/integration TS LOC (P) | Test/fixture TS LOC (T) | Engineer-days |

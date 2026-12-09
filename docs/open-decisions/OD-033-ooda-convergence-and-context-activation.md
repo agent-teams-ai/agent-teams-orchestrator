@@ -350,6 +350,13 @@ This is a research annotation for the existing activation/SLI decision,
 not an authorization for a new fast-path service, polling agent, queue,
 global OODA coordinator or weakened safety profile.
 
+Further review: measure source-to-wake and cognitive overhead separately
+from durable-control costs, and inspect actual prompt/profile contributions
+before claiming repeated native context work. Preserve the required
+progressive retrieval spine of OD-028. Test both stable no-op bursts and a
+real revocation/changed objective; neither a no-op cache nor a model report
+may suppress necessary safety work. See the ten-pass review and OD-052/053.
+
 ## Decisions still open
 
 1. Exact aggregate and process boundary for Run-owned context activation.

@@ -165,6 +165,15 @@ any field or tool.
   constant. Measure completion, cost, unnecessary handoffs and recovery.
   Include budget reduction during execution and independent child accounting.
 
+Further review: native [task budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets)
+and [session budgets](https://platform.claude.com/docs/en/managed-agents/budgets)
+have different scopes; avoid double-decrementing a provider's own countdown.
+Inventory exact model/version and account route before adding an advisory
+signal. A limit-induced handoff is not Work completion or proof of scheduled
+continuation. Compare accurate, unknown and stale advice with the same
+enforced limits; keep elapsed active time distinct from queued/wait time.
+See the ten-pass review in the shared research plan for falsifiers.
+
 Risk if neglected: 7/10, medium confidence; source-level interface gap is
 observed, user-visible harm and the appropriate mechanism are unmeasured.
 Consumption Governance retains allowance authority; Run Orchestration owns
