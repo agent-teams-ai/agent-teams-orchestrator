@@ -994,6 +994,51 @@ establish model intelligence. No live campaign or profile change is
 authorized. The existing thirteen-risk matrix and Foundation-first
 direction remain unchanged.
 
+### Matched comparisons and interactive work
+
+The coding harness cost study also excludes infrastructure faults from its
+valid-run population and prices model tokens rather than the complete
+sandbox or deployment cost. Report both an operational outcome over every
+assigned task and a clearly labeled diagnostic subset with comparable
+model execution. Never hide unavailable providers, failed infrastructure,
+partial effects or user stops by dropping them from the first result.
+Differences in API translation and retry policy are separate interventions.
+In particular, a provider refusal must not be retried as a connection
+failure just to improve a benchmark score.
+
+The [December 1 leaderboard audit](https://arxiv.org/abs/2612.00693)
+shows that public rankings do not establish which model benefits more
+from a harness. For NH-05/08/09/10/11/12, only when making that claim,
+compare two selected models in both matched configurations using the
+same tasks and budget. Compare the within-model changes and then their
+difference, rather than comparing unrelated leaderboard scores. Record
+versions and access route, paired task outcomes and uncertainty. An
+incomplete or unmatched comparison is descriptive, not causal evidence.
+Do not build a large cross-product test matrix before a useful pilot.
+
+For NH-03/04/09/10/11/13, the
+[interactive coding session study](https://arxiv.org/abs/2606.29957)
+uses 109 reconstructed tasks selected from 11,260 recorded sessions and
+measures repository correctness and corrective feedback. It uses a
+simulated user and a model-based assessment, not a direct measurement
+of our users or their interruption cost. The
+[mixed task flow study](https://arxiv.org/abs/2610.09633)
+likewise observes that real sessions mix planning, questions, review,
+refactoring and implementation; a fixed sequence of user prompts can
+change cost even when final success does not improve.
+
+Use these as scenario references, not imported scores or mandatory
+dependencies. Add to the existing paired pilot a task with missing
+requirements, a correction while work is active, an independent request
+to stop and a later authorized continuation. Record delivery, observed
+incorporation, unwanted work, corrective human messages, final artifact
+and actual effect/cleanup evidence separately. Count necessary
+clarification differently from avoidable correction. A lower number of
+messages is not a success if the agent ignores the person. A turn-based
+simulation does not establish mid-turn provider support. Use existing
+Runtime and Work owner tests for control races and compare live behavior
+only after an exact profile and resources are authorized.
+
 ### Concrete evidence order before spending on models
 
 Use the previous risk matrix and existing qualification owners. These

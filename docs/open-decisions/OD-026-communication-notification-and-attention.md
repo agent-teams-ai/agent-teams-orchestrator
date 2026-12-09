@@ -464,6 +464,13 @@ ambiguous result. Record delivery/consumption uncertainty, stop and pending
 approval independently. Include late delivery after user stop and a
 correction arriving during a long-running tool. See the ten-pass review.
 
+The [interactive coding session study](https://arxiv.org/abs/2606.29957)
+motivates measuring useful corrections and unnecessary human interventions,
+not merely final task success or message count. It does not qualify
+mid-turn support. See the [matched comparison note](../research/shared-research-integration-plan.md#matched-comparisons-and-interactive-work)
+for proposed paired scenarios with changed requirements, a stop and an
+authorized continuation. Preserve all existing scope and delivery evidence.
+
 Second, optional peer coordination, shared project artifacts and native
 technical children should not automatically become canonical Work, Run or
 Team records. Compare ordinary peer messages, agent-selected delegation and
