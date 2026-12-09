@@ -21,9 +21,58 @@ function record(value: unknown): Record<string, unknown> {
   assert.ok(isRecord(value));
   return value;
 }
+function scalar(value: unknown, fallback: string): string | number | boolean {
+  if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
+    return value;
+  }
+  if (value === null) {
+    return "null";
+  }
+  return JSON.stringify(value) ?? fallback;
+}
+function installedFailure(output: string): Error {
+  const lines = output.split(/\r?\n/u);
+  const failedAt = lines.findIndex((line) => line.startsWith("FAIL "));
+  if (failedAt >= 0) {
+    let details: unknown;
+    try {
+      details = JSON.parse(lines[failedAt + 1] ?? "");
+    } catch {
+      details = undefined;
+    }
+    if (isRecord(details)) {
+      const message = typeof details["message"] === "string" ? details["message"] : lines[failedAt];
+      const databaseFailure = lines.find((line) => line.startsWith("TEST_MANIFEST_DB_FAILURE "));
+      const failure = new Error(message, { cause: details["cause"] });
+      Object.assign(failure, {
+        code: typeof details["code"] === "string" ? details["code"] : "INSTALLED_CHILD_FAILED",
+        actual: scalar(databaseFailure ?? details["actual"], typeof details["name"] === "string" ? details["name"] : (lines[failedAt] ?? "child failure")),
+        expected: scalar(details["expected"], "installed consumer success"),
+        ...(typeof details["operator"] === "string" ? { operator: details["operator"] } : {}),
+      });
+      const location = Array.isArray(details["location"])
+        ? details["location"].find((item): item is string => typeof item === "string")
+        : undefined;
+      if (location !== undefined) {
+        failure.stack = `${failure.name}: ${failure.message}\n    at ${location}`;
+      }
+      return failure;
+    }
+  }
+  const summary = lines.slice(-10).join("\n");
+  const failure = new Error(summary.slice(-48) || "installed consumer failed");
+  Object.assign(failure, {
+    code: "INSTALLED_CHILD_FAILED",
+    actual: summary.slice(-40),
+    expected: "installed consumer success",
+  });
+  return failure;
+}
 function run(args: readonly string[], cwd: string, env = process.env): string {
   const result = spawnSync(process.execPath, [...args], { cwd, env, encoding: "utf8", timeout: 180_000, maxBuffer: 4 * 1024 * 1024 });
-  assert.equal(result.status, 0, `${JSON.stringify({ status: result.status, signal: result.signal, error: result.error?.message })}\n${result.stdout}\n${result.stderr}`);
+  if (result.status !== 0) {
+    throw installedFailure(`${result.stdout}\n${result.stderr}`);
+  }
   return result.stdout;
 }
 async function postgresReceipt() {

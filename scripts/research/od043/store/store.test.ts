@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import test from "node:test";
 import { setTimeout } from "node:timers/promises";
-import type { PublicationObservation } from "./model.ts";
+import { fileURLToPath } from "node:url";
+import { scopeValues, type PublicationObservation } from "./model.ts";
 import { executable, fixture, prepared, publication } from "./fixture.ts";
 
 await test("OD-043 PostgreSQL keeps original cleanup debt separate from a recovered acquisition", async () => {
@@ -136,12 +138,56 @@ await test("OD-043 PostgreSQL rolls the head back when the original receipt cann
   } finally { await host.close(); }
 });
 
+async function losePublicationReply(host: Awaited<ReturnType<typeof fixture>>) {
+  const { store, scope } = await host.installation("lost-reply-after-commit");
+  const initial = await store.read();
+  const command = publication(initial, "B", "TEST-lost-reply-B");
+  assert.equal(await prepared(store, initial, command), true);
+  const sockets = await host.pools.owner.query<{ unix_socket_directories: string }>("SHOW unix_socket_directories");
+  const socket = sockets.rows[0]?.unix_socket_directories;
+  assert.ok(socket !== undefined && socket.startsWith("/") && socket.includes("/TEST-co-pg-"));
+  const child = spawnSync(process.execPath,
+    [fileURLToPath(new URL("./lost-reply-worker.ts", import.meta.url)), socket, ...scopeValues(scope)],
+    { encoding: "utf8", timeout: 15000, killSignal: "SIGKILL" });
+  assert.equal(child.error, undefined, child.stderr);
+  assert.equal(child.signal, "SIGKILL", child.stderr);
+  assert.equal(child.status, null);
+  assert.equal(child.stdout, "");
+
+  // Observe the durable outcome from a different connection, not a response
+  // from the terminated publisher or a fabricated successful receipt.
+  const observed = await host.pools.owner.query<{
+    outcome: string; next_generation_id: string | null; next_revision: string | null;
+  }>(
+    "SELECT outcome, next_generation_id, next_revision FROM od043_extension_host.publication_attempts WHERE installation_id = $1 AND attempt_id = $2",
+    [scope.installationId, command.attemptId],
+  );
+  assert.equal(observed.rows.length, 1);
+  const witness = observed.rows[0];
+  assert.ok(witness);
+  assert.equal(witness.outcome, "committed");
+  assert.equal(witness.next_generation_id, "B");
+  assert.ok(witness.next_revision !== null && witness.next_revision !== "");
+  assert.notEqual(witness.next_revision, initial.head.revision);
+  const expected: PublicationObservation = {
+    status: "committed", command, previousHead: initial.head,
+    head: { generationId: "B", revision: witness.next_revision },
+  };
+  // Disable while the initiating caller has received no publication receipt.
+  const disabled = await store.setEnablement(initial.owner, "disabled");
+  assert.ok(disabled);
+  assert.equal(disabled.enabled, false);
+  assert.deepEqual(disabled.head, expected.head);
+  return { scope, command, expected, disabled };
+}
+
 await test("OD-043 PostgreSQL retains committed history and disable tombstones across a real restart", async () => {
   const host = await fixture();
   try {
     const { store, scope } = await host.installation("restart-tombstone");
     const sibling = await host.installation("independent-sibling");
     const siblingBefore = await sibling.store.read();
+    const lost = await losePublicationReply(host);
     const initial = await store.read();
     const command = publication(initial, "B");
     assert.equal(await prepared(store, initial, command), true);
@@ -155,6 +201,16 @@ await test("OD-043 PostgreSQL retains committed history and disable tombstones a
     const restarted = host.store(scope);
     assert.deepEqual(await restarted.lookup(command), committed);
     assert.deepEqual(await restarted.read(), disabled);
+    const lostStore = host.store(lost.scope);
+    assert.deepEqual(await lostStore.read(), lost.disabled);
+    assert.deepEqual(await lostStore.lookup(lost.command), lost.expected);
+    assert.deepEqual(await lostStore.publish(lost.disabled.owner, lost.command), lost.expected);
+    assert.deepEqual(await lostStore.publish(lost.disabled.owner, { ...lost.command, originalRequest: "changed-lost-request" }),
+      { status: "refused", reason: "attempt-payload-mismatch" });
+    assert.deepEqual(await lostStore.read(), lost.disabled);
+    const lostRemoved = await lostStore.setEnablement(lost.disabled.owner, "removed");
+    assert.ok(lostRemoved);
+    assert.equal(lostRemoved.removed, true);
     const recovered = await restarted.claimOwner("owner-B", disabled.owner);
     assert.ok(recovered);
     assert.deepEqual(recovered.owner, { ownerId: "owner-B", epoch: "2" });
@@ -171,6 +227,11 @@ await test("OD-043 PostgreSQL retains committed history and disable tombstones a
     assert.equal(stillRemoved.removed, true);
     await host.restart();
     assert.deepEqual(await host.store(scope).read(), stillRemoved);
+    const lostAfterRestart = host.store(lost.scope);
+    assert.deepEqual(await lostAfterRestart.read(), lostRemoved);
+    assert.deepEqual(await lostAfterRestart.lookup(lost.command), lost.expected);
+    assert.deepEqual(await lostAfterRestart.publish(lostRemoved.owner, lost.command), lost.expected);
+    assert.deepEqual(await lostAfterRestart.read(), lostRemoved);
     assert.deepEqual(await host.store(sibling.scope).read(), siblingBefore);
     const data = await host.pools.owner.query<{ value: string }>(
       "SELECT value FROM od043_extension_host.unrelated_owner_data WHERE id = 'source-manifest-sentinel'",

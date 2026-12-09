@@ -2,8 +2,18 @@ import { execFileSync } from "node:child_process";
 import { mkdtemp, mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
+import { MikroORM, PostgreSqlDriver } from "@mikro-orm/postgresql";
 import { Pool, type PoolConfig } from "pg";
+import { sandboxManifestEntities } from "../../../dist/features/sandbox-manifest/composition/feature-module-factory.js";
+
+type MikroOrmPoolConfig = PoolConfig & {
+  onPoolCreated?: (pool: Pool) => unknown;
+};
+type MikroOrmDebugNamespace = "query" | "query-params" | "schema" | "discovery" | "info" | "deprecated" | "slow-query";
+type MikroOrmDebug = boolean | MikroOrmDebugNamespace[];
+
 export async function ownedPostgres() {
+
   const root = await mkdtemp(
     join(process.platform === "darwin" ? "/private/tmp" : tmpdir(), "TEST-co-pg-"),
   );
@@ -12,8 +22,8 @@ export async function ownedPostgres() {
   await mkdir(socket, { mode: 0o700 });
   const bin = process.env.TEST_POSTGRES_BIN ?? "/opt/homebrew/bin";
   const connectionEnds = new Map<Pool, Set<Promise<null>>>();
-  const createPool = (options: PoolConfig) => {
-    const pool = new Pool(options);
+  const orms = new Set<MikroORM>();
+  const trackPool = (pool: Pool) => {
     const ends = new Set<Promise<null>>();
     connectionEnds.set(pool, ends);
     pool.on("connect", (client) => {
@@ -26,6 +36,7 @@ export async function ownedPostgres() {
     });
     return pool;
   };
+  const createPool = (options: PoolConfig) => trackPool(new Pool(options));
   const drain = async (pool: Pool) => {
     const ends = connectionEnds.get(pool);
     if (!ends) {
@@ -34,8 +45,65 @@ export async function ownedPostgres() {
     if (!pool.ended) {
       await pool.end();
     }
-    // Pool.end() can resolve before its clients finish disconnecting.
-    await Promise.all(ends);
+    // Pool.end() can resolve before its clients finish disconnecting; include
+    // connections that were still being established when shutdown began.
+    while (ends.size > 0) {
+      await Promise.all(ends);
+    }
+  };
+  const closeOrms = async () => {
+    const current = [...orms];
+    orms.clear();
+    const results = await Promise.allSettled(
+      current.map(async (orm) => {
+        const pool = await orm.em.getConnection().getNativeClient();
+        if (pool.ended) {
+          // The Host-owned pool has already ended; operation-scoped forks clear
+          // themselves, and touching the global EntityManager is forbidden.
+          return;
+        }
+        try {
+          await orm.close(true);
+        } finally {
+          // Pool.end() can resolve before checked-out clients finish disconnecting.
+          await drain(pool);
+        }
+      }),
+    );
+    const failures = results.filter((result) => result.status === "rejected");
+    if (failures.length > 0) {
+      throw new AggregateError(
+        failures.map((failure) => failure.reason),
+        "TEST MikroORM cleanup failed",
+      );
+    }
+  };
+  const createRuntimeOrm = async (
+    driverOptions: MikroOrmPoolConfig = {},
+    debug: MikroOrmDebug = false,
+    poolMax = 5,
+  ) => {
+    const userOnPoolCreated = driverOptions.onPoolCreated;
+    const orm = await MikroORM.init({
+      driver: PostgreSqlDriver,
+      entities: sandboxManifestEntities,
+      dbName: "postgres",
+      host: socket,
+      user: "test_runtime",
+      sessionContext: "transaction",
+      implicitTransactions: true,
+      pool: { max: poolMax },
+      driverOptions: {
+        ...driverOptions,
+        onPoolCreated: (pool: Pool) => {
+          trackPool(pool);
+          userOnPoolCreated?.(pool);
+        },
+      } as PoolConfig,
+      debug,
+    });
+    orms.add(orm);
+    return orm;
   };
   const control = (...args: string[]) =>
     execFileSync(join(bin, "pg_ctl"), ["-D", data, ...args], {
@@ -61,32 +129,57 @@ export async function ownedPostgres() {
     started = true;
     let owner = createPool({ host: socket, user: "TEST_owner", database: "postgres", max: 5 });
     await owner.query("CREATE ROLE test_runtime LOGIN NOSUPERUSER NOBYPASSRLS NOINHERIT");
-    let runtime = createPool({ host: socket, user: "test_runtime", database: "postgres", max: 5 });
     return {
       root,
       owner,
-      runtime,
+      /** Direct PostgreSQL pool for independent TEST cohorts; Manifest IO uses MikroORM. */
+      createDirectPool: () =>
+        createPool({ host: socket, user: "test_runtime", database: "postgres", max: 5 }),
+      createRuntimeOrm,
       async restart() {
-        await drain(runtime);
-        await drain(owner);
+        await closeOrms();
+        await Promise.all([...connectionEnds.keys()].map(drain));
         control("-l", join(root, "postgres.log"), "-m", "fast", "-w", "restart");
         owner = createPool({ host: socket, user: "TEST_owner", database: "postgres" });
-        runtime = createPool({ host: socket, user: "test_runtime", database: "postgres" });
-        return { owner, runtime };
+        return { owner };
       },
-      async stop(pools: readonly Pool[]) {
-        await Promise.all(pools.map(drain));
-        control("-m", "fast", "-w", "stop");
-        started = false;
-        await rm(root, { recursive: true, force: true });
+      async stop() {
+        try {
+          await closeOrms();
+        } finally {
+          try {
+            await Promise.all([...connectionEnds.keys()].map(drain));
+          } finally {
+            try {
+              if (started) {
+                control("-m", "fast", "-w", "stop");
+              }
+            } finally {
+              started = false;
+              await rm(root, { recursive: true, force: true });
+            }
+          }
+        }
       },
     };
   } catch (error) {
-    await Promise.all([...connectionEnds.keys()].map(drain));
-    if (started) {
-      control("-m", "fast", "-w", "stop");
+    try {
+      await closeOrms();
+    } catch {
+      // Continue releasing pools and the owned server after a failed ORM close.
     }
-    await rm(root, { recursive: true, force: true });
+    try {
+      await Promise.all([...connectionEnds.keys()].map(drain));
+    } catch {
+      // Preserve the setup failure while still attempting server teardown.
+    }
+    try {
+      if (started) {
+        control("-m", "fast", "-w", "stop");
+      }
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
     throw error;
   }
 }

@@ -546,6 +546,11 @@
       "id": "ADR-0121",
       "path": "docs/decisions/0121-first-server-manifest-summary-profile.md",
       "immutableDigest": "sha256:77337d4c9c2c6072b8b0f017d3e6ed05c64bd9d54f35ea847c63a43beee11331"
+    },
+    {
+      "id": "ADR-0122",
+      "path": "docs/decisions/0122-mikroorm-postgresql-persistence.md",
+      "immutableDigest": "sha256:17a75bd20006fc6d0170a4f524bc8bd37f88485b7c02f0eeca6f3a2ae6e040d2"
     }
   ]
 }

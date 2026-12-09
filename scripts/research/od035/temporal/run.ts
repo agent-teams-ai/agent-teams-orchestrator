@@ -202,24 +202,42 @@ async function waitingScenario(): Promise<void> {
   const controlStarted = Date.now();
   const firstId = waiters[0]; const firstHandle = waitingHandles[0];
   if (firstId === undefined || firstHandle === undefined) { throw new Error('Waiting fixture empty'); }
+
+  const businessCancelStarted = Date.now();
   await business.cancel(firstId);
+  const businessCancelMs = Date.now() - businessCancelStarted;
+  const temporalCancelStarted = Date.now();
   await firstHandle.cancel();
+  const temporalCancelMs = Date.now() - temporalCancelStarted;
   const cancelLatencyMs = Date.now() - controlStarted;
+
   const controlId = `${prefix}-control-under-waits`;
+  const controlStartStarted = Date.now();
   const controlHandle = await startActivation(controlId);
+  const controlStartMs = Date.now() - controlStartStarted;
+  const controlApproveStarted = Date.now();
   await approve(controlId);
+  const controlApproveMs = Date.now() - controlApproveStarted;
+  const controlResultStarted = Date.now();
   await controlHandle.result();
+  const controlResultMs = Date.now() - controlResultStarted;
   const controlCompletionMs = Date.now() - controlStarted;
   const connections = await business.pool.query("SELECT datname,count(*)::int AS count FROM pg_stat_activity WHERE usename='temporal_spike_runtime' GROUP BY datname ORDER BY datname");
+  const firstHistory = await firstHandle.fetchHistory();
+  const controlHistory = await controlHandle.fetchHistory();
   for (const handle of waitingHandles.slice(1)) {await handle.cancel();}
-  if (cancelLatencyMs > 3000 || controlCompletionMs > 5000) {throw new Error('waiting workflow control starvation');}
-  record('boundedWorkersWith80DurableWaits', { pass: true, waitingWorkflows: 80, workflowTaskExecutionConcurrency: 4,
+  const pass = cancelLatencyMs <= 3000 && controlCompletionMs <= 5000;
+  const evidence = { pass, waitingWorkflows: 80, workflowTaskExecutionConcurrency: 4,
     activityTaskExecutionConcurrency: 4, businessPoolMaxPerWorker: 4,
     serverPoolMaxPerService: { default: 8, visibility: 2 }, observedConnectionsByDatabase: connections.rows,
-    cancelLatencyMs, controlCompletionMs, limitation: `One ${process.platform} ${process.arch} process/sample; no large-scale throughput claim. Workflow task slots are released across durable waits.` });
-
+    timingsMs: { businessCancel: businessCancelMs, temporalCancel: temporalCancelMs, cancelTotal: cancelLatencyMs,
+      controlStart: controlStartMs, controlApproval: controlApproveMs, controlResult: controlResultMs, controlTotal: controlCompletionMs },
+    historyEventCounts: { cancelledWaiter: firstHistory.events?.length ?? null, controlWorkflow: controlHistory.events?.length ?? null },
+    thresholdsMs: { cancelTotal: 3000, controlTotal: 5000 },
+    limitation: `One ${process.platform} ${process.arch} process/sample; no large-scale throughput claim. Workflow task slots are released across durable waits.` };
+  record('boundedWorkersWith80DurableWaits', evidence);
+  if (!pass) {throw new Error('waiting workflow control starvation');}
 }
-
 async function crashAndTimerScenarios(initialWorker: ChildProcess): Promise<ChildProcess> {
   let worker = initialWorker;
   await kill(worker);

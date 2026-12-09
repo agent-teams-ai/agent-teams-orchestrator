@@ -20,6 +20,7 @@ test(
   { skip: !enabled, timeout: 90000 },
   async () => {
     const cluster = await ownedPostgres();
+    let cancellationPool: Pool | undefined;
     let target: PoolClient | undefined;
     let sibling: PoolClient | undefined;
     let foreign: Pool | undefined;
@@ -27,8 +28,9 @@ test(
     let queryInFlight = false;
     let pid: number | undefined;
     try {
-      target = await cluster.runtime.connect();
-      sibling = await cluster.runtime.connect();
+      cancellationPool = cluster.createDirectPool();
+      target = await cancellationPool.connect();
+      sibling = await cancellationPool.connect();
       const row = (await target.query<{ pid: number }>("SELECT pg_backend_pid() AS pid")).rows[0];
       pid = row?.pid;
       assert.equal(typeof pid, "number");
@@ -91,7 +93,7 @@ test(
       assert.equal((await sibling.query<{ healthy: number }>("SELECT 7 AS healthy")).rows[0]?.healthy, 7);
       const startedCancel = performance.now();
       const cancelled = (
-        await cluster.runtime.query<{ cancelled: boolean; role: string }>(
+        await cancellationPool.query<{ cancelled: boolean; role: string }>(
           "SELECT pg_cancel_backend($1) AS cancelled, current_user AS role",
           [pid],
         )
@@ -112,16 +114,19 @@ test(
       assert.equal((await target.query<{ alive: number }>("SELECT 1 AS alive")).rows[0]?.alive, 1);
       assert.equal((await sibling.query<{ healthy: number }>("SELECT 9 AS healthy")).rows[0]?.healthy, 9);
     } finally {
-      if (pending !== undefined) {
-        if (queryInFlight && pid !== undefined) {
-          await cluster.runtime.query("SELECT pg_cancel_backend($1)", [pid]).catch(() => {});
+      try {
+        if (pending !== undefined) {
+          if (queryInFlight && pid !== undefined) {
+            await cancellationPool?.query("SELECT pg_cancel_backend($1)", [pid]).catch(() => {});
+          }
+          await pending.catch(() => {});
         }
-        await pending.catch(() => {});
+        target?.release();
+        sibling?.release();
+        await foreign?.end();
+      } finally {
+        await cluster.stop();
       }
-      target?.release();
-      sibling?.release();
-      await foreign?.end();
-      await cluster.stop([cluster.owner, cluster.runtime]);
     }
   },
 );

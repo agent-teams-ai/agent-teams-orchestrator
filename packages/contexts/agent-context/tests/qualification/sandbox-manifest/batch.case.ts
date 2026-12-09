@@ -62,7 +62,21 @@ await test("installed batch Host preserves Manifest behavior and independent opt
     assert.throws(() => checkWiring(host.preparation.composition, [wrongOrder], { declarations: host.declarations }), { code: "conformance.wiring.mismatch" });
     const first = manifest("TEST_batch_first");
     const second = { ...manifest("TEST_batch_second"), createdAt: "-1" };
-    assert.deepEqual(await host.importAll([first, first, second]), ["committed", "committed", "committed"]);
+    try {
+      assert.deepEqual(await host.importAll([first, first, second]), ["committed", "committed", "committed"]);
+    } catch (error) {
+      const cause = error !== null && typeof error === "object"
+        ? Object.getOwnPropertyDescriptor(error, "cause")?.value
+        : undefined;
+      const code = cause !== null && typeof cause === "object"
+        ? Object.getOwnPropertyDescriptor(cause, "code")?.value
+        : undefined;
+      const name = cause !== null && typeof cause === "object"
+        ? Object.getOwnPropertyDescriptor(cause, "name")?.value
+        : undefined;
+      process.stderr.write(`TEST_MANIFEST_DB_FAILURE code=${typeof code === "string" ? code : "missing"} cause=${typeof name === "string" ? name : "unknown"}\n`);
+      throw error;
+    }
     assert.deepEqual(await host.feature.api.getManifest(context, { name: first.name }), first);
     assert.deepEqual(await host.feature.api.getManifest(context, { name: second.name }), second);
     assert.deepEqual(await durableEvents(host.cluster.owner), ["TEST-batch-event-1", "TEST-batch-event-2"]);
@@ -76,7 +90,7 @@ await test("installed batch Host preserves Manifest behavior and independent opt
     assert.equal((await host.lifetime.control.close()).complete, true);
     assert.equal(liveSubscriptions(host.registration.selection), 0);
     assert.equal(host.cluster.owner.ended, true);
-    assert.equal(host.cluster.runtime.ended, true);
+    assert.equal(host.runtimePool.ended, true);
     await assert.rejects(stat(host.cluster.root), { code: "ENOENT" });
   }
 });
@@ -165,14 +179,14 @@ await test("Observation drains an aborted Manifest query before its Host release
     assert.equal(snapshot.debts.some((debt) => debt.state === "pending" && debt.path.includes("load:manifest-view/pending-query")), true);
     assert.equal(signal.aborted, true);
     assert.equal(host.cluster.owner.ended, false);
-    assert.equal(host.cluster.runtime.ended, false);
+    assert.equal(host.runtimePool.ended, false);
     assert.equal(liveSubscriptions(selection), 0);
     release.resolve(null);
     assert.equal((await original).complete, true);
     assert.deepEqual(finished, [value.name]);
     assert.deepEqual(results, []);
     assert.equal(host.cluster.owner.ended, true);
-    assert.equal(host.cluster.runtime.ended, true);
+    assert.equal(host.runtimePool.ended, true);
   } finally {
     release.resolve(null);
     assert.equal((await host.lifetime.control.close()).complete, true);
@@ -183,17 +197,24 @@ await test("Observation drains an aborted Manifest query before its Host release
 
 // Keep this independent of the proposed request-cancellation API. The existing
 // installed feature does not abort server SQL; Resources must drain that work.
-async function lockedManifestRead(host: Awaited<ReturnType<typeof createBatchHost>>): Promise<number> {
+async function lockedManifestRead(host: Awaited<ReturnType<typeof createBatchHost>>, blockerPid: number, name: string) {
   const deadline = performance.now() + 1500;
   while (performance.now() < deadline) {
-    const result = await host.cluster.owner.query<{ pid: number }>(
-      "SELECT pid FROM pg_stat_activity WHERE usename='test_runtime' AND state='active' AND wait_event_type='Lock' AND query=$1",
-      ["SELECT facts,fingerprint FROM agent_context.manifests WHERE tenant_id=$1 AND project_id=$2 AND name=$3"],
+    const result = await host.cluster.owner.query<{ pid: number; query: string; queryStart: string }>(
+      `SELECT activity.pid, activity.query, activity.query_start::text AS "queryStart"
+       FROM pg_stat_activity AS activity JOIN pg_locks AS lock ON lock.pid=activity.pid
+       WHERE activity.usename='test_runtime' AND activity.state='active' AND activity.wait_event_type='Lock'
+         AND lock.locktype='relation' AND lock.relation='agent_context.manifests'::regclass
+         AND lock.mode='AccessShareLock' AND NOT lock.granted
+         AND $1::integer=ANY(pg_blocking_pids(activity.pid))`,
+      [blockerPid],
     );
     if (result.rows.length === 1) {
       const row = result.rows[0];
       assert.ok(row);
-      return row.pid;
+      assert.match(row.query, /^select\b/iu);
+      assert.ok(row.query.includes(name), "The waiting ORM read must select the exact fixture Manifest");
+      return { pid: row.pid, queryStart: row.queryStart };
     }
     await new Promise<void>((resolve) => { setTimeout(resolve, 10); });
   }
@@ -219,6 +240,10 @@ async function assertNativeLockedLoadDrain(): Promise<void> {
     const value = manifest("TEST_native_pending_query");
     await host.importAll([value]);
     blocker = await host.cluster.owner.connect();
+    const backend = await blocker.query<{ pid: number }>("SELECT pg_backend_pid() AS pid");
+    const blockerPid = backend.rows[0]?.pid;
+    assert.equal(typeof blockerPid, "number");
+    if (blockerPid === undefined) { assert.fail("The owned blocker has no PostgreSQL backend identity"); }
     await blocker.query("BEGIN");
     await blocker.query("LOCK TABLE agent_context.manifests IN ACCESS EXCLUSIVE MODE");
 
@@ -239,7 +264,7 @@ async function assertNativeLockedLoadDrain(): Promise<void> {
       onError: (cause) => { throw cause instanceof Error ? cause : new Error("TEST query failed", { cause }); },
     });
     const signal = await started.promise;
-    const pid = await lockedManifestRead(host);
+    const query = await lockedManifestRead(host, blockerPid, value.name);
     const original = host.lifetime.control.close();
     const snapshot = await host.lifetime.control.close({ abandon: AbortSignal.abort("TEST observer stopped waiting") });
     assert.equal(snapshot.complete, false);
@@ -248,10 +273,10 @@ async function assertNativeLockedLoadDrain(): Promise<void> {
     assert.equal(signal.aborted, true);
     assert.deepEqual(finished, []);
     assert.equal(host.cluster.owner.ended, false);
-    assert.equal(host.cluster.runtime.ended, false);
+    assert.equal(host.runtimePool.ended, false);
     assert.equal(liveSubscriptions(selection), 0);
     // The independent database witness still sees the very same active query.
-    assert.equal(await lockedManifestRead(host), pid);
+    assert.deepEqual(await lockedManifestRead(host, blockerPid, value.name), query);
 
     const held = blocker;
     blocker = undefined;
@@ -260,7 +285,7 @@ async function assertNativeLockedLoadDrain(): Promise<void> {
     assert.deepEqual(finished, [value.name]);
     assert.deepEqual(results, []);
     assert.equal(host.cluster.owner.ended, true);
-    assert.equal(host.cluster.runtime.ended, true);
+    assert.equal(host.runtimePool.ended, true);
   } finally {
     try { await releaseManifestBlocker(blocker); }
     finally {

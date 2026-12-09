@@ -38,7 +38,7 @@
     },
     {
       "path": "packages/contexts/agent-context/tests/qualification/sandbox-manifest/package.json",
-      "sha256": "c2cd4acda036f8d1b09b99f4f20ec16f25582156c0b3becbd0742c885be2a53f"
+      "sha256": "5169ce3357e2a68e2403cc4f3b944b0714a6a4c7333eae825ebb09d2cd19dd35"
     },
     {
       "path": "scripts/architecture/validate-quality-topology.ts",

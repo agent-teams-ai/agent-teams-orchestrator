@@ -654,7 +654,7 @@ Automated checks must reject:
 - feature dependency cycles inside one bounded context;
 - generic aggregate repositories or ORM entities in domain/application;
 - child-entity repositories or direct application mutation of aggregate internals;
-- JavaScript `Date`, Temporal implementation objects, Decimal, Dinero, Drizzle,
+- JavaScript `Date`, Temporal implementation objects, Decimal, Dinero, MikroORM,
   or driver types in domain/application models or public contracts;
 - integration-event schemas without complete manifests or with broker-specific
   semantics in canonical contract metadata.

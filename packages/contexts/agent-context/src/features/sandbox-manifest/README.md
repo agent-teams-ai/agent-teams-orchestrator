@@ -7,6 +7,7 @@ summary: Register and read immutable sandbox context source references with curr
 related:
   - ADR-0103
   - ADR-0121
+  - ADR-0122
   - OD-012
   - OD-043
   - domain.contexts.agent-context
@@ -46,11 +47,21 @@ contain explicit immutable facts and no persistence or transport DTO.
 
 ## Adapters and composition
 
-The Host lends a PostgreSQL pool and a separate migration pool. The feature owns
-its schema, transactions, migration and forced tenant RLS. The adapter uses the
-raw PostgreSQL contingency in
-[ADR-0052](../../../../../../docs/decisions/0052-adapter-local-drizzle-and-bounded-dialect-duplication.md).
-No provider SDK dependency enters this feature.
+The Host owns the MikroORM instance and its PostgreSQL pool for the Host
+lifetime, plus a separate elevated migration pool. The feature uses explicit
+adapter-local metadata and an operation-scoped EntityManager with transaction-
+scoped tenant RLS. The only direct-pg path is the immutable owner-role DDL
+migration; ordinary reads and writes use MikroORM under
+[ADR-0122](../../../../../../docs/decisions/0122-mikroorm-postgresql-persistence.md).
+ORM types do not enter the public feature API. No provider SDK dependency enters
+this feature.
+
+The workspace carries a declaration-only patch for
+`@mikro-orm/core@7.2.13`'s `CleanTypeConfig` mapping so strict exact-optional
+TypeScript checking accepts the published declarations. It removes
+`undefined` from the mapped optional property type; it changes no runtime or
+SQL behavior and should be removed when an upstream stable release includes the
+fix.
 
 ## Persistence and concurrency
 
@@ -74,25 +85,32 @@ capability's `agent_context` schema and remains a separately governed operation.
 
 Outbox failure rolls back the manifest. A lost COMMIT response returns safe
 `UNAVAILABLE`, discards that connection, and requires reconciliation with the same
-manifest identity and facts. The adapter does not replay an unkeyed mutation.
+manifest identity and facts. The adapter does not replay an unkeyed mutation. MikroORM 7.2.13 formats query
+values into SQL text rather than sending true PostgreSQL bind parameters; query,
+query-parameter and slow-query logging therefore remain disabled unless a
+custom logger redacts SQL text and values. This upstream limitation is
+documented in ADR-0122 and is not prepared-statement or bind-parameter support.
 Invalid stored facts fail closed. Outbox publication and production deployment
 qualification are outside this bounded implementation.
 
 ## Verification
 
 Run `RUN_CONTEXT_OBSERVATION_PG=1 pnpm --filter @agent-teams/agent-context test`
-after building the package. The typed tests own an isolated PostgreSQL 14 cluster,
-restart it, and remove only their own state. Default tests skip the explicit
-infrastructure suite when that environment flag is absent.
+after building the package. The typed tests own an isolated PostgreSQL 16 cluster,
+restart it, and remove only their own state. Each private consumer binds the exact
+locally packed tarball SHA-512 into its file lock before a frozen offline install;
+registry dependency integrities remain committed and unchanged. Default tests skip
+the explicit infrastructure suite when that environment flag is absent.
 
 | Evidence         | Executable assertion                                                                                                      |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | Unique admission | Concurrent identical seeds produce one row and one outbox intent; changed facts conflict                                  |
 | Authority        | Raw-path and undeclared payload rejection; current authorization and forced RLS; held authorization preserves entry scope |
+| Tenant reuse     | One ORM connection runs a foreign-tenant read followed by an authorized-tenant read without leaking transaction context |
 | Durability       | Actual PostgreSQL restart retains exact facts and timestamp                                                               |
 | Faults           | Outbox trigger failure rolls back; applied COMMIT with lost acknowledgement reconciles without another event              |
 
-These assertions establish the local PostgreSQL adapter behavior. Hosted deployment,
+These assertions establish the local MikroORM adapter behavior. Hosted deployment,
 public mutation Operations and broader context features remain unqualified.
 
 ### Private summary authority contract

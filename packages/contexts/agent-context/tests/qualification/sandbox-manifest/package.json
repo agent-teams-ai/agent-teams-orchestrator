@@ -12,7 +12,9 @@
     "@get-modular/observation": "catalog:foundation-test",
     "@get-modular/resources": "catalog:foundation-test",
     "effect": "catalog:foundation-test",
-    "pg": "catalog:"
+    "pg": "catalog:",
+    "@mikro-orm/core": "catalog:",
+    "@mikro-orm/postgresql": "catalog:"
   },
   "devDependencies": {
     "@types/node": "catalog:",

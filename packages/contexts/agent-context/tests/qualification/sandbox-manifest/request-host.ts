@@ -33,12 +33,14 @@ export async function createRequestHost() {
   try {
     const cluster = await lifetime.resources.setup({
       name: "postgres", setup: ownedPostgres,
-      cleanup: (owned) => owned.stop([owned.owner, owned.runtime]),
+      cleanup: (owned) => owned.stop(),
     });
+    const orm = await cluster.createRuntimeOrm();
+    const runtimePool = await orm.em.getConnection().getNativeClient();
     const outcome = await preparation.prepared.run({
       scope: lifetime.resources,
       inputs: { connections: {
-        [RuntimeDatabase.id]: cluster.runtime, [MigrationDatabase.id]: cluster.owner,
+        [RuntimeDatabase.id]: orm, [MigrationDatabase.id]: cluster.owner,
         [Authorization.id]: { async assertAuthorized() {} },
       } },
     });
@@ -50,7 +52,7 @@ export async function createRequestHost() {
     return {
       preparation, declarations: [...entriesOf(modules).map((entry) => entry.declaration), connections.declaration],
       feature: outcome.roots.manifest, registration: outcome.roots.registration,
-      cluster, lifetime, reports, sessions,
+      cluster, runtimePool, lifetime, reports, sessions,
       accept: async (request: { readonly id: string; readonly manifest: SandboxManifest }) => {
         assert.equal(sessions.has(request.id), false);
         const session = lifetime.resources.child({ name: request.id });

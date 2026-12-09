@@ -3,6 +3,7 @@ import type { ReadonlyStore } from "@get-modular/observation";
 import type { ManifestAuthorization, ManifestRequestContext, SandboxManifest } from "@agent-teams/agent-context/api";
 import type { SandboxManifestFeature } from "@agent-teams/agent-context/module";
 import type { Pool } from "pg";
+import type { MikroORM } from "@mikro-orm/postgresql";
 
 export const owner = { authority: "orchestrator-test", path: ["agent-context", "sandbox-manifest"] };
 
@@ -19,7 +20,7 @@ export interface Registration {
   readonly select: (name: string) => void;
 }
 
-export const RuntimeDatabase = defineContract<Pool>()({ id: "test-manifest/runtime-database", revision: 1 });
+export const RuntimeDatabase = defineContract<MikroORM>()({ id: "test-manifest/runtime-database", revision: 1 });
 export const MigrationDatabase = defineContract<Pool>()({ id: "test-manifest/migration-database", revision: 1 });
 export const Authorization = defineContract<ManifestAuthorization>()({ id: "test-manifest/authorization", revision: 1 });
 export const EventIds = defineContract<{ readonly next: () => string }>()({ id: "test-manifest/event-ids", revision: 1 });

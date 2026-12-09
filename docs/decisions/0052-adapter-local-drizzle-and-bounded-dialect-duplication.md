@@ -1,8 +1,9 @@
 ---
 id: ADR-0052
 type: adr
-status: accepted
-superseded_by: []
+status: superseded
+superseded_by:
+  - ADR-0122
 supersedes: []
 owner: platform/persistence
 summary: Use adapter-local Drizzle by default while keeping only irreducible SQLite and PostgreSQL behavior separate.

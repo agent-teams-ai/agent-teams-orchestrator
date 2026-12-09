@@ -149,6 +149,7 @@ async function fixture(
     for (const name of [
       "package.json",
       "pnpm-workspace.yaml",
+      "patches/@mikro-orm__core@7.2.13.patch",
       "foundation.config.yaml",
       "architecture/feature-module-standard-profile.json",
       "architecture/package-catalog.yaml",
@@ -167,6 +168,8 @@ async function fixture(
       ...strings(topology["sourceRoots"]),
       ...strings(topology["testRoots"]),
       ...strings(topology["sourceRoots"]).map((moduleSourceRoot) => `${dirname(moduleSourceRoot)}/tsconfig.json`),
+      // The isolated typed gate must use the same test project as the real workspace.
+      "packages/contexts/agent-context/tsconfig.test.json",
     ].filter((candidate, index, names) => names.indexOf(candidate) === index)) {
       const source = await safeRepositorySource(sourceRoot, name);
       const destination = canonicalRelativePath(destinationRoot, name, "Fixture destination path");
@@ -378,7 +381,7 @@ test("adoption pins the installed Foundation and Docs adapter", async () => {
   const pkg = await readJson(repositoryRoot, "package.json");
   const dependencies = record(pkg["devDependencies"]);
   assert.equal(dependencies["@agent-teams/engineering-foundation"], "4.2.2");
-  assert.equal(dependencies["@agent-teams/feature-module-standard"], "0.4.3");
+  assert.equal(dependencies["@agent-teams/feature-module-standard"], "0.4.10");
   assert.equal(dependencies["stack-toolchain"], "0.3.1");
   assert.equal(foundation["version"], dependencies["@agent-teams/engineering-foundation"]);
   const stack = await readJson(stackRoot, "package.json");
@@ -720,6 +723,18 @@ test("published coverage rejects missing and non-regular declared inputs", async
 
 test("installed typed gate rejects an unknown assertion bridge by default", async () => {
   await fixture(async (root) => {
+    const build = spawnSync(
+      "pnpm",
+      ["--filter", "@agent-teams/agent-context", "build"],
+      { cwd: repositoryRoot, encoding: "utf8", timeout: 180_000 },
+    );
+    assert.equal(build.error, undefined, build.stderr);
+    assert.equal(build.status, 0, `${build.stdout}${build.stderr}`);
+    await cp(
+      join(repositoryRoot, "packages/contexts/agent-context/dist"),
+      join(root, "packages/contexts/agent-context/dist"),
+      { recursive: true },
+    );
     for (const name of ["pnpm-lock.yaml", "tsconfig.json"]) {
       await cp(join(repositoryRoot, name), join(root, name));
     }
@@ -748,7 +763,27 @@ test("installed typed gate rejects an unknown assertion bridge by default", asyn
       });
     const baseline = runTyped();
     assert.equal(baseline.error, undefined, baseline.stderr);
-    assert.equal(baseline.status, 0, `${baseline.stdout}${baseline.stderr}`);
+    let baselineMessage = `${baseline.stdout}${baseline.stderr}`;
+    if (baseline.status !== 0) {
+      const report = record(JSON.parse(baseline.stdout));
+      const capabilities = records(report["capabilities"]);
+      const diagnostics = capabilities.flatMap((value) => {
+        const raw = record(value)["diagnostics"];
+        return Array.isArray(raw) ? raw.filter(isRecord) : [];
+      });
+      baselineMessage = JSON.stringify(diagnostics.slice(0, 5).map((diagnostic) => {
+        const subject = diagnostic["subject"];
+        if (typeof subject !== "string") {
+          return subject;
+        }
+        const path = subject.slice(0, subject.lastIndexOf(":"));
+        return {
+          file: path.slice(path.lastIndexOf("/") + 1),
+          rule: subject.slice(subject.lastIndexOf(":") + 1),
+        };
+      }));
+    }
+    assert.equal(baseline.status, 0, baselineMessage);
     await writeFile(
       join(root, source),
       `${original}\nexport const unsafeBridge = ('unchecked' as unknown) as { value: string };\n`,

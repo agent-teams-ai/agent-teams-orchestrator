@@ -83,8 +83,30 @@ export async function measureNestedGrowth(input: {
     && stages.every((stage, index) => stage.stage === expectedStages[index]);
   const passed = failure === undefined && active === undefined && completion.worker?.code === 0 && completion.custodyQualified
     && report["status"] === "passed" && completeStages && supervision.wallMs <= caps.whole;
-  await writeRecord(join(directory, "result.json"), { status: passed ? "passed" : "failed",
-    expectedStages, completeStages, report, supervision });
-  assert.ok(passed, `Nested growth failed; original attempt retained at ${directory}`);
+  const failureContext = {
+    reportKeys: Object.keys(report),
+    reportStatus: report["status"],
+    reportFailure: report["failure"],
+    supervision,
+    expectedStages,
+    observedStages: stages.map(({ stage, kind, wallMs }) => ({
+      stage,
+      kind,
+      wallMs: Math.round(wallMs),
+    })),
+    completeStages,
+  };
+  await writeRecord(join(directory, "result.json"), {
+    status: passed ? "passed" : "failed",
+    expectedStages,
+    completeStages,
+    report,
+    supervision,
+    failureContext,
+  });
+  assert.ok(
+    passed,
+    `Nested growth failed; original attempt retained at ${directory}; ${JSON.stringify(failureContext)}`,
+  );
   return { directory, report, supervision };
 }

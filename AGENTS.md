@@ -1,7 +1,11 @@
 # Agent Navigation and Guardrails
 
+**Live-update-first:** before applicable module design, implementation or review, read the [organization rule and maintained executable examples](https://github.com/agent-teams-ai/.github/blob/main/docs/engineering-quality-standard.md#live-update-first-start-here). Check the current example sources and qualification status before copying them; use LMU only for qualified target profiles and keep any temporary fallback explicit in the owning plan/ADR.
+
 This file routes coding agents to canonical project knowledge. It is not a second
 copy of the architecture.
+
+For new or materially changed launch paths for finite external commands in maintained JS/TS code, follow the [shared node-or-bun rule](https://github.com/agent-teams-ai/.github/blob/main/docs/development-tools.md#node-or-bun-process-execution): use node-or-bun directly or an existing qualified runner that delegates the actual launch to it. A runner is qualified only if it preserves bounded stdout/stderr, timeout/cancellation and direct-child cleanup semantics, has real-process consumer tests on the target runtime, and does not reimplement those mechanisms. Select the Node/Bun adapter explicitly at the existing entrypoint; never autodetect. Exceptions are limited to capabilities outside the current contract (PTY, interactive stdin, live streaming, supervision, detached descendants/process-tree control, OS-specific or Electron/Host lifecycle); record the exact gap and existing owner. Develop reusable gaps upstream. Preserve existing Host custody, native qualification and trusted CI authority. Do not migrate unrelated code.
 
 ## Fast start
 
@@ -97,7 +101,7 @@ before a high-cost boundary violation.
   consumer-owned port plus ACL. Never deep-import another context or write its
   tables.
 - NATS, Temporal, AR, PostgreSQL, Electron, HTTP, provider SDKs, Dapr, and
-  Drizzle remain adapters or composition concerns. Get Modular imports and
+  MikroORM remain adapters or composition concerns. Get Modular imports and
   descriptors remain in composition and tests.
 - Public transport models, integration events, domain events, application models,
   and provider contracts are separate surfaces. See
@@ -345,3 +349,19 @@ Apply it with this repository's instructions, accepted decisions and local
 adoption profiles. This reference does not change pinned architecture contracts
 or certify existing code as conformant.
 <!-- agent-teams:quality-standard:end -->
+
+## Required persistence stack
+
+Follow the organization [MikroORM-first rule](https://github.com/agent-teams-ai/.github/blob/main/docs/backend-stack.md#orm-first-persistence-and-direct-driver-exceptions)
+and its [stable family and qualification evidence](https://github.com/agent-teams-ai/.github/blob/main/docs/backend-stack-versions.md#mikroorm--selected-stable-orm).
+**All new TypeScript/PostgreSQL application persistence uses MikroORM**, not
+Drizzle, Prisma, TypeORM, a standalone query builder or direct pg CRUD.
+Qualify and pin the newest compatible stable package family. Keep ORM types
+and explicit metadata inside the owning persistence adapter, with an
+operation-scoped EntityManager and Host-owned connections. Existing legacy
+adapters remain for essential maintenance only until their qualified
+replacement; do not expand them or broaden source-policy permissions for new
+features. Direct driver operations require a narrow owner-approved exception
+with evidence and an exit condition. Follow [adoption issue #161](https://github.com/agent-teams-ai/agent-teams-orchestrator/issues/161).
+Preserve migrations, ports, behavior and required tests. No unrelated implementation
+or toolchain upgrades are authorized by this instruction.
