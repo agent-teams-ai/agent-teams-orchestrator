@@ -322,7 +322,7 @@ See the [harness review](../research/shared-research-integration-plan.md#native-
 medium confidence in the risk, no observed production regression. OODA here
 is a cross-owner collaboration model, not a second inference loop. The
 existing no-op, coalescing, bounded fan-out, fairness, durable identity and
-required activation/resume evidence are positive counterevidence.
+required activation/resume evidence are positive contrary evidence.
 
 Investigate whether ordinary native model steps, reads or tool calls can
 continue within the selected grant/profile without a fresh external

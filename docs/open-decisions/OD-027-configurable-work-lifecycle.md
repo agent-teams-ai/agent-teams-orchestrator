@@ -235,7 +235,7 @@ integration for an artifact that has not been integrated.
 
 The [harness review](../research/shared-research-integration-plan.md#native-harness-calibration-review-2026-12-09) distinguishes acceptance checks from model-level
 verification rituals. ADR-0072 already has a synchronous path and typed,
-pinned completion plans; that is counterevidence to a claim that all Work
+pinned completion plans; that is contrary evidence to a claim that all Work
 requires repeated model review.
 
 Risk 6/10, medium confidence, conditional on default configuration: a
