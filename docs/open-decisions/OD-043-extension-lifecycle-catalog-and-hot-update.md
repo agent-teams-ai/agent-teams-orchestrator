@@ -547,6 +547,93 @@ the common foundation gate. ADR-0121 records the three owner selections;
 remaining implementation contracts and gates still apply before dependent
 production code. Selection and estimates are not executed E2E or release evidence.
 
+#### Bounded admission delta for the manifest-summary receiver (proposed)
+
+Preparation recorded on 2026-12-09. The recommended next increment completes
+the owning contract and authority binding, then implements the receiver and
+O3/O4 together, then qualifies actual native and client behavior. ADR-0121's
+six fields and byte limits, single active Linux x64 Host and action-bound human
+confirmation remain selected. This packet proposes the missing implementation
+inputs; it does not pass a readiness gate or expand ADR-0103 admission.
+
+At [source `bf8b5f6`](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/bf8b5f672dbf5723d411753d03d587039a962201/packages/contexts/agent-context/src/features/sandbox-manifest/application/create-manifest-api.ts),
+the existing read captures tenant/project/principal and the canonical manifest
+name before authorization. Its `Promise<void>` authorization port supplies no
+production trusted-invocation evidence. The
+[private authority candidate at that source](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/bf8b5f672dbf5723d411753d03d587039a962201/packages/contexts/agent-context/tests/features/sandbox-manifest/summary-authority-candidate.ts)
+uses synthetic observations and clock ticks. Reuse its rejecting cases, without
+promoting those shapes to a provider wire contract or creating another model.
+
+The narrow owning record must fill these mappings before dependent production
+implementation. These are semantic obligations, not new public field names:
+
+| Missing binding | Trusted producer and consuming owner | Required receiving behavior |
+| --- | --- | --- |
+| Invocation and live receiver | The authenticated inbound adapter supplies the original invocation, actor and subject, client, receiver and request deadline to Agent Context, with their explicitly qualified relationship or delegation policy. | Capture once; public payload changes cannot replace identity. Unsupported actor/subject relationships refuse, and a closed or expired original request receives no later summary. Human presence for protected changes does not make every `context.read` human-only. |
+| Target and source identity | The selected Host's authenticated Target binding and configured authority adapter supply Target identity, authority realm/incarnation and source incarnation. | Compare the same trusted binding before read and disclosure; reject foreign or predecessor evidence. Frontend Target generation, runtime generation, head revision and owner epoch remain distinct. |
+| Canonical resource and current right | Agent Context resolves the exact manifest and Tenant/Project. The existing authority owner supplies principal/scope binding, membership period, grant and policy revisions plus matching projection evidence. | Require current `context.read` for that exact resource, matching source/projection facts and final source observation. Denied, unavailable or indeterminate authority discloses nothing; no new grant store or positive allow cache. |
+| Human action proof | An OD-012-owned presence adapter must supply proof from a qualified interactive mechanism for the reviewed action, executable closure, Target and scope. | Verify original expiry and action binding for activation, each executable version and widening. Replaying proof for another action/candidate/scope refuses; Identity D3 or a UI click alone is insufficient. |
+| Freshness and clocks | OD-012 and the consuming receiver select the provider's clock/observation contract and explicit proof-age, read-age, final-observation-to-disclosure and clock-skew bounds. | Preserve original proof expiry across delayed delivery; reject missing parameters, stale evidence or an unsupported clock relation. No numerical default is supplied by this packet. |
+| Publication and admission | The one O3/O4 technical owner binds installation/source/enablement, expected head and original attempt/payload to its durable receipt. | New invocation stays closed during uncertain mutation and restart until original receipt and current owner/head/enablement reconcile. A newer head alone cannot resolve an old attempt. |
+
+The provider API/SPI and wire version, authenticated actor/subject relationship
+and Target-to-authority mapping, presence issuer/verification and single-use/replay
+contract, clock representation,
+and numerical freshness/skew values are **unfilled owning inputs**. The existing
+Task-read I1 candidate does not fill them for `context.read`. Record their exact
+owner contract, version and applicable evidence here before seeking scoped
+implementation admission; do not infer them from a successful synthetic case.
+The same configured provider remains authoritative on refusal or outage.
+
+Architecture/composition must reconcile the already proposed
+`apps/orchestrator-server/src/features/extension-installation/` slots with the
+thin-app FMS boundary. Use one owner-local MikroORM persistence adapter and
+owned migration for the proposed installation/head/attempt records. Its protected
+transaction commits the head and original receipt with the complete
+`PublicationRequest` binding; matching replay returns that receipt and changed
+payload conflicts.
+Remote authorization, artifact evaluation and contribution work stay outside
+SQL transactions. Agent Context keeps its canonical manifest tables and the four
+private summary slots above. RAM remains a serving projection. This proposal
+adds no second installation, grant, lifecycle or recovery owner and does not
+assume that the absent store, native exclusion or role placement already exists.
+
+Use the existing acceptance corpus with these independently observable joins:
+
+| Joined case | Required evidence from the actual selected owner |
+| --- | --- |
+| Captured read and final disclosure | A literal expected six-field summary uses the original canonical input within 4,096/2,048 bytes. Mutating caller data, revoking the right or closing the request while work is held produces no forbidden output. |
+| Authority, presence and time | Foreign Target/incarnation/resource/actor/client and changed proof action/candidate refuse. Boundary cases at the selected expiry, age and skew limits refuse as specified; missing configuration fails closed. |
+| Useful replacement | Verified installed B serves a new request while held A may finish only its original still-authorized live request. A cannot answer B's request or replace B's exact registration; unrelated work and the source manifest remain intact. |
+| Original durable receipt | Real PostgreSQL commit-before-lost-reply returns the original receipt on matching lookup/replay; changed payload has no new effect. Missing receipt keeps admission closed and preserves the unknown original attempt. |
+| Disable, restart and exclusion | Disable/remove during uncertainty and actual restart cannot resurrect the contribution. Duplicate native owners and delayed old-backend publication refuse; exact original drain, cleanup debt and borrowed owners remain observable. |
+| Product clients | O7 supplies the versioned protected calls and stale/unknown-result semantics to the existing Frontend owner. Actual Browser and native Desktop paths qualify their own Target binding and continuity; another Node/Chromium fixture does not close LMU J. |
+
+The strongest remaining integration risk is a correct summary/final-authority
+model joined to no durable publication owner: lose the commit reply, then
+disable and restart. The real receiver must stay closed until the original
+receipt and current enablement agree. Qualify that join through installed
+EF/GM/LMU exports and the selected role, without copying the TEST Host or updater.
+The applicable common foundation and first-materialization gates remain required.
+
+The recommended sequence is contract/authority binding, integrated receiver and
+O3/O4 implementation after scoped admission, then native and actual UI evidence.
+A staged authority-first implementation may separate review and deployment once
+admitted; it still requires the same joined evidence and provides no earlier
+product/J completion. Both sequences retain the same profile and owners.
+
+Use the existing non-additive estimates: summary 150–300 production/integration
+LOC and 200–400 test LOC, complexity 3/10; presence adapter 200–400 and 400–800,
+complexity 4/10; single-owner O3/O4 1,400–2,400 and 2,200–4,000, complexity 6/10.
+Their existing 2–4, 3–6 and 15–28 engineer-day ranges assume qualified
+prerequisites and one experienced engineer. Expected reliability is 8/10 within
+this fixed profile, integration fitness confidence 7/10 and estimate confidence
+3/10; these are planning judgments. Do not add these rows to their earlier
+copies or sum overlapping work. Exclude provider/presence production mechanisms,
+frontend implementation, native distribution/deployment, common foundation,
+generated/vendor code and documentation. This preparation changes zero runtime
+or test LOC; its review does not accept the unfilled inputs or qualify execution.
+
 #### Private durable-store experiment
 
 The disposable [PostgreSQL store](../../scripts/research/od043/store/postgres.ts)
