@@ -934,6 +934,57 @@ or gated benchmark described in a paper is not a reusable test fixture.
   turn historical targets into an overhead claim. Library reuse and
   model behavior are independent evaluation dimensions.
 
+### Native harness cost and actual ordinary-profile evidence
+
+The [coding harness cost study](https://arxiv.org/abs/2612.05657v1)
+(3 December 2026) compares eight models and three widely used coding
+harnesses across four public task sets. It reports material cost differences
+from repeated input context, unused tool schemas and optional delegation.
+Earlier compaction can also worsen results. Some native permission checks
+are bypassed in the experiments, and security and real interactive sessions
+are not evaluated. This strengthens NH-05/06/08/09/11/12 as cost and
+quality questions, not as evidence for replacing native harnesses or
+weakening execution controls. No statistically detectable difference is
+not proof of equivalence. Use a matched model, release, access route and
+effective permissions; distinguish direct provider APIs from translated ones.
+
+For NH-01/02/13, the [actual Runtime source follow-up](https://github.com/agent-teams-ai/agent-runtime/blob/8dfd3c966aa9e17137f727bc1d865044536eb41c/docs/spikes/shared-research-integration-plan.md#deeper-ordinary-execution-and-coding-evidence-2026-12-09)
+adds evidence beyond the earlier experimental Claude profile. The current
+ordinary Codex route fixes a model and excludes listed native features,
+starts an ephemeral thread and bounds the monotonic execution deadline to
+at most 45 seconds, further limited by the remaining grant time minus
+the closing margin. Preparation and startup affect the available time.
+These are deliberately selected ADR-0090 profile limits, not a universal
+V3 ceiling, a measured production regression or a claim about what the
+model sees. One protocol turn may contain many model and tool exchanges.
+The Runtime note also identifies one passive token-usage notification
+branch that does not publish a usage fact; do not infer absence of all
+other usage paths or calculate remaining quota from that branch.
+
+When comparing actual consumer behavior, distinguish three costs: the
+native harness's model calls, additional model-facing guidance and
+context supplied by our integration, and non-model infrastructure
+costs (storage, transport, module activation and custody). Measure
+input, output, cache use, child calls, tool time, failed attempts and
+elapsed execution separately where observable. One extra durable write
+does not imply another model call. Lower prompt cost does not prove
+lower infrastructure cost. Keep task correctness, execution correctness
+and requested product usefulness separate; a cheaper run that violates
+a hard invariant cannot win.
+
+Extend the existing evaluation sequence with a dependent series of
+changes to the agent's own earlier code, as suggested by
+[Multi-step software engineering](https://arxiv.org/abs/2611.07166),
+and independently assess the delivered artifact in clean state. This
+helps distinguish a short successful patch from maintainable results,
+continuation and handoff. Reuse current benchmark studies and independent
+consumer fixtures rather than build another evaluation service. A
+deterministic provider double can validate the technical request,
+output and stop boundaries before any paid comparison. It cannot
+establish model intelligence. No live campaign or profile change is
+authorized. The existing thirteen-risk matrix and Foundation-first
+direction remain unchanged.
+
 ### Concrete evidence order before spending on models
 
 Use the previous risk matrix and existing qualification owners. These
