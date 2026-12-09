@@ -526,9 +526,11 @@ In particular, its 1,000 sandboxes are not our fleet capacity evidence.
   models but little booster effect. This is independent exploratory evidence,
   not a statistical replication: mock tools, 16 tickets, one trial per
   condition, all-perfect baselines and token counts rather than matched
-  monetary costs. The reviewer prompt itself caused failures. Do not infer
+  monetary costs. The reviewer prompt itself caused failures; the author discloses vendor
+  ambassador affiliations. The booster comparison lacks the refund-history
+  tool that explained the original effect. Do not infer
   that all checks or emphatic instructions are harmful.
-- [Freehand](https://arxiv.org/abs/2612.02442) and its
+- [Freehand](https://arxiv.org/abs/2612.02442v1) and its
   [public implementation](https://github.com/microsoft/FreeHand) compare a
   minimal shell/memory/meter harness against several native ones. Reported
   frontier-model gains reverse for some weaker models; the reference explicitly
@@ -537,10 +539,13 @@ In particular, its 1,000 sandboxes are not our fleet capacity evidence.
   This strengthens the case for testing model/profile-specific cognitive
   scaffolding (NH-01/02/05/06/08/10/12), not replacing our permission,
   custody, lifecycle or orchestration platform with a minimal harness.
-- [Scaling Agent Systems](https://arxiv.org/abs/2512.08296) compares five
-  topologies under controlled budgets in 180 configurations; parallelizable
-  tasks benefited, sequential tasks often degraded, and communication
-  topology affected error propagation. Its thresholds are workload-specific,
+- [Scaling Agent Systems](https://arxiv.org/abs/2512.08296v3) compares five
+  topologies under controlled budgets in 260 configurations across six
+  benchmarks (revision 3, 2026-04-08; earlier revisions had a smaller
+  corpus). Decomposable tasks benefited, sequential tasks often degraded,
+  and coordination affected error propagation. Its reported cross-validated
+  fit is modest (R-squared 0.373), so this is not a reliable universal
+  scheduler or predictor of coding-team size. Its thresholds are workload-specific,
   not a rule for our coding tasks. [MAST](https://papers.nips.cc/paper_files/paper/2025/hash/b1041e52d3be19f0a9bc491657488e4a-Abstract-Datasets_and_Benchmarks_Track.html)
   identifies specification, inter-agent alignment and verification/termination
   failures. [Communication failure study](https://arxiv.org/abs/2610.32060)
@@ -548,12 +553,24 @@ In particular, its 1,000 sandboxes are not our fleet capacity evidence.
   trajectories, not a population failure rate. These support configurable
   topology, useful independent checks and bounded feedback (NH-04/05/09/11),
   not automatic maximum parallelism or consensus by vote.
-- [Harness Sensitivity Audit](https://arxiv.org/abs/2612.06911), a recent
+- [Harness Sensitivity Audit](https://arxiv.org/abs/2612.06911v1), a recent
   preprint, examines one-setting changes and unchanged-harness reruns across
   models; tool decoys, ambiguous empty results and targeted re-query rules
   have heterogeneous effects. This is a direct counterexample to removing
   all retry/verification guidance. It strengthens NH-05/08/09/12/13 as
   evaluation questions, not as measured defects in Agent Teams.
+
+- [Harness Squared](https://arxiv.org/abs/2610.14224v1) and its
+  [reference implementation](https://github.com/google-research/harness2)
+  report task-level and cross-task improvement of editable harness components,
+  including for non-frontier profiles. This is evidence against a universal
+  rule of removing structure. The reference warns that executor network
+  access is unrestricted and Codex sandboxing is disabled; benchmark rubrics
+  may be discoverable. Treat those results as a research input, not a
+  security-equivalent baseline. An adaptive harness that can propose better
+  guidance is interesting; allowing its editor to change grants, hard limits,
+  canonical policy or executing artifacts would cross our existing boundaries.
+  See the closing local follow-through for a bounded comparison.
 
 ### Pass 3 — Current source, accepted authority and scope
 
@@ -784,3 +801,45 @@ multi-agent workflow, broad provider allowlist or quota authority is selected.
 The next action is to inspect and select a bounded applicable evidence
 campaign when the owning slice and approved resources permit it. Local
 source reviews and this document are not executed E2E or live-model results.
+
+### Local follow-through and decision records
+
+This is the handoff for owner review, not a new implementation program.
+Keep the accepted Foundation-first sequence and existing owners. The
+initial ten-pass risk matrix remains the single disposition list. Do not
+create thirteen features or new issue trackers simply because it has
+thirteen rows.
+
+| Evidence packet | Existing review route | Smallest decision-worthy observation |
+| --- | --- | --- |
+| Native capabilities, guidance, resource visibility (NH-01/02/03) | Runtime program and OD-024/026 | Exact selected launch/profile, effective capabilities and provider-specific control/usage semantics. Identify a real missing useful behavior separately from a deliberate restriction. Run the existing negative authorization and effect fixtures before considering any change. |
+| Actual context and tool surface (NH-04/06/08/12/13) | OD-028/033/052/053 and Runtime | Trace an admitted stable task and a changed task through existing boundaries; distinguish required from optional context, count additional model/tool calls, and inspect safe diagnostics and provenance. Record unsupported routes instead of inventing an implementation. |
+| Quality and coordination (NH-05/09/10/11) | OD-027/055, ADR-0072/0101 and shared research | Match native versus admitted compositions on paired tasks, then isolate a single optional planning, delegation or review intervention. Preserve exact completion evidence, real limits and explicitly selected workflow. |
+| Ecosystem and feedback speed (NH-07) | Existing qualification and Foundation-first plans | Measure time to useful evidence, cold and warm launch components, durable overhead and independent consumer reuse separately. Do not treat number of packages or accepted boundaries as evidence of waste. |
+
+For each packet, record the exact inspected revision and launch/configuration
+path, evidence kind (source, synthetic fixture, real provider or production),
+counterevidence, an observed failing case if one exists, and the smallest
+candidate comparison. A hypothesis with no observed failure remains open.
+A measured trade-off may justify existing behavior; a stronger safety or
+durability guarantee is not a regression merely because it costs resources.
+Only the appropriate owner can select a change after reviewing results.
+
+The original article also offers `/doctor prompt-audit`, `/claude-api prompt-audit`
+and `/claude-api harness-audit`. They can be considered optional advisory
+checks on disposable, sanitized input with an explicitly selected tool version
+and authorized account. They were not run here. Their recommendations are
+not independent tests or new policy and must not be applied automatically
+to repository AGENTS files, accepted ADRs, secrets or live deployments.
+
+For model-specific or adaptive guidance, first inspect the existing
+extension, module release and authority mechanisms. If useful, compare
+an unchanged harness, a reviewed static edit and an advisory proposed edit
+on the same held-out task corpus, including the edit/probe cost, stale
+versions and rejected proposals. Keep proposals separate from activation.
+An agent cannot grant itself a capability, alter required policy, change
+its live execution version or turn its own suggestion into authoritative
+memory. Reuse existing owner-local review and rollback; do not introduce a
+self-modifying production harness, new adaptive service or second lifecycle
+owner. The question belongs to the existing NH-05/07/12 evaluation and
+OD-043/052/053 review routes, not a new mandatory capability.

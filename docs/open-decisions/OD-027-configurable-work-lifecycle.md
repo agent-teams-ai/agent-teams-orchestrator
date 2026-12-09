@@ -256,7 +256,7 @@ authority policies. Keep a persisted, revision-bound failure/result separate
 from agent confidence, and do not treat tool or turn completion as Work
 completion.
 
-The follow-up [Harness Sensitivity Audit](https://arxiv.org/abs/2612.06911)
+The follow-up [Harness Sensitivity Audit](https://arxiv.org/abs/2612.06911v1)
 also suggests a targeted re-query rule can help under transient empty tool
 results, whereas redundant unchanged verification may hurt. Distinguish
 proven not-sent, explicit failure, unknown effect and success; do not abolish

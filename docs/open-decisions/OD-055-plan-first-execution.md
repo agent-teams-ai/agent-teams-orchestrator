@@ -83,7 +83,7 @@ tokens and completed Work. Prefer existing Work/artifact/approval ownership
 unless a concrete unsupported guarantee requires more. The alternatives
 below remain open; this annotation selects no lifecycle, default or ADR.
 
-Further review: [Scaling Agent Systems](https://arxiv.org/abs/2512.08296)
+Further review: [Scaling Agent Systems](https://arxiv.org/abs/2512.08296v3)
 suggests planning/delegation benefits depend on task dependencies and
 aggregate budgets; provider-native dynamic workflows also deliberately
 structure certain work. Test dependent versus independent tasks, stale
