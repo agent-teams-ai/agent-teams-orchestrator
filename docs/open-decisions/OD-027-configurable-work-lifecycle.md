@@ -231,6 +231,31 @@ explicit authorized reopening under ADR-0072. Invalidate only a guarantee the
 completion plan actually promises; none of these options may report successful
 integration for an artifact that has not been integrated.
 
+### Open research: verification effort and configurable process (2026-12-09)
+
+The [harness review](../research/shared-research-integration-plan.md#native-harness-calibration-review-2026-12-09) distinguishes acceptance checks from model-level
+verification rituals. ADR-0072 already has a synchronous path and typed,
+pinned completion plans; that is counterevidence to a claim that all Work
+requires repeated model review.
+
+Risk 6/10, medium confidence, conditional on default configuration: a
+preset that unconditionally adds a reviewer after every intermediate step,
+repeats unchanged checks, forces delegation or demands a fixed number of
+LLM rounds may add cost and latency without detecting new defects. Conversely,
+a strong model's self-assessment cannot replace independent evidence,
+mandatory approvals or deterministic checks of a specific artifact.
+
+Compare simple completion, final independent review and risk-triggered
+intermediate review on the same task/artifact and model. Count marginal
+defects caught, false acceptance, false rejection, rework, reviewer calls,
+elapsed time and cost. Include a deliberately wrong artifact, changed target
+revision and a failed test. Bound retries and return concrete failing evidence
+to the agent. No fixed universal round count or new reviewer service is
+selected; respect user-configured review, branch protection and existing
+authority policies. Keep a persisted, revision-bound failure/result separate
+from agent confidence, and do not treat tool or turn completion as Work
+completion.
+
 ## Transition and automation draft
 
 ```text

@@ -405,3 +405,86 @@ not executed E2E results or a requirement to implement every capability at once.
 Use the existing owner records for any later decision and qualification. The
 accepted Runtime ownership, event contracts, Temporal selection and service-role
 boundaries remain the baseline; no replacement is selected by this comparison.
+## Native harness calibration review (2026-12-09)
+
+**AI-assisted source review; advisory, not an accepted decision or completed
+evaluation.** Owner requested a critical review and annotations for later
+local implementation. Preserve the large, reusable, foundation-first ecosystem
+direction; this is not a request to simplify away product or library boundaries.
+Severity is conditional impact on intended product behavior (10 = highest);
+confidence is the strength of evidence for applicability, not a measured
+probability. No production incident, live provider comparison, capacity
+measurement or approved implementation is claimed.
+
+Source: Lance Martin, [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/),
+2026-12-08. The vendor's support-ticket experiments used intentionally added
+patterns, a narrow task distribution and specific Claude models. Reported cost
+differences (~23% repeat lookup, ~89% reviewer on every tool call, ~55%
+mandatory delegation, ~11% instruction booster) are evidence for those
+comparisons only. The later mathematical proof used a different model and
+parts of an earlier proof, so the savings cannot be attributed solely to
+coordination tooling. These results justify local controlled experiments, not
+a universal default or removal of checks. The article itself retains necessary
+boundaries and hard backstops. Corroborating vendor documentation:
+[Claude SDK subagents](https://platform.claude.com/cookbook/claude-agent-sdk-01-the-chief-of-staff-agent)
+and [dynamic workflows](https://platform.claude.com/cookbook/claude-agent-sdk-08-dynamic-workflows):
+native specialization and deliberate structured execution both remain useful.
+Neither document qualifies our integration or another provider.
+
+Inspected Orchestrator main `e53033ba354cb7d312a15e2d409695b46f641e01`
+and Runtime main `7960ced3c4bd3d7d367ea42e311045c677c01ba4` on 2026-12-09.
+The current Agent Context sandbox manifest API only reads admitted manifest
+facts; it does not implement a universal prompt/compiler. The accepted
+architecture, experimental adapters, proposed tactical models and future
+qualification must not be conflated.
+
+| ID | Revised conditional risk / confidence | Source finding, counterevidence and route |
+| --- | --- | --- |
+| NH-01 | Native capability loss: 8/10 / medium | The Runtime [TEST adapter](https://github.com/agent-teams-ai/agent-runtime/blob/7960ced3c4bd3d7d367ea42e311045c677c01ba4/experiments/interactive-provider-contract/src/claude/config.ts#L32-L48) rejects broad native tool prefixes. This is deliberate isolation, not a production bug. Its own July child-effect/roster/abort tests show why removing this guard blindly is unsafe. Review eligible native scratch/planning tools separately from product Team/Task writers and effectful child operations; use the existing Runtime owner/profile and conformance. |
+| NH-02 | Resource signals: 7/10 / medium | [OD-024](../open-decisions/OD-024-usage-accounting-boundaries-and-exact-quantities.md#open-research-resource-signals-visible-to-agents-2026-12-09) owns real allowance; technical Runtime limits are distinct. Current SPI lacks explicit model-facing remaining-resource semantics, but other/native delivery may exist. Measure truthful advisory signals, premature stops and handoff; keep authoritative reservations and hard limits. |
+| NH-03 | Active-turn guidance: 7/10 / medium | [OD-026](../open-decisions/OD-026-communication-notification-and-attention.md#open-research-adaptive-delivery-and-coordination-2026-12-09) and existing Runtime session contracts; current scoped serial handoff is intentional. Test safe native steering vs next-turn fallback; never synthesize universal capability. |
+| NH-04 | Cognitive OODA overhead: 7/10 / medium | [OD-033](../open-decisions/OD-033-ooda-convergence-and-context-activation.md#open-research-calibration-of-orchestration-work-2026-12-09) already rejects a global coordinator and includes no-op suppression. Risk only if optional cognitive steps become unconditional per native step. Measure both safety and useful throughput. |
+| NH-05 | Missing comparative effectiveness evidence: 8/10 / high for inspected scope | The available plans and scoped tests establish contract behavior rather than native-vs-wrapped agent effectiveness. [Task Verification](https://github.com/agent-teams-ai/task-verification/blob/main/README.md) is experimental; live-review experiments are a different question. Absence of an observed comparison is not proof no private or other evaluation exists. Inventory existing research before running a new campaign. |
+| NH-06 | Redundant context processing: 6/10 / medium-low | [ADR-0073](../decisions/0073-separate-agent-context-bounded-context.md) explicitly keeps provider formatting, tokenization, cache and compaction in AR; [Agent Context](../domain/contexts/agent-context/README.md) admits only the sandbox manifest. Preserve the owner and provenance. Avoid transmitting an entire organization/Run history or repeatedly summarizing unchanged native session state. Compare minimal required contributions plus on-demand retrieval with broader eager delivery, under identical authorization/omission/revocation guarantees. No claim of existing giant-prompt implementation. |
+| NH-07 | Delayed empirical feedback: 5/10 / medium | The [foundation-first vision](https://github.com/agent-teams-ai/.github/blob/ced908bed7c4ef6b7f256c057b789f7e2af78c65/docs/architecture/ecosystem-vision.md#foundation-first-delivery) already calls for realistic disposable consumer fixtures and explicitly limits future prerequisites. The owner expects large-scale reuse, independent open-source consumers and a coherent ecosystem. Foundation-first is not a defect; risk is only stale cognitive assumptions or fixtures that miss real agent behavior. Use the earliest admitted thin real consumer and independent fixtures in parallel, not a duplicate prototype or bypass of foundation qualification. |
+| NH-08 | Too narrow or overlapping model tools: 6/10 / low-medium | [Extension points](../architecture/extension-points.md#mcp-and-tool-surfaces) separates runtime and product tools, without requiring a particular number of tools. Test cohesive general scratch/coordination mechanisms, discovery and progressive disclosure against task-specific tools. Canonical mutations, grants, budgets and durable effects keep typed owner commands and last-mile checks. No direct product DB access or replacement service. |
+| NH-09 | Excess review rituals: 6/10 / medium | [OD-027](../open-decisions/OD-027-configurable-work-lifecycle.md#open-research-verification-effort-and-configurable-process-2026-12-09); ADR-0072 already supports a fast path and exact completion evidence. No current mandatory per-tool LLM reviewer found. Compare optional review levels; retain independent/deterministic gates when risk or policy requires. |
+| NH-10 | Mandatory fixed planning: 5/10 / medium | [OD-055](../open-decisions/OD-055-plan-first-execution.md#open-research-avoid-prescribing-a-solution-by-default-2026-12-09) is open, not mandatory. Compare agent-chosen, explicit and risk-required plans; use existing artifacts when sufficient. |
+| NH-11 | Forced hierarchy: 2/10 / high confidence in counterevidence | [ADR-0101](../decisions/0101-run-specific-rosters-coordination-and-exclusive-agent-occupancy.md) defines an ordinary optional coordinator and peer cooperation. No defect established. Compare optional delegation, single agent and explicitly chosen teams; do not conflate product Agent occupancy with technical child execution. |
+| NH-12 | Legacy cognitive prompt scaffolding: 6/10 / low | Inspect actual product-contributed instructions, skills and tool descriptions, not repository engineering rules as if all were injected into every model. Look for scripted reasoning, duplicated prompts, blanket boosters or mandatory procedural steps that no longer improve the selected model. Retain goal, rationale, acceptance criteria, safety, user preferences and exact policy. Compare matched native effort settings and prompt ablations; do not request private reasoning traces or rely on provider names alone. |
+| NH-13 | Silent harness impediments: 6/10 / low | The article suggests a problem-reporting tool. Inspect the existing typed Runtime diagnostics, Work/Attention and failure routes first. Can an agent report an unavailable dependency, ambiguous task, repeated no-progress loop or missing capability durably without self-grant, pretending completion or spawning unbounded recovery? Prefer an existing advisory result/message route with dedupe and redaction over a new generic tool or service. |
+
+### Suggested comparative evidence, not a release requirement
+
+Use existing Engineering Research and owning qualification plans. Select a
+bounded, independently scored fixture corpus with solo fixes, larger coding
+tasks, parallelizable research/implementation, interrupted work and
+authorization/unknown-effect negatives. Compare (A) native provider, (B) same
+native harness through Runtime, (C) minimal admitted Orchestrator, (D)
+agent-selected delegation and (E) explicit workflow/review; each comparison
+must keep model/release/effort, tools, effective grants, workspace snapshot,
+task, real resource limit and scoring oracle as comparable as possible.
+Disclose incomparable capabilities and extra guarantees rather than claiming
+a faster unsafe baseline is superior. Repeat sufficiently to report variance,
+task success and critical negative failures; track tokens/spend, latency
+(including wake and handoff), useful progress, recovery, duplicated calls,
+and marginal review value. Avoid evaluating on the same model's unverified
+self-report. Change one optional intervention at a time, retain failures and
+exact evidence tuples, and re-evaluate only affected model/profile changes.
+No live account, new benchmark service, new package or implementation scope
+is authorized by this note. No automatic requalification of unrelated
+foundation mechanisms.
+
+### Disposition
+
+The earlier audit's highest scores treated experimental absences and design
+hypotheses too strongly. Revised severities above reflect the limited evidence
+and existing accepted constraints. Do not reclassify a deliberate TEST-only
+guard, open decision, or missing measurement as a confirmed production error.
+Keep the required foundation, DDD owners, process boundaries, least privilege,
+idempotency, reconciliation, completion evidence and fail-closed qualification.
+The candidate principle is to preserve native cognitive capabilities within
+each independently qualified profile and require evidence for additional
+optional cognitive control. It is a research hypothesis, not new architecture
+authority. This annotation changes no behavior or accepted ADR.
+

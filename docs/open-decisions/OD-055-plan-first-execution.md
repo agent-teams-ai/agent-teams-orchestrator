@@ -62,6 +62,27 @@ Decide:
   plan was implemented. Any completion claim uses the selected verification
   contract and exact applicable artifacts.
 
+## Open research: avoid prescribing a solution by default (2026-12-09)
+
+See the [harness review](../research/shared-research-integration-plan.md#native-harness-calibration-review-2026-12-09). Risk 5/10, medium confidence as a future
+default-selection risk, not a defect: this open decision already permits
+ordinary Work/messages and reuse of exact existing artifacts, and ADR-0101
+does not mandate a separate Run for every phase.
+
+Compare a simple authorized change with direct execution, agent-chosen
+planning, user-selected plan-first and policy-required plan-first. A plan may
+be essential for irreversible actions, expensive integration or reviewable
+scope, but should not be made mandatory for all tasks merely because a model
+once needed scripted steps. Verify that the model can choose/revise its own
+strategy within the admitted scope, while material changes respect exact
+approved revision and effect authority. Never bypass an explicit user
+requirement, required approval or existing repository/process policy.
+
+Measure quality, stale-plan conflicts, duplicated planning, elapsed time,
+tokens and completed Work. Prefer existing Work/artifact/approval ownership
+unless a concrete unsupported guarantee requires more. The alternatives
+below remain open; this annotation selects no lifecycle, default or ADR.
+
 ## Options
 
 | Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Production/integration TS LOC (P) | Test/fixture TS LOC (T) | Engineer-days |

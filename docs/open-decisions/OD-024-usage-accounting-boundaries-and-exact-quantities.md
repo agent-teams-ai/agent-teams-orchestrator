@@ -136,6 +136,41 @@ cancelled run keyed by that run and attributed to the approving person; budget,
 manual and company holds are independent
 ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/1a42829/docs/competitors/paperclip-capability-audit-2026-12-03.md#implications-and-limits)).
 
+## Open research: resource signals visible to agents (2026-12-09)
+
+The [harness review](../research/shared-research-integration-plan.md#native-harness-calibration-review-2026-12-09) raises a distinct usability and performance question,
+not a change to accounting authority or accepted limit enforcement.
+
+The existing accounting, reservations, overshoot and hard-hold semantics are
+necessary. The inspected interactive Runtime SPI has technical queue/byte/time
+bounds and usage observations, but no explicit model-facing remaining-budget
+contract. That does not prove a provider or higher-level prompt never supplies
+such information. Investigate the actual selected composition before adding
+any field or tool.
+
+- Separate remaining context window, completion/output budget, monetary
+  allowance, reserved capacity and elapsed/deadline time. None is interchangeable.
+  Distinguish measured, estimated, stale and unknown values, especially delayed
+  cumulative usage, caching, subscription quotas, child work and corrections.
+- Compare native provider parameters, a scoped on-demand resource query, and
+  compact event-driven guidance. Do not create another balance owner, a
+  periodically injected countdown, a global clock service or a second effort
+  setting when existing profile/native mechanisms suffice.
+- Soft pacing guidance can cause premature handoff even without hard
+  enforcement; an unknown or small estimate must not imply a stop, additional
+  grant or permission to overspend. Never disclose another tenant's balances,
+  secrets or commercial details to the model.
+- Evaluate identical tasks with accurate signals, absent signals and
+  deliberately stale/undersized signals, holding actual enforced limits
+  constant. Measure completion, cost, unnecessary handoffs and recovery.
+  Include budget reduction during execution and independent child accounting.
+
+Risk if neglected: 7/10, medium confidence; source-level interface gap is
+observed, user-visible harm and the appropriate mechanism are unmeasured.
+Consumption Governance retains allowance authority; Run Orchestration owns
+business deadline/continuation; Runtime owns technical bounds and native
+provider materialization. No implementation or new gate is selected here.
+
 ## Acceptance criteria
 
 - bounded contexts have distinct language, ownership, lifecycle, and consistency
