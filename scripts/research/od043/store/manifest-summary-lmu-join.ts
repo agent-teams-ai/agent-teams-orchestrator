@@ -113,10 +113,13 @@ try {
     WHERE installation_id = $1
   `, [scope.installationId, conciseSha256, initialClosure, contractId, contractRevision]);
   let canonical = await store.read();
+  assert.equal(canonical.executable.artifactDigest, conciseSha256);
+  assert.equal(canonical.executable.closureId, initialClosure);
   const toHead = () => ({ generationId: canonical.head.generationId, revision: canonical.head.revision });
   const toAuthority = () => ({ domainId, head: toHead(), basis: canonical.basis });
   const initialOwner = canonical.owner;
   let initialClosed = false;
+  let publishedCommand: ReturnType<typeof publication> | undefined;
   runtime = lmu.createUpdateRuntime({
     domainId,
     authority: {
@@ -136,6 +139,7 @@ try {
             contractRevision: request.candidate.contract.revision,
           },
         };
+        publishedCommand = command;
         const receipt = await store.publish(initialOwner, command);
         canonical = await store.read();
         if (receipt.status === "committed" || receipt.status === "rejected") {
@@ -237,6 +241,12 @@ try {
   assert.deepEqual(mismatch, { status: "refused", reason: "attempt-payload-mismatch" });
   const completion = await handle.completion;
   assert.equal(completion.publication.status, "committed");
+  assert.ok(publishedCommand !== undefined);
+  const durableReceipt = await store.lookup(publishedCommand);
+  if (durableReceipt.status !== "committed") {
+    throw new Error("The original publication receipt was not durably recoverable");
+  }
+  assert.equal(durableReceipt.head.generationId, "B");
   assert.equal(completion.adoption.status, "observed");
   const stateWithA = runtime.inspect();
   assert.equal(stateWithA.retainedPredecessors, 1);
@@ -258,9 +268,13 @@ try {
   assert.equal(final.ownershipReleased, true);
   const durable = await store.read();
   assert.equal(durable.head.generationId, "B");
+  assert.equal(durable.executable.artifactDigest, linesSha256);
+  assert.equal(durable.executable.closureId, closureId(linesSha256));
   console.log(`OD043_LMU_JOIN_RESULT ${JSON.stringify({
     profile: "private-test",
     durableHead: durable.head,
+    durableExecutableDigest: durable.executable.artifactDigest,
+    durableReceipt: durableReceipt.status,
     candidateArchives: { A: conciseSha256, B: linesSha256, contract: contractSha256 },
     oldInvocation: resultA.generationId,
     newInvocation: resultB.generationId,
