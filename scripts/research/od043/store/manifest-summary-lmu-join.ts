@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { fixture, prepared, publication } from "./fixture.ts";
+import { executable, fixture, prepared, publication } from "./fixture.ts";
 
 const consumerRoot = process.env.TEST_OD043_CONSUMER_ROOT;
 assert.ok(consumerRoot, "The installed packed consumer root is required");
@@ -61,7 +61,9 @@ interface JoinOptions {
     readonly publish: (request: PublicationRequest) => Promise<PublicationResult>;
     readonly lookup: (request: PublicationRequest) => Promise<ReceiptLookup>;
   };
-  readonly compatibility: { readonly check: (input: { readonly candidate: CandidateDescription; readonly current: { readonly domainId: string; readonly head: { readonly generationId: string; readonly revision: string }; readonly basis: string } }) => { readonly status: "compatible" } };
+  readonly compatibility: { readonly check: (input: { readonly candidate: CandidateDescription; readonly current: { readonly domainId: string; readonly head: { readonly generationId: string; readonly revision: string }; readonly basis: string } }) =>
+    | { readonly status: "compatible" }
+    | { readonly status: "refused"; readonly reason: string } };
   readonly preparation: { readonly open: (context: { readonly request: { readonly attemptId: string; readonly candidate: CandidateDescription } }) => {
     readonly prepare: () => Promise<{ readonly invoke: (context: unknown, input: ManifestSummaryInput, signal: AbortSignal) => Promise<string> }>;
     readonly close: () => Promise<{ readonly complete: true; readonly settled: true; readonly debts: readonly [] }>;
