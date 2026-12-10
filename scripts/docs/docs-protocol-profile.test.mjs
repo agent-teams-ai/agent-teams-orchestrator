@@ -234,7 +234,7 @@ test("pins current direct roots while package release-age waiting stays disabled
     "@agent-teams/docs-protocol": "0.7.1",
     "@agent-teams/docs-protocol-agent-teams": "0.11.0",
     "@agent-teams/engineering-foundation": "4.2.2",
-    "@agent-teams/feature-module-standard": "0.4.10",
+    "@agent-teams/feature-module-standard": "0.4.11",
   };
   assert.deepEqual(
     Object.fromEntries(

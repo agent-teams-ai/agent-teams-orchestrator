@@ -381,7 +381,7 @@ test("adoption pins the installed Foundation and Docs adapter", async () => {
   const pkg = await readJson(repositoryRoot, "package.json");
   const dependencies = record(pkg["devDependencies"]);
   assert.equal(dependencies["@agent-teams/engineering-foundation"], "4.2.2");
-  assert.equal(dependencies["@agent-teams/feature-module-standard"], "0.4.10");
+  assert.equal(dependencies["@agent-teams/feature-module-standard"], "0.4.11");
   assert.equal(dependencies["stack-toolchain"], "0.3.1");
   assert.equal(foundation["version"], dependencies["@agent-teams/engineering-foundation"]);
   const stack = await readJson(stackRoot, "package.json");
