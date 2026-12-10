@@ -75,6 +75,7 @@ export async function fixture() {
   }
   return {
     get pools() { return pools; },
+    createRuntimeOrm: () => postgres.createRuntimeOrm(),
     async installation(installationId: string) {
       const scope = { installationId, tenantId: "tenant-A", projectId: "project-A",
         targetId: "target-A", sourceIncarnation: "source-A" };

@@ -101,6 +101,7 @@ boundaries:
       packages:
         - "@mikro-orm/postgresql"
         - pg
+        - "@mikro-orm/postgresql"
       builtins:
         - node:assert/strict
       runtimeReferences:

@@ -250,10 +250,15 @@ try {
   if (reconciled.publication.status !== "committed") {
     throw new Error(`LMU coordinator could not reconcile the original PostgreSQL receipt: ${reconciled.publication.status}`);
   }
-  const completion = await handle.completion;
-  assert.equal(completion.publication.status, "committed");
   assert.equal(durableReceipt.head.generationId, "B");
-  assert.equal(completion.adoption.status, "observed");
+  let updateSnapshot = handle.inspect();
+  for (let attempt = 0; attempt < 250
+    && (updateSnapshot.publication.status !== "committed" || updateSnapshot.adoption.status !== "observed"); attempt += 1) {
+    await new Promise<void>(resolve => setTimeout(resolve, 20));
+    updateSnapshot = handle.inspect();
+  }
+  assert.equal(updateSnapshot.publication.status, "committed");
+  assert.equal(updateSnapshot.adoption.status, "observed");
   const stateWithA = runtime.inspect();
   assert.equal(stateWithA.retainedPredecessors, 1);
   assert.ok(stateWithA.generations.some(generation => generation.generationId === "A" && generation.retained && generation.pendingWork === 1));
@@ -266,6 +271,9 @@ try {
   assert.equal(resultA.status, "returned");
   assert.equal(resultA.generationId, "A");
   assert.equal(resultA.value, await concise.summarize(input, { signal: controller.signal }));
+  const completion = await handle.completion;
+  assert.equal(completion.publication.status, "committed");
+  assert.equal(completion.adoption.status, "observed");
   const closed = await runtime.close();
   assert.equal(closed.complete, true);
   assert.equal(initialClosed, true);
