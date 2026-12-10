@@ -807,6 +807,43 @@ required batch identity and unchanged database deadlines. It qualifies raw
 work settlement, not cancellation of the server statement or product Host
 admission.
 
+### Independent manifest-summary author qualification
+
+The [ADR-0121](../decisions/0121-first-server-manifest-summary-profile.md)
+continuation keeps its useful receiver in the existing Agent Context feature
+and its independently authored formatter candidates in
+[`manifest-summary-authors`](../../packages/contexts/agent-context/tests/qualification/manifest-summary-authors/harness/qualify.ts).
+The pure contract and the concise and line-based authors are three explicitly
+owned private TEST workspace packages. Each has its own manifest, strict project
+and public declaration entrypoint. They are development-only owners in the
+existing source-dependency model, with one containing package root and separate
+non-overlapping quality roots. Their presence does not materialize another
+production package or expose the candidate through the product API.
+
+The contract's source must equal the canonical six-field application port byte
+for byte. Each author compiles against the separately packed contract and packs
+its actual maintained source. The qualifier then removes the producer trees,
+installs the three archives into a fresh isolated consumer and performs a
+frozen offline reinstall with strict peer and engine checks. The emitted
+consumer resolves only physically installed public exports, without TypeScript
+path aliases, repository symlinks or private source imports. It exercises both
+useful formats, the selected fields, Unicode and byte limits, original
+cancellation and refusal of private package subpaths. Source, archive and lock
+hashes distinguish that observation from a later build.
+
+The ordinary owning package test invokes this qualifier. Finite compiler,
+package-manager and runtime commands use the existing `node-or-bun` process
+executor with bounded output and original cancellation. The runner preserves
+independent child test execution and requires every expected author and
+consumer completion. This does not introduce a second process runner or a
+generic plugin testing framework.
+
+These observations qualify author contracts and the unexposed receiver
+candidate. Actual LMU publication, PostgreSQL reconciliation, current product
+authority, action-bound human confirmation and stable package admission have
+their own exits in [OD-043](../open-decisions/OD-043-extension-lifecycle-catalog-and-hot-update.md).
+They cannot be inferred from a successful isolated formatting test.
+
 ### Installed nested growth tests
 
 The [private F7 qualification](composition-and-dependency-injection.md#private-installed-nested-growth-qualification)
