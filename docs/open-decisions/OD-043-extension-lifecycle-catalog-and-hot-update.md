@@ -19,6 +19,45 @@ related:
 
 # OD-043: Extension Lifecycle, Catalog, and Hot Update
 
+## Manifest summary contract continuation, 2026-12-10
+
+The owner requested completion of the remaining plugin plan after the private
+EF/LMU C6a milestone. The [shared current plan](https://github.com/agent-teams-ai/extension-foundation/blob/85db130f3ff7b217c0dc8666afc0d8df7e0cebba/docs/architecture/plugin-delivery-plan.md#remaining-c6b-execution-2026-12-10)
+owns cross-repository sequencing. This section records the product-owned
+continuation in [PR #174](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/174).
+It reuses the accepted ADR-0121 choices and does not reopen them.
+
+| Boundary | Concrete implementation | Remaining qualification or exposure condition |
+| --- | --- | --- |
+| Useful operation | Agent Context application candidate calls the canonical manifest reader and projects exactly the six accepted fields | Current trusted authority at formatter disclosure and result disclosure; original scope/signal; fixed safe errors and exact byte bounds |
+| Author contract | Pure input, original `AbortSignal` and `Promise<string>` formatter; no product/framework imports | One separately packed contract consumed by independently authored concise and line-based implementations |
+| Independent author conformance | Strict separate builds, real TGZs, producer deletion, fresh frozen consumer installation, 13 runtime assertions and four author cases | Owning repository compiler/source gates and hosted final-head execution; receipts retain their actual source/artifact/lock identities |
+| Production Host and public SPI | Existing ADR-0121 and OD-043 owner cards | Actual Target/current authority, action-bound human confirmation, durable original receipts, native exclusion, EF/GM/LMU lifecycle join and applicable product/publication exits |
+
+The narrow candidate is intentionally not re-exported through the feature or
+package API and has no transport route. Its
+[author guide](../../packages/contexts/agent-context/README.md#manifest-summary-author-candidate)
+points to the actual source and owning command. Test aliases only permit the
+repository's ordinary strict test compilation; the isolated consumer has no
+aliases and must resolve actual installed declarations. No result claims a
+running product authority or stable public release.
+
+Independent review corrected two receiver defects before publication of the
+qualified increment: protected provider error messages/causes could leak input
+after revocation, and very large strings could allocate before the byte check.
+The receiver now emits fresh fixed errors and applies cheap string bounds before
+exact encoding. The original caller-owned cancellation reason is preserved.
+Focused tests exercise these outcomes together with scope/method capture and
+the two current-authority disclosures.
+
+The proposed provider/admission packet in [Draft #172](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/172)
+remains proposed. Its concrete provider/wire/Target/presence/freshness bindings
+must be materialized at their existing owners before production exposure.
+Account/session status does not establish `context.read`, and the accepted
+human activation policy cannot be supplied by an automated TEST allow. Continue
+independent contract, persistence/join and qualification work while those real
+owner interfaces are prepared; do not treat waiting CI as an owner blocker.
+
 ## Decision required
 
 What exact catalog, installation, activation, update, drain, rollback,

@@ -30,14 +30,19 @@ export async function ownedPostgres() {
   assert.ok(original !== null && typeof original === "object");
   assert.ok("owner" in original && original.owner instanceof Pool);
   assert.ok("createDirectPool" in original && callable(original.createDirectPool));
+  assert.ok("createRuntimeOrm" in original && callable(original.createRuntimeOrm));
   assert.ok("restart" in original && callable(original.restart));
   assert.ok("stop" in original && callable(original.stop));
   const createDirectPool = original.createDirectPool;
+  const createRuntimeOrm = original.createRuntimeOrm;
   const restart = original.restart;
   const stop = original.stop;
   let current = pools(original.owner, createDirectPool.call(original));
   return {
     ...current,
+    async createRuntimeOrm(): Promise<unknown> {
+      return await createRuntimeOrm.call(original);
+    },
     async restart(): Promise<Pools> {
       const restarted = await restart.call(original);
       assert.ok(restarted !== null && typeof restarted === "object" && "owner" in restarted);
