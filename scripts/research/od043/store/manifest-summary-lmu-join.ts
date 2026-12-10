@@ -1,0 +1,246 @@
+import assert from "node:assert/strict";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { fixture, prepared, publication } from "./fixture.ts";
+
+const consumerRoot = process.env.TEST_OD043_CONSUMER_ROOT;
+assert.ok(consumerRoot, "The installed packed consumer root is required");
+const lmuEntry = join(consumerRoot, "node_modules/live-module-updates/dist/index.js");
+const conciseEntry = join(consumerRoot, "node_modules/@orchestrator-c6b/manifest-summary-concise/dist/index.js");
+const linesEntry = join(consumerRoot, "node_modules/@orchestrator-c6b/manifest-summary-lines/dist/index.js");
+interface CandidateDescription {
+  readonly generationId: string; readonly closureId: string;
+  readonly contract: { readonly id: string; readonly revision: string };
+  readonly profile: "cooperative-operation-v1";
+}
+interface PublicationRequest {
+  readonly domainId: string; readonly attemptId: string; readonly candidate: CandidateDescription;
+  readonly expectedHead: { readonly generationId: string; readonly revision: string }; readonly basis: string;
+}
+type PublicationReceipt = { readonly status: "committed"; readonly request: PublicationRequest;
+  readonly previousHead: { readonly generationId: string; readonly revision: string };
+  readonly head: { readonly generationId: string; readonly revision: string } }
+  | { readonly status: "rejected"; readonly request: PublicationRequest;
+  readonly previousHead: { readonly generationId: string; readonly revision: string }; readonly reason: string };
+type PublicationResult = PublicationReceipt | { readonly status: "refused"; readonly request: PublicationRequest; readonly reason: string } | { readonly status: "unknown" };
+type ReceiptLookup = { readonly status: "known"; readonly receipt: PublicationReceipt } | { readonly status: "unknown" };
+interface UpdateSnapshot { readonly publication: { readonly status: string }; readonly adoption: { readonly status: string } }
+interface Runtime {
+  invoke(input: ManifestSummaryInput, signal: AbortSignal): Promise<{ readonly status: string; readonly generationId?: string; readonly value?: string }>;
+  startUpdate(request: { readonly attemptId: string; readonly candidate: CandidateDescription }):
+    | { readonly status: "started" | "replayed"; readonly handle: { readonly completion: Promise<UpdateSnapshot> } }
+    | { readonly status: "refused"; readonly reason: string };
+  inspect(): { readonly closed: boolean; readonly ownershipReleased: boolean; readonly retainedPredecessors: number;
+    readonly generations: readonly { readonly generationId: string; readonly pendingWork: number; readonly retained: boolean }[] };
+  close(): Promise<{ readonly complete: boolean }>;
+}
+interface JoinOptions {
+  readonly domainId: string;
+  readonly authority: {
+    readonly read: () => { readonly domainId: string; readonly head: { readonly generationId: string; readonly revision: string }; readonly basis: string };
+    readonly publish: (request: PublicationRequest) => Promise<PublicationResult>;
+    readonly lookup: (request: PublicationRequest) => Promise<ReceiptLookup>;
+  };
+  readonly compatibility: { readonly check: (input: { readonly candidate: CandidateDescription; readonly current: { readonly domainId: string; readonly head: { readonly generationId: string; readonly revision: string }; readonly basis: string } }) => { readonly status: "compatible" } };
+  readonly preparation: { readonly open: (context: { readonly request: { readonly attemptId: string; readonly candidate: CandidateDescription } }) => {
+    readonly prepare: () => Promise<{ readonly invoke: (context: unknown, input: ManifestSummaryInput, signal: AbortSignal) => Promise<string> }>;
+    readonly close: () => Promise<{ readonly complete: true; readonly settled: true; readonly debts: readonly [] }>;
+  } };
+  readonly initial: {
+    readonly candidate: CandidateDescription;
+    readonly invoke: (context: unknown, input: ManifestSummaryInput, signal: AbortSignal) => Promise<string>;
+    readonly release: () => Promise<{ readonly complete: true; readonly settled: true; readonly debts: readonly [] }>;
+  };
+  readonly limits: { readonly maxAttempts: number; readonly maxCandidates: number; readonly maxRetainedPredecessors: number; readonly maxActiveWork: number };
+  readonly adoption: { readonly args: readonly [ManifestSummaryInput, AbortSignal]; readonly accept: (value: string) => boolean };
+}
+const lmu = await import(pathToFileURL(lmuEntry).href) as { createUpdateRuntime(options: JoinOptions): Runtime };
+const conciseModule = await import(pathToFileURL(conciseEntry).href) as { createFormatter(): { summarize(input: ManifestSummaryInput, request: { signal: AbortSignal }): Promise<string> } };
+const linesModule = await import(pathToFileURL(linesEntry).href) as { createFormatter(): { summarize(input: ManifestSummaryInput, request: { signal: AbortSignal }): Promise<string> } };
+const concise = conciseModule.createFormatter();
+const lines = linesModule.createFormatter();
+interface ManifestSummaryInput { readonly name: string; readonly workspace: string; readonly agentProfileVersion: string; readonly runPolicySnapshot: string; readonly roleKey?: string; readonly createdAt: string }
+const input: ManifestSummaryInput = Object.freeze({
+  name: "tenants/TEST_tenant/projects/TEST_project/contextManifests/LMU_join",
+  workspace: "workspaces/main",
+  agentProfileVersion: "profiles/reviewer/4",
+  runPolicySnapshot: "policies/readonly/2",
+  roleKey: "reviewer",
+  createdAt: "2026-12-10T13:00:00Z",
+});
+const controller = new AbortController();
+const domainId = "od043:manifest-summary:TEST-installation";
+const artifact = (generationId: string) => ({
+  generationId,
+  closureId: `closure-${generationId}`,
+  contract: { id: "agent-context.manifest-summary", revision: "1" },
+  profile: "cooperative-operation-v1" as const,
+});
+const held = Promise.withResolvers<void>();
+const started = Promise.withResolvers<void>();
+const expectedB = await lines.summarize(input, { signal: controller.signal });
+const host = await fixture();
+let runtime: Runtime | undefined;
+try {
+  const { store } = await host.installation("manifest-summary-lmu-join");
+  let canonical = await store.read();
+  const toHead = () => ({ generationId: canonical.head.generationId, revision: canonical.head.revision });
+  const toAuthority = () => ({ domainId, head: toHead(), basis: canonical.basis });
+    const initialOwner = canonical.owner;
+  let initialClosed = false;
+  runtime = lmu.createUpdateRuntime({
+    domainId,
+    authority: {
+      read: toAuthority,
+      async publish(request) {
+        const command = {
+          attemptId: request.attemptId,
+          acquisitionId: `lmu-${request.attemptId}`,
+          originalRequest: JSON.stringify([request.domainId, request.attemptId, request.candidate, request.expectedHead, request.basis]),
+          expectedHead: request.expectedHead,
+          basis: request.basis,
+          candidate: {
+            generationId: request.candidate.generationId,
+            artifactDigest: `sha256:${request.candidate.generationId}`,
+            closureId: request.candidate.closureId,
+            contractId: request.candidate.contract.id,
+            contractRevision: request.candidate.contract.revision,
+          },
+        };
+        const receipt = await store.publish(initialOwner, command);
+        canonical = await store.read();
+        if (receipt.status === "committed" || receipt.status === "rejected") {
+          return {
+            status: receipt.status,
+            request,
+            previousHead: receipt.previousHead,
+            ...(receipt.status === "committed" ? { head: receipt.head } : { reason: receipt.reason }),
+          };
+        }
+        if (receipt.status === "refused") {
+          return { status: "refused", request, reason: receipt.reason };
+        }
+        return { status: "unknown" };
+      },
+      async lookup(request) {
+        const value = request as {
+          readonly attemptId: string;
+          readonly candidate: { readonly generationId: string; readonly closureId: string; readonly contract: { readonly id: string; readonly revision: string } };
+          readonly expectedHead: { readonly generationId: string; readonly revision: string };
+          readonly basis: string;
+        };
+        const command = {
+          attemptId: value.attemptId,
+          acquisitionId: `lmu-${value.attemptId}`,
+          originalRequest: JSON.stringify([domainId, value.attemptId, value.candidate, value.expectedHead, value.basis]),
+          expectedHead: value.expectedHead,
+          basis: value.basis,
+          candidate: {
+            generationId: value.candidate.generationId,
+            artifactDigest: `sha256:${value.candidate.generationId}`,
+            closureId: value.candidate.closureId,
+            contractId: value.candidate.contract.id,
+            contractRevision: value.candidate.contract.revision,
+          },
+        };
+        const receipt = await store.lookup(command);
+        return receipt.status === "committed" || receipt.status === "rejected"
+          ? { status: "known", receipt: {
+            status: receipt.status, request, previousHead: receipt.previousHead,
+            ...(receipt.status === "committed" ? { head: receipt.head } : { reason: receipt.reason }),
+          } }
+          : { status: "unknown" };
+      },
+    },
+    compatibility: { check: () => ({ status: "compatible" }) },
+    preparation: {
+      open(context) {
+        let closed = false;
+        return {
+          async prepare() {
+            const command = publication(canonical, context.request.candidate.generationId, context.request.attemptId);
+            assert.equal(await prepared(store, canonical, {
+              ...command,
+              acquisitionId: `lmu-${context.request.attemptId}`,
+              candidate: {
+                ...command.candidate,
+                artifactDigest: `sha256:${context.request.candidate.generationId}`,
+                closureId: context.request.candidate.closureId,
+                contractId: context.request.candidate.contract.id,
+                contractRevision: context.request.candidate.contract.revision,
+              },
+            }), true);
+            return { invoke: async (_context: unknown, value: ManifestSummaryInput, signal: AbortSignal) => lines.summarize(value, { signal }) };
+          },
+          async close() {
+            closed = true;
+            return { complete: true as const, settled: true as const, debts: [] as const };
+          },
+        };
+      },
+    },
+    initial: {
+      candidate: artifact("A"),
+      async invoke(_context: unknown, value: ManifestSummaryInput, signal: AbortSignal) {
+        started.resolve();
+        await held.promise;
+        return concise.summarize(value, { signal });
+      },
+      async release() {
+        initialClosed = true;
+        return { complete: true as const, settled: true as const, debts: [] as const };
+      },
+    },
+    limits: { maxAttempts: 2, maxCandidates: 2, maxRetainedPredecessors: 1, maxActiveWork: 4 },
+    adoption: { args: [input, controller.signal], accept: value => value === expectedB },
+  });
+
+  const inFlightA = runtime.invoke(input, controller.signal);
+  await started.promise;
+  const update = runtime.startUpdate({ attemptId: "replace-A-with-B", candidate: artifact("B") });
+  assert.equal(update.status, "started");
+  assert.ok(update.handle);
+  const replay = runtime.startUpdate({ attemptId: "replace-A-with-B", candidate: artifact("B") });
+  assert.equal(replay.status, "replayed");
+  const mismatch = runtime.startUpdate({ attemptId: "replace-A-with-B", candidate: { ...artifact("B"), closureId: "changed" } });
+  assert.deepEqual(mismatch, { status: "refused", reason: "attempt-payload-mismatch" });
+  const completion = await update.handle.completion;
+  assert.equal(completion.publication.status, "committed");
+  assert.equal(completion.adoption.status, "observed");
+  const stateWithA = runtime.inspect();
+  assert.equal(stateWithA.retainedPredecessors, 1);
+  assert.ok(stateWithA.generations.some(generation => generation.generationId === "A" && generation.retained && generation.pendingWork === 1));
+  const resultB = await runtime.invoke(input, controller.signal);
+  assert.equal(resultB.status, "returned");
+  assert.equal(resultB.generationId, "B");
+  assert.equal(resultB.value, expectedB);
+  held.resolve();
+  const resultA = await inFlightA;
+  assert.equal(resultA.status, "returned");
+  assert.equal(resultA.generationId, "A");
+  assert.equal(resultA.value, await concise.summarize(input, { signal: controller.signal }));
+  const closed = await runtime.close();
+  assert.equal(closed.complete, true);
+  assert.equal(initialClosed, true);
+  const final = runtime.inspect();
+  assert.equal(final.closed, true);
+  assert.equal(final.ownershipReleased, true);
+  const durable = await store.read();
+  assert.equal(durable.head.generationId, "B");
+  console.log(`OD043_LMU_JOIN_RESULT ${JSON.stringify({
+    profile: "private-test",
+    durableHead: durable.head,
+    oldInvocation: resultA.generationId,
+    newInvocation: resultB.generationId,
+    heldACompletedAfterB: true,
+    adoption: completion.adoption.status,
+    retention: stateWithA.retainedPredecessors,
+    ownershipReleased: final.ownershipReleased,
+    productionAdmission: false,
+  })}`);
+} finally {
+  if (runtime !== undefined) {
+    await runtime.close();
+  }
+  await host.close();
+}

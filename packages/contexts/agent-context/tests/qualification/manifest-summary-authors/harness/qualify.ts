@@ -13,6 +13,15 @@ const packageRoot = resolve(packetRoot, "../../..");
 const repositoryRoot = resolve(packageRoot, "../../..");
 const contractName = "@orchestrator-c6b/manifest-summary-contract";
 const authors = ["concise", "lines"] as const;
+const retainedLmu = Object.freeze({
+  name: "live-module-updates",
+  version: "0.1.0",
+  sourceCommit: "31e19fb825d8652bd709a30ec292fe281bf1edb9",
+  retentionCommit: "e525b13352b2f17c3e04750797ec4fe899eacd5b",
+  sha256: "031ce6ed83d25c95807117948642dc38aace357f96faeed42950d4fbcbe1a8c8",
+  bytes: 30580,
+  url: "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/e525b13352b2f17c3e04750797ec4fe899eacd5b/tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/live-module-updates-0.1.0.tgz",
+});
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -42,10 +51,23 @@ interface Packed {
   readonly bytes: number;
   readonly entrySourceSha256: string;
 }
+interface RetainedArchive {
+  readonly name: string;
+  readonly version: string;
+  readonly archive: string;
+  readonly sha256: string;
+  readonly bytes: number;
+}
 
 /** This fixed qualifier delegates launch, capture, cancellation and cleanup to node-or-bun. */
-async function run(tools: Tools, args: readonly string[], cwd: string): Promise<string> {
-  const result = await tools.executor.run({ command: process.execPath, args, cwd, environment: tools.environment,
+async function run(
+  tools: Tools,
+  args: readonly string[],
+  cwd: string,
+  environmentOverrides: Readonly<Record<string, string>> = {},
+): Promise<string> {
+  const result = await tools.executor.run({ command: process.execPath, args, cwd,
+    environment: { ...tools.environment, ...environmentOverrides },
     timeoutMs: 120_000, maxCaptureBytesTotal: 1_048_576, strictUtf8: true,
     ...(tools.signal === undefined ? {} : { signal: tools.signal }) });
   assert.equal(result.signal, null, result.stderr);
@@ -113,6 +135,18 @@ async function installed(tools: Tools, root: string): Promise<string> {
   return digest(lock);
 }
 
+async function downloadRetainedLmuArchive(tools: Tools, destination: string): Promise<RetainedArchive> {
+  const response = await fetch(retainedLmu.url, tools.signal === undefined ? {} : { signal: tools.signal });
+  assert.equal(response.status, 200, "The immutable retained LMU archive must be reachable");
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  assert.equal(bytes.byteLength, retainedLmu.bytes);
+  assert.equal(digest(bytes), retainedLmu.sha256, "The retained LMU archive changed from its verified main bytes");
+  const archive = join(destination, "live-module-updates-0.1.0.tgz");
+  await writeFile(archive, bytes);
+  return { name: retainedLmu.name, version: retainedLmu.version, archive,
+    sha256: retainedLmu.sha256, bytes: bytes.byteLength };
+}
+
 async function stageContract(tools: Tools, producer: string, artifacts: string): Promise<Packed> {
   const canonical = await readFile(join(packageRoot, "src/features/sandbox-manifest/application/ports/manifest-summary.ts"));
   const derived = await readFile(join(packetRoot, "contract/src/index.ts"));
@@ -164,24 +198,36 @@ export async function qualifyManifestSummaryAuthors(signal?: AbortSignal) {
     }
     await rm(producers, { recursive: true });
 
+    const lmuArchive = await downloadRetainedLmuArchive(tools, artifacts);
+    const dependencies: readonly (Packed | RetainedArchive)[] = [...packages, lmuArchive];
     const consumer = join(root, "consumer");
     await mkdir(join(consumer, "src"), { recursive: true });
     await cp(join(packetRoot, "harness/installed-consumer.case.ts"), join(consumer, "src/index.ts"));
     await cp(join(packetRoot, "tsconfig-template.json"), join(consumer, "tsconfig.json"));
     await writeFile(join(consumer, "package.json"), JSON.stringify({
       name: "@orchestrator-c6b/manifest-summary-consumer", version: "0.0.0", private: true, type: "module",
-      dependencies: Object.fromEntries(packages.map((item) => [item.name, `file:${item.archive}`])),
+      dependencies: Object.fromEntries(dependencies.map((item) => [item.name, `file:${item.archive}`])),
     }));
     await writeFile(join(consumer, "pnpm-workspace.yaml"),
       `packages: []\noverrides:\n  ${JSON.stringify(contractName)}: ${JSON.stringify(`file:${contract.archive}`)}\n`);
     const lockSha256 = await installed(tools, consumer);
-    for (const item of packages) {
+    for (const item of dependencies) {
       assert.equal(digest(await readFile(item.archive)), item.sha256);
       const packagePath = await realpath(join(consumer, "node_modules", item.name));
       assert.ok(packagePath.startsWith(await realpath(consumer) + sep), "Installed package escaped its consumer");
     }
+    await writeFile(join(consumer, "src/lmu-typecheck.ts"), [
+      'import { createUpdateRuntime } from "live-module-updates";',
+      'import type { UpdateRuntimeOptions } from "live-module-updates";',
+      'import type { ManifestSummaryInput } from "@orchestrator-c6b/manifest-summary-contract";',
+      'export function createInstalledLmuRuntime(options: UpdateRuntimeOptions<[ManifestSummaryInput, AbortSignal], string>) {',
+      '  return createUpdateRuntime(options);',
+      "}",
+      "",
+    ].join("\n"));
     await run(tools, [tools.compiler, "--project", "tsconfig.json", "--pretty", "false"], consumer);
     const output = await run(tools, [join(consumer, "dist/index.js")], consumer);
+    await run(tools, [tools.compiler, "--project", "tsconfig.json", "--pretty", "false"], join(repositoryRoot, "scripts/research/od043"));
     const prefix = "MANIFEST_SUMMARY_PACKED_RESULT ";
     const receipts = output.split(/\r?\n/u).filter((line) => line.startsWith(prefix));
     assert.equal(receipts.length, 1);
@@ -193,9 +239,34 @@ export async function qualifyManifestSummaryAuthors(signal?: AbortSignal) {
       "original-cancellation", "private-export-refusal"].map((row) => `${name}:${row}`));
     assert.deepEqual(receipt["completed"], [...expected, "distinct-authored-results"]);
     assert.equal(receipt["productionAdmission"], false);
+    let lmuJoin: unknown = { status: "not-run", reason: "TEST_POSTGRES_BIN is not configured" };
+    if (process.env.GITHUB_ACTIONS === "true") {
+      assert.ok(process.env.TEST_POSTGRES_BIN, "Hosted C6b join must run in the native PostgreSQL Architecture lane");
+    }
+    if (process.env.TEST_POSTGRES_BIN !== undefined) {
+      const lmuOutput = await run(tools,
+        [join(repositoryRoot, "scripts/research/od043/store/manifest-summary-lmu-join.ts")],
+        repositoryRoot,
+        {
+          TEST_OD043_CONSUMER_ROOT: consumer,
+          TEST_OD043_CONCISE_SHA256: packages.find(item => item.name.endsWith("manifest-summary-concise"))?.sha256 ?? "",
+          TEST_OD043_LINES_SHA256: packages.find(item => item.name.endsWith("manifest-summary-lines"))?.sha256 ?? "",
+          TEST_OD043_LMU_SHA256: lmuArchive.sha256,
+        });
+      const lmuPrefix = "OD043_LMU_JOIN_RESULT ";
+      const lmuReceipts = lmuOutput.split(/\r?\n/u).filter(line => line.startsWith(lmuPrefix));
+      assert.equal(lmuReceipts.length, 1, lmuOutput);
+      const lmuReceiptLine = lmuReceipts[0];
+      assert.ok(lmuReceiptLine !== undefined);
+      lmuJoin = record(JSON.parse(lmuReceiptLine.slice(lmuPrefix.length)));
+      assert.equal(record(lmuJoin)["productionAdmission"], false);
+    }
     const evidence = { profile: "private-test", compiler: "7.0.2", processAdapter: "node-or-bun/node@0.3.0",
       artifacts: packages.map(({ name, version, sha256, bytes, entrySourceSha256 }) => ({ name, version, sha256, bytes, entrySourceSha256 })), lockSha256,
       contractSourceSha256: contract.entrySourceSha256,
+      lmuArchive: { sourceCommit: retainedLmu.sourceCommit, retentionCommit: retainedLmu.retentionCommit,
+        sha256: lmuArchive.sha256, bytes: lmuArchive.bytes },
+      lmuJoin,
       authorFocusedTests: 4, producersRemovedBeforeConsumer: true,
       completed: receipt["completed"], productionAdmission: false };
     await rm(root, { recursive: true });
