@@ -44,7 +44,7 @@ type PublicationReceipt = { readonly status: "committed"; readonly request: Publ
   readonly previousHead: { readonly generationId: string; readonly revision: string }; readonly reason: string };
 type PublicationResult = PublicationReceipt | { readonly status: "refused"; readonly request: PublicationRequest; readonly reason: string } | { readonly status: "unknown" };
 type ReceiptLookup = { readonly status: "known"; readonly receipt: PublicationReceipt } | { readonly status: "unknown" };
-interface UpdateSnapshot { readonly planning: { readonly status: string }; readonly publication: { readonly status: string }; readonly adoption: { readonly status: string } }
+interface UpdateSnapshot { readonly planning: { readonly status: string; readonly reason?: string }; readonly publication: { readonly status: string }; readonly adoption: { readonly status: string } }
 interface Runtime {
   invoke(input: ManifestSummaryInput, signal: AbortSignal): Promise<{ readonly status: string; readonly generationId?: string; readonly value?: string }>;
   startUpdate(request: { readonly attemptId: string; readonly candidate: CandidateDescription }):
@@ -267,7 +267,8 @@ try {
         return { status: "unknown" };
       },
     },
-    compatibility: { check: ({ candidate }) => candidate.generationId === "B-incompatible"
+    compatibility: { check: ({ candidate }) => candidate.contract.id !== contractId
+      || candidate.contract.revision !== contractRevision
       ? ({ status: "refused", reason: "incompatible-contract" })
       : ({ status: "compatible" }) },
     preparation: {
@@ -322,12 +323,16 @@ try {
   if (replay.status !== "replayed" || replay.handle !== handle) {
     throw new Error("Identical update retry did not return the original handle");
   }
-  const incompatible = runtime.startUpdate({ attemptId: "reject-incompatible-B", candidate: artifact("B-incompatible", linesSha256) });
+  const incompatible = runtime.startUpdate({ attemptId: "reject-incompatible-B", candidate: {
+    ...artifact("B-incompatible", linesSha256),
+    contract: { id: contractId, revision: "0.0.1" },
+  } });
   if (incompatible.status !== "started") {
     throw new Error(`Expected incompatible candidate to be evaluated, received ${incompatible.status}`);
   }
   const incompatibleResult = await incompatible.handle.completion;
   assert.equal(incompatibleResult.planning.status, "refused");
+  assert.equal(incompatibleResult.planning.reason, "incompatible-contract");
   assert.equal(incompatibleResult.publication.status, "not-requested");
   assert.equal(runtime.inspect().generations.some(generation => generation.generationId === "B-incompatible"), false);
   const mismatch = runtime.startUpdate({ attemptId: "replace-A-with-B", candidate: { ...artifact("B", linesSha256), closureId: "changed" } });
