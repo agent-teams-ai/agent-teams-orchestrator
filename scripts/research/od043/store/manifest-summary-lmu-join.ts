@@ -26,6 +26,8 @@ function artifactDigest(candidate: CandidateDescription): string {
 const lmuEntry = join(consumerRoot, "node_modules/live-module-updates/dist/index.js");
 const conciseEntry = join(consumerRoot, "node_modules/@orchestrator-c6b/manifest-summary-concise/dist/index.js");
 const linesEntry = join(consumerRoot, "node_modules/@orchestrator-c6b/manifest-summary-lines/dist/index.js");
+const featureFactoryEntry = join(process.cwd(), "packages/contexts/agent-context/dist/features/sandbox-manifest/composition/feature-module-factory.js");
+const manifestSummaryEntry = join(process.cwd(), "packages/contexts/agent-context/dist/features/sandbox-manifest/application/create-manifest-summary.js");
 interface CandidateDescription {
   readonly generationId: string; readonly closureId: string;
   readonly contract: { readonly id: string; readonly revision: string };
@@ -77,14 +79,61 @@ const conciseModule = await import(pathToFileURL(conciseEntry).href) as { create
 const linesModule = await import(pathToFileURL(linesEntry).href) as { createFormatter(): { summarize(input: ManifestSummaryInput, request: { signal: AbortSignal }): Promise<string> } };
 const concise = conciseModule.createFormatter();
 const lines = linesModule.createFormatter();
+const featureModule = await import(pathToFileURL(featureFactoryEntry).href) as ManifestFeatureModule;
+const manifestSummaryModule = await import(pathToFileURL(manifestSummaryEntry).href) as ManifestSummaryModule;
 interface ManifestSummaryInput { readonly name: string; readonly workspace: string; readonly agentProfileVersion: string; readonly runPolicySnapshot: string; readonly roleKey?: string; readonly createdAt: string }
-const input: ManifestSummaryInput = Object.freeze({
-  name: "tenants/TEST_tenant/projects/TEST_project/contextManifests/LMU_join",
-  workspace: "workspaces/main",
-  agentProfileVersion: "profiles/reviewer/4",
-  runPolicySnapshot: "policies/readonly/2",
+interface ManifestContext { readonly tenantId: string; readonly projectId: string; readonly principalId: string }
+interface ManifestRecord extends ManifestSummaryInput { readonly instructionRef: string; readonly workSnapshotRef?: string }
+interface ManifestAuthorization {
+  assertAuthorized(context: ManifestContext, action: "context.read" | "context.seed", resource: string): Promise<void>;
+}
+interface ManifestApi {
+  getManifest(context: ManifestContext, input: { readonly name: string }): Promise<ManifestRecord>;
+}
+interface ManifestFeature {
+  readonly api: ManifestApi;
+  migrate(): Promise<void>;
+  seedManifest(context: ManifestContext, manifest: ManifestRecord): Promise<void>;
+}
+interface ManifestSummaryUseCase {
+  (context: ManifestContext, input: { readonly name: string }, invocation: { readonly signal: AbortSignal; readonly authorization: ManifestAuthorization }): Promise<string>;
+}
+interface ManifestSummaryModule {
+  createManifestSummary(dependencies: {
+    readonly manifests: ManifestApi;
+    readonly formatter: { summarize(input: ManifestSummaryInput, request: { signal: AbortSignal }): Promise<string> };
+  }): ManifestSummaryUseCase;
+}
+interface ManifestFeatureModule {
+  createSandboxManifestFeature(options: {
+    readonly orm: unknown;
+    readonly migrationPool: unknown;
+    readonly authorization: ManifestAuthorization;
+    readonly nextId?: () => string;
+  }): ManifestFeature;
+}
+const manifestContext: ManifestContext = Object.freeze({
+  tenantId: "TEST_tenant",
+  projectId: "tenants/TEST_tenant/projects/TEST_project",
+  principalId: "TEST_workload_principal",
+});
+const manifest: ManifestRecord = Object.freeze({
+  name: `${manifestContext.projectId}/contextManifests/LMU_join`,
+  workspace: `${manifestContext.projectId}/workspaces/main`,
+  agentProfileVersion: `${manifestContext.projectId}/agentProfileVersions/reviewer-4`,
+  runPolicySnapshot: `${manifestContext.projectId}/runPolicySnapshots/readonly-2`,
   roleKey: "reviewer",
-  createdAt: "2026-12-10T13:00:00Z",
+  createdAt: "1735689600000",
+  instructionRef: "TEST_private:instruction-reference",
+  workSnapshotRef: "TEST_private:work-reference",
+});
+const input: ManifestSummaryInput = Object.freeze({
+  name: manifest.name,
+  workspace: manifest.workspace,
+  agentProfileVersion: manifest.agentProfileVersion,
+  runPolicySnapshot: manifest.runPolicySnapshot,
+  roleKey: manifest.roleKey,
+  createdAt: manifest.createdAt,
 });
 const controller = new AbortController();
 const domainId = "od043:manifest-summary:TEST-installation";
@@ -96,7 +145,6 @@ const artifact = (generationId: string, digest: string) => ({
 });
 const held = Promise.withResolvers<void>();
 const started = Promise.withResolvers<void>();
-const expectedB = await lines.summarize(input, { signal: controller.signal });
 const host = await fixture();
 let runtime: Runtime | undefined;
 try {
@@ -121,6 +169,39 @@ try {
   let initialClosed = false;
   let publishedCommand: ReturnType<typeof publication> | undefined;
   let lastPublicationStatus: string | undefined;
+  let losePublicationResponse = true;
+  let authorizationCalls = 0;
+  let deniedAtAuthorizationCall: number | undefined;
+  const authorization: ManifestAuthorization = {
+    async assertAuthorized(context, action, resource) {
+      assert.equal(context.tenantId, manifestContext.tenantId);
+      assert.equal(context.projectId, manifestContext.projectId);
+      assert.equal(context.principalId, manifestContext.principalId);
+      assert.equal(resource, manifest.name);
+      assert.ok(action === "context.read" || action === "context.seed");
+      authorizationCalls += 1;
+      if (authorizationCalls === deniedAtAuthorizationCall) {
+        throw new Error("TEST authority revoked");
+      }
+    },
+  };
+  const orm = await host.createRuntimeOrm();
+  const manifestFeature = featureModule.createSandboxManifestFeature({
+    orm,
+    migrationPool: host.pools.owner,
+    authorization,
+    nextId: () => "TEST_manifest_summary_outbox",
+  });
+  await manifestFeature.migrate();
+  await host.pools.owner.query("GRANT USAGE ON SCHEMA agent_context TO test_runtime");
+  await host.pools.owner.query("GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA agent_context TO test_runtime");
+  await manifestFeature.seedManifest(manifestContext, manifest);
+  authorizationCalls = 0;
+  const summarizeA = manifestSummaryModule.createManifestSummary({ manifests: manifestFeature.api, formatter: concise });
+  const summarizeB = manifestSummaryModule.createManifestSummary({ manifests: manifestFeature.api, formatter: lines });
+  const expectedA = await summarizeA(manifestContext, { name: manifest.name }, { signal: controller.signal, authorization });
+  const expectedB = await summarizeB(manifestContext, { name: manifest.name }, { signal: controller.signal, authorization });
+  assert.equal((await manifestFeature.api.getManifest(manifestContext, { name: manifest.name })).name, manifest.name);
   runtime = lmu.createUpdateRuntime({
     domainId,
     authority: {
@@ -144,6 +225,11 @@ try {
         const receipt = await store.publish(initialOwner, command);
         canonical = await store.read();
         lastPublicationStatus = receipt.status;
+        if (receipt.status === "committed" && losePublicationResponse) {
+          losePublicationResponse = false;
+          lastPublicationStatus = "committed-response-lost";
+          throw new Error("TEST publication receipt lost after PostgreSQL commit");
+        }
         if (receipt.status === "committed") {
           return { status: "committed", request, previousHead: receipt.previousHead, head: receipt.head };
         }
@@ -197,7 +283,8 @@ try {
                 contractRevision: context.request.candidate.contract.revision,
               },
             }), true);
-            return { invoke: async (_context: unknown, value: ManifestSummaryInput, signal: AbortSignal) => lines.summarize(value, { signal }) };
+            return { invoke: async (_context: unknown, value: ManifestSummaryInput, signal: AbortSignal) =>
+              summarizeB(manifestContext, { name: value.name }, { signal, authorization }) };
           },
           async close() {
             return { complete: true as const, settled: true as const, debts: [] as const };
@@ -210,7 +297,7 @@ try {
       async invoke(_context: unknown, value: ManifestSummaryInput, signal: AbortSignal) {
         started.resolve();
         await held.promise;
-        return concise.summarize(value, { signal });
+        return summarizeA(manifestContext, { name: value.name }, { signal, authorization });
       },
       async release() {
         initialClosed = true;
@@ -246,6 +333,7 @@ try {
     const current = await store.read();
     throw new Error(`LMU PostgreSQL publication did not produce its original receipt: publish=${lastPublicationStatus ?? "pending"}, lookup=${durableReceipt?.status ?? "pending"}, head=${current.head.generationId}`);
   }
+  assert.equal(lastPublicationStatus, "committed-response-lost");
   const reconciled = await handle.reconcile();
   if (reconciled.publication.status !== "committed") {
     throw new Error(`LMU coordinator could not reconcile the original PostgreSQL receipt: ${reconciled.publication.status}`);
@@ -270,7 +358,7 @@ try {
   const resultA = await inFlightA;
   assert.equal(resultA.status, "returned");
   assert.equal(resultA.generationId, "A");
-  assert.equal(resultA.value, await concise.summarize(input, { signal: controller.signal }));
+  assert.equal(resultA.value, expectedA);
   const completion = await handle.completion;
   assert.equal(completion.publication.status, "committed");
   assert.equal(completion.adoption.status, "observed");
@@ -280,6 +368,28 @@ try {
   const final = runtime.inspect();
   assert.equal(final.closed, true);
   assert.equal(final.ownershipReleased, true);
+  authorizationCalls = 0;
+  deniedAtAuthorizationCall = 3;
+  await assert.rejects(
+    summarizeB(manifestContext, { name: manifest.name }, { signal: controller.signal, authorization }),
+    (error: unknown) => error !== null && typeof error === "object" && "code" in error && error.code === "UNAVAILABLE",
+  );
+  assert.equal(authorizationCalls, 3, "revocation at final disclosure must prevent returning the formatter result");
+  deniedAtAuthorizationCall = undefined;
+  authorizationCalls = 0;
+  const cancelController = new AbortController();
+  const cancellingSummary = manifestSummaryModule.createManifestSummary({
+    manifests: manifestFeature.api,
+    formatter: { async summarize(value, request) {
+      cancelController.abort();
+      return await lines.summarize(value, request);
+    } },
+  });
+  await assert.rejects(
+    cancellingSummary(manifestContext, { name: manifest.name }, { signal: cancelController.signal, authorization }),
+    { name: "AbortError" },
+  );
+  assert.equal(authorizationCalls, 2, "cancellation during formatting must prevent final disclosure");
   const durable = await store.read();
   assert.equal(durable.head.generationId, "B");
   assert.equal(durable.executable.artifactDigest, linesSha256);
