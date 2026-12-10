@@ -48,7 +48,7 @@ interface UpdateSnapshot { readonly publication: { readonly status: string }; re
 interface Runtime {
   invoke(input: ManifestSummaryInput, signal: AbortSignal): Promise<{ readonly status: string; readonly generationId?: string; readonly value?: string }>;
   startUpdate(request: { readonly attemptId: string; readonly candidate: CandidateDescription }):
-    | { readonly status: "started" | "replayed"; readonly handle: { readonly completion: Promise<UpdateSnapshot>; readonly reconcile: () => Promise<UpdateSnapshot> } }
+    | { readonly status: "started" | "replayed"; readonly handle: { readonly completion: Promise<UpdateSnapshot>; readonly inspect: () => UpdateSnapshot; readonly reconcile: () => Promise<UpdateSnapshot> } }
     | { readonly status: "refused"; readonly reason: string };
   inspect(): { readonly closed: boolean; readonly ownershipReleased: boolean; readonly retainedPredecessors: number;
     readonly generations: readonly { readonly generationId: string; readonly pendingWork: number; readonly retained: boolean }[] };
@@ -132,7 +132,7 @@ const input: ManifestSummaryInput = Object.freeze({
   workspace: manifest.workspace,
   agentProfileVersion: manifest.agentProfileVersion,
   runPolicySnapshot: manifest.runPolicySnapshot,
-  roleKey: manifest.roleKey,
+  ...(manifest.roleKey === undefined ? {} : { roleKey: manifest.roleKey }),
   createdAt: manifest.createdAt,
 });
 const controller = new AbortController();
