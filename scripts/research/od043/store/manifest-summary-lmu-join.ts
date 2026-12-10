@@ -196,13 +196,17 @@ try {
   const inFlightA = runtime.invoke(input, controller.signal);
   await started.promise;
   const update = runtime.startUpdate({ attemptId: "replace-A-with-B", candidate: artifact("B") });
-  assert.equal(update.status, "started");
-  assert.ok(update.handle);
+  if (update.status !== "started") {
+    throw new Error(`Expected update to start, received ${update.status}`);
+  }
+  const handle = update.handle;
   const replay = runtime.startUpdate({ attemptId: "replace-A-with-B", candidate: artifact("B") });
-  assert.equal(replay.status, "replayed");
+  if (replay.status !== "replayed" || replay.handle !== handle) {
+    throw new Error("Identical update retry did not return the original handle");
+  }
   const mismatch = runtime.startUpdate({ attemptId: "replace-A-with-B", candidate: { ...artifact("B"), closureId: "changed" } });
   assert.deepEqual(mismatch, { status: "refused", reason: "attempt-payload-mismatch" });
-  const completion = await update.handle.completion;
+  const completion = await handle.completion;
   assert.equal(completion.publication.status, "committed");
   assert.equal(completion.adoption.status, "observed");
   const stateWithA = runtime.inspect();
