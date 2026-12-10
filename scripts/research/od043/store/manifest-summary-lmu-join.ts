@@ -238,8 +238,11 @@ try {
   })}`);
 } finally {
   held.resolve();
-  if (runtime !== undefined) {
-    await runtime.close();
+  try {
+    if (runtime !== undefined) {
+      await runtime.close();
+    }
+  } finally {
+    await host.close();
   }
-  await host.close();
 }
