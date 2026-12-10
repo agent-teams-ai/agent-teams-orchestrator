@@ -24,7 +24,9 @@ function fieldsFor(input: ManifestSummaryInput): readonly (readonly [string, str
     ["Agent profile version", input.agentProfileVersion],
     ["Run policy snapshot", input.runPolicySnapshot],
   ];
-  if (input.roleKey !== undefined) fields.push(["Role", input.roleKey]);
+  if (input.roleKey !== undefined) {
+    fields.push(["Role", input.roleKey]);
+  }
   fields.push(["Created at", input.createdAt]);
   return fields;
 }

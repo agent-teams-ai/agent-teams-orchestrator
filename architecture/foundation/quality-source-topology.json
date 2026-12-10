@@ -7,6 +7,9 @@
   "packageRoots": [
     ".",
     "packages/contexts/agent-context",
+    "packages/contexts/agent-context/tests/qualification/manifest-summary-authors/concise",
+    "packages/contexts/agent-context/tests/qualification/manifest-summary-authors/contract",
+    "packages/contexts/agent-context/tests/qualification/manifest-summary-authors/lines",
     "packages/contexts/agent-context/tests/qualification/sandbox-manifest",
     "packages/platform/local-host-control"
   ],
@@ -37,12 +40,24 @@
       "sha256": "f89748f47c8f325a52eeacd22d406d558e43f6387159c79068e6df0496c86bef"
     },
     {
+      "path": "packages/contexts/agent-context/tests/qualification/manifest-summary-authors/concise/package.json",
+      "sha256": "7d9d5a274fab7ef193e7420c3c0980face61398108a07b9360f2287ac1610b16"
+    },
+    {
+      "path": "packages/contexts/agent-context/tests/qualification/manifest-summary-authors/contract/package.json",
+      "sha256": "ffc8eb04fcac4ad9c20abf3f0047ad6b1be4f802df2767c6a64c9b073fd11210"
+    },
+    {
+      "path": "packages/contexts/agent-context/tests/qualification/manifest-summary-authors/lines/package.json",
+      "sha256": "0290d1807418ebbf1dd35d94727ebdab40bfc1bcb55b6c819ccf5fea4c7b4fb4"
+    },
+    {
       "path": "packages/contexts/agent-context/tests/qualification/sandbox-manifest/package.json",
       "sha256": "5169ce3357e2a68e2403cc4f3b944b0714a6a4c7333eae825ebb09d2cd19dd35"
     },
     {
       "path": "scripts/architecture/validate-quality-topology.ts",
-      "sha256": "f3e6b0e70f1b2de11cf8bfdad6078552996e0b8d08e58fdf30c0c2caf6bb99cd"
+      "sha256": "4224b0fd0100e4e6e91a6d6349a6a9173958cf2fdfc5c71ba5237c7109cbd70b"
     }
   ]
 }

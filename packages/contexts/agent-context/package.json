@@ -51,6 +51,10 @@
     "@get-modular/effect": "catalog:foundation-test",
     "@get-modular/observation": "catalog:foundation-test",
     "@get-modular/resources": "catalog:foundation-test",
-    "effect": "catalog:foundation-test"
+    "effect": "catalog:foundation-test",
+    "node-or-bun": "catalog:",
+    "@orchestrator-c6b/manifest-summary-contract": "workspace:*",
+    "@orchestrator-c6b/manifest-summary-concise": "workspace:*",
+    "@orchestrator-c6b/manifest-summary-lines": "workspace:*"
   }
 }

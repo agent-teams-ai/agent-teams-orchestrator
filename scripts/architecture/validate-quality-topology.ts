@@ -19,9 +19,20 @@ export const QUALITY_PROFILE_PATH = "architecture/foundation/quality-source-cove
 const AUTHORITY_PATH = "architecture/feature-module-standard-profile.json";
 const CATALOG_PATH = "architecture/package-catalog.yaml";
 const ADAPTER_PATH = "scripts/architecture/validate-quality-topology.ts";
-const MANIFEST_TEST_PACKAGE_ROOT = "packages/contexts/agent-context/tests/qualification/sandbox-manifest";
-const MANIFEST_TEST_PACKAGE_PATH = `${MANIFEST_TEST_PACKAGE_ROOT}/package.json`;
-const PROJECTION_INPUTS = [AUTHORITY_PATH, CATALOG_PATH, QUALITY_PROFILE_PATH, ADAPTER_PATH, MANIFEST_TEST_PACKAGE_PATH];
+const TEST_PACKAGES = [
+  {
+    root: "packages/contexts/agent-context/tests/qualification/sandbox-manifest",
+    name: "@test/orchestrator-manifest-foundation",
+  },
+  ...["contract", "concise", "lines"].map((name) => ({
+    root: `packages/contexts/agent-context/tests/qualification/manifest-summary-authors/${name}`,
+    name: `@orchestrator-c6b/manifest-summary-${name}`,
+  })),
+];
+const PROJECTION_INPUTS = [
+  AUTHORITY_PATH, CATALOG_PATH, QUALITY_PROFILE_PATH, ADAPTER_PATH,
+  ...TEST_PACKAGES.map(({ root }) => `${root}/package.json`),
+];
 
 function canonicalRepositoryPath(value: unknown, label: string): asserts value is string {
   assert.ok(
@@ -186,19 +197,21 @@ export async function deriveQualityTopology(root = process.cwd()): Promise<Quali
     },
     sourcePolicyPath,
   );
-  const testPackage = record(JSON.parse(read(MANIFEST_TEST_PACKAGE_PATH)), "Manifest TEST package must be a record.");
-  assert.equal(testPackage["name"], "@test/orchestrator-manifest-foundation");
-  assert.equal(testPackage["private"], true, "Manifest qualification requires a private TEST package.");
-  assert.equal(testPackage["type"], "module");
-  assert.ok(
-    topology.testRoots.some((path) => MANIFEST_TEST_PACKAGE_ROOT.startsWith(`${path}/`)),
-    "Manifest TEST package must remain inside the owning module's test scope.",
-  );
-  assert.equal(topology.packageRoots.includes(MANIFEST_TEST_PACKAGE_ROOT), false,
-    "Manifest TEST package must not be materialized as a production module.");
+  for (const { root: testRoot, name } of TEST_PACKAGES) {
+    const testPackage = record(JSON.parse(read(`${testRoot}/package.json`)), "Manifest TEST package must be a record.");
+    assert.equal(testPackage["name"], name);
+    assert.equal(testPackage["private"], true, "Manifest qualification requires a private TEST package.");
+    assert.equal(testPackage["type"], "module");
+    assert.ok(
+      topology.testRoots.some((path) => testRoot.startsWith(`${path}/`)),
+      "Manifest TEST package must remain inside the owning module's test scope.",
+    );
+    assert.equal(topology.packageRoots.includes(testRoot), false,
+      "Manifest TEST package must not be materialized as a production module.");
+  }
   return {
     ...topology,
-    packageRoots: [...topology.packageRoots, MANIFEST_TEST_PACKAGE_ROOT].toSorted(),
+    packageRoots: [...topology.packageRoots, ...TEST_PACKAGES.map(({ root: testRoot }) => testRoot)].toSorted(),
     derivedFrom: [...inputs]
       .map(([path, source]) => ({
         path,

@@ -4,6 +4,7 @@ workspace:
   manifest: pnpm-workspace.yaml
 packageRoots:
   - packages/contexts/agent-context
+  - packages/contexts/agent-context/tests/qualification/manifest-summary-authors
   - packages/contexts/agent-context/tests/qualification/sandbox-manifest
   - packages/platform/local-host-control
   - tooling/architecture-conformance
@@ -12,6 +13,10 @@ governedRoots:
   - packages/contexts/agent-context/src
   - packages/contexts/agent-context/tests/features
   - packages/contexts/agent-context/tests/qualification/installed
+  - packages/contexts/agent-context/tests/qualification/manifest-summary-authors/concise
+  - packages/contexts/agent-context/tests/qualification/manifest-summary-authors/contract
+  - packages/contexts/agent-context/tests/qualification/manifest-summary-authors/harness
+  - packages/contexts/agent-context/tests/qualification/manifest-summary-authors/lines
   - packages/contexts/agent-context/tests/qualification/nested-growth
   - packages/contexts/agent-context/tests/qualification/sandbox-manifest
   - packages/platform/local-host-control
@@ -626,10 +631,12 @@ boundaries:
     roots:
       - packages/contexts/agent-context/src/features/sandbox-manifest/application/register-sandbox-manifest.ts
       - packages/contexts/agent-context/src/features/sandbox-manifest/application/create-manifest-api.ts
+      - packages/contexts/agent-context/src/features/sandbox-manifest/application/create-manifest-summary.ts
       - packages/contexts/agent-context/src/features/sandbox-manifest/application/manifest-validation.ts
     entrypoints:
       - packages/contexts/agent-context/src/features/sandbox-manifest/application/register-sandbox-manifest.ts
       - packages/contexts/agent-context/src/features/sandbox-manifest/application/create-manifest-api.ts
+      - packages/contexts/agent-context/src/features/sandbox-manifest/application/create-manifest-summary.ts
       - packages/contexts/agent-context/src/features/sandbox-manifest/application/manifest-validation.ts
     allow:
       boundaries:
@@ -645,6 +652,7 @@ boundaries:
       - packages/contexts/agent-context/src/features/sandbox-manifest/application/ports
     entrypoints:
       - packages/contexts/agent-context/src/features/sandbox-manifest/application/ports/manifest-store.ts
+      - packages/contexts/agent-context/src/features/sandbox-manifest/application/ports/manifest-summary.ts
     allow:
       boundaries:
         - context.agent-context.sandbox-manifest.domain
@@ -719,6 +727,7 @@ boundaries:
         - context.agent-context.sandbox-manifest.composition
         - context.agent-context.sandbox-manifest.domain
         - context.agent-context.sandbox-manifest.public-api
+        - fixture.manifest-summary-qualifier
       packages:
         - "@agent-teams/engineering-foundation"
         - "@get-modular/assembly"
@@ -748,6 +757,85 @@ boundaries:
         - node:http
         - node:https
         - node:util
+      runtimeReferences: []
+  - id: fixture.manifest-summary-qualifier
+    dependencyMode: development
+    roots:
+      - packages/contexts/agent-context/tests/qualification/manifest-summary-authors/harness/qualify.ts
+    entrypoints:
+      - packages/contexts/agent-context/tests/qualification/manifest-summary-authors/harness/qualify.ts
+    allow:
+      boundaries: []
+      packages:
+        - node-or-bun
+      builtins:
+        - node:assert/strict
+        - node:crypto
+        - node:fs/promises
+        - node:module
+        - node:os
+        - node:path
+        - node:url
+      runtimeReferences:
+        - dynamic
+  - id: fixture.manifest-summary-installed-consumer
+    dependencyMode: development
+    roots:
+      - packages/contexts/agent-context/tests/qualification/manifest-summary-authors/harness/installed-consumer.case.ts
+    entrypoints: []
+    allow:
+      boundaries: []
+      packages:
+        - "@orchestrator-c6b/manifest-summary-contract"
+        - "@orchestrator-c6b/manifest-summary-concise"
+        - "@orchestrator-c6b/manifest-summary-lines"
+      builtins: []
+      # Only the exact private-subpath rejection case constructs an import.
+      runtimeReferences:
+        - dynamic
+  - id: fixture.manifest-summary-contract
+    dependencyMode: development
+    roots:
+      - packages/contexts/agent-context/tests/qualification/manifest-summary-authors/contract/src
+    entrypoints:
+      - packages/contexts/agent-context/tests/qualification/manifest-summary-authors/contract/src/index.ts
+    packageExports:
+      - .
+    allow:
+      boundaries: []
+      packages: []
+      builtins: []
+      runtimeReferences: []
+  - id: fixture.manifest-summary-concise
+    dependencyMode: development
+    roots:
+      - packages/contexts/agent-context/tests/qualification/manifest-summary-authors/concise/src
+      - packages/contexts/agent-context/tests/qualification/manifest-summary-authors/concise/tests
+    entrypoints:
+      - packages/contexts/agent-context/tests/qualification/manifest-summary-authors/concise/src/index.ts
+    packageExports:
+      - .
+    allow:
+      boundaries: []
+      packages:
+        - "@orchestrator-c6b/manifest-summary-contract"
+      builtins:
+        - node:assert/strict
+        - node:test
+      runtimeReferences: []
+  - id: fixture.manifest-summary-lines
+    dependencyMode: development
+    roots:
+      - packages/contexts/agent-context/tests/qualification/manifest-summary-authors/lines/src
+    entrypoints:
+      - packages/contexts/agent-context/tests/qualification/manifest-summary-authors/lines/src/index.ts
+    packageExports:
+      - .
+    allow:
+      boundaries: []
+      packages:
+        - "@orchestrator-c6b/manifest-summary-contract"
+      builtins: []
       runtimeReferences: []
   - id: fixture.manifest-foundation
     dependencyMode: development

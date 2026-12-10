@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import type { ManifestSummaryInput } from "@orchestrator-c6b/manifest-summary-contract";
-import { createFormatter } from "@orchestrator-c6b/manifest-summary-concise";
+import { createFormatter } from "../src/index.ts";
 
 const input: ManifestSummaryInput = Object.freeze({
   name: "sandboxes/review",

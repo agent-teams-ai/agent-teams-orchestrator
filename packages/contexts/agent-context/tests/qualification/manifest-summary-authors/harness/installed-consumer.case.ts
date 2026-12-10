@@ -7,7 +7,9 @@ import {
 } from "@orchestrator-c6b/manifest-summary-contract";
 
 function check(condition: unknown, message: string): asserts condition {
-  if (!condition) throw new Error(message);
+  if (!condition) {
+    throw new Error(message);
+  }
 }
 
 async function refuses(operation: Promise<unknown>, accepts: (cause: unknown) => boolean): Promise<void> {

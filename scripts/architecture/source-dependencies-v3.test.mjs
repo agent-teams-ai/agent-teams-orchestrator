@@ -25,6 +25,7 @@ test("live source policy is schema v3 with root package and workspace package ro
   assert.equal(Object.hasOwn(policy, "includeRootPackage"), false);
   assert.deepEqual(policy.packageRoots, [
     "packages/contexts/agent-context",
+    "packages/contexts/agent-context/tests/qualification/manifest-summary-authors",
     "packages/contexts/agent-context/tests/qualification/sandbox-manifest",
     "packages/platform/local-host-control",
     "tooling/architecture-conformance",

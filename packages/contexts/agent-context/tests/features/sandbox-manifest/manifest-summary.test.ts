@@ -70,7 +70,8 @@ function safeFailure(code: SandboxManifestError["code"], message: string, forbid
     assert.equal(error.code, code);
     assert.equal(error.message, message);
     assert.equal(Object.hasOwn(error, "cause"), false);
-    assert.deepEqual(Object.keys(error), ["code"]);
+    assert.equal(error.name, "SandboxManifestError");
+    assert.deepEqual(Object.keys(error), ["code", "name"]);
     const diagnostic = String(error.stack) + JSON.stringify(error);
     for (const secret of forbidden) { assert.equal(diagnostic.includes(secret), false); }
     return true;
@@ -129,8 +130,8 @@ test("manifest summary: absent role remains absent", async () => {
 });
 
 test("manifest summary: captures original request, authority method and formatter before read suspension", { timeout: 5000 }, async () => {
-  const entered = Promise.withResolvers<void>();
-  const release = Promise.withResolvers<void>();
+  const entered = Promise.withResolvers<null>();
+  const release = Promise.withResolvers<null>();
   const auth = authority();
   const context = { ...scope };
   const input = { name: facts.name };
@@ -142,7 +143,7 @@ test("manifest summary: captures original request, authority method and formatte
   const manifests: SandboxManifestApi = {
     async getManifest(received, source) {
       reads.push({ context: received, name: source.name });
-      entered.resolve();
+      entered.resolve(null);
       await release.promise;
       return facts;
     },
@@ -158,7 +159,7 @@ test("manifest summary: captures original request, authority method and formatte
   request.authorization = { assertAuthorized: async () => { assert.fail("replacement authority must not run"); } };
   Object.defineProperty(auth.port, "assertAuthorized", { value: async () => { assert.fail("mutated authority method must not run"); } });
   Object.defineProperty(formatter, "summarize", { value: async () => { assert.fail("mutated formatter must not run"); } });
-  release.resolve();
+  release.resolve(null);
   assert.equal(await pending, "Original selected formatter");
   assert.deepEqual(reads, [{ context: scope, name: facts.name }]);
   assert.deepEqual(auth.calls, Array.from({ length: 2 }, () => ({ context: scope, action: "context.read", resource: facts.name })));
@@ -166,10 +167,10 @@ test("manifest summary: captures original request, authority method and formatte
 
 test("manifest summary: source snapshot cannot change during disclosure authorization", { timeout: 5000 }, async () => {
   const source = { ...facts };
-  const entered = Promise.withResolvers<void>();
-  const release = Promise.withResolvers<void>();
+  const entered = Promise.withResolvers<null>();
+  const release = Promise.withResolvers<null>();
   const auth = authority(async call => {
-    if (call === 1) { entered.resolve(); await release.promise; }
+    if (call === 1) { entered.resolve(null); await release.promise; }
   });
   const summarize = createManifestSummary({
     manifests: { getManifest: async () => source },
@@ -183,7 +184,7 @@ test("manifest summary: source snapshot cannot change during disclosure authoriz
   await entered.promise;
   source.workspace = `${scope.projectId}/workspaces/TEST_replacement`;
   source.roleKey = "TEST_changed";
-  release.resolve();
+  release.resolve(null);
   assert.equal(await pending, "Original captured source");
 });
 
@@ -243,8 +244,8 @@ test("manifest summary: source errors preserve only safe read categories without
 });
 
 test("manifest summary: concurrent invocations keep distinct authority and cancellation", { timeout: 5000 }, async () => {
-  const entered = Promise.withResolvers<void>();
-  const release = Promise.withResolvers<void>();
+  const entered = Promise.withResolvers<null>();
+  const release = Promise.withResolvers<null>();
   const a = new AbortController();
   const b = new AbortController();
   let revokedA = false;
@@ -255,7 +256,7 @@ test("manifest summary: concurrent invocations keep distinct authority and cance
   const summarize = createManifestSummary({
     manifests: manifestApi().api,
     formatter: { async summarize(_input, request) {
-      if (request.signal === a.signal) { entered.resolve(); await release.promise; return "A result"; }
+      if (request.signal === a.signal) { entered.resolve(null); await release.promise; return "A result"; }
       assert.equal(request.signal, b.signal);
       return "B result";
     } },
@@ -265,7 +266,7 @@ test("manifest summary: concurrent invocations keep distinct authority and cance
   const contextB = { ...scope, principalId: "TEST_other_workload" };
   assert.equal(await summarize(contextB, { name: facts.name }, { signal: b.signal, authorization: authB.port }), "B result");
   revokedA = true;
-  release.resolve();
+  release.resolve(null);
   await assert.rejects(pendingA, hasCode("PERMISSION_DENIED"));
   assert.equal(authA.calls.length, 2);
   assert.equal(authB.calls.length, 2);
@@ -386,9 +387,9 @@ test("manifest summary: a pre-aborted request does no read or disclosure", async
 
 for (const suspendedAt of [1, 2]) {
   test(`manifest summary: aborting original signal at disclosure ${suspendedAt} prevents its data`, { timeout: 5000 }, async () => {
-    const entered = Promise.withResolvers<void>();
-    const release = Promise.withResolvers<void>();
-    const auth = authority(async call => { if (call === suspendedAt) { entered.resolve(); await release.promise; } });
+    const entered = Promise.withResolvers<null>();
+    const release = Promise.withResolvers<null>();
+    const auth = authority(async call => { if (call === suspendedAt) { entered.resolve(null); await release.promise; } });
     const original = new AbortController();
     const replacement = new AbortController();
     const request = { signal: original.signal, authorization: auth.port };
@@ -401,7 +402,7 @@ for (const suspendedAt of [1, 2]) {
     await entered.promise;
     request.signal = replacement.signal;
     original.abort();
-    release.resolve();
+    release.resolve(null);
     await assert.rejects(pending, { name: "AbortError" });
     assert.equal(formatterCalls, suspendedAt - 1);
     assert.equal(replacement.signal.aborted, false);

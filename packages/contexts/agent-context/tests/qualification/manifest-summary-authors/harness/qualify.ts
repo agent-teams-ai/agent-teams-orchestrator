@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { createProcessExecutor, type ProcessExecutor } from "node-or-bun";
 import { createNodeProcessAdapter } from "node-or-bun/node";
 
-const packetRoot = dirname(fileURLToPath(import.meta.url));
+const packetRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const packageRoot = resolve(packetRoot, "../../..");
 const repositoryRoot = resolve(packageRoot, "../../..");
 const contractName = "@orchestrator-c6b/manifest-summary-contract";
@@ -31,10 +31,12 @@ interface Tools {
   readonly executor: ProcessExecutor;
   readonly compiler: string;
   readonly pnpm: string;
+  readonly environment: Readonly<Record<string, string>>;
   readonly signal: AbortSignal | undefined;
 }
 interface Packed {
   readonly name: string;
+  readonly version: string;
   readonly archive: string;
   readonly sha256: string;
   readonly bytes: number;
@@ -43,7 +45,7 @@ interface Packed {
 
 /** This fixed qualifier delegates launch, capture, cancellation and cleanup to node-or-bun. */
 async function run(tools: Tools, args: readonly string[], cwd: string): Promise<string> {
-  const result = await tools.executor.run({ command: process.execPath, args, cwd,
+  const result = await tools.executor.run({ command: process.execPath, args, cwd, environment: tools.environment,
     timeoutMs: 120_000, maxCaptureBytesTotal: 1_048_576, strictUtf8: true,
     ...(tools.signal === undefined ? {} : { signal: tools.signal }) });
   assert.equal(result.signal, null, result.stderr);
@@ -59,8 +61,15 @@ async function selectedTools(signal: AbortSignal | undefined): Promise<Tools> {
   assert.equal((await metadata(runnerManifest))["version"], "0.3.0");
   const pnpm = process.env.npm_execpath;
   assert.ok(pnpm, "Run this qualification through the owning pinned pnpm command");
+  const environment: Record<string, string> = {};
+  for (const [key, value] of Object.entries(process.env)) {
+    // Each child is an independent program, not a worker of the outer Node test.
+    if (value !== undefined && key !== "NODE_TEST_CONTEXT") {
+      environment[key] = value;
+    }
+  }
   const tools = { executor: createProcessExecutor(createNodeProcessAdapter()),
-    compiler: join(dirname(compilerManifest), "bin/tsc"), pnpm, signal };
+    compiler: join(dirname(compilerManifest), "bin/tsc"), pnpm, environment, signal };
   const version = (await run(tools, [pnpm, "--version"], repositoryRoot)).trim();
   assert.equal(`pnpm@${version}`, (await metadata(join(repositoryRoot, "package.json")))["packageManager"]);
   return tools;
@@ -89,9 +98,11 @@ async function pack(tools: Tools, source: string, destination: string): Promise<
   assert.equal(paths.some((path) => typeof path === "string" && path.startsWith("src/")), false);
   const archive = join(destination, basename(filename));
   const bytes = await readFile(archive);
-  const name = (await metadata(join(source, "package.json")))["name"];
-  assert.ok(typeof name === "string");
-  return { name, archive, sha256: digest(bytes), bytes: bytes.byteLength, entrySourceSha256 };
+  const manifest = await metadata(join(source, "package.json"));
+  const name = manifest["name"];
+  const version = manifest["version"];
+  assert.ok(typeof name === "string" && typeof version === "string");
+  return { name, version, archive, sha256: digest(bytes), bytes: bytes.byteLength, entrySourceSha256 };
 }
 
 async function installed(tools: Tools, root: string): Promise<string> {
@@ -103,26 +114,32 @@ async function installed(tools: Tools, root: string): Promise<string> {
 }
 
 async function stageContract(tools: Tools, producer: string, artifacts: string): Promise<Packed> {
+  const canonical = await readFile(join(packageRoot, "src/features/sandbox-manifest/application/ports/manifest-summary.ts"));
+  const derived = await readFile(join(packetRoot, "contract/src/index.ts"));
+  assert.ok(derived.equals(canonical), "The TEST contract must be an exact derived copy of its application owner");
   await mkdir(join(producer, "src"), { recursive: true });
-  await cp(join(packetRoot, "contract-package-template.json"), join(producer, "package.json"));
-  await cp(join(packetRoot, "tsconfig-template.json"), join(producer, "tsconfig.json"));
-  await cp(join(packageRoot, "src/features/sandbox-manifest/application/ports/manifest-summary.ts"), join(producer, "src/index.ts"));
+  await cp(join(packetRoot, "contract/package.json"), join(producer, "package.json"));
+  await cp(join(packetRoot, "contract/tsconfig.json"), join(producer, "tsconfig.json"));
+  await writeFile(join(producer, "src/index.ts"), derived);
   return pack(tools, producer, artifacts);
 }
 
 async function stageAuthor(tools: Tools, name: string, producer: string, contract: Packed, artifacts: string): Promise<Packed> {
   await mkdir(producer, { recursive: true });
   await cp(join(packetRoot, name, "src"), join(producer, "src"), { recursive: true });
-  await cp(join(packetRoot, name, "tsconfig-template.json"), join(producer, "tsconfig.json"));
-  const original = await readFile(join(packetRoot, name, "package-template.json"), "utf8");
+  await cp(join(packetRoot, name, "tsconfig.json"), join(producer, "tsconfig.json"));
+  const original = await readFile(join(packetRoot, name, "package.json"), "utf8");
   const parsed: unknown = JSON.parse(original);
   const manifest = record(parsed);
   assert.deepEqual(Object.keys(record(manifest["dependencies"])), [contractName]);
+  assert.equal(record(manifest["dependencies"])[contractName], "workspace:*");
+  assert.equal(contract.name, contractName);
   await writeFile(join(producer, "package.json"), JSON.stringify({ ...manifest,
     dependencies: { [contractName]: `file:${contract.archive}` } }));
   await installed(tools, producer);
-  // The archive retains its authored contract dependency, never a temporary file path.
-  await writeFile(join(producer, "package.json"), original);
+  // Match pnpm's workspace:* packing rewrite without retaining a source link or temporary path.
+  await writeFile(join(producer, "package.json"), JSON.stringify({ ...manifest,
+    dependencies: { [contractName]: contract.version } }, null, 2) + "\n");
   return pack(tools, producer, artifacts);
 }
 
@@ -149,13 +166,14 @@ export async function qualifyManifestSummaryAuthors(signal?: AbortSignal) {
 
     const consumer = join(root, "consumer");
     await mkdir(join(consumer, "src"), { recursive: true });
-    await cp(join(packetRoot, "installed-consumer.case.ts"), join(consumer, "src/index.ts"));
+    await cp(join(packetRoot, "harness/installed-consumer.case.ts"), join(consumer, "src/index.ts"));
     await cp(join(packetRoot, "tsconfig-template.json"), join(consumer, "tsconfig.json"));
     await writeFile(join(consumer, "package.json"), JSON.stringify({
       name: "@orchestrator-c6b/manifest-summary-consumer", version: "0.0.0", private: true, type: "module",
       dependencies: Object.fromEntries(packages.map((item) => [item.name, `file:${item.archive}`])),
-      pnpm: { overrides: { [contractName]: `file:${contract.archive}` } },
     }));
+    await writeFile(join(consumer, "pnpm-workspace.yaml"),
+      `packages: []\noverrides:\n  ${JSON.stringify(contractName)}: ${JSON.stringify(`file:${contract.archive}`)}\n`);
     const lockSha256 = await installed(tools, consumer);
     for (const item of packages) {
       assert.equal(digest(await readFile(item.archive)), item.sha256);
@@ -176,7 +194,7 @@ export async function qualifyManifestSummaryAuthors(signal?: AbortSignal) {
     assert.deepEqual(receipt["completed"], [...expected, "distinct-authored-results"]);
     assert.equal(receipt["productionAdmission"], false);
     const evidence = { profile: "private-test", compiler: "7.0.2", processAdapter: "node-or-bun/node@0.3.0",
-      artifacts: packages.map(({ name, sha256, bytes, entrySourceSha256 }) => ({ name, sha256, bytes, entrySourceSha256 })), lockSha256,
+      artifacts: packages.map(({ name, version, sha256, bytes, entrySourceSha256 }) => ({ name, version, sha256, bytes, entrySourceSha256 })), lockSha256,
       contractSourceSha256: contract.entrySourceSha256,
       authorFocusedTests: 4, producersRemovedBeforeConsumer: true,
       completed: receipt["completed"], productionAdmission: false };
