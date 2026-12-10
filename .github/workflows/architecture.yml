@@ -64,6 +64,7 @@ jobs:
           retention-days: 21
 
   architecture:
+    needs: node-26-manifest-summary-qualification
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
