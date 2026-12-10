@@ -5,6 +5,24 @@ import { fixture, prepared, publication } from "./fixture.ts";
 
 const consumerRoot = process.env.TEST_OD043_CONSUMER_ROOT;
 assert.ok(consumerRoot, "The installed packed consumer root is required");
+const conciseSha256 = process.env.TEST_OD043_CONCISE_SHA256;
+const linesSha256 = process.env.TEST_OD043_LINES_SHA256;
+const contractSha256 = process.env.TEST_OD043_CONTRACT_SHA256;
+assert.ok(conciseSha256 !== undefined && /^[a-f0-9]{64}$/u.test(conciseSha256), "Concise archive digest is required");
+assert.ok(linesSha256 !== undefined && /^[a-f0-9]{64}$/u.test(linesSha256), "Lines archive digest is required");
+assert.ok(contractSha256 !== undefined && /^[a-f0-9]{64}$/u.test(contractSha256), "Contract archive digest is required");
+const contractId = "@orchestrator-c6b/manifest-summary-contract";
+const contractRevision = "0.0.0";
+const closureId = (archiveSha256: string) => `sha256:${archiveSha256}:contract:${contractSha256}`;
+const candidateDigests = new Map([["A", conciseSha256], ["B", linesSha256]]);
+function artifactDigest(candidate: CandidateDescription): string {
+  const digest = candidateDigests.get(candidate.generationId);
+  assert.ok(digest !== undefined, "Candidate must resolve to an installed formatter archive");
+  assert.equal(candidate.closureId, closureId(digest), "Candidate closure must bind its exact formatter and contract archives");
+  assert.equal(candidate.contract.id, contractId);
+  assert.equal(candidate.contract.revision, contractRevision);
+  return digest;
+}
 const lmuEntry = join(consumerRoot, "node_modules/live-module-updates/dist/index.js");
 const conciseEntry = join(consumerRoot, "node_modules/@orchestrator-c6b/manifest-summary-concise/dist/index.js");
 const linesEntry = join(consumerRoot, "node_modules/@orchestrator-c6b/manifest-summary-lines/dist/index.js");
@@ -70,10 +88,10 @@ const input: ManifestSummaryInput = Object.freeze({
 });
 const controller = new AbortController();
 const domainId = "od043:manifest-summary:TEST-installation";
-const artifact = (generationId: string) => ({
+const artifact = (generationId: string, digest: string) => ({
   generationId,
-  closureId: `closure-${generationId}`,
-  contract: { id: "TEST.manifest-summary", revision: "1" },
+  closureId: closureId(digest),
+  contract: { id: contractId, revision: contractRevision },
   profile: "cooperative-operation-v1" as const,
 });
 const held = Promise.withResolvers<void>();
@@ -82,7 +100,18 @@ const expectedB = await lines.summarize(input, { signal: controller.signal });
 const host = await fixture();
 let runtime: Runtime | undefined;
 try {
-  const { store } = await host.installation("manifest-summary-lmu-join");
+  const { store, scope } = await host.installation("manifest-summary-lmu-join");
+  const initialClosure = closureId(conciseSha256);
+  await host.pools.owner.query(`
+    UPDATE od043_extension_host.acquisitions
+    SET artifact_digest = $2, closure_id = $3, contract_id = $4, contract_revision = $5
+    WHERE installation_id = $1 AND acquisition_id = 'initial-A'
+  `, [scope.installationId, conciseSha256, initialClosure, contractId, contractRevision]);
+  await host.pools.owner.query(`
+    UPDATE od043_extension_host.heads
+    SET artifact_digest = $2, closure_id = $3, contract_id = $4, contract_revision = $5
+    WHERE installation_id = $1
+  `, [scope.installationId, conciseSha256, initialClosure, contractId, contractRevision]);
   let canonical = await store.read();
   const toHead = () => ({ generationId: canonical.head.generationId, revision: canonical.head.revision });
   const toAuthority = () => ({ domainId, head: toHead(), basis: canonical.basis });
@@ -101,7 +130,7 @@ try {
           basis: request.basis,
           candidate: {
             generationId: request.candidate.generationId,
-            artifactDigest: `sha256:${request.candidate.generationId}`,
+            artifactDigest: artifactDigest(request.candidate),
             closureId: request.candidate.closureId,
             contractId: request.candidate.contract.id,
             contractRevision: request.candidate.contract.revision,
@@ -137,7 +166,7 @@ try {
           basis: value.basis,
           candidate: {
             generationId: value.candidate.generationId,
-            artifactDigest: `sha256:${value.candidate.generationId}`,
+            artifactDigest: artifactDigest(value.candidate),
             closureId: value.candidate.closureId,
             contractId: value.candidate.contract.id,
             contractRevision: value.candidate.contract.revision,
@@ -163,7 +192,7 @@ try {
               acquisitionId: `lmu-${context.request.attemptId}`,
               candidate: {
                 ...command.candidate,
-                artifactDigest: `sha256:${context.request.candidate.generationId}`,
+                artifactDigest: artifactDigest(context.request.candidate),
                 closureId: context.request.candidate.closureId,
                 contractId: context.request.candidate.contract.id,
                 contractRevision: context.request.candidate.contract.revision,
@@ -178,7 +207,7 @@ try {
       },
     },
     initial: {
-      candidate: artifact("A"),
+      candidate: artifact("A", conciseSha256),
       async invoke(_context: unknown, value: ManifestSummaryInput, signal: AbortSignal) {
         started.resolve();
         await held.promise;
@@ -195,16 +224,16 @@ try {
 
   const inFlightA = runtime.invoke(input, controller.signal);
   await started.promise;
-  const update = runtime.startUpdate({ attemptId: "replace-A-with-B", candidate: artifact("B") });
+  const update = runtime.startUpdate({ attemptId: "replace-A-with-B", candidate: artifact("B", linesSha256) });
   if (update.status !== "started") {
     throw new Error(`Expected update to start, received ${update.status}`);
   }
   const handle = update.handle;
-  const replay = runtime.startUpdate({ attemptId: "replace-A-with-B", candidate: artifact("B") });
+  const replay = runtime.startUpdate({ attemptId: "replace-A-with-B", candidate: artifact("B", linesSha256) });
   if (replay.status !== "replayed" || replay.handle !== handle) {
     throw new Error("Identical update retry did not return the original handle");
   }
-  const mismatch = runtime.startUpdate({ attemptId: "replace-A-with-B", candidate: { ...artifact("B"), closureId: "changed" } });
+  const mismatch = runtime.startUpdate({ attemptId: "replace-A-with-B", candidate: { ...artifact("B", linesSha256), closureId: "changed" } });
   assert.deepEqual(mismatch, { status: "refused", reason: "attempt-payload-mismatch" });
   const completion = await handle.completion;
   assert.equal(completion.publication.status, "committed");
@@ -232,6 +261,7 @@ try {
   console.log(`OD043_LMU_JOIN_RESULT ${JSON.stringify({
     profile: "private-test",
     durableHead: durable.head,
+    candidateArchives: { A: conciseSha256, B: linesSha256, contract: contractSha256 },
     oldInvocation: resultA.generationId,
     newInvocation: resultB.generationId,
     heldACompletedAfterB: true,

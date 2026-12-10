@@ -247,6 +247,9 @@ export async function qualifyManifestSummaryAuthors(signal?: AbortSignal) {
         repositoryRoot,
         {
           TEST_OD043_CONSUMER_ROOT: consumer,
+          TEST_OD043_CONCISE_SHA256: packages.find(item => item.name.endsWith("manifest-summary-concise"))?.sha256 ?? "",
+          TEST_OD043_LINES_SHA256: packages.find(item => item.name.endsWith("manifest-summary-lines"))?.sha256 ?? "",
+          TEST_OD043_CONTRACT_SHA256: contract.sha256,
         });
       const lmuPrefix = "OD043_LMU_JOIN_RESULT ";
       const lmuReceipts = lmuOutput.split(/\r?\n/u).filter(line => line.startsWith(lmuPrefix));
