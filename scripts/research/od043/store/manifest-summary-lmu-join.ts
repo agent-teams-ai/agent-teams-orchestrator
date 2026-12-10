@@ -4,7 +4,7 @@ import { pathToFileURL } from "node:url";
 import { executable, fixture, prepared, publication } from "./fixture.ts";
 
 const consumerRoot = process.env.TEST_OD043_CONSUMER_ROOT;
-assert.ok(consumerRoot, "The installed packed consumer root is required");
+assert.ok(typeof consumerRoot === "string" && consumerRoot.length > 0, "The installed packed consumer root is required");
 const conciseSha256 = process.env.TEST_OD043_CONCISE_SHA256;
 const linesSha256 = process.env.TEST_OD043_LINES_SHA256;
 const contractSha256 = process.env.TEST_OD043_CONTRACT_SHA256;
@@ -76,13 +76,6 @@ interface JoinOptions {
   readonly limits: { readonly maxAttempts: number; readonly maxCandidates: number; readonly maxRetainedPredecessors: number; readonly maxActiveWork: number };
   readonly adoption: { readonly args: readonly [ManifestSummaryInput, AbortSignal]; readonly accept: (value: string) => boolean };
 }
-const lmu = await import(pathToFileURL(lmuEntry).href) as { createUpdateRuntime(options: JoinOptions): Runtime };
-const conciseModule = await import(pathToFileURL(conciseEntry).href) as { createFormatter(): { summarize(input: ManifestSummaryInput, request: { signal: AbortSignal }): Promise<string> } };
-const linesModule = await import(pathToFileURL(linesEntry).href) as { createFormatter(): { summarize(input: ManifestSummaryInput, request: { signal: AbortSignal }): Promise<string> } };
-const concise = conciseModule.createFormatter();
-const lines = linesModule.createFormatter();
-const featureModule = await import(pathToFileURL(featureFactoryEntry).href) as ManifestFeatureModule;
-const manifestSummaryModule = await import(pathToFileURL(manifestSummaryEntry).href) as ManifestSummaryModule;
 interface ManifestSummaryInput { readonly name: string; readonly workspace: string; readonly agentProfileVersion: string; readonly runPolicySnapshot: string; readonly roleKey?: string; readonly createdAt: string }
 interface ManifestContext { readonly tenantId: string; readonly projectId: string; readonly principalId: string }
 interface ManifestRecord extends ManifestSummaryInput { readonly instructionRef: string; readonly workSnapshotRef?: string }
@@ -100,12 +93,59 @@ interface ManifestFeature {
 interface ManifestSummaryUseCase {
   (context: ManifestContext, input: { readonly name: string }, invocation: { readonly signal: AbortSignal; readonly authorization: ManifestAuthorization }): Promise<string>;
 }
+interface ManifestSummaryFormatter {
+  summarize(input: ManifestSummaryInput, request: { signal: AbortSignal }): Promise<string>;
+}
 interface ManifestSummaryModule {
   createManifestSummary(dependencies: {
     readonly manifests: ManifestApi;
-    readonly formatter: { summarize(input: ManifestSummaryInput, request: { signal: AbortSignal }): Promise<string> };
+    readonly formatter: ManifestSummaryFormatter;
   }): ManifestSummaryUseCase;
 }
+interface FormatterFactoryModule { createFormatter(): unknown }
+interface LmuModule { createUpdateRuntime(options: JoinOptions): Runtime }
+function record(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+function isLmuModule(value: unknown): value is LmuModule {
+  return record(value) && typeof value.createUpdateRuntime === "function";
+}
+function isFormatterFactoryModule(value: unknown): value is FormatterFactoryModule {
+  return record(value) && typeof value.createFormatter === "function";
+}
+function isManifestSummaryFormatter(value: unknown): value is ManifestSummaryFormatter {
+  return record(value) && typeof value.summarize === "function";
+}
+function isManifestFeatureModule(value: unknown): value is ManifestFeatureModule {
+  return record(value) && typeof value.createSandboxManifestFeature === "function";
+}
+function isManifestSummaryModule(value: unknown): value is ManifestSummaryModule {
+  return record(value) && typeof value.createManifestSummary === "function";
+}
+function delay(milliseconds: number): Promise<undefined> {
+  return new Promise(resolve => {
+    setTimeout(() => resolve(undefined), milliseconds);
+  });
+}
+const lmuLoaded: unknown = await import(pathToFileURL(lmuEntry).href);
+if (!isLmuModule(lmuLoaded)) { throw new Error("Installed LMU archive has no public update runtime"); }
+const lmu = lmuLoaded;
+const conciseLoaded: unknown = await import(pathToFileURL(conciseEntry).href);
+if (!isFormatterFactoryModule(conciseLoaded)) { throw new Error("Installed concise archive has no formatter factory"); }
+const conciseCandidate = conciseLoaded.createFormatter();
+if (!isManifestSummaryFormatter(conciseCandidate)) { throw new Error("Installed concise archive has an invalid formatter"); }
+const concise = conciseCandidate;
+const linesLoaded: unknown = await import(pathToFileURL(linesEntry).href);
+if (!isFormatterFactoryModule(linesLoaded)) { throw new Error("Installed lines archive has no formatter factory"); }
+const linesCandidate = linesLoaded.createFormatter();
+if (!isManifestSummaryFormatter(linesCandidate)) { throw new Error("Installed lines archive has an invalid formatter"); }
+const lines = linesCandidate;
+const featureLoaded: unknown = await import(pathToFileURL(featureFactoryEntry).href);
+if (!isManifestFeatureModule(featureLoaded)) { throw new Error("Built Manifest feature factory is unavailable"); }
+const featureModule = featureLoaded;
+const manifestSummaryLoaded: unknown = await import(pathToFileURL(manifestSummaryEntry).href);
+if (!isManifestSummaryModule(manifestSummaryLoaded)) { throw new Error("Built Manifest summary candidate is unavailable"); }
+const manifestSummaryModule = manifestSummaryLoaded;
 interface ManifestFeatureModule {
   createSandboxManifestFeature(options: {
     readonly orm: unknown;
@@ -145,8 +185,8 @@ const artifact = (generationId: string, digest: string) => ({
   contract: { id: contractId, revision: contractRevision },
   profile: "cooperative-operation-v1" as const,
 });
-const held = Promise.withResolvers<void>();
-const started = Promise.withResolvers<void>();
+const held = Promise.withResolvers<undefined>();
+const started = Promise.withResolvers<undefined>();
 const host = await fixture();
 let runtime: Runtime | undefined;
 try {
@@ -173,6 +213,7 @@ try {
   let lastPublicationStatus: string | undefined;
   let losePublicationResponse = true;
   let authorizationCalls = 0;
+  const authorizationActions: Array<"context.read" | "context.seed"> = [];
   let deniedAtAuthorizationCall: number | undefined;
   const authorization: ManifestAuthorization = {
     async assertAuthorized(context, action, resource) {
@@ -180,7 +221,7 @@ try {
       assert.equal(context.projectId, manifestContext.projectId);
       assert.equal(context.principalId, manifestContext.principalId);
       assert.equal(resource, manifest.name);
-      assert.ok(action === "context.read" || action === "context.seed");
+      authorizationActions.push(action);
       authorizationCalls += 1;
       if (authorizationCalls === deniedAtAuthorizationCall) {
         throw new Error("TEST authority revoked");
@@ -198,13 +239,16 @@ try {
   await host.pools.owner.query("GRANT USAGE ON SCHEMA agent_context TO test_runtime");
   await host.pools.owner.query("GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA agent_context TO test_runtime");
   await manifestFeature.seedManifest(manifestContext, manifest);
+  assert.deepEqual(authorizationActions, ["context.seed"]);
   authorizationCalls = 0;
+  authorizationActions.length = 0;
   const summarizeA = manifestSummaryModule.createManifestSummary({ manifests: manifestFeature.api, formatter: concise });
   const summarizeB = manifestSummaryModule.createManifestSummary({ manifests: manifestFeature.api, formatter: lines });
   const expectedA = await summarizeA(manifestContext, { name: manifest.name }, { signal: controller.signal, authorization });
   const expectedB = await summarizeB(manifestContext, { name: manifest.name }, { signal: controller.signal, authorization });
   assert.notEqual(expectedA, expectedB, "independent installed authors must retain distinct useful behavior");
   assert.deepEqual(await manifestFeature.api.getManifest(manifestContext, { name: manifest.name }), manifest);
+  assert.ok(authorizationActions.includes("context.read"));
   runtime = lmu.createUpdateRuntime({
     domainId,
     authority: {
@@ -301,7 +345,7 @@ try {
     initial: {
       candidate: artifact("A", conciseSha256),
       async invoke(_context: unknown, value: ManifestSummaryInput, signal: AbortSignal) {
-        started.resolve();
+        started.resolve(undefined);
         await held.promise;
         return summarizeA(manifestContext, { name: value.name }, { signal, authorization });
       },
@@ -345,7 +389,7 @@ try {
       durableReceipt = await store.lookup(publishedCommand);
       if (durableReceipt.status !== "unknown") { break; }
     }
-    await new Promise<void>(resolve => setTimeout(resolve, 20));
+    await delay(20);
   }
   if (durableReceipt?.status !== "committed" || publishedCommand === undefined) {
     const current = await store.read();
@@ -360,7 +404,7 @@ try {
   let updateSnapshot = handle.inspect();
   for (let attempt = 0; attempt < 250
     && (updateSnapshot.publication.status !== "committed" || updateSnapshot.adoption.status !== "observed"); attempt += 1) {
-    await new Promise<void>(resolve => setTimeout(resolve, 20));
+    await delay(20);
     updateSnapshot = handle.inspect();
   }
   assert.equal(updateSnapshot.publication.status, "committed");
@@ -380,7 +424,6 @@ try {
   assert.equal(await store.stage(disabled.owner, disabledCommand.candidate, disabledCommand.acquisitionId), false);
   const disabledReceipt = await store.publish(disabled.owner, disabledCommand);
   assert.equal(disabledReceipt.status, "rejected");
-  if (disabledReceipt.status !== "rejected") { throw new Error("Disabled installation unexpectedly published a candidate"); }
   assert.equal(disabledReceipt.reason, "installation-disabled");
   const removed = await store.setEnablement(disabled.owner, "removed");
   assert.ok(removed);
@@ -391,9 +434,8 @@ try {
   assert.equal(await store.stage(removed.owner, removedCommand.candidate, removedCommand.acquisitionId), false);
   const removedReceipt = await store.publish(removed.owner, removedCommand);
   assert.equal(removedReceipt.status, "rejected");
-  if (removedReceipt.status !== "rejected") { throw new Error("Removed installation unexpectedly published a candidate"); }
   assert.equal(removedReceipt.reason, "installation-disabled");
-  held.resolve();
+  held.resolve(undefined);
   const resultA = await inFlightA;
   assert.equal(resultA.status, "returned");
   assert.equal(resultA.generationId, "A");
@@ -408,20 +450,23 @@ try {
   assert.equal(final.closed, true);
   assert.equal(final.ownershipReleased, true);
   authorizationCalls = 0;
+  authorizationActions.length = 0;
   deniedAtAuthorizationCall = 3;
   await assert.rejects(
     summarizeB(manifestContext, { name: manifest.name }, { signal: controller.signal, authorization }),
     (error: unknown) => error !== null && typeof error === "object" && "code" in error && error.code === "UNAVAILABLE",
   );
   assert.equal(authorizationCalls, 3, "revocation at final disclosure must prevent returning the formatter result");
+  assert.deepEqual(authorizationActions, ["context.read", "context.read", "context.read"]);
   deniedAtAuthorizationCall = undefined;
   authorizationCalls = 0;
+  authorizationActions.length = 0;
   const cancelController = new AbortController();
   const cancellingSummary = manifestSummaryModule.createManifestSummary({
     manifests: manifestFeature.api,
     formatter: { async summarize(value, request) {
       cancelController.abort();
-      return await lines.summarize(value, request);
+      return lines.summarize(value, request);
     } },
   });
   await assert.rejects(
@@ -429,6 +474,7 @@ try {
     { name: "AbortError" },
   );
   assert.equal(authorizationCalls, 2, "cancellation during formatting must prevent final disclosure");
+  assert.deepEqual(authorizationActions, ["context.read", "context.read"]);
   await host.restart();
   const restartedStore = host.store(scope);
   const durable = await restartedStore.read();
@@ -449,7 +495,8 @@ try {
     nextId: () => "TEST_manifest_summary_outbox_after_restart",
   });
   assert.deepEqual(await restartedFeature.api.getManifest(manifestContext, { name: manifest.name }), manifest);
-  assert.equal((await host.pools.owner.query("SELECT count(*)::text AS count FROM agent_context.outbox")).rows[0]?.count, "1");
+  const outboxCount = await host.pools.owner.query<{ count: string }>("SELECT count(*)::text AS count FROM agent_context.outbox");
+  assert.equal(outboxCount.rows[0]?.count, "1");
   console.log(`OD043_LMU_JOIN_RESULT ${JSON.stringify({
     profile: "private-test",
     durableHead: durable.head,
@@ -469,7 +516,7 @@ try {
     productionAdmission: false,
   })}`);
 } finally {
-  held.resolve();
+  held.resolve(undefined);
   try {
     if (runtime !== undefined) {
       await runtime.close();
