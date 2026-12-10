@@ -142,13 +142,11 @@ try {
         publishedCommand = command;
         const receipt = await store.publish(initialOwner, command);
         canonical = await store.read();
-        if (receipt.status === "committed" || receipt.status === "rejected") {
-          return {
-            status: receipt.status,
-            request,
-            previousHead: receipt.previousHead,
-            ...(receipt.status === "committed" ? { head: receipt.head } : { reason: receipt.reason }),
-          };
+        if (receipt.status === "committed") {
+          return { status: "committed", request, previousHead: receipt.previousHead, head: receipt.head };
+        }
+        if (receipt.status === "rejected") {
+          return { status: "rejected", request, previousHead: receipt.previousHead, reason: receipt.reason };
         }
         if (receipt.status === "refused") {
           return { status: "refused", request, reason: receipt.reason };
@@ -156,33 +154,28 @@ try {
         return { status: "unknown" };
       },
       async lookup(request) {
-        const value = request as {
-          readonly attemptId: string;
-          readonly candidate: { readonly generationId: string; readonly closureId: string; readonly contract: { readonly id: string; readonly revision: string } };
-          readonly expectedHead: { readonly generationId: string; readonly revision: string };
-          readonly basis: string;
-        };
         const command = {
-          attemptId: value.attemptId,
-          acquisitionId: `lmu-${value.attemptId}`,
-          originalRequest: JSON.stringify([domainId, value.attemptId, value.candidate, value.expectedHead, value.basis]),
-          expectedHead: value.expectedHead,
-          basis: value.basis,
+          attemptId: request.attemptId,
+          acquisitionId: `lmu-${request.attemptId}`,
+          originalRequest: JSON.stringify([domainId, request.attemptId, request.candidate, request.expectedHead, request.basis]),
+          expectedHead: request.expectedHead,
+          basis: request.basis,
           candidate: {
-            generationId: value.candidate.generationId,
-            artifactDigest: artifactDigest(value.candidate),
-            closureId: value.candidate.closureId,
-            contractId: value.candidate.contract.id,
-            contractRevision: value.candidate.contract.revision,
+            generationId: request.candidate.generationId,
+            artifactDigest: artifactDigest(request.candidate),
+            closureId: request.candidate.closureId,
+            contractId: request.candidate.contract.id,
+            contractRevision: request.candidate.contract.revision,
           },
         };
         const receipt = await store.lookup(command);
-        return receipt.status === "committed" || receipt.status === "rejected"
-          ? { status: "known", receipt: {
-            status: receipt.status, request, previousHead: receipt.previousHead,
-            ...(receipt.status === "committed" ? { head: receipt.head } : { reason: receipt.reason }),
-          } }
-          : { status: "unknown" };
+        if (receipt.status === "committed") {
+          return { status: "known", receipt: { status: "committed", request, previousHead: receipt.previousHead, head: receipt.head } };
+        }
+        if (receipt.status === "rejected") {
+          return { status: "known", receipt: { status: "rejected", request, previousHead: receipt.previousHead, reason: receipt.reason } };
+        }
+        return { status: "unknown" };
       },
     },
     compatibility: { check: () => ({ status: "compatible" }) },
