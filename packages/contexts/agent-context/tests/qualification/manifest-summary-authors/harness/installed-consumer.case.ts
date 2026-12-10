@@ -1,7 +1,5 @@
 import { createFormatter as concise } from "@orchestrator-c6b/manifest-summary-concise";
 import { createFormatter as lines } from "@orchestrator-c6b/manifest-summary-lines";
-import { createUpdateRuntime } from "live-module-updates";
-import type { UpdateRuntimeOptions } from "live-module-updates";
 import {
   manifestSummaryLimits,
   type ManifestSummaryFormatter,
@@ -86,10 +84,3 @@ const second = await qualify("lines", lines(), linesExpected, 'Role: "reviewer"\
 check(first !== second, "The independently authored providers must demonstrate distinct useful results");
 completed.push("distinct-authored-results");
 console.log(`MANIFEST_SUMMARY_PACKED_RESULT ${JSON.stringify({ completed, productionAdmission: false })}`);
-
-/** Compile against the retained LMU public declarations without importing a source alias. */
-export function createInstalledLmuRuntime(
-  options: UpdateRuntimeOptions<[ManifestSummaryInput, AbortSignal], string>,
-) {
-  return createUpdateRuntime(options);
-}
