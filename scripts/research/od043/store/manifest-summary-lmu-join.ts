@@ -14,7 +14,7 @@ assert.ok(contractSha256 !== undefined && /^[a-f0-9]{64}$/u.test(contractSha256)
 const contractId = "@orchestrator-c6b/manifest-summary-contract";
 const contractRevision = "0.0.0";
 const closureId = (archiveSha256: string) => `sha256:${archiveSha256}:contract:${contractSha256}`;
-const candidateDigests = new Map([["A", conciseSha256], ["B", linesSha256]]);
+const candidateDigests = new Map([["A", conciseSha256], ["B", linesSha256], ["B-incompatible", linesSha256]]);
 function artifactDigest(candidate: CandidateDescription): string {
   const digest = candidateDigests.get(candidate.generationId);
   assert.ok(digest !== undefined, "Candidate must resolve to an installed formatter archive");
@@ -44,7 +44,7 @@ type PublicationReceipt = { readonly status: "committed"; readonly request: Publ
   readonly previousHead: { readonly generationId: string; readonly revision: string }; readonly reason: string };
 type PublicationResult = PublicationReceipt | { readonly status: "refused"; readonly request: PublicationRequest; readonly reason: string } | { readonly status: "unknown" };
 type ReceiptLookup = { readonly status: "known"; readonly receipt: PublicationReceipt } | { readonly status: "unknown" };
-interface UpdateSnapshot { readonly publication: { readonly status: string }; readonly adoption: { readonly status: string } }
+interface UpdateSnapshot { readonly planning: { readonly status: string }; readonly publication: { readonly status: string }; readonly adoption: { readonly status: string } }
 interface Runtime {
   invoke(input: ManifestSummaryInput, signal: AbortSignal): Promise<{ readonly status: string; readonly generationId?: string; readonly value?: string }>;
   startUpdate(request: { readonly attemptId: string; readonly candidate: CandidateDescription }):
@@ -201,7 +201,8 @@ try {
   const summarizeB = manifestSummaryModule.createManifestSummary({ manifests: manifestFeature.api, formatter: lines });
   const expectedA = await summarizeA(manifestContext, { name: manifest.name }, { signal: controller.signal, authorization });
   const expectedB = await summarizeB(manifestContext, { name: manifest.name }, { signal: controller.signal, authorization });
-  assert.equal((await manifestFeature.api.getManifest(manifestContext, { name: manifest.name })).name, manifest.name);
+  assert.notEqual(expectedA, expectedB, "independent installed authors must retain distinct useful behavior");
+  assert.deepEqual(await manifestFeature.api.getManifest(manifestContext, { name: manifest.name }), manifest);
   runtime = lmu.createUpdateRuntime({
     domainId,
     authority: {
@@ -266,7 +267,9 @@ try {
         return { status: "unknown" };
       },
     },
-    compatibility: { check: () => ({ status: "compatible" }) },
+    compatibility: { check: ({ candidate }) => candidate.generationId === "B-incompatible"
+      ? ({ status: "refused", reason: "incompatible-contract" })
+      : ({ status: "compatible" }) },
     preparation: {
       open(context) {
         return {
@@ -304,7 +307,7 @@ try {
         return { complete: true as const, settled: true as const, debts: [] as const };
       },
     },
-    limits: { maxAttempts: 2, maxCandidates: 2, maxRetainedPredecessors: 1, maxActiveWork: 4 },
+    limits: { maxAttempts: 3, maxCandidates: 2, maxRetainedPredecessors: 1, maxActiveWork: 4 },
     adoption: { args: [input, controller.signal], accept: value => value === expectedB },
   });
 
@@ -319,6 +322,14 @@ try {
   if (replay.status !== "replayed" || replay.handle !== handle) {
     throw new Error("Identical update retry did not return the original handle");
   }
+  const incompatible = runtime.startUpdate({ attemptId: "reject-incompatible-B", candidate: artifact("B-incompatible", linesSha256) });
+  if (incompatible.status !== "started") {
+    throw new Error(`Expected incompatible candidate to be evaluated, received ${incompatible.status}`);
+  }
+  const incompatibleResult = await incompatible.handle.completion;
+  assert.equal(incompatibleResult.planning.status, "refused");
+  assert.equal(incompatibleResult.publication.status, "not-requested");
+  assert.equal(runtime.inspect().generations.some(generation => generation.generationId === "B-incompatible"), false);
   const mismatch = runtime.startUpdate({ attemptId: "replace-A-with-B", candidate: { ...artifact("B", linesSha256), closureId: "changed" } });
   assert.deepEqual(mismatch, { status: "refused", reason: "attempt-payload-mismatch" });
   let durableReceipt: Awaited<ReturnType<typeof store.lookup>> | undefined;
@@ -354,6 +365,27 @@ try {
   assert.equal(resultB.status, "returned");
   assert.equal(resultB.generationId, "B");
   assert.equal(resultB.value, expectedB);
+  const disabled = await store.setEnablement(initialOwner, "disabled");
+  assert.ok(disabled);
+  canonical = disabled;
+  assert.equal(disabled.enabled, false);
+  const disabledCommand = publication(disabled, "C", "after-disable");
+  assert.equal(await store.stage(disabled.owner, disabledCommand.candidate, disabledCommand.acquisitionId), false);
+  const disabledReceipt = await store.publish(disabled.owner, disabledCommand);
+  assert.equal(disabledReceipt.status, "rejected");
+  if (disabledReceipt.status !== "rejected") { throw new Error("Disabled installation unexpectedly published a candidate"); }
+  assert.equal(disabledReceipt.reason, "installation-disabled");
+  const removed = await store.setEnablement(disabled.owner, "removed");
+  assert.ok(removed);
+  canonical = removed;
+  assert.equal(removed.enabled, false);
+  assert.equal(removed.removed, true);
+  const removedCommand = publication(removed, "D", "after-remove");
+  assert.equal(await store.stage(removed.owner, removedCommand.candidate, removedCommand.acquisitionId), false);
+  const removedReceipt = await store.publish(removed.owner, removedCommand);
+  assert.equal(removedReceipt.status, "rejected");
+  if (removedReceipt.status !== "rejected") { throw new Error("Removed installation unexpectedly published a candidate"); }
+  assert.equal(removedReceipt.reason, "installation-disabled");
   held.resolve();
   const resultA = await inFlightA;
   assert.equal(resultA.status, "returned");
@@ -390,15 +422,36 @@ try {
     { name: "AbortError" },
   );
   assert.equal(authorizationCalls, 2, "cancellation during formatting must prevent final disclosure");
-  const durable = await store.read();
+  await host.restart();
+  const restartedStore = host.store(scope);
+  const durable = await restartedStore.read();
   assert.equal(durable.head.generationId, "B");
   assert.equal(durable.executable.artifactDigest, linesSha256);
   assert.equal(durable.executable.closureId, closureId(linesSha256));
+  assert.equal(durable.enabled, false);
+  assert.equal(durable.removed, true);
+  assert.deepEqual(await restartedStore.lookup(publishedCommand), durableReceipt);
+  assert.deepEqual(await restartedStore.lookup(disabledCommand), disabledReceipt);
+  assert.deepEqual(await restartedStore.lookup(removedCommand), removedReceipt);
+  assert.equal(await restartedStore.stage(durable.owner, executable("E"), "after-restart"), false);
+  const restartedOrm = await host.createRuntimeOrm();
+  const restartedFeature = featureModule.createSandboxManifestFeature({
+    orm: restartedOrm,
+    migrationPool: host.pools.owner,
+    authorization,
+    nextId: () => "TEST_manifest_summary_outbox_after_restart",
+  });
+  assert.deepEqual(await restartedFeature.api.getManifest(manifestContext, { name: manifest.name }), manifest);
+  assert.equal((await host.pools.owner.query("SELECT count(*)::text AS count FROM agent_context.outbox")).rows[0]?.count, "1");
   console.log(`OD043_LMU_JOIN_RESULT ${JSON.stringify({
     profile: "private-test",
     durableHead: durable.head,
     durableExecutableDigest: durable.executable.artifactDigest,
     durableReceipt: durableReceipt.status,
+    disabledReceipt: disabledReceipt.status,
+    removedReceipt: removedReceipt.status,
+    afterRestartRemoved: durable.removed,
+    manifestSurvivedRestart: true,
     candidateArchives: { A: conciseSha256, B: linesSha256, contract: contractSha256 },
     oldInvocation: resultA.generationId,
     newInvocation: resultB.generationId,
