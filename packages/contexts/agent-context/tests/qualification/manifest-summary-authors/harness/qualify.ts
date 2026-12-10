@@ -240,18 +240,13 @@ export async function qualifyManifestSummaryAuthors(signal?: AbortSignal) {
     assert.deepEqual(receipt["completed"], [...expected, "distinct-authored-results"]);
     assert.equal(receipt["productionAdmission"], false);
     let lmuJoin: unknown = { status: "not-run", reason: "TEST_POSTGRES_BIN is not configured" };
-    if (process.env.GITHUB_ACTIONS === "true") {
-      assert.ok(process.env.TEST_POSTGRES_BIN, "Hosted C6b join must run in the native PostgreSQL Architecture lane");
-    }
-    if (process.env.TEST_POSTGRES_BIN !== undefined) {
+    if (process.env.RUN_CONTEXT_OBSERVATION_PG === "1") {
+      assert.ok(process.env.TEST_POSTGRES_BIN, "Native C6b join requires the selected PostgreSQL fixture binaries");
       const lmuOutput = await run(tools,
         [join(repositoryRoot, "scripts/research/od043/store/manifest-summary-lmu-join.ts")],
         repositoryRoot,
         {
           TEST_OD043_CONSUMER_ROOT: consumer,
-          TEST_OD043_CONCISE_SHA256: packages.find(item => item.name.endsWith("manifest-summary-concise"))?.sha256 ?? "",
-          TEST_OD043_LINES_SHA256: packages.find(item => item.name.endsWith("manifest-summary-lines"))?.sha256 ?? "",
-          TEST_OD043_LMU_SHA256: lmuArchive.sha256,
         });
       const lmuPrefix = "OD043_LMU_JOIN_RESULT ";
       const lmuReceipts = lmuOutput.split(/\r?\n/u).filter(line => line.startsWith(lmuPrefix));

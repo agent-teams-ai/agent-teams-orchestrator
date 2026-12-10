@@ -73,7 +73,7 @@ const domainId = "od043:manifest-summary:TEST-installation";
 const artifact = (generationId: string) => ({
   generationId,
   closureId: `closure-${generationId}`,
-  contract: { id: "agent-context.manifest-summary", revision: "1" },
+  contract: { id: "TEST.manifest-summary", revision: "1" },
   profile: "cooperative-operation-v1" as const,
 });
 const held = Promise.withResolvers<void>();
@@ -86,7 +86,7 @@ try {
   let canonical = await store.read();
   const toHead = () => ({ generationId: canonical.head.generationId, revision: canonical.head.revision });
   const toAuthority = () => ({ domainId, head: toHead(), basis: canonical.basis });
-    const initialOwner = canonical.owner;
+  const initialOwner = canonical.owner;
   let initialClosed = false;
   runtime = lmu.createUpdateRuntime({
     domainId,
@@ -155,7 +155,6 @@ try {
     compatibility: { check: () => ({ status: "compatible" }) },
     preparation: {
       open(context) {
-        let closed = false;
         return {
           async prepare() {
             const command = publication(canonical, context.request.candidate.generationId, context.request.attemptId);
@@ -173,7 +172,6 @@ try {
             return { invoke: async (_context: unknown, value: ManifestSummaryInput, signal: AbortSignal) => lines.summarize(value, { signal }) };
           },
           async close() {
-            closed = true;
             return { complete: true as const, settled: true as const, debts: [] as const };
           },
         };

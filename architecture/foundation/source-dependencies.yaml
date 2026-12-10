@@ -127,7 +127,6 @@ boundaries:
       builtins:
         - node:assert/strict
         - node:child_process
-        - node:module
         - node:path
         - node:test
         - node:timers/promises
