@@ -237,6 +237,7 @@ try {
     productionAdmission: false,
   })}`);
 } finally {
+  held.resolve();
   if (runtime !== undefined) {
     await runtime.close();
   }
