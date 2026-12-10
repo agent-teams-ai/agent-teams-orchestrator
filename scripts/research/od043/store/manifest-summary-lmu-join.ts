@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { join } from "node:path";
-import { pathToFileURL } from "node:url";
+import { dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { executable, fixture, prepared, publication } from "./fixture.ts";
 
 const consumerRoot = process.env.TEST_OD043_CONSUMER_ROOT;
@@ -26,8 +26,9 @@ function artifactDigest(candidate: CandidateDescription): string {
 const lmuEntry = join(consumerRoot, "node_modules/live-module-updates/dist/index.js");
 const conciseEntry = join(consumerRoot, "node_modules/@orchestrator-c6b/manifest-summary-concise/dist/index.js");
 const linesEntry = join(consumerRoot, "node_modules/@orchestrator-c6b/manifest-summary-lines/dist/index.js");
-const featureFactoryEntry = join(process.cwd(), "packages/contexts/agent-context/dist/features/sandbox-manifest/composition/feature-module-factory.js");
-const manifestSummaryEntry = join(process.cwd(), "packages/contexts/agent-context/dist/features/sandbox-manifest/application/create-manifest-summary.js");
+const repositoryRoot = join(dirname(fileURLToPath(import.meta.url)), "../../../../");
+const featureFactoryEntry = join(repositoryRoot, "packages/contexts/agent-context/dist/features/sandbox-manifest/composition/feature-module-factory.js");
+const manifestSummaryEntry = join(repositoryRoot, "packages/contexts/agent-context/dist/features/sandbox-manifest/application/create-manifest-summary.js");
 interface CandidateDescription {
   readonly generationId: string; readonly closureId: string;
   readonly contract: { readonly id: string; readonly revision: string };
