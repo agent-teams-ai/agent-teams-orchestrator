@@ -132,6 +132,7 @@
     "mdast-util-to-string": "catalog:",
     "mermaid": "catalog:",
     "nx": "catalog:",
+    "node-or-bun": "catalog:",
     "openworkflow": "catalog:",
     "oxc-parser": "catalog:",
     "oxc-resolver": "catalog:",

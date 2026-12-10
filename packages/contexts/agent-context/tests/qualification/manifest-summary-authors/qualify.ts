@@ -1,0 +1,189 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { cp, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
+import { basename, dirname, join, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+import { createProcessExecutor, type ProcessExecutor } from "node-or-bun";
+import { createNodeProcessAdapter } from "node-or-bun/node";
+
+const packetRoot = dirname(fileURLToPath(import.meta.url));
+const packageRoot = resolve(packetRoot, "../../..");
+const repositoryRoot = resolve(packageRoot, "../../..");
+const contractName = "@orchestrator-c6b/manifest-summary-contract";
+const authors = ["concise", "lines"] as const;
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+function record(value: unknown): Record<string, unknown> {
+  assert.ok(isRecord(value));
+  return value;
+}
+async function metadata(path: string): Promise<Record<string, unknown>> {
+  const parsed: unknown = JSON.parse(await readFile(path, "utf8"));
+  return record(parsed);
+}
+const digest = (bytes: Uint8Array | string): string => createHash("sha256").update(bytes).digest("hex");
+
+interface Tools {
+  readonly executor: ProcessExecutor;
+  readonly compiler: string;
+  readonly pnpm: string;
+  readonly signal: AbortSignal | undefined;
+}
+interface Packed {
+  readonly name: string;
+  readonly archive: string;
+  readonly sha256: string;
+  readonly bytes: number;
+  readonly entrySourceSha256: string;
+}
+
+/** This fixed qualifier delegates launch, capture, cancellation and cleanup to node-or-bun. */
+async function run(tools: Tools, args: readonly string[], cwd: string): Promise<string> {
+  const result = await tools.executor.run({ command: process.execPath, args, cwd,
+    timeoutMs: 120_000, maxCaptureBytesTotal: 1_048_576, strictUtf8: true,
+    ...(tools.signal === undefined ? {} : { signal: tools.signal }) });
+  assert.equal(result.signal, null, result.stderr);
+  assert.equal(result.exitCode, 0, `${result.stdout}\n${result.stderr}`);
+  return result.stdout;
+}
+
+async function selectedTools(signal: AbortSignal | undefined): Promise<Tools> {
+  const require = createRequire(join(repositoryRoot, "package.json"));
+  const compilerManifest = require.resolve("typescript/package.json");
+  assert.equal((await metadata(compilerManifest))["version"], "7.0.2");
+  const runnerManifest = resolve(dirname(fileURLToPath(import.meta.resolve("node-or-bun"))), "../package.json");
+  assert.equal((await metadata(runnerManifest))["version"], "0.3.0");
+  const pnpm = process.env.npm_execpath;
+  assert.ok(pnpm, "Run this qualification through the owning pinned pnpm command");
+  const tools = { executor: createProcessExecutor(createNodeProcessAdapter()),
+    compiler: join(dirname(compilerManifest), "bin/tsc"), pnpm, signal };
+  const version = (await run(tools, [pnpm, "--version"], repositoryRoot)).trim();
+  assert.equal(`pnpm@${version}`, (await metadata(join(repositoryRoot, "package.json")))["packageManager"]);
+  return tools;
+}
+
+async function pack(tools: Tools, source: string, destination: string): Promise<Packed> {
+  const configuration = await metadata(join(source, "tsconfig.json"));
+  const options = record(configuration["compilerOptions"]);
+  assert.equal(options["strict"], true);
+  assert.equal(options["noEmitOnError"], true);
+  assert.equal(options["paths"], undefined, "Installed declarations cannot use workspace aliases");
+  assert.equal(configuration["extends"], undefined);
+  assert.equal(configuration["references"], undefined);
+  const entrySourceSha256 = digest(await readFile(join(source, "src/index.ts")));
+  await run(tools, [tools.compiler, "--project", "tsconfig.json", "--pretty", "false"], source);
+  const output = await run(tools, [tools.pnpm, "pack", "--json", "--pack-destination", destination], source);
+  const marker = output.startsWith("{") ? 0 : output.lastIndexOf("\n{") + 1;
+  const parsed: unknown = JSON.parse(output.slice(marker));
+  const packed = record(parsed);
+  const filename = packed["filename"];
+  assert.ok(typeof filename === "string");
+  const files = packed["files"];
+  assert.ok(Array.isArray(files));
+  const paths = files.map((file: unknown) => record(file)["path"]);
+  assert.ok(paths.includes("dist/index.js") && paths.includes("dist/index.d.ts"));
+  assert.equal(paths.some((path) => typeof path === "string" && path.startsWith("src/")), false);
+  const archive = join(destination, basename(filename));
+  const bytes = await readFile(archive);
+  const name = (await metadata(join(source, "package.json")))["name"];
+  assert.ok(typeof name === "string");
+  return { name, archive, sha256: digest(bytes), bytes: bytes.byteLength, entrySourceSha256 };
+}
+
+async function installed(tools: Tools, root: string): Promise<string> {
+  await run(tools, [tools.pnpm, "install", "--offline", "--ignore-scripts", "--lockfile-only"], root);
+  const lock = await readFile(join(root, "pnpm-lock.yaml"), "utf8");
+  await run(tools, [tools.pnpm, "install", "--offline", "--ignore-scripts", "--frozen-lockfile"], root);
+  assert.equal(await readFile(join(root, "pnpm-lock.yaml"), "utf8"), lock);
+  return digest(lock);
+}
+
+async function stageContract(tools: Tools, producer: string, artifacts: string): Promise<Packed> {
+  await mkdir(join(producer, "src"), { recursive: true });
+  await cp(join(packetRoot, "contract-package-template.json"), join(producer, "package.json"));
+  await cp(join(packetRoot, "tsconfig-template.json"), join(producer, "tsconfig.json"));
+  await cp(join(packageRoot, "src/features/sandbox-manifest/application/ports/manifest-summary.ts"), join(producer, "src/index.ts"));
+  return pack(tools, producer, artifacts);
+}
+
+async function stageAuthor(tools: Tools, name: string, producer: string, contract: Packed, artifacts: string): Promise<Packed> {
+  await mkdir(producer, { recursive: true });
+  await cp(join(packetRoot, name, "src"), join(producer, "src"), { recursive: true });
+  await cp(join(packetRoot, name, "tsconfig-template.json"), join(producer, "tsconfig.json"));
+  const original = await readFile(join(packetRoot, name, "package-template.json"), "utf8");
+  const parsed: unknown = JSON.parse(original);
+  const manifest = record(parsed);
+  assert.deepEqual(Object.keys(record(manifest["dependencies"])), [contractName]);
+  await writeFile(join(producer, "package.json"), JSON.stringify({ ...manifest,
+    dependencies: { [contractName]: `file:${contract.archive}` } }));
+  await installed(tools, producer);
+  // The archive retains its authored contract dependency, never a temporary file path.
+  await writeFile(join(producer, "package.json"), original);
+  return pack(tools, producer, artifacts);
+}
+
+/** Actual packed contract and independent author candidates; no product-authority claim. */
+export async function qualifyManifestSummaryAuthors(signal?: AbortSignal) {
+  const tools = await selectedTools(signal);
+  const root = await mkdtemp(join(tmpdir(), "TEST-manifest-summary-authors-"));
+  try {
+    const producers = join(root, "producers");
+    const artifacts = join(root, "artifacts");
+    await mkdir(artifacts);
+    const contract = await stageContract(tools, join(producers, "contract"), artifacts);
+    const packages: Packed[] = [contract];
+    for (const name of authors) {
+      packages.push(await stageAuthor(tools, name, join(producers, name), contract, artifacts));
+    }
+    const conciseRoot = join(producers, "concise");
+    await cp(join(packetRoot, "concise/tests"), join(conciseRoot, "tests"), { recursive: true });
+    const authoredTests = await run(tools, ["--test", "--test-reporter=tap", "tests/concise.case.ts"], conciseRoot);
+    for (const [key, count] of Object.entries({ tests: 4, pass: 4, fail: 0, cancelled: 0, skipped: 0, todo: 0 })) {
+      assert.match(authoredTests, new RegExp(`^# ${key} ${count}$`, "mu"));
+    }
+    await rm(producers, { recursive: true });
+
+    const consumer = join(root, "consumer");
+    await mkdir(join(consumer, "src"), { recursive: true });
+    await cp(join(packetRoot, "installed-consumer.case.ts"), join(consumer, "src/index.ts"));
+    await cp(join(packetRoot, "tsconfig-template.json"), join(consumer, "tsconfig.json"));
+    await writeFile(join(consumer, "package.json"), JSON.stringify({
+      name: "@orchestrator-c6b/manifest-summary-consumer", version: "0.0.0", private: true, type: "module",
+      dependencies: Object.fromEntries(packages.map((item) => [item.name, `file:${item.archive}`])),
+      pnpm: { overrides: { [contractName]: `file:${contract.archive}` } },
+    }));
+    const lockSha256 = await installed(tools, consumer);
+    for (const item of packages) {
+      assert.equal(digest(await readFile(item.archive)), item.sha256);
+      const packagePath = await realpath(join(consumer, "node_modules", item.name));
+      assert.ok(packagePath.startsWith(await realpath(consumer) + sep), "Installed package escaped its consumer");
+    }
+    await run(tools, [tools.compiler, "--project", "tsconfig.json", "--pretty", "false"], consumer);
+    const output = await run(tools, [join(consumer, "dist/index.js")], consumer);
+    const prefix = "MANIFEST_SUMMARY_PACKED_RESULT ";
+    const receipts = output.split(/\r?\n/u).filter((line) => line.startsWith(prefix));
+    assert.equal(receipts.length, 1);
+    const receiptLine = receipts[0];
+    assert.ok(receiptLine !== undefined);
+    const parsed: unknown = JSON.parse(receiptLine.slice(prefix.length));
+    const receipt = record(parsed);
+    const expected = authors.flatMap((name) => ["six-fields", "absent-role", "empty-role", "utf8-output-refusal",
+      "original-cancellation", "private-export-refusal"].map((row) => `${name}:${row}`));
+    assert.deepEqual(receipt["completed"], [...expected, "distinct-authored-results"]);
+    assert.equal(receipt["productionAdmission"], false);
+    const evidence = { profile: "private-test", compiler: "7.0.2", processAdapter: "node-or-bun/node@0.3.0",
+      artifacts: packages.map(({ name, sha256, bytes, entrySourceSha256 }) => ({ name, sha256, bytes, entrySourceSha256 })), lockSha256,
+      contractSourceSha256: contract.entrySourceSha256,
+      authorFocusedTests: 4, producersRemovedBeforeConsumer: true,
+      completed: receipt["completed"], productionAdmission: false };
+    await rm(root, { recursive: true });
+    return evidence;
+  } catch (cause) {
+    // A cleanup failure may retain a real child. Keep its input and original evidence.
+    throw new Error(`Manifest summary qualification failed; retained inputs: ${root}`, { cause });
+  }
+}
