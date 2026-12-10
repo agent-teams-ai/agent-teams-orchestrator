@@ -46,7 +46,7 @@ interface UpdateSnapshot { readonly publication: { readonly status: string }; re
 interface Runtime {
   invoke(input: ManifestSummaryInput, signal: AbortSignal): Promise<{ readonly status: string; readonly generationId?: string; readonly value?: string }>;
   startUpdate(request: { readonly attemptId: string; readonly candidate: CandidateDescription }):
-    | { readonly status: "started" | "replayed"; readonly handle: { readonly completion: Promise<UpdateSnapshot> } }
+    | { readonly status: "started" | "replayed"; readonly handle: { readonly completion: Promise<UpdateSnapshot>; readonly reconcile: () => Promise<UpdateSnapshot> } }
     | { readonly status: "refused"; readonly reason: string };
   inspect(): { readonly closed: boolean; readonly ownershipReleased: boolean; readonly retainedPredecessors: number;
     readonly generations: readonly { readonly generationId: string; readonly pendingWork: number; readonly retained: boolean }[] };
@@ -120,6 +120,7 @@ try {
   const initialOwner = canonical.owner;
   let initialClosed = false;
   let publishedCommand: ReturnType<typeof publication> | undefined;
+  let lastPublicationStatus: string | undefined;
   runtime = lmu.createUpdateRuntime({
     domainId,
     authority: {
@@ -142,6 +143,7 @@ try {
         publishedCommand = command;
         const receipt = await store.publish(initialOwner, command);
         canonical = await store.read();
+        lastPublicationStatus = receipt.status;
         if (receipt.status === "committed") {
           return { status: "committed", request, previousHead: receipt.previousHead, head: receipt.head };
         }
@@ -232,13 +234,24 @@ try {
   }
   const mismatch = runtime.startUpdate({ attemptId: "replace-A-with-B", candidate: { ...artifact("B", linesSha256), closureId: "changed" } });
   assert.deepEqual(mismatch, { status: "refused", reason: "attempt-payload-mismatch" });
+  let durableReceipt: Awaited<ReturnType<typeof store.lookup>> | undefined;
+  for (let attempt = 0; attempt < 250; attempt += 1) {
+    if (publishedCommand !== undefined && lastPublicationStatus !== undefined) {
+      durableReceipt = await store.lookup(publishedCommand);
+      if (durableReceipt.status !== "unknown") { break; }
+    }
+    await new Promise<void>(resolve => setTimeout(resolve, 20));
+  }
+  if (durableReceipt?.status !== "committed" || publishedCommand === undefined) {
+    const current = await store.read();
+    throw new Error(`LMU PostgreSQL publication did not produce its original receipt: publish=${lastPublicationStatus ?? "pending"}, lookup=${durableReceipt?.status ?? "pending"}, head=${current.head.generationId}`);
+  }
+  const reconciled = await handle.reconcile();
+  if (reconciled.publication.status !== "committed") {
+    throw new Error(`LMU coordinator could not reconcile the original PostgreSQL receipt: ${reconciled.publication.status}`);
+  }
   const completion = await handle.completion;
   assert.equal(completion.publication.status, "committed");
-  assert.ok(publishedCommand !== undefined);
-  const durableReceipt = await store.lookup(publishedCommand);
-  if (durableReceipt.status !== "committed") {
-    throw new Error("The original publication receipt was not durably recoverable");
-  }
   assert.equal(durableReceipt.head.generationId, "B");
   assert.equal(completion.adoption.status, "observed");
   const stateWithA = runtime.inspect();
