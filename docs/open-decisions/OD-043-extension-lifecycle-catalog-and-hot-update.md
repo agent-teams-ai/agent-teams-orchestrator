@@ -24,7 +24,7 @@ related:
 The owner requested completion of the remaining plugin plan after the private
 EF/LMU C6a milestone. The [shared current plan](https://github.com/agent-teams-ai/extension-foundation/blob/85db130f3ff7b217c0dc8666afc0d8df7e0cebba/docs/architecture/plugin-delivery-plan.md#remaining-c6b-execution-2026-12-10)
 owns cross-repository sequencing. This section records the product-owned
-continuation in [PR #174](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/174).
+continuation in [PR #175](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/175), superseding the closed draft lineage in #174.
 It reuses the accepted ADR-0121 choices and does not reopen them.
 
 | Boundary | Concrete implementation | Remaining qualification or exposure condition |
