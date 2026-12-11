@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "required": [
+    {
+      "file": "packages/contexts/agent-context/tests/qualification/nested-growth/installed-nested-growth.case.ts",
+      "names": [
+        "installed nested descriptor growth preserves source boundaries and complete maps at eight entries"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "packages/contexts/agent-context/tests/qualification/nested-growth/installed-nested-growth.case.ts",
+      "names": [
+        "nested growth guard retains group custody when its worker dies with a live native descendant"
+      ],
+      "kind": "test"
+    }
+  ],
+  "exceptions": []
+}

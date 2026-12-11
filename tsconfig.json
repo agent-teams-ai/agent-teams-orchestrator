@@ -17,9 +17,13 @@
     "tooling/architecture-conformance-fixtures/valid/**/*.cts",
     "scripts/architecture/validate-quality-topology.ts",
     "scripts/architecture/quality-source-coverage.test.ts",
+    "scripts/architecture/nested-feature-source-fixture.ts",
+    "scripts/architecture/nested-feature-source.test.ts",
+    "scripts/architecture/check-nested-growth-source.ts",
     "tooling/architecture-conformance/scripts/run-advisory-graph.ts",
     "tooling/architecture-conformance/scripts/run-advisory-graph.test.ts",
-    "tooling/architecture-conformance/scripts/check-conformance.ts"
+    "tooling/architecture-conformance/scripts/check-conformance.ts",
+    "scripts/ci/**/*.ts"
   ],
   "references": [
     {

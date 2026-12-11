@@ -54,6 +54,29 @@ and if so define:
   [#129](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/129))
   is kept, quarantined or discarded.
 
+## Owner direction: reusable memory library (2026-12-05)
+
+The product owner intends a separate universal memory SDK/library that is
+independently usable by other products. This records the owner's direction,
+not an available package or an implemented integration. Its name, API, storage,
+engine, deployment and product integration contract remain to be decided.
+
+The [always-on implementation questions](../research/shared-research-integration-plan.md#always-on-implementation-questions-2026-12-05)
+route the related study. Before choosing the consumer integration, investigate:
+
+- which reusable mechanisms the library supplies and which memory lifecycle,
+  scope, trust and access decisions remain with the consuming product;
+- how saved memory, curated instructions, conversation history and authoritative
+  Work progress remain distinct when a new Run rebuilds its context;
+- how source provenance, current access, revisions, retention and erasure survive
+  materialization, delayed save, retrieval caching and supported offline recovery;
+- which bounded consumer scenarios can demonstrate reuse without requiring
+  another product to adopt Orchestrator, AR or an Agent Teams authority provider.
+
+These are questions for this existing decision, not additional accepted
+requirements or a new implementation gate. OD-053 remains open; ADR-0073 and
+the constraints below retain their current authority.
+
 ## Constraints
 
 - No global mutable memory store; ownership is explicit, per the extension
@@ -233,6 +256,58 @@ three times. None of the rejected attempts is recalled as fact in Run 2.
 
 In the pinned CrewAI executor the memory save runs before task guardrails, and
 each guardrail retry saves again ([CR-7 source audit](https://github.com/agent-teams-ai/engineering-research/blob/392a45bcf090b198688a569bfd18f8a69c0e0dff/docs/competitors/crewai-capability-audit-2026-12-04.md#crewai-cr-7)).
+
+## A memory change during an active Run (2026-12-05)
+
+Only if working memory is admitted. An edit by a person, another permitted
+writer or a restore that lands while the Agent's Run is active is not
+overwritten by the Run's later save; the expected-revision rule above already
+rejects or reconciles that save. The decision is what the active Run sees in
+the meantime: nothing until its next Run, a declared refresh at a step
+boundary, or a notice delivered as input into the running turn under runtime
+ADR-0093. The Run's context manifest records the memory revision it used.
+
+Scenario: a person corrects a note while the Agent's Run is active. The Run's
+later save does not overwrite the correction, and whether the Run saw it
+follows the selected rule.
+
+The pinned Letta memory tools save from the turn-start snapshot without an
+expected revision, and a person's edit reaches the agent only at its next turn
+([LT-1 source audit](https://github.com/agent-teams-ai/engineering-research/blob/f54ad6de3e77cf6b507af53e3b54cbd13f82a385/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-1)).
+
+## Retiring an Agent disposes of its memory (2026-12-05)
+
+Only if working memory is admitted. When an Agent is deleted or retired, its
+working memory, revisions and derived indexes leave ordinary retrieval. A
+pending extraction or consolidation for that Agent is refused by a deletion
+fence rather than stored against an orphaned entry. Physical purge completes
+with pending and completed evidence under OD-029. A copy made earlier keeps its
+own memory under the selected copy rule.
+
+Scenario: an Agent is deleted while post-Run extraction is pending. Retrieval
+returns nothing for it, the late write is refused, and purge evidence covers
+entries, revisions and index projections.
+
+Deleting an agent in the pinned Letta leaves its memory blocks, archive,
+passages, git history and message-index vectors, and does not stop a running
+background memory task
+([LT-2 source audit](https://github.com/agent-teams-ai/engineering-research/blob/f54ad6de3e77cf6b507af53e3b54cbd13f82a385/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-2)).
+
+## A background writer's outcome is recorded (2026-12-05)
+
+Only if automatic extraction is admitted. Each extraction attempt has a
+durable, classified outcome. A crash, failure, cancellation or partial write
+neither marks its source Run as processed nor reports success before the memory
+owner commits. A later attempt for another Run does not cover an earlier Run
+that contributed nothing, and the Agent's owner can see that gap.
+
+Scenario: extraction over Run 5 fails after writing one of three entries.
+Run 5 stays not fully extracted, a bounded retry does not duplicate the written
+entry, and extraction for Run 6 does not mark Run 5 covered.
+
+The pinned Letta sleep-time manager advances its processed-message cursor
+before the in-process background run, so a failed run drops its window
+([LT-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/f54ad6de3e77cf6b507af53e3b54cbd13f82a385/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-3)).
 
 ## Resolution
 

@@ -9,6 +9,7 @@
     "clean": "node -e \"const fs=require('node:fs'); for (const path of ['dist','.cache']) fs.rmSync(path, { recursive: true, force: true })\"",
     "prepack": "pnpm run clean && pnpm run build",
     "test": "tsc --project tsconfig.test.json --pretty false && node --test --test-concurrency=1",
+    "test:summary-contract": "pnpm run clean && pnpm run build && tsc --project tsconfig.test.json --pretty false && node --test --test-concurrency=1 tests/features/sandbox-manifest/summary-contract.test.ts tests/features/sandbox-manifest/summary-authority-contract.test.ts",
     "typecheck": "tsc --project tsconfig.json --noEmit --pretty false"
   },
   "agentTeamsArchitecture": {
@@ -36,10 +37,20 @@
     "@bufbuild/protobuf": "catalog:",
     "@connectrpc/connect": "catalog:",
     "pg": "catalog:",
-    "@types/pg": "catalog:"
+    "@types/pg": "catalog:",
+    "@mikro-orm/core": "catalog:",
+    "@mikro-orm/postgresql": "catalog:"
   },
   "engines": {
     "node": ">=24.21.0 <25 || >=26.0.0 <27"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "@get-modular/assembly": "catalog:foundation-test",
+    "@get-modular/conformance": "catalog:foundation-test",
+    "@get-modular/core": "catalog:foundation-test",
+    "@get-modular/effect": "catalog:foundation-test",
+    "@get-modular/observation": "catalog:foundation-test",
+    "@get-modular/resources": "catalog:foundation-test",
+    "effect": "catalog:foundation-test"
+  }
 }

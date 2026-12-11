@@ -4,11 +4,16 @@ workspace:
   manifest: pnpm-workspace.yaml
 packageRoots:
   - packages/contexts/agent-context
+  - packages/contexts/agent-context/tests/qualification/sandbox-manifest
   - packages/platform/local-host-control
   - tooling/architecture-conformance
 rootPackage: true
 governedRoots:
-  - packages/contexts/agent-context
+  - packages/contexts/agent-context/src
+  - packages/contexts/agent-context/tests/features
+  - packages/contexts/agent-context/tests/qualification/installed
+  - packages/contexts/agent-context/tests/qualification/nested-growth
+  - packages/contexts/agent-context/tests/qualification/sandbox-manifest
   - packages/platform/local-host-control
   - scripts
   - tooling/architecture-conformance
@@ -19,6 +24,106 @@ governedRoots:
   - tooling/architecture-conformance-fixtures/valid
   - tooling/lint-fixtures
 boundaries:
+  - id: tooling.ci
+    dependencyMode: development
+    roots:
+      - scripts/ci
+    entrypoints:
+      - scripts/ci/native-selection.ts
+    allow:
+      boundaries: []
+      packages:
+        - "@agent-teams/engineering-foundation"
+      builtins:
+        - node:assert/strict
+        - node:child_process
+        - node:crypto
+        - node:fs
+        - node:fs/promises
+        - node:os
+        - node:path
+        - node:test
+        - node:url
+      runtimeReferences:
+        - dynamic
+  - id: research.od043.store
+    dependencyMode: development
+    roots:
+      - scripts/research/od043/store/model.ts
+      - scripts/research/od043/store/schema.ts
+      - scripts/research/od043/store/postgres.ts
+    entrypoints:
+      - scripts/research/od043/store/model.ts
+      - scripts/research/od043/store/schema.ts
+      - scripts/research/od043/store/postgres.ts
+    allow:
+      boundaries: []
+      packages:
+        - pg
+      builtins:
+        - node:crypto
+      runtimeReferences: []
+  - id: research.od043.execution
+    dependencyMode: development
+    roots:
+      - scripts/research/od043/native-selection.ts
+      - scripts/research/od043/run-native.ts
+    entrypoints:
+      - scripts/research/od043/native-selection.ts
+      - scripts/research/od043/run-native.ts
+    allow:
+      boundaries:
+        - tooling.ci
+      packages:
+        - "@agent-teams/engineering-foundation"
+      builtins:
+        - node:assert/strict
+        - node:child_process
+        - node:crypto
+        - node:fs/promises
+        - node:path
+        - node:url
+      runtimeReferences:
+        - dynamic
+  - id: research.od043.postgres-fixture
+    dependencyMode: development
+    roots:
+      - scripts/research/od043/store/postgres-fixture-loader.ts
+    entrypoints:
+      - scripts/research/od043/store/postgres-fixture-loader.ts
+    allow:
+      boundaries: []
+      packages:
+        - "@mikro-orm/postgresql"
+        - pg
+      builtins:
+        - node:assert/strict
+      runtimeReferences:
+        - dynamic
+  - id: research.od043.tests
+    dependencyMode: development
+    roots:
+      - scripts/research/od043/store/fixture.ts
+      - scripts/research/od043/store/store.test.ts
+      - scripts/research/od043/store/lost-reply-worker.ts
+      - scripts/research/od043/native-selection.test.ts
+    entrypoints:
+      - scripts/research/od043/store/store.test.ts
+      - scripts/research/od043/store/lost-reply-worker.ts
+    allow:
+      boundaries:
+        - research.od043.store
+        - research.od043.execution
+        - research.od043.postgres-fixture
+      packages:
+        - pg
+      builtins:
+        - node:assert/strict
+        - node:child_process
+        - node:test
+        - node:timers/promises
+        - node:url
+      runtimeReferences: []
   - id: research.od035.bootstrap
     dependencyMode: development
     roots:
@@ -455,10 +560,9 @@ boundaries:
   - id: context.agent-context.sandbox-manifest.outbound
     dependencyMode: runtime
     roots:
-      - packages/contexts/agent-context/src/features/sandbox-manifest/adapters/outbound
+      - packages/contexts/agent-context/src/features/sandbox-manifest/adapters/outbound/persistence/mikro-orm-manifest-store.ts
     entrypoints:
-      - packages/contexts/agent-context/src/features/sandbox-manifest/adapters/outbound/persistence/migrations/0001-sandbox-manifest.ts
-      - packages/contexts/agent-context/src/features/sandbox-manifest/adapters/outbound/persistence/postgres-manifest-store.ts
+      - packages/contexts/agent-context/src/features/sandbox-manifest/adapters/outbound/persistence/mikro-orm-manifest-store.ts
     allow:
       boundaries:
         - context.agent-context.sandbox-manifest.application
@@ -466,9 +570,25 @@ boundaries:
         - context.agent-context.sandbox-manifest.models
         - context.agent-context.sandbox-manifest.domain
       packages:
+        - "@mikro-orm/core"
+        - "@mikro-orm/postgresql"
+      builtins: []
+      runtimeReferences: []
+  - id: context.agent-context.sandbox-manifest.migrations
+    dependencyMode: runtime
+    roots:
+      - packages/contexts/agent-context/src/features/sandbox-manifest/adapters/outbound/persistence/migrations/0001-sandbox-manifest.ts
+      - packages/contexts/agent-context/src/features/sandbox-manifest/adapters/outbound/persistence/migrations/pg-migration-client.ts
+      - packages/contexts/agent-context/src/features/sandbox-manifest/adapters/outbound/persistence/migrations/postgres-migrator.ts
+    entrypoints:
+      - packages/contexts/agent-context/src/features/sandbox-manifest/adapters/outbound/persistence/migrations/postgres-migrator.ts
+    allow:
+      boundaries:
+        - context.agent-context.sandbox-manifest.application
+        - context.agent-context.sandbox-manifest.models
+      packages:
         - pg
-      builtins:
-        - node:crypto
+      builtins: []
       runtimeReferences: []
   - id: context.agent-context.sandbox-manifest.feature-api
     dependencyMode: runtime
@@ -486,7 +606,6 @@ boundaries:
         - context.agent-context.sandbox-manifest.ports
         - context.agent-context.sandbox-manifest.models
         - context.agent-context.sandbox-manifest.domain
-        - context.agent-context.sandbox-manifest.composition
       packages: []
       builtins: []
       runtimeReferences: []
@@ -536,7 +655,8 @@ boundaries:
   - id: context.agent-context.sandbox-manifest.composition
     dependencyMode: runtime
     roots:
-      - packages/contexts/agent-context/src/features/sandbox-manifest/composition
+      # Host-owned ORM and the narrow elevated DDL migration pool.
+      - packages/contexts/agent-context/src/features/sandbox-manifest/composition/feature-module-factory.ts
     entrypoints:
       - packages/contexts/agent-context/src/features/sandbox-manifest/composition/feature-module-factory.ts
     packageExports:
@@ -544,12 +664,14 @@ boundaries:
     allow:
       boundaries:
         - context.agent-context.sandbox-manifest.outbound
+        - context.agent-context.sandbox-manifest.migrations
         - context.agent-context.sandbox-manifest.feature-api
         - context.agent-context.sandbox-manifest.models
         - context.agent-context.sandbox-manifest.application
         - context.agent-context.sandbox-manifest.ports
         - context.agent-context.sandbox-manifest.domain
       packages:
+        - "@mikro-orm/postgresql"
         - pg
       builtins:
         - node:crypto
@@ -576,18 +698,20 @@ boundaries:
     allow:
       boundaries:
         - context.agent-context.sandbox-manifest.feature-api
-        - context.agent-context.sandbox-manifest.composition
       packages: []
       builtins: []
       runtimeReferences: []
   - id: context.agent-context.sandbox-manifest.tests
     dependencyMode: development
     roots:
-      - packages/contexts/agent-context/tests
+      - packages/contexts/agent-context/tests/features
+      - packages/contexts/agent-context/tests/qualification/installed
+      - packages/contexts/agent-context/tests/qualification/nested-growth
     entrypoints: []
     allow:
       boundaries:
         - context.agent-context.sandbox-manifest.outbound
+        - context.agent-context.sandbox-manifest.migrations
         - context.agent-context.sandbox-manifest.feature-api
         - context.agent-context.sandbox-manifest.models
         - context.agent-context.sandbox-manifest.application
@@ -596,6 +720,16 @@ boundaries:
         - context.agent-context.sandbox-manifest.domain
         - context.agent-context.sandbox-manifest.public-api
       packages:
+        - "@agent-teams/engineering-foundation"
+        - "@get-modular/assembly"
+        - "@get-modular/conformance"
+        - "@get-modular/core"
+        - "@get-modular/effect"
+        - "@get-modular/observation"
+        - "@get-modular/resources"
+        - "@mikro-orm/core"
+        - "@mikro-orm/postgresql"
+        - "effect"
         - pg
         - "@bufbuild/protobuf"
         - "@connectrpc/connect"
@@ -615,3 +749,61 @@ boundaries:
         - node:https
         - node:util
       runtimeReferences: []
+  - id: fixture.manifest-foundation
+    dependencyMode: development
+    roots:
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/batch-host.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/batch.case.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/contracts.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/installed-identity.case.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/manifest-fixture.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/manifest-module.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/manifest-projection.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/manifest.wiring.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/native-manifest.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/native.case.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/preparation.case.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/registration-module.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/request-host.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/request.case.ts
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/resources.case.ts
+    entrypoints: []
+    allow:
+      boundaries:
+        - fixture.manifest-postgres-loader
+      packages:
+        - "@agent-teams/agent-context"
+        - "@get-modular/assembly"
+        - "@get-modular/conformance"
+        - "@get-modular/core"
+        - "@get-modular/effect"
+        - "@get-modular/observation"
+        - "@get-modular/resources"
+        - "@mikro-orm/postgresql"
+        - effect
+        - pg
+      builtins:
+        - node:assert/strict
+        - node:crypto
+        - node:fs/promises
+        - node:module
+        - node:os
+        - node:path
+        - node:test
+        - node:url
+      runtimeReferences: []
+  - id: fixture.manifest-postgres-loader
+    dependencyMode: development
+    roots:
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/postgres-fixture-loader.ts
+    entrypoints:
+      - packages/contexts/agent-context/tests/qualification/sandbox-manifest/postgres-fixture-loader.ts
+    allow:
+      boundaries: []
+      packages:
+        - "@mikro-orm/postgresql"
+        - pg
+      builtins:
+        - node:assert/strict
+      runtimeReferences:
+        - dynamic

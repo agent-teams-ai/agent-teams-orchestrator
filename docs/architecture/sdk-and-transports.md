@@ -23,6 +23,8 @@ related:
   - architecture.deployment-profiles
   - architecture.local-host-lifecycle
   - architecture.public-control-contracts
+  - architecture.persistence
+  - domain.contexts.work-coordination
   - OD-001
   - OD-008
   - OD-016
@@ -63,11 +65,12 @@ silently changes transport, scope, or credential behavior.
 
 ## Universal SDK Service profile alignment
 
-Orchestrator follows the **S — service SDK** profile in the
+SDK work must follow the **S — service SDK** profile in the
 [organization Universal SDK engineering standard](https://github.com/agent-teams-ai/.github/blob/main/docs/universal-sdk-standard.md).
-This is a local architecture/adoption record, not a claim that the proposed
-public SDK package is already released or that every transport/target is
-qualified.
+Use Foundation's [Universal SDK authoring guide](https://github.com/agent-teams-ai/engineering-foundation/blob/main/docs/reference/universal-sdk.md)
+for the shared development route. Orchestrator keeps its own public package,
+contracts, runtime and release. This local adoption record distinguishes that
+required route from an implemented, qualified or published product SDK.
 
 - **Owner:** Orchestrator owns its API semantics, command identity, operation
   lifecycle, authorization metadata, versioning, pagination/subscription
@@ -77,9 +80,12 @@ qualified.
   canonical for their distinct audiences. Generated Connect/Protobuf stubs stay
   behind feature mappers; the root SDK exposes the handwritten facade and
   curated models. The accepted ADRs below remain authoritative.
-- **Shared development route:** the repository pins Engineering Foundation
-  `4.2.2`, FMS `0.4.3` and Stack `0.3.1` as development tooling. Foundation
-  is not imported by product runtime or exposed as a public SDK dependency.
+- **Shared development route:** [package.json](../../package.json), the
+  [workspace catalog](../../pnpm-workspace.yaml) and
+  [native lock](../../pnpm-lock.yaml) own the exact Foundation, FMS, Stack and
+  compiler tuple. Qualify that dependency graph through the existing repository
+  tooling route when changing it. Foundation remains development-only and does
+  not become a public SDK runtime dependency.
 - **Qualification:** generated schema compatibility, actual service behavior,
   installed packed-consumer ergonomics, Node/browser/native target claims and
   release compatibility are separate gates. A proposed method or transport
@@ -89,11 +95,43 @@ qualified.
   generator, generic RPC facade, common business model or per-language package
   without a concrete owner requirement.
 
-Current stage: architecture and contract design. The public package and its
-consumer qualification remain pending the owning implementation and release
-gates. Identity's Service profile adoption demonstrates the shared generated
-output observation mechanism; it does not transfer Identity's contract or
-authentication semantics to Orchestrator.
+### Service implementation and qualification route
+
+Keep the one feature-owned Protobuf/Buf source and selected native generators.
+Generate into owned generated-only directories; authored facades and package
+metadata remain outside them. Reuse Foundation's public
+`compareGeneratedSdkDirectories` from
+`@agent-teams/engineering-foundation/sdk-generation` to compare complete fresh
+outputs in a separate temporary directory with the accepted generated files.
+Missing, extra and changed files are failures. Tool identity and Buf wire
+compatibility remain separate checks; the comparator does not run a generator
+or qualify a service call.
+
+Build and pack through the native package route, then install the actual archive
+in an independent consumer without workspace aliases or producer source access.
+Exercise the real disposable service through the handwritten facade, useful
+behavior and typed refusals, resource cleanup and the relevant contract vectors.
+Each claimed language and target needs its own executed journey. Foundation's
+document-origin TypeScript/Go Service example is a reference for that route;
+Orchestrator's request identity, Operation, cancellation and scope semantics
+remain its own qualification inputs.
+
+Add these checks to the required native gate with the first SDK implementation.
+Use the standard `sdk:generate`, `sdk:check` and `sdk:pack` names where applicable,
+or explicitly map existing equivalent commands. The current `specs:generate`
+and `specs:check` validate architecture models; they are not a product SDK
+generation or installed-consumer gate. Do not introduce empty SDK commands.
+
+| Stage at the 2026-12-11 reconciliation | Actual status |
+| --- | --- |
+| API ownership and required Service profile | Accepted architecture; the ADRs retain their scope |
+| Product SDK package and generated language artifacts | Not materialized by this documentation change |
+| Installed product SDK, actual service and supported-target qualification | Pending the owning implementation; architecture fixtures are separate evidence |
+| Product SDK publication and consumer adoption | Pending their own release and product gates |
+
+Identity's Service profile and Sync's Library profile demonstrate reusable
+engineering routes. Their contracts, runtime dependencies and authentication
+semantics do not transfer to Orchestrator.
 
 ## Responsibilities
 
@@ -148,9 +186,11 @@ The TypeScript publication boundary is:
   Node only    -> Supervisor discovery, local auth, and lifecycle control
 ```
 
-The product SDK initially supports Node.js 22 and later. Exact minor lines remain
-a release matrix. Generated Protobuf descriptors and Connect clients are bundled
-implementation details and cannot be reached through root or deep imports.
+ADR-0036 retains Node.js 22 as the planned initial product SDK support floor.
+The exact supported lines require the release matrix and installed-consumer
+qualification; the repository's development Node version is separate evidence.
+Generated Protobuf descriptors and Connect clients are bundled implementation
+details and cannot be reached through root or deep imports.
 
 ## Contract source
 
@@ -618,6 +658,64 @@ Feature-owned application message limits remain below proxy hard limits so norma
 oversize rejection produces the stable typed public error. Proxy-generated
 `400`, `413`, or `431` responses may bypass application CORS and error mapping and
 therefore remain deployment diagnostics, not stable SDK error contracts.
+
+## Offline client integration
+
+[Sync Foundation](https://github.com/agent-teams-ai/sync-foundation) owns portable
+command settlement and optional PowerSync/Get Modular adapters. Its
+[Library profile adoption](https://github.com/agent-teams-ai/sync-foundation/blob/b573e072e989b25713e0200ce698c70b60406467/docs/integration/universal-sdk.md)
+and [consumer readiness](https://github.com/agent-teams-ai/sync-foundation/blob/b573e072e989b25713e0200ce698c70b60406467/docs/integration/consumer-readiness.md)
+provide reusable examples and the existing Work metadata mapping. Reuse those
+owners before adding a local synchronization mechanism. They are reference
+evidence, not an Orchestrator product adoption or a second API definition.
+
+| Boundary | Existing owner and reuse rule |
+| --- | --- |
+| Task command, opaque ETag, authorization, receipt and Operation | Work Coordination; preserve its canonical contracts and atomic PostgreSQL transaction |
+| Application persistence and outbox | The owning context's MikroORM adapter under the [persistence boundary](persistence-boundary.md); a client replica is not another authoritative database |
+| Submit, persist receipt, acknowledge upload | Sync's public `settleUpload`; an unknown result remains pending |
+| Durable upload queue and retries | The selected upstream engine; an SDK transport call must not add a second durable queue or automatic retry owner |
+| Projection, draft, conflict and observation semantics | The consuming feature and frontend Host through narrow headless ports |
+| Store, pending work and receipt lifetime | Host ownership outside replaceable module generations; GM composition and LMU retain their existing boundaries |
+
+Fully Local uses its local authoritative owner. WAN independence and independent
+client custody while that owner is unavailable are different requirements.
+Select the needed client profile in the feature's existing admission. Keep one
+command/receipt owner across direct and replicated paths; do not copy a Notes
+Host's SQL, DTOs or numeric revision rules into Work.
+
+For the first optional metadata connection, refresh Sync's
+[Work mapping](https://github.com/agent-teams-ai/sync-foundation/blob/b573e072e989b25713e0200ce698c70b60406467/docs/integration/consumer-readiness.md#work-metadata-adoption-contract)
+against the current [Work owner](../domain/contexts/work-coordination/README.md)
+and [sandbox contract](../contracts/desktop-runtime-migration-admission-v1.md).
+Preserve masked absence versus explicit clear, opaque ETags, the original request
+identity and the server-owned Operation name. Acceptance, terminal result and
+authorized observation are distinct. A newer draft survives settlement of an
+older command; account/Target changes retain the original pending work. Actual
+adoption proves offline edit, restart, reconnect, lost response, one owner
+effect, current authorization and the direct profile on the consuming feature.
+
+### Reference evidence and package selection
+
+The 2026-12-11 [D11 delivery record](https://github.com/agent-teams-ai/sync-foundation/pull/23#issuecomment-7626396038)
+binds the qualified standalone Node/Chromium profiles to main
+`b573e072e989b25713e0200ce698c70b60406467` and
+[resulting-main qualification](https://github.com/agent-teams-ai/sync-foundation/actions/runs/48817975358).
+It covers real installed archives, PostgreSQL/PowerSync, SQLite, Chromium and a
+bounded GM/LMU join. It does not qualify Orchestrator integration, production IAM,
+automatic restore continuity or additional platforms.
+
+| Artifact at that reconciliation | Permitted interpretation |
+| --- | --- |
+| Published `@agent-teams/sync-foundation@0.1.0` | Existing registry release; it predates the `./contracts` entry |
+| Qualified `0.2.0` source candidate | Use only its exact retained archive and native lock for the qualified profile until separate registry publication is verified |
+| Private `@agent-teams/sync-contracts` archive | Contract-only qualification; not a public npm dependency |
+| [Standalone Notes application PR #24](https://github.com/agent-teams-ai/sync-foundation/pull/24) | Separate developer-experience candidate, open at this reconciliation; consult its own final evidence before reuse |
+
+The SDK archive embeds its public contract declarations. Consumers do not need a
+private workspace override or Foundation at runtime. Keep publication,
+independent fixture qualification and actual product adoption separate; a
+candidate package version or a merged example alone proves none of the others.
 
 ## Client-specific adapters
 

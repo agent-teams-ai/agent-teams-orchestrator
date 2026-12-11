@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "required": [
+    {
+      "file": "packages/contexts/agent-context/tests/qualification/sandbox-manifest/installed-identity.case.ts",
+      "names": [
+        "installed foundation public roots use one exact physical peer identity per independent Host"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "packages/contexts/agent-context/tests/qualification/sandbox-manifest/preparation.case.ts",
+      "names": [
+        "invalid Manifest optional wiring rejects before an installed Host starts factories"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "packages/contexts/agent-context/tests/qualification/sandbox-manifest/batch.case.ts",
+      "names": [
+        "installed batch Host preserves Manifest behavior and independent optional-many wiring"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "packages/contexts/agent-context/tests/qualification/sandbox-manifest/batch.case.ts",
+      "names": [
+        "Observation coalesces the actual Manifest view while durable commands and owned loads settle"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "packages/contexts/agent-context/tests/qualification/sandbox-manifest/batch.case.ts",
+      "names": [
+        "Observation drains an aborted Manifest query before its Host releases borrowed database pools"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "packages/contexts/agent-context/tests/qualification/sandbox-manifest/resources.case.ts",
+      "names": [
+        "Resources retains late acquisition, original close, abandonment and borrowed lifetime"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "packages/contexts/agent-context/tests/qualification/sandbox-manifest/resources.case.ts",
+      "names": [
+        "Resources retains failed cleanup debt and retries only its original owned release"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "packages/contexts/agent-context/tests/qualification/sandbox-manifest/resources.case.ts",
+      "names": [
+        "Resources closes failed Assembly startup and isolates repeated instances without owning borrowed inputs"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "packages/contexts/agent-context/tests/qualification/sandbox-manifest/resources.case.ts",
+      "names": [
+        "cancelled Assembly startup retains raw setup until its borrowed receipt reader is safe to release"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "packages/contexts/agent-context/tests/qualification/sandbox-manifest/native.case.ts",
+      "names": [
+        "native Effect constructs one shared Manifest session and keeps its private Layer through dependent finalization"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "packages/contexts/agent-context/tests/qualification/sandbox-manifest/native.case.ts",
+      "names": [
+        "native Effect keeps typed failure and defect distinct and finalizes the acquired Manifest session"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "packages/contexts/agent-context/tests/qualification/sandbox-manifest/native.case.ts",
+      "names": [
+        "native Effect interruption joins asynchronous Manifest finalization before returning its owned connection to the borrowed pool"
+      ],
+      "kind": "test"
+    }
+  ],
+  "exceptions": []
+}

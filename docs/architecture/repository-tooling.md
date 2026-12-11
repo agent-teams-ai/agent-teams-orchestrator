@@ -19,6 +19,7 @@ related:
   - ADR-0103
   - ADR-0113
   - ADR-0114
+  - ADR-0122
   - architecture.deployment-profiles
   - architecture.dependency-rules
   - architecture.feature-module-standard
@@ -41,6 +42,10 @@ code_anchors:
   - pattern: .oxlintrc*.json
     enforcement: required
   - pattern: scripts/lint/**
+    enforcement: required
+  - pattern: scripts/ci/**
+    enforcement: required
+  - pattern: packages/contexts/agent-context/tests/qualification/**
     enforcement: required
   - pattern: scripts/security/validate-reviewrouter-workflow.mjs
     enforcement: required
@@ -84,8 +89,9 @@ is complete.
 
 The implementation state changes only with executable evidence in this
 repository. Documentation must not describe a planned dependency, wrapper, or
-gate as active. These are configured routes; the compiler blockers and migration
-below prevent treating their historical success as current toolchain qualification.
+gate as active. These are executable routes; each dependency refresh still needs
+the current consumer qualification below. Historical success does not qualify a
+later toolchain.
 
 ## Node.js compatibility qualification
 
@@ -130,6 +136,46 @@ rejected by CI.
 
 The published Engineering Foundation, Stack Toolchain and FMS selections are
 exact root development dependencies in [`package.json`](../../package.json).
+
+The 11 December 2026 foundation refresh selects the following published tuple.
+The manifest and native lockfile remain authoritative for installed versions;
+the older planning and managed-recovery records below retain their original
+bindings.
+
+| Development capability | Previous selection | Selected version | Adoption consequence |
+| --- | --- | --- | --- |
+| Engineering Foundation | `4.2.2` | `4.3.2` | Retain the public runner, source coverage, registry lifecycle and existing mandatory gates |
+| Feature Module Standard implementation | `0.4.11` | `0.4.15` | Preserve the accepted v1.1 authority and current projection; a package update does not admit new production constructs |
+| Stack Toolchain | `0.3.1` | `0.6.0` | Preserve the existing TS `7.0.2` and typed lint configuration; new Effect and test-integrity presets require separate explicit adoption |
+| Docs Protocol | `0.7.1` | `0.7.3` | Use the ordinary installed authoring route and current document-authoring fixes |
+| Agent Teams Docs adapter | `0.11.0` | `0.11.2` | Match the ordinary Docs package without rewriting managed recovery fixtures |
+
+Foundation and FMS were published from
+[`28b149fd`](https://github.com/agent-teams-ai/engineering-foundation/tree/28b149fd6bc763b2ca83407328e69075704ecefb)
+through [Release 48833164725](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48833164725).
+Docs, its adapter and Stack were published from
+[`839ac1be`](https://github.com/agent-teams-ai/engineering-foundation/tree/839ac1be3839717a6068de5cdda58fdad91ca0a9)
+through [Release 48425884095](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48425884095).
+Successful publication and provenance verification establish artifact identity;
+the final Orchestrator head still requires its own consumer qualification.
+
+Stack's optional ESLint host peer changes to `10.16.0`. Even without a direct
+ESLint declaration, the peer installed for the existing boundary tooling must
+resolve coherently in the generated lockfile. Its existing minimatch paths must
+resolve to `11.0.10` and cross-spawn to `7.1.2`, as required by the published
+Stack migration. Refresh compatible transitive selections through the native
+package manager; a host-only update may retain older selections. Do not hand-edit
+a version or weaken peer strictness to manufacture compatibility. Verify the
+actual installed closure as well as the peer check.
+
+The selected GM TEST cohort and each remaining runtime adoption belong to the
+[foundation reconciliation](composition-and-dependency-injection.md#foundation-reconciliation--11-december-2026).
+The existing Architecture workflow selects native Manifest qualification and
+the common `8/100/500` series for root manifest, catalog or lock changes. Node 24
+and Node 26 both run the full repository gate with real PostgreSQL; the separate
+common `100/500` lane runs on Node 26. Existing archived evidence does not qualify
+this new tuple, and skipped or queued jobs do not count as passes.
+
 `quality.source-coverage` uses schema v5 while the
 root Foundation configuration remains v2. `quality:coverage:scope` still runs in
 `check:fast`; `lint:typed` still runs the full shared typed route once through
@@ -204,7 +250,10 @@ regression covers unclassified selectors, weaker protection, canonical path
 aliases, and stronger inherited ceilings. Existing budgets, roots, rule payloads,
 and blocking routes remain in force. The assertion-bridge fixture queries the
 root install's effective pnpm store and retains frozen, offline installation and
-the real typed baseline, rejection, and repaired-source pass.
+the real typed baseline, rejection, and repaired-source pass. Its isolated
+package fixture also materializes the owning Agent Context `tsconfig.test.json`
+alongside the production project configuration; the fixture preserves the real
+project closure rather than silently inventing a weaker test program.
 
 Foundation issue
 [#363](https://github.com/agent-teams-ai/engineering-foundation/issues/363), the
@@ -389,7 +438,7 @@ and evidence rather than inventing publishing or domain facts.
 | --- | --- |
 | `workspace.dependency-declarations` | Enabled; preserve exact catalog, workspace protocol and root-only managed development dependencies; qualify any manager/schema change |
 | `architecture.source-dependencies` | Enabled v3 with root authority; every materialized source/package has one owner, explicit public entrypoints and runtime/development edges; reject hidden packages, deep imports and both cycle kinds |
-| `quality.source-coverage` | Candidate enabled v5 with Foundation 4, neutral topology and Stack project authority; retain real defect/refusal evidence and the separate pending managed admission |
+| `quality.source-coverage` | Enabled v5 with Foundation 4, neutral topology and Stack project authority; retain real defect/refusal evidence and qualify each new installed tuple. A future managed transition has its own admission |
 | `quality.format-coverage` | Not enabled; evaluate current source, complete physical census, literal formatter negotiation and real alternate validators; no unsupported suffix, ignored input or successful no-op may disappear |
 | `quality.suppression-governance` | Enabled; preserve protected rules, expiring consumer waivers and rejection of blanket exceptions |
 | `quality.executable-specifications` | Enabled; retain consumer schema/model ownership and distinct real property, mutation and model gates; connectivity does not prove their execution |
@@ -538,12 +587,14 @@ explicit dependencies, not an instruction to duplicate them in O.
 ### Current validation limits
 
 The previous closure initialized dependency-cruiser/TS `6.0.3` and Foundation
-`1.7.2` → API Extractor `7.58.12` → TS `5.9.3`. The 27 November candidate removes
-both dependency chains through normal package/lock migration. Published
-Foundation `4.0.2` uses the native TS `7.0.2` SDK and the compiler-free API
-Extractor Model; the installed root and Stack compilers are both `7.0.2`.
-Metadata and CLI checks are permitted on this corrected closure. Never execute
-the historical closure as a regression negative control.
+`1.7.2` → API Extractor `7.58.12` → TS `5.9.3`. The completed compiler migration
+removed both dependency chains through the normal manifest/lock route. Current
+Foundation uses the native TS `7.0.2` SDK and the compiler-free API Extractor
+Model; the root and Stack selections retain TS `7.0.2`. The existing complete
+repository commands are executable on this closure. Each new dependency tuple
+still needs its own installed and native results; the retired compiler blocker
+is not an outstanding implementation task. Never execute the historical closure
+as a regression negative control.
 
 The existing graph command uses Foundation's public source graph, preserving
 useful cycle/unresolved/unsupported diagnostics. It is still advisory for product
@@ -686,6 +737,13 @@ with repository-relative paths, so the exact consumer override selectors apply
 to focused inputs as they do to the full typed route. There is no implicit
 whole-repository fallback when paths are absent.
 
+The explicit-path runner consumes one optional leading `--` separator after
+selecting an optional leading `--advisory` mode. This supports pnpm forwarding,
+for example `pnpm run lint:type-aware:files -- path/to/input.ts`, without treating
+the separator as a filename. `--advisory` after the separator is not a mode
+switch. All remaining arguments must still satisfy the explicit input and
+containment rules above; a separator alone cannot produce a successful check.
+
 Inline suppressions are exceptional evidence, not a local configuration surface.
 `eslint-disable`, file-wide disables, unexplained exceptions, and local
 suppression of architecture rules are rejected. A permitted exception uses one
@@ -702,6 +760,236 @@ Source classes remain distinct:
   source v3 as `fixture.lint`, and exercised directly by conformance tests.
 
 Stage 0 remains active through every later stage. Nx does not replace it.
+
+### Installed Manifest and MikroORM persistence qualification
+
+The [private F3–F6 consumer](composition-and-dependency-injection.md#private-installed-manifest-qualification)
+uses maintained TypeScript under the owning Agent Context qualification tests.
+Its fixed TEST workspace declares the packed Manifest package and uses separate
+consumer package, workspace and frozen-lock templates. The external consumer
+imports the public `@agent-teams/agent-context/api` and
+`@agent-teams/agent-context/module` exports; it does not import private source
+files. The module factory is the Host composition seam, not a second public
+domain SDK.
+
+[ADR-0122](../decisions/0122-mikroorm-postgresql-persistence.md) selects the
+matched stable `@mikro-orm/core` and `@mikro-orm/postgresql` 7.2.13 family.
+Both exact versions are pinned through the workspace catalog and frozen lock.
+The narrow `patches/@mikro-orm__core@7.2.13.patch` changes only the published
+type declaration for `CleanTypeConfig` so the strict TypeScript 7.0.2 consumer
+can compile with library checking enabled; it does not patch runtime or SQL
+behavior. Keep the patch bound to this exact package version and re-evaluate it
+when a compatible stable upstream release removes the need.
+
+The Host supplies one long-lived MikroORM instance and a separate Host-owned
+elevated `pg.Pool` for the immutable owner-role DDL migration. The feature does
+not create, close, or own either pool. Ordinary manifest reads and writes use
+the MikroORM adapter with an operation-scoped EntityManager; transaction-scoped
+session context carries the authenticated tenant and timeouts. Reads retain
+repeatable-read/read-only isolation, mutations retain read-committed isolation,
+and immutable manifest insertion, fingerprint reconciliation and outbox intent
+remain one atomic transaction. Exact `timestamptz(6)` values remain lossless
+strings. No direct-pg CRUD adapter remains beside MikroORM.
+
+The remaining direct `pg` path is intentionally narrow: the Host-owned elevated
+pool executes the existing immutable DDL migration, and independent PostgreSQL
+tests control real backend processes and inspect database invariants. The
+`agent-context` package retains its Pool contract for that migration
+seam, and `@mikro-orm/postgresql` brings its PostgreSQL driver dependency. Root
+`pg` remains a development dependency for real PostgreSQL TEST qualification;
+root `postgres` remains for OD-035/OD-043 research. Their presence does not
+authorize new direct-pg application CRUD or a second transaction owner.
+
+The native package prepack is installed in a disposable consumer using the
+effective pnpm store, frozen offline lock, strict peers and engine checks. The
+consumer typechecks against the physically installed public exports with strict
+TypeScript 7.0.2 and the same MikroORM package pair. Its batch and request Host
+fixtures receive the ORM and migration pool through explicit Host inputs; they
+do not create a substitute registry, connection owner or network route. Archive
+bytes, packaged metadata, export declarations, patch and lock integrity must
+agree. Regenerate the archive and lock through the owning commands when inputs
+change; never edit an integrity value to match different bytes.
+
+The real PostgreSQL 16 integration suite is independent of the installed-package
+compile check. Architecture CI sets `RUN_CONTEXT_OBSERVATION_PG=1` and
+`TEST_POSTGRES_BIN` on both Linux Node 26 and Node 24 lanes. The suite verifies
+tenant RLS and cross-tenant denial, transaction-local context on reused pooled
+connections, concurrent same-identity writes, exactly-once outbox behavior,
+rollback, exact microseconds, restart, lost COMMIT acknowledgement and
+same-identity reconciliation, disabled SQL logging, and backend termination
+and recovery for both runtime transactions and the migration pool. A missing
+PostgreSQL binary or skipped required identity is a failed qualification, not a
+reason to substitute mocks or shorten the contract.
+
+`pnpm qualification:manifest` is part of the full architecture check. The
+shared `scripts/ci/native-selection.ts` mechanism checks the base and candidate
+commits, the actual candidate or merge checkout, and all three changes from
+merge base to candidate, merge base to checkout, and event base to checkout.
+Deletions and both sides of a rename are retained. The helper and each owner's
+map and runner must match the trusted base before omission. Uncommitted inputs,
+missing history, changed controls, unmatched inputs and affected inputs select
+the whole suite. Only a complete independent change may omit it.
+
+Nine required real-Git and owner-map identities exercise the shared selection in
+`pnpm quality:selection:test`, which remains part of root strict checking. The
+Manifest singleton contract is separate from the original thirty mandatory
+quality identities. Its public Foundation runner propagates nonzero exit,
+signals, missing completion, skipped identities and failed tests. The selected
+outer test requires all twelve batch and two request identities and compares
+the separate installations. PostgreSQL environment failure remains a failed
+qualification, with no local transport substitution or shortened contract.
+
+The installed batch Host retains the original delayed-load drain case and
+also observes an actual MikroORM Manifest read blocked on a PostgreSQL lock.
+The test binds the waiting relation lock to its owned blocker, exact Manifest,
+backend PID and query start time before Host close and after the caller abandons
+its close wait. The owner and actual ORM pools must remain open until the blocker
+is released and the original load settles. No stale result may be published;
+the original close must finish and both pools must end. This uses the existing
+required batch identity and unchanged database deadlines. It qualifies raw
+work settlement, not cancellation of the server statement or product Host
+admission.
+
+### Installed nested growth tests
+
+The [private F7 qualification](composition-and-dependency-injection.md#private-installed-nested-growth-qualification)
+uses the existing Manifest archive and frozen TEST consumer templates. Maintained
+source stays in the owning package's strict test project and complete source
+census. The root-owned `scripts/architecture/check-nested-growth-source.ts`
+imports the public Foundation and FMS APIs from the root's declared development
+dependencies; the nested driver passes independent oracle expectations through
+its bounded subprocess protocol. Source, compiler and runtime controls keep
+their original owners and rejecting assertions.
+
+`pnpm qualification:nested-growth` selects two separate mandatory identities
+through the shared native selector: the original eight-entry source/compiler/
+runtime case and `nested growth guard retains group custody when its worker
+dies with a live native descendant`. The contract has no exceptions. Its
+guard witness qualifies controlled worker death and cleanup by the still-live
+Linux TEST group owner; unexpected guard death leaves cleanup unqualified.
+The two owner-map selector tests remain a separate contract. These bounded
+witnesses are separate from the explicit owning growth commands:
+
+```bash
+pnpm architecture:nested-growth /absolute/new-common-output
+pnpm architecture:nested-growth /absolute/new-thousand-output --1000
+```
+
+The first command runs 8, 100 and 500 sequentially; the second runs only 1,000.
+Each requires a fresh absolute output directory and retains every attempted
+row. A successful smaller row cannot replace a failed or unexecuted larger row.
+The supervisor enforces 60/180/120-second source/compiler/runtime stage limits
+and a 600-second whole-row limit. Tool versions, source inputs, cold output,
+incremental edits and actual process outcomes remain recorded separately.
+
+[Architecture CI](../../.github/workflows/architecture.yml) owns the hosted
+`Nested Growth (common)` job on pull requests and pushes to main. It invokes
+`pnpm qualification:nested-growth:series` so the launcher and its native children
+inherit the owning pinned pnpm environment. The
+`scripts/ci/run-nested-growth-series.ts` launcher uses `selectNative` with
+`nestedGrowthSeriesInputs`. That map reuses the `nestedGrowthInputs` owner
+predicates and binds the trusted pair `nested-growth-selection.ts` and
+`run-nested-growth-series.ts`. Selection runs before the output root is created.
+An automatic change may omit execution only
+when the complete input comparison proves independence; changed controls,
+unknown inputs or incomplete history select the series. An omitted series
+records `not-affected`, never a completed common-series result.
+
+Manual `workflow_dispatch` accepts `nested_growth_target` with `common` as the
+default and `1000` as the separate choice. Manual common and
+`Nested Growth (1000)` force execution through the same launcher; the latter
+passes `--1000` to the owning measurement route for the exact selected revision.
+A selected series requires a zero child exit and successful rows in the expected
+size order. Each native result must have `completeStages: true`, a passed report,
+`custodyQualified: true` and zero worker exit. Its source head must match the
+actual checkout and its working status must be clean. `execution.json` retains
+the SHA-256 of each checked result. A failed stage cannot continue as success.
+The 1,000-entry result remains outside common acceptance.
+
+The fresh artifact root at `$RUNNER_TEMP/f7-nested-growth` retains `selection.json`
+and `execution.json`. A selected attempt receives a fresh child directory,
+`series`, containing `series.json` and the original attempt trees. A proven
+independent automatic change retains its selection receipt and an execution
+status of `not-affected`, without claiming that any row ran or passed.
+
+The workflow always attempts to upload
+`nested-growth-${target}-${github.sha}-${github.run_attempt}`, including after
+failure. The attempt suffix preserves previous failed-run artifacts without
+overwrite. Retention is 21 days and missing evidence fails the upload. Artifacts
+retain attempted subjects, generated sources, emitted outputs, package archives,
+frozen locks, inventories, receipts and raw stdout/stderr; installed
+`node_modules` directories are excluded. The 35-minute job envelope includes
+installation, the three separately bounded common rows and artifact upload;
+it does not raise any row or stage limit. A queued job or a partial artifact is
+not completed qualification.
+
+The selected common job `146127907623` in
+[Architecture run 47664049911](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47664049911)
+passed 8/100/500 on source `e758fb171ea934af8e9989fe006fd65b015edcbf` and clean
+test merge `0d8d2ff9c77f36845f37dbc103bfa37cbb35adc1`. The independent readback
+of artifact `15994245702` verified the exact size and stage order, recorded source
+and result hashes, native controls, runtime oracles and qualified guard cleanup.
+The owning F7 record above retains the exact tree, artifact digest and timings.
+Both ordinary Node 26 and Node 24 lanes completed the separate mandatory
+two-identity contract. Their preceding required completions were thirty quality
+identities, nine shared selector identities, two OD-043 selector identities,
+one installed Manifest outer identity enforcing its twelve-plus-two child
+contract, and eight OD-043 native identities. These counts come from the
+installed Foundation runner's exact contract validation, with no exceptions.
+The final PR artifact `15995075470` and merged-main common artifact
+`15995486047` were also independently read in full. Main
+`d463ab75478badf8fa1ec51689cbac418b1c462e`, Architecture run `47666874312`,
+completed the same exact 8/100/500 order with complete stages, source/result
+bindings and qualified cleanup. The composition record retains the separate
+timings and digests rather than reusing an earlier source's measurements.
+
+The separate manual 1,000-entry run `47667108388` selected that same main and
+retained artifact `15995291478` after the actual failure. Its `execution.json`
+and final native result report failure at `source deadline: nested-source`;
+the 60-second source cap was unchanged. No source stage completed, and compiler
+and runtime did not start. The last worker `running` checkpoint is not the
+final outcome. Matching live-guard cleanup was qualified, while the complete
+1,000-entry row remains unqualified. The historical local failures, lost
+temporary attempt trees and earlier failed hosted artifacts remain explicit.
+
+For a later separate diagnostic attempt, the source child now writes
+`nested-source-result.json.fms-checkpoint.json` after the installed FMS disk
+check and positive assertions, **before** the independent source-graph
+observation. Its `fms-only-passed` status is partial evidence, never a
+source-stage or 1,000-row PASS. A completed source result must match that
+checkpoint and reports FMS and graph elapsed times separately. Absence of a
+checkpoint on deadline does not establish which operation consumed the time;
+all original source, compiler, runtime and whole-row deadlines remain unchanged.
+
+### Extension lifecycle research tooling
+
+[OD-043](../open-decisions/OD-043-extension-lifecycle-catalog-and-hot-update.md#private-durable-store-experiment)
+owns the disposable installation/publication store experiment under
+`scripts/research/od043`. It uses the already pinned development PostgreSQL
+distribution and driver. Its private schema and fixtures do not introduce a
+production package, migration, transport or runtime dependency.
+
+One development loader resolves the fixed repository-owned PostgreSQL TEST
+fixture URL and validates the pool pair and the restart/stop results it consumes.
+Its dynamic loading permission applies only to that file. The fixture retains
+process ownership and its original implementation; no test-only production
+export or cross-package relative source import is introduced.
+
+`research:od043:check` strictly compiles the maintained TypeScript and runs the
+protected research typed-lint profile. Root `typecheck:root` includes this route;
+the files remain covered by source-dependency and suppression governance.
+`research:od043:test` invokes the installed Foundation required-test runner for
+the eight fixed PostgreSQL identities. It checks the reviewed contract digest
+and all eight completions. Missing, skipped, failed or interrupted selected
+cases cannot produce a successful result.
+
+The architecture gate includes this native suite. Local invocation selects the
+whole suite. CI may omit it only when the complete source change is proven
+independent under the reviewed input map and shared native-selection mechanism.
+Selector changes, uncommitted inputs, unknown inputs or incomplete Git history
+select the whole suite. The decision retains the exact base, candidate, checkout
+and changed-path census. A database setup failure is a failed qualification,
+even when compilation and source review succeed.
 
 ### Durable workflow research tooling
 
@@ -767,6 +1055,16 @@ and non-exact catalog versions.
 Package release-age waiting is intentionally disabled for delivery speed. Supply-chain
 safety remains covered by exact catalog versions, lockfile review, audit tooling, and
 the repository quality gates.
+
+The first TypeScript/PostgreSQL application-persistence adoption is the bounded
+Agent Context Manifest migration in ADR-0122. It uses one exact, matching stable
+MikroORM 7.2.13 core/PostgreSQL pair. Direct `pg` remains only at the Host-owned
+immutable DDL migration boundary and in independent PostgreSQL tests/research;
+it is not an alternative application CRUD implementation. Do not remove
+`pg` or `postgres` from the research/test toolchain merely because ordinary
+Manifest CRUD moved to MikroORM, and do not use that exception for new raw-pg
+persistence. The declaration-only MikroORM patch is version-bound and must be
+checked again against the exact frozen consumer lock.
 
 Adding a dependency requires:
 

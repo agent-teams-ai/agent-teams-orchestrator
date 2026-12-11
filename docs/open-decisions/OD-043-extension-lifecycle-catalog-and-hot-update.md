@@ -7,6 +7,7 @@ summary: Decide extension catalog governance, isolation tiers, lifecycle transit
 related:
   - ADR-0095
   - ADR-0096
+  - ADR-0121
   - architecture.extensions
   - architecture.security
   - domain.contexts.agent-context
@@ -116,6 +117,21 @@ decision, a public SPI or production readiness. Common module migration, nested
 source enforcement and tooling activation remain with the composition/readiness
 owners and are budgeted once outside these dependent cards.
 
+The 6 December [private installed F7 qualification](../architecture/composition-and-dependency-injection.md#private-installed-nested-growth-qualification)
+passed its hosted 8/100/500 nested source, compiler and runtime series on PR #152
+source `e758fb171ea934af8e9989fe006fd65b015edcbf`. Both ordinary Linux lanes also
+completed the separate eight-entry and controlled worker-death identities.
+The final PR and merged main `d463ab75478badf8fa1ec51689cbac418b1c462e`
+repeated the common qualification with independently read original artifacts.
+The separate hosted 1,000-entry attempt on that main failed at the unchanged
+60-second source deadline; compiler and runtime were not reached. The
+composition owner retains the exact source, test merge, artifacts and
+measurements, including earlier failures. This completes the private common
+growth evidence and records the unqualified larger target; it does not supply
+F5 current product authority, active PostgreSQL query cancellation, an installed
+EF/LMU join, common artifact adoption or a production Host admission for these
+cards.
+
 ### Current upstream handoffs
 
 | Owner and source | Observed state | Orchestrator handoff |
@@ -173,22 +189,49 @@ self-contained ESM bundle and declared data assets. It supplies no arbitrary
 graph loader, durable installation or hostile containment. Neither shared PR is
 treated as a completed product delivery by this successor observation.
 
+#### Upstream checkpoint — 6 December 2026
+
+The November inspections above remain historical source observations. EF main
+[`d1a711d8772c2c7498c1710d7837552ef3fc0975`](https://github.com/agent-teams-ai/extension-foundation/tree/d1a711d8772c2c7498c1710d7837552ef3fc0975)
+now includes merged [#70](https://github.com/agent-teams-ai/extension-foundation/pull/70)
+and [#75](https://github.com/agent-teams-ai/extension-foundation/pull/75): the
+packaged foundation and independently owned copies of verified captured content
+for the trusted process handoff. The owning
+[A6 handoff](https://github.com/agent-teams-ai/extension-foundation/blob/d1a711d8772c2c7498c1710d7837552ef3fc0975/docs/architecture/plugin-delivery-plan.md#a6-verified-artifact-handoff)
+retains its exact artifact, authority and target limits.
+
+LMU main
+[`00c016643237934f529f48fa6131a474c155c569`](https://github.com/agent-teams-ai/live-module-updates/tree/00c016643237934f529f48fa6131a474c155c569)
+includes merged [#24](https://github.com/agent-teams-ai/live-module-updates/pull/24),
+[#34](https://github.com/agent-teams-ai/live-module-updates/pull/34) and
+[#36](https://github.com/agent-teams-ai/live-module-updates/pull/36): private
+process-cohort qualification, the signed Format artifact through the GM/LMU
+Configure reference, and the native Electron window-release driver repair.
+These delivered upstream references replace the earlier plan-only observation
+for their own sources. They do not execute the Orchestrator O2/O5 join or admit
+its product Host, durable installation, current receiver authority or lifecycle
+journey. Each downstream claim still needs its actual installed source and
+owning acceptance evidence.
+
 ### First Orchestrator adoption journey
 
-The proposed first contribution is a **read-only sandbox-manifest inspection
-summary**, a projection builder for operator inspection of already authorized
+The selected first profile in
+[ADR-0121](../decisions/0121-first-server-manifest-summary-profile.md) uses a
+**read-only sandbox-manifest inspection summary**, a projection builder for operator inspection of already authorized
 immutable metadata. Its semantic owner is the existing
 [Agent Context sandbox-manifest feature](../../packages/contexts/agent-context/src/features/sandbox-manifest/README.md)
 in `packages/contexts/agent-context`, package `@agent-teams/agent-context`.
 The current `SandboxManifestApi.getManifest` remains the authorized source.
 Placement is the selected
 [Control Host interactive composition](../architecture/deployment-profiles.md#service-role-map)
-in the catalogued server or local application; this introduces no Agent Context
+in the catalogued server application for the first Linux x64 profile; local
+materialization retains its existing gates. This introduces no Agent Context
 assembly worker or provider-formatting responsibility.
 
 This is an **implementation reservation for OD-043**, not an existing port,
-implemented plugin or extension of ADR-0103 admission. A narrow owning decision
-must admit the summary use case, contribution contract and lifecycle profile
+implemented plugin or extension of ADR-0103 admission. ADR-0121 records the
+three selected profile policies; exact contribution, authority, persistence and
+role contracts still require their owning implementation admission and evidence
 before production code. Put its port and adapter beside sandbox-manifest; do
 not materialize another package solely for this example. The adapter receives
 only reduced immutable metadata disclosed by the owning use case after current
@@ -226,6 +269,347 @@ Eligible built-ins follow the same supported operation and retirement rules
 without fabricated OCI artifacts or artifact installations. A package is not
 automatically an installed plugin; unsupported change profiles refuse or use an
 explicitly qualified controlled-restart path.
+
+#### First server experiment packet (proposed)
+
+The existing research and contract-fixture permission covers this experiment;
+it needs no additional approval to prepare its private candidate and rejecting
+fixtures. Select the existing server Control Host reservation,
+`apps/orchestrator-server`, one explicitly test-only Project and known
+first-party finite trusted Node contributions A and B. This is the first
+experiment profile, not production admission, a new Host, public SPI or a
+change to the required Fully Local scope. The pure summary owns no durable
+contribution state. Reuse the qualified EF, GM and LMU mechanisms through their
+installed exports; the experiment does not change Orchestrator's accepted pins.
+
+The [source observation at `2036153`](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/2036153d0588b2c67d4c41f00b926a7bf0f96278/packages/contexts/agent-context/src/features/sandbox-manifest/application/create-manifest-api.ts)
+has a real authorized `getManifest` implementation. Its consumer-owned
+`ManifestAuthorization` port is in
+`packages/contexts/agent-context/src/features/sandbox-manifest/application/ports/manifest-store.ts`.
+The read copies scope and input before awaiting authorization, then validates
+and copies the stored facts. It supplies no replaceable summary or final
+post-contribution disclosure check. At that source the server application is
+only a [catalog reservation](../../architecture/package-catalog.yaml), and the
+existing `agent_context.manifests` and outbox are manifest storage, not a Host
+installation/head/attempt repository.
+
+Agent Context owns the private semantic seam. Proposed source slots below are
+relative to `packages/contexts/agent-context/src/features/sandbox-manifest/`;
+they are not new public entrypoints or materialized files:
+
+| Responsibility | Proposed slot or existing integration point |
+| --- | --- |
+| Reduced input and bounded summary port | `application/ports/manifest-summary.ts` |
+| Authorized read, projection and final disclosure | `application/create-manifest-summary.ts` |
+| Mapping the admitted contribution to that private port | `adapters/outbound/extensions/manifest-summary.ts` |
+| Existing feature composition, after its foundation prerequisite | `composition/feature-module-factory.ts` |
+
+The independently assigned contract fixture uses
+`packages/contexts/agent-context/tests/features/sandbox-manifest/summary-contract.test.ts`,
+registered in the owning strict TypeScript test project and `specs:model` runner.
+It imports the same package's compiled implementation without a new public export.
+Subsequent feature tests belong in
+`packages/contexts/agent-context/tests/features/sandbox-manifest/`. Neither
+fixture placement nor a passing model admits production source slots.
+
+For the experiment, disclose only `name`, `workspace`, `agentProfileVersion`,
+`runPolicySnapshot`, optional `roleKey`, and `createdAt` from the authorized
+immutable manifest. Exclude `instructionRef`, `workSnapshotRef`, resolved
+source content, principal credentials and provider bindings. Bound the UTF-8
+encoding of the reduced JSON input to 4,096 bytes and the single plain-text
+string result to 2,048 bytes. Reject excess or malformed values without
+truncation or reinterpretation as markup; non-string results and unpaired
+Unicode surrogates are malformed. These are explicit candidate bounds
+for the fixture; the narrow production contract must accept or revise them.
+Summary text never becomes permission, activation or readiness evidence.
+
+Capture the original trusted request scope, call the existing authorized read,
+copy and freeze the reduced input, then invoke the contribution outside a
+database transaction. Validate its result and recheck current `context.read`
+through the same owning authorization port before disclosure. Bind the result
+to the original live Host request; a held A result may finish that admitted
+request while B serves new work, but cannot answer B's request or replace B's
+registration. Denied, indeterminate or unavailable authority discloses nothing.
+The required OD-012 profile still owns proof freshness, expiry and the finite
+interval between the last authority observation and disclosure; this proposal
+does not promise a zero-window revocation guarantee or a cached-allow fallback.
+
+Two useful disclosure choices remain for the owning production decision:
+
+| Choice | Benefit and principal limitation | U/N/C | P | T | Engineer-days |
+| --- | --- | --- | --- | --- | --- |
+| Versioned metadata above; selected for the experiment | Operators identify exact profile/policy inputs; those resource identifiers are disclosed | 8/8/3 | 150-300 | 200-400 | 2-4 |
+| Only `name`, `workspace`, `createdAt` | Smaller disclosure; cannot explain which profile or policy version was used | 7/8/2 | 120-250 | 150-300 | 2-3 |
+
+These are the two bounded alternatives within this reserved inspection scope.
+Scores are confidence in fitness, expected reliability within that scope and
+maintenance complexity out of ten; they are judgments, not measured uptime.
+P/T estimate only the incremental private port/use case/adapter and focused
+fixtures, with low estimate confidence. Days assume one engineer, qualified
+prerequisites and focused review. Exclude generated code, documentation,
+upstream mechanisms, IAM, O3/O4 storage, infrastructure and deployment; their
+existing owner cards remain budgeted once.
+
+Before dependent production code, the remaining owning records must resolve:
+
+| Owner | Concrete missing decision or evidence |
+| --- | --- |
+| Agent Context and OD-012 authority owners | Admit the summary disclosure fields/bounds and the exact current `context.read` authority/Target binding, proof expiry and read-freshness parameters. The sandbox synthetic authority and the separate Task-read candidate do not qualify this production read. |
+| Architecture/composition, O3/O4 | Record one Host-owned durable repository, schema/migration owner, installation scope and exact source paths within the selected app. Its protected transaction binds enablement/source incarnation, expected head revision, original attempt/payload and receipt. Do not repurpose Agent Context's manifest tables or create another grant authority. |
+| Composition and role owners | Materialize the existing server Control root and place drain/reconciliation handlers under the existing role map, with the required source/process evidence. An interactive handler cannot absorb a separately required background role. |
+| Foundation/adoption owners | Complete the selected installed dependency closure and the [common foundation gate](../architecture/implementation-readiness-gates.md#module-foundation-before-business-expansion). A private LMU fixture using newer GM packages does not adopt them in Orchestrator. |
+
+The narrow acceptance corpus uses independently authored expectations:
+
+| Case | Observable result |
+| --- | --- |
+| Fixed manifest and caller mutation during authorization | Literal expected summary, unchanged manifest, and original trusted read/disclosure scope |
+| Revoke after the read while the summary is held | No output; unavailable, expired or foreign authority also yields no disclosure |
+| Actual verified A/B overlap | Useful B serves new requests while held A remains coherent for its original request; stale A cannot replace B's exact registration |
+| Tampered, wrong-contract or substituted artifact | No candidate evaluation/effect, useful A preserved; equal GM plans cannot erase distinct artifact/configuration closure identity |
+| Lost CAS reply, racing writers or changed-payload replay | Original committed receipt or explicit conflict/unknown outcome; no second effect or independent authority |
+| Disable/remove and actual restart | No resurrection or lost unknown attempt, manifest and successor resources preserved, original drain/cleanup observed |
+
+The strongest authority counterexample is a valid initial read followed by
+revocation during contribution work: bypassing the final disclosure check must
+fail its witness after valid setup. The integration counterexample is a correct
+in-memory LMU reference with no durable Host owner: omitting the original-attempt
+or enablement fence must fail the committed/restarted baseline. Reuse upstream
+mechanism suites and add only these product-join witnesses; neither a model nor
+this packet closes O2-O5/O9, OD-012, OD-042 or OD-043.
+
+#### First server profile selection and proposed implementation
+
+The owner selected the three bounded profile policies on 2026-12-05;
+[ADR-0121](../decisions/0121-first-server-manifest-summary-profile.md) records
+their acceptance. The implementation proposals below retain their status.
+The selected intent is a direct-human,
+authorized manifest-summary read through the existing server Control Host,
+using private first-party finite trusted Linux x64 Node contributions. Preserve the
+accepted PostgreSQL/Node stack, role map, independent products, replaceable
+Authority Provider and one grant writer. The selected Keycloak/OpenFGA and
+Identity D3 directions are not reopened. No new Host, catalog writer, grant
+ledger, renderer or public SPI is selected; Fully Local and the other applicable
+product exits retain their existing owners.
+
+The selected policies and alternatives not chosen for this first profile are:
+
+| Choice | Selected first profile | Alternative not selected and consequence |
+| --- | --- | --- |
+| Disclosure | Admit the six metadata fields and 4,096/2,048-byte UTF-8 input/output bounds above, for existing `context.read` on the canonical manifest | Only `name`, `workspace`, `createdAt`; operators lose profile/policy-version explanation |
+| First lifecycle profile | One authoritative Control Host on one Linux x64 host, stable native exclusion, PostgreSQL owner fencing and durable original receipts; no overlapping replacement Hosts or automatic failover | Active-active replicas from the first increment; qualify the actual distributed routing/admission/fencing boundary before that claim |
+| Activation authority | Qualified action-bound human presence for initial activation, each new executable version and any widening; current per-invocation read authority with no reusable allow | After human acceptance, machine updates inside an unchanged, explicitly granted installation/contract/capability envelope; widening still needs fresh human authority |
+
+The alternatives remain possible separately accepted profiles.
+Restart without held-A/useful-B overlap does not satisfy the same journey.
+A new IAM stack or second lifecycle engine is not another alternative.
+The activation choice does not qualify a presence mechanism: Identity D3 alone
+does not prove that a human performed the particular governance action.
+
+Use the implemented
+[LMU PostgreSQL TEST reference at `e449073`](https://github.com/agent-teams-ai/live-module-updates/tree/e4490732cda15632c6f934c05d124456c1866c1d/tests/qualification/postgres-authority),
+including `authority.ts`, `host.ts`, `schema.sql` and `exclusive-ingress.ts`,
+as a mechanism/counterexample source. Its
+[original native qualification](https://github.com/agent-teams-ai/live-module-updates/actions/runs/47561783007)
+records 58 PostgreSQL rows, including 15 cohort rows, and 11 actual Desktop
+sessions in its single-Linux-host TEST profile. This is not Orchestrator
+authority, schema, installation, process or client qualification. Reuse installed
+LMU/EF/GM mechanisms and applicable laws; do not copy another coordinator or
+silently adopt TEST transport, schema or dependency pins.
+
+**Private owner and source proposal.** Agent Context retains the four
+sandbox-manifest slots above and its manifest schema. Architecture/composition
+owns technical installation/publication within `apps/orchestrator-server`:
+
+| Responsibility | Proposed path relative to that app |
+| --- | --- |
+| Thin assembly | `src/composition/manifest-summary.ts` |
+| Private technical store port | `src/features/extension-installation/application/ports/installation-store.ts` |
+| Persistence and existing LMU authority mapping | `src/features/extension-installation/adapters/outbound/persistence/postgres-installation-store.ts` and `postgres-update-authority.ts` |
+| Owned schema/migration | `src/features/extension-installation/adapters/outbound/persistence/schema.ts` and `migrations/0001-extension-installation.sql` |
+| Technical feature assembly | `src/features/extension-installation/composition/feature-module-factory.ts` |
+
+These are proposed private slots, not materialized files or a new package.
+The narrow admission must reconcile this technical feature with thin-app FMS:
+no bounded-context business policy or authorization decision moves into it.
+Do not repurpose Agent Context, `platform.persistence` or
+`local-host-control` as an unowned installation store. Recovery/drain handlers
+follow the existing role gate; separately required background coordination
+cannot be absorbed into an interactive handler.
+
+Candidate Host schema `orchestrator_extension_host` binds each installation to
+exact Target/source incarnation, Tenant/Project and contribution contract:
+
+| Proposed record | Owned facts and invariant |
+| --- | --- |
+| `installations` | Immutable artifact/executable-closure references, source identity, enablement revision and removal tombstone; no copied catalog or product grant |
+| `heads` | Same scoped domain, current generation, opaque owner revision, source/enablement baseline and active owner epoch |
+| `publication_attempts` | Original complete request/payload binding and immutable original receipt under the scoped attempt identity |
+| Acquisition/recovery records | Exact staged/retained references, original cleanup evidence and current recovery result; no serialized live native handle or private state invented for the pure summary |
+
+One protected owner transaction checks current local owner/source/enablement/
+basis and expected head, then commits head plus original receipt. Preserve the
+existing LMU `PublicationRequest`: `domainId`, `attemptId`, exact `candidate`
+(generation, closure, contract and supported profile), `expectedHead`, `basis`.
+Matching replay returns the original receipt; changed payload refuses. Missing
+receipt, timeout or a newer head does not prove the original never committed.
+Candidate callbacks, verification, formatter work and remote authority calls
+stay outside SQL transactions; remote grant observation is not made atomic with
+Host SQL.
+
+**Single-owner publication and recovery proposal.** The existing LMU read and
+read-to-reservation boundary are synchronous and inert. Follow the inspected
+reference's closed admission during an unresolved visibility change:
+
+1. Retain the actual owner and admitted A work. Bound pending candidates through
+   existing LMU limits and durable owner intent constraints.
+2. Close new invocation admission synchronously before asynchronous publication
+   or another relevant mutation. RAM is only this owner's admitted serving
+   projection, never a separate authority.
+3. Reopen after original receipt reconciliation and current durable
+   head/enablement/owner-epoch readback agree with the prepared generation.
+   Install the visible head and open admission synchronously. A stale B receipt
+   cannot reopen after newer disable/fencing; every unresolved mutation retains
+   its barrier.
+4. Lost replies remain unknown and retain the possibly active candidate and
+   original work. Timeout, client exit or absent receipt cannot reopen ingress.
+5. Restart begins closed. Reconcile original attempts, disabled/removed sources,
+   exact artifact/custody and physical exclusion before opening the current
+   supported generation. Actual stop-before-start/native exclusion and owner
+   fencing are required; a configured replica count is insufficient.
+
+Held A may finish its original live authorized request after B serves new work.
+Head change alone does not revoke that request; A cannot answer B's request or
+replace B's exact registration. Quiescent restart is a recovery route, not
+overlap evidence. Active-active and automatic failover remain outside this first
+profile, without becoming hypothetical prerequisites for its bounded scope.
+
+**Authority and Target qualification.** Current `ManifestRequestContext`
+contains tenant/project/principal IDs and `ManifestAuthorization` returns
+`Promise<void>`; this is not yet a production trusted-invocation envelope.
+The narrow OD-012 contract must bind captured actor/subject/client/receiver,
+canonical manifest, Target and authority/source incarnation, current principal/
+Project binding and applicable membership/grant revision, original request
+liveness, proof expiry and final disclosure observation. Use the same configured
+provider through the feature-owned port, not caller-supplied provenance or a
+second principal/grant registry.
+
+Use the selected current-source predicate, matching projection/OpenFGA decision
+and final source/receiver checks. Denied, indeterminate, expired or unavailable
+authority discloses nothing. Explicit proof/read-age bounds, final-observation-
+to-disclosure deadline and allowed clock skew remain qualification parameters
+before exposure; missing parameters fail closed. Identity's proposed
+account-status 60-second candidate is not an accepted resource-grant TTL.
+Client Target generation stays client-local and distinct from runtime generation,
+head revision and authority incarnation. Do not retry another Target or renew
+an old proof merely because it arrived late.
+
+Preserve the reviewed
+[OD-012 directions](OD-012-identity-authorization-tenant-isolation.md),
+[Management proposal](https://github.com/agent-teams-ai/agent-teams-management/blob/e0a7fb27fd22d505d9eb74a1a2990e611130dfc2/docs/architecture/authority-and-product-boundary.md),
+[Identity plan](https://github.com/agent-teams-ai/identity/blob/0ec266fb808bd080c79c151be35dcbc6e97805c4/docs/plans/identity-service-implementation-plan.md),
+[Platform ownership](https://github.com/agent-teams-ai/agent-teams-platform/blob/7fcc756aa123cfce86a1396cf69c8027aa8531f8/docs/architecture/platform-orchestrator-boundary.md)
+and [Frontend Target boundary](https://github.com/agent-teams-ai/agent-teams-frontend/blob/0b7381019333a1d1b40d2b30ff405c8b8d0052a3/docs/architecture/vision.md).
+The common Management direction does not itself transfer accepted Platform
+authority or introduce a mandatory cloud dependency for standalone.
+
+**Falsifying witnesses.** Exercise actual PostgreSQL commit-before-lost-reply
+and crash-before-visible-head gaps: new calls stay closed until original lookup,
+while admitted work retains custody. Exercise disable/remove during uncertainty
+then restart, changed-payload replay, duplicate native owner exclusion and
+delayed old-backend fencing. Preserve the source manifest, unrelated siblings
+and original cleanup debt. Removing the barrier or using the wrong receipt must
+fail an independent expected-generation/enablement witness. Revoke, mutate
+caller data or close the original request during summary/final authorization:
+no forbidden output. The existing summary fixture proves only its private TEST
+subset, not physical publication, registration or product authority.
+
+**Incremental alternatives, not additive budgets.**
+
+| Alternative | U/N/C | P LOC | T LOC | Engineer-days |
+| --- | --- | --- | --- | --- |
+| Six-field summary | 8/8/3 | 150-300 | 200-400 | 2-4 |
+| Three-field summary | 7/8/2 | 120-250 | 150-300 | 2-3 |
+| First single-owner O3/O4 profile | 8/8/6 | 1,400-2,400 | 2,200-4,000 | 15-28 |
+| Active-active O3/O4 first | 6/7/9 | 2,400-4,200 | 4,000-7,000 | 25-45 |
+| Per-version human-presence adapter | 8/8/4 | 200-400 | 400-800 | 3-6 |
+| Bounded machine-update adapter | 7/7/6 | 350-650 | 700-1,200 | 5-9 |
+
+U is usefulness for the goal, N expected reliability within the stated envelope
+and C maintenance complexity, each out of ten; these are engineering judgments.
+Estimate confidence is 3/10, assuming one experienced engineer, qualified
+prerequisites and focused review. Summary rows repeat the existing experiment
+scope; O3/O4 rows refine their cards; authority rows count local adapters to an
+already qualified provider. Never sum alternatives or overlapping budgets.
+Exclude generated/vendor/docs code, shared IAM/presence mechanisms, upstream
+libraries, new role substrate, packaging, deployment, second-product work and
+the common foundation gate. ADR-0121 records the three owner selections;
+remaining implementation contracts and gates still apply before dependent
+production code. Selection and estimates are not executed E2E or release evidence.
+
+#### Private durable-store experiment
+
+The disposable [PostgreSQL store](../../scripts/research/od043/store/postgres.ts)
+experiment exercises the proposed O3/O4 transaction boundary. Its `od043_extension_host`
+schema belongs to the TEST fixture. It does not materialize the proposed app
+feature, its production migration or an accepted installation contract.
+
+The store captures an installation's five-part scope before its first asynchronous
+operation: installation identity, Tenant, Project, Target and source incarnation.
+Each operation locks that exact installation and reads its current head after
+the lock is acquired. The transaction explicitly selects `READ COMMITTED`, so
+a connection's different default cannot retain a snapshot from before a competing
+owner's commit. Head publication and the immutable original-attempt receipt
+commit together. A matching replay returns that receipt; a different command
+under the same attempt refuses, while absence or failed lookup remains unknown.
+
+Owner claims retain their original expected owner and epoch. Retrying a prior
+claim cannot revive an earlier owner. Logical head revision and executable
+identity are separate from the physical acquisition used by a restarted owner.
+Recovery requires the exact prepared executable reference. Cleanup addresses
+the original acquisition and owner epoch, retains its first failure evidence,
+and cannot release a successor acquisition. Disabled and removed installations
+retain their state across actual database restart; removal is terminal within
+that installation scope. The store borrows its PostgreSQL pool; the fixture
+owns database and process cleanup.
+
+The required test contract covers eight cases: retained cleanup debt and new
+physical recovery, caller mutation after scope capture, owner-claim and
+acquisition fencing, receipt-write rollback, disable/remove across database
+restart, competing publications after an actual row-lock wait, concurrent exact
+replay, and changed-payload refusal. The contention case waits for both database
+waiters before releasing the lock. Sibling installations and unrelated owner
+data remain part of the assertions.
+
+The native experiment passed on 6 December 2026 in
+[PR #151](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/151),
+source `91388340fabaf6a5d3c129244744cd7474473f6f`, and again on merged main
+`1b51b7dfa2d74d574da064590950aac549bad24d`. Both have tree
+`d8fef97f02e159f89a7e175b45cf5401a94800c1`. Both Linux Node 26 and Node 24 lanes
+selected and completed all eight PostgreSQL identities and both exact OD-043
+selector identities, following the complete preceding repository gates.
+
+| Subject | Architecture | Documentation | Documentation Protocol |
+| --- | --- | --- | --- |
+| Reviewed PR source | [47654266443](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47654266443) | [47654266492](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47654266492) | [47654266723](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47654266723) |
+| Merged main | [47656066821](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47656066821) | [47656066809](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47656066809) | [47656067067](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47656067067) |
+
+All listed runs passed. The exact required contract has no exceptions; the
+installed runner validates its test events before emitting the eight and two
+completion counts. Successful stdout retains those counts rather than individual
+raw test events. The actual fixture used `/usr/lib/postgresql/16/bin`; these
+results do not qualify a bundled PostgreSQL release. The earlier local attempt
+failed during Unix-socket setup before application SQL; it supplied no native
+SQL qualification. Compilation, typed lint and source review alone would not
+replace these hosted native executions.
+
+The original request is deliberately an opaque TEST binding in this increment.
+The next actual installed-LMU join must preserve the complete public
+`PublicationRequest` and its durable acquisition relation, including lookup after
+restart without a RAM-only attempt map. Actual commit-before-lost-reply behavior,
+native single-owner exclusion, current product authority, human action-bound
+confirmation and the product Host remain separate required witnesses. This
+experiment supplies neither a second update coordinator nor product admission.
 
 ### Product seams to establish before dependent implementation
 
@@ -668,6 +1052,23 @@ code and validated state.
 In the pinned Dify plugin OAuth flow, the API relays the whole callback request
 to the plugin that performs the token exchange
 ([DF-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/5ba73e1910f8fa63a18587634a8a9b00457656af/docs/competitors/dify-capability-audit-2026-12-04.md#dify-df-3)).
+
+## Importing definitions never replaces them (2026-12-05)
+
+Only when definition import enters scope; OD-044 is resolved, so this refines
+activation here. A package whose tools, MCP servers or memory share names with
+existing tenant definitions creates new, separately identified definitions or
+is refused. Existing Agents keep their pinned definitions and bindings.
+Executable content stays inactive until the activation path above, and a
+stored credential stays bound to its original destination.
+
+Scenario: a member imports a package with a tool and an MCP server named like
+ones other Agents use. Those Agents keep their definitions, and the imported
+code is inactive until activated.
+
+The pinned Letta agent-file import overwrites same-named tool code by default
+and updates same-named MCP server configuration in place
+([LT-9 source audit](https://github.com/agent-teams-ai/engineering-research/blob/f54ad6de3e77cf6b507af53e3b54cbd13f82a385/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-9)).
 
 ## Resolution
 

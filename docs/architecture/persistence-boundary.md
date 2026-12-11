@@ -12,6 +12,7 @@ related:
   - ADR-0115
   - architecture.deployment-profiles
   - ADR-0052
+  - ADR-0122
   - ADR-0046
   - ADR-0048
   - ADR-0049
@@ -143,6 +144,11 @@ A platform persistence package may provide connection factories, driver wrappers
 transaction primitives, migration execution, health checks, and test harnesses. It
 does not define context tables, repositories, or migrations.
 
+Extract such a primitive only for demonstrated reuse through the existing owner.
+The Host remains the connection lifecycle owner; a shared helper must not become
+a second ORM facade, generic repository registry, or cross-context transaction
+coordinator. Reuse the qualified adapter before adding another persistence layer.
+
 Sharing a physical database server or connection pool does not merge context
 ownership.
 
@@ -159,7 +165,7 @@ Context-owned PostgreSQL adapters, schema declarations, immutable SQL migrations
 codecs, and applicable conformance suites are shared. Connection configuration,
 resource limits, process lifecycle, replication, and recovery policy remain
 deployment concerns. A supported version and capability matrix qualifies the
-engine, driver, Drizzle, extensions, encoding, and collation assumptions. The same
+engine, MikroORM, the node-postgres driver, extensions, encoding, and collation assumptions. The same
 SQL family does not prove equivalent operating-system or deployment behavior.
 
 Exactly one profile is authoritative for each bounded context in one running
@@ -194,12 +200,14 @@ roles receive only the privileges required for their context schemas.
 Future tenant routing may move a context or tenant to another database or cluster
 without changing domain/application contracts.
 
-The TypeScript Host uses asynchronous `node-postgres` in both profiles. Every
-Unit of Work owns one checked-out client from begin through commit or rollback;
-repositories never obtain independent pool clients inside that Unit of Work.
-No external service, broker, runtime, filesystem, Temporal, or other external effect
-occurs inside the transaction. Complete outbox or durable command-dispatch
-intent is committed first.
+The TypeScript Host uses MikroORM's PostgreSQL driver (node-postgres via Kysely)
+in both profiles. The Host owns the ORM instance and its underlying pool for the
+Host lifetime. Each Unit of Work owns one transaction-bound connection from begin
+through commit or rollback; repositories never obtain independent pool clients
+inside that Unit of Work. Features use operation-scoped EntityManagers, not a
+global mutable manager or per-agent pool. No external service, broker, runtime,
+filesystem, Temporal, or other external effect occurs inside the transaction.
+Complete outbox or durable command-dispatch intent is committed first.
 
 Every mutating capability declares its PostgreSQL concurrency profile before
 implementation. It identifies the invariant, conflicting command set, revision
@@ -328,11 +336,13 @@ physical PITR.
 ### Optional PgBouncer profile
 
 Direct PostgreSQL is the canonical hosted semantic reference. PgBouncer
-transaction pooling is a supported optional profile behind the same persistence
-adapter contract when its exact PostgreSQL, PgBouncer, and `node-postgres` tuple
-passes conformance.
+transaction pooling is an optional profile only after its exact PostgreSQL,
+PgBouncer, MikroORM and node-postgres tuple passes conformance. Historical
+direct-pg PgBouncer evidence does not qualify the MikroORM adapter; transaction-
+scoped session context, connection reuse and recovery must pass again.
 
-Every Unit of Work retains one checked-out client for:
+Every Unit of Work retains one transaction-bound connection, managed by the
+MikroORM PostgreSQL driver, for:
 
 ```text
 BEGIN
@@ -349,25 +359,65 @@ again.
 The transaction-pooled runtime profile prohibits session-scoped state, including
 plain tenant `SET`, SQL-level `PREPARE`, `LISTEN`, session advisory locks,
 preserved temporary tables, holdable cursors, and Unit of Work execution through
-statement pooling. Protocol-level named statements require explicit PgBouncer
-prepared-statement support and a conformance-tested nonzero cache setting.
+statement pooling. MikroORM 7.2.13 formats query values into SQL text rather than
+sending protocol bind parameters, so this version does not establish named
+prepared-statement behavior. Do not claim PgBouncer prepared-statement support
+without a separately qualified package version and query path.
 
 Runtime traffic uses the PgBouncer runtime endpoint and constrained database role.
 Migration and elevated maintenance use separate direct endpoints, credentials,
 and pools. PgBouncer is neither an authorization boundary nor a substitute for
 application tenant predicates and forced PostgreSQL RLS.
 
-### Adapter-local Drizzle
+### Adapter-local MikroORM
 
-Drizzle provides query, schema, and migration tooling inside the context-owned
-PostgreSQL persistence adapters. Drizzle types and generated models never enter
-domain, application, feature contracts, or public SDK packages.
+MikroORM provides explicit entity mapping and unit-of-work operations inside the
+context-owned PostgreSQL persistence adapters. Use the exact-pinned stable
+@mikro-orm/core and @mikro-orm/postgresql family with explicit defineEntity
+metadata; no reflection compiler or emitted runtime metadata is required.
+MikroORM types never enter domain, application, feature API or public SDK
+contracts.
 
-ADR-0114 preserves ADR-0052's default toolkit and direct-driver contingency while
-removing the obligation to maintain SQLite repositories. Versions are pinned
-exactly after a dependency-readiness review and verified through import,
-migration, and conformance tests. Released migrations remain immutable SQL
-artifacts and are not regenerated when tooling changes.
+The Host owns the MikroORM instance and PostgreSQL pool. Each operation forks a
+cleared EntityManager and uses transaction-scoped RLS context. The adapter does
+not own a pool, global EntityManager or second transaction boundary. The
+PostgreSQL driver uses node-postgres via Kysely. Existing SQL migrations remain
+immutable and are not regenerated by ORM schema tooling; the Host-owned elevated
+migration pool is the narrow direct-pg DDL exception, not a CRUD path.
+
+The bounded Sandbox Manifest migration is implemented.
+[PR #164](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/164)
+merged at `b9c93216201cb7dc6a826281d360cb9469517601`; its
+[resulting-main Architecture checks](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/48135291661)
+passed with native PostgreSQL on Node 24 and 26. Use the existing
+[Manifest adapter](../../packages/contexts/agent-context/src/features/sandbox-manifest/adapters/outbound/persistence/mikro-orm-manifest-store.ts)
+and [feature guidance](../../packages/contexts/agent-context/src/features/sandbox-manifest/README.md)
+as the bounded implementation reference. The exact qualification includes the
+declaration-only patch described in
+[repository tooling](repository-tooling.md#installed-manifest-and-mikroorm-persistence-qualification);
+it does not qualify unpatched declarations or every deployment profile.
+
+The replacement boundary is the feature-owned application port, such as
+`ManifestStore`, and its observable consistency contract. Use MikroORM directly
+inside the adapter; do not mirror its EntityManager or query API in a generic
+facade. A replacement adapter must prove tenant isolation, concurrency,
+transaction/outbox atomicity, exact values and recovery again. A capability-local
+Unit of Work coordinates only its own bounded-context repositories and never
+exposes the ORM transaction to application code.
+
+Client offline projections and pending intents follow the
+[Sync integration boundary](sdk-and-transports.md#offline-client-integration).
+They do not create a second authoritative PostgreSQL writer, receipt journal or
+outbox. Sync reference SQL illustrates its own feature; it is not a migration
+template for Orchestrator business tables.
+
+MikroORM 7.2.13 formats query values into SQL text rather than sending true
+PostgreSQL bind parameters (upstream issue
+[#8001](https://github.com/mikro-orm/mikro-orm/issues/8001)). Treat this as a
+known limitation, not a bind guarantee. Keep query, query-parameter and
+slow-query logging disabled unless a custom logger demonstrably redacts SQL text
+and values; qualify safe escaping, tenant isolation and logging. If a consumer requires stable statement identity or named prepared
+statements, do not adopt this query path until that requirement is qualified.
 
 Local and hosted deployments reuse the same feature-owned repository and query
 implementation where its capability matrix applies. Operational differences stay
@@ -381,7 +431,7 @@ and conformance evidence rather than a deployment branch in a use case.
 ADR-0046 governs authoritative counts, quantities, rates, and money.
 
 - Domain and application code use context-owned exact value objects. Decimal,
-  Dinero, Drizzle, and driver types remain adapter or implementation details.
+  Dinero, MikroORM, and driver types remain adapter or implementation details.
 - PostgreSQL uses bounded `bigint` and `numeric(precision, scale)`. Node-postgres
   string results remain strings until context mapping.
 - PostgreSQL exact values are cast to text before JSON construction. JSON numeric
@@ -472,10 +522,11 @@ retryable and is reconciled through the durable command receipt using the same
 command ID. Commit phase never becomes a domain concept or public transport field.
 
 Detected corruption indicates untrusted state and enters controlled recovery
-rather than transient availability retry. PostgreSQL adapters install
-error listeners on the pool and every checked-out client because a connection
-failure may emit independently of the rejected query. Unhandled driver events
-cannot escape as process-level crashes.
+rather than transient availability retry. MikroORM's PostgreSQL driver and Host-owned pool install error listeners on the
+pool and checked-out clients because a connection failure may emit independently
+of the rejected query. Adapter code must not install duplicate listeners or
+release connections it does not own. Unhandled driver events cannot escape as
+process-level crashes.
 
 JSON storage representation is not semantic identity. PostgreSQL `jsonb`,
 Protobuf, and JavaScript objects may preserve or reorder fields

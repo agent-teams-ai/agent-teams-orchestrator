@@ -15,6 +15,12 @@ catalogs:
     '@dbos-inc/dbos-sdk':
       specifier: 5.3.0
       version: 5.3.0
+    '@mikro-orm/core':
+      specifier: 7.2.13
+      version: 7.2.13
+    '@mikro-orm/postgresql':
+      specifier: 7.2.13
+      version: 7.2.13
     '@temporalio/client':
       specifier: 1.24.0
       version: 1.24.0
@@ -126,6 +132,28 @@ catalogs:
     yaml:
       specifier: 2.9.0
       version: 2.9.0
+  foundation-test:
+    '@get-modular/assembly':
+      specifier: 0.8.0
+      version: 0.8.0
+    '@get-modular/conformance':
+      specifier: 0.5.3
+      version: 0.5.3
+    '@get-modular/core':
+      specifier: 0.8.0
+      version: 0.8.0
+    '@get-modular/effect':
+      specifier: 0.1.2
+      version: 0.1.2
+    '@get-modular/observation':
+      specifier: 0.2.2
+      version: 0.2.2
+    '@get-modular/resources':
+      specifier: 0.2.3
+      version: 0.2.3
+    effect:
+      specifier: 4.1.4
+      version: 4.1.4
 
 overrides:
   js-yaml: 5.4.3
@@ -144,22 +172,25 @@ overrides:
   nx@23.1.1>axios: 1.21.1
   nx@23.1.1>follow-redirects: 1.16.2
 
+patchedDependencies:
+  '@mikro-orm/core@7.2.13': 8490c7095f473a77897f0b66c74de59a015136781045b3665a851a3ecb7db58e
+
 importers:
 
   .:
     devDependencies:
       '@agent-teams/docs-protocol':
-        specifier: 0.7.1
-        version: 0.7.1
+        specifier: 0.7.3
+        version: 0.7.3
       '@agent-teams/docs-protocol-agent-teams':
-        specifier: 0.11.0
-        version: 0.11.0
+        specifier: 0.11.2
+        version: 0.11.2
       '@agent-teams/engineering-foundation':
-        specifier: 4.2.2
-        version: 4.2.2
+        specifier: 4.3.2
+        version: 4.3.2
       '@agent-teams/feature-module-standard':
-        specifier: 0.4.3
-        version: 0.4.3(@agent-teams/engineering-foundation@4.2.2)
+        specifier: 0.4.15
+        version: 0.4.15(@agent-teams/engineering-foundation@4.3.2)
       '@dbos-inc/dbos-sdk':
         specifier: 'catalog:'
         version: 5.3.0
@@ -195,10 +226,10 @@ importers:
         version: 18.4.0-beta.17
       eslint-import-resolver-oxc:
         specifier: 'catalog:'
-        version: 0.15.0(eslint@10.3.0(supports-color@7.2.0))(oxc-resolver@11.24.2)(vite@8.1.5(@types/node@26.6.5)(esbuild@0.28.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.0))(webpack@5.112.2(@swc/core@1.16.20)(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.23)(uglify-js@3.19.3))
+        version: 0.15.0(eslint@10.16.0(supports-color@7.2.0))(oxc-resolver@11.24.2)(vite@8.1.5(@types/node@26.6.5)(esbuild@0.28.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.0))(webpack@5.112.2(@swc/core@1.16.20)(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.23)(uglify-js@3.19.3))
       eslint-plugin-boundaries:
         specifier: 'catalog:'
-        version: 7.1.0(eslint@10.3.0(supports-color@7.2.0))(supports-color@7.2.0)
+        version: 7.1.0(eslint@10.16.0(supports-color@7.2.0))(supports-color@7.2.0)
       fast-check:
         specifier: 'catalog:'
         version: 4.9.0
@@ -257,8 +288,8 @@ importers:
         specifier: 'catalog:'
         version: 11.0.0(supports-color@7.2.0)
       stack-toolchain:
-        specifier: 0.3.1
-        version: 0.3.1(eslint@10.3.0(supports-color@7.2.0))
+        specifier: 0.6.0
+        version: 0.6.0(eslint@10.16.0(supports-color@7.2.0))
       tsx:
         specifier: 'catalog:'
         version: 4.23.15
@@ -286,10 +317,81 @@ importers:
       '@connectrpc/connect':
         specifier: 'catalog:'
         version: 2.2.0(@bufbuild/protobuf@2.16.0)
+      '@mikro-orm/core':
+        specifier: 'catalog:'
+        version: 7.2.13(patch_hash=8490c7095f473a77897f0b66c74de59a015136781045b3665a851a3ecb7db58e)
+      '@mikro-orm/postgresql':
+        specifier: 'catalog:'
+        version: 7.2.13(@mikro-orm/core@7.2.13(patch_hash=8490c7095f473a77897f0b66c74de59a015136781045b3665a851a3ecb7db58e))
       '@types/pg':
         specifier: 'catalog:'
         version: 8.23.1
       pg:
+        specifier: 'catalog:'
+        version: 8.23.1
+    devDependencies:
+      '@get-modular/assembly':
+        specifier: catalog:foundation-test
+        version: 0.8.0
+      '@get-modular/conformance':
+        specifier: catalog:foundation-test
+        version: 0.5.3(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(@get-modular/resources@0.2.3)
+      '@get-modular/core':
+        specifier: catalog:foundation-test
+        version: 0.8.0
+      '@get-modular/effect':
+        specifier: catalog:foundation-test
+        version: 0.1.2(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(effect@4.1.4)
+      '@get-modular/observation':
+        specifier: catalog:foundation-test
+        version: 0.2.2(@get-modular/resources@0.2.3)
+      '@get-modular/resources':
+        specifier: catalog:foundation-test
+        version: 0.2.3
+      effect:
+        specifier: catalog:foundation-test
+        version: 4.1.4
+
+  packages/contexts/agent-context/tests/qualification/sandbox-manifest:
+    dependencies:
+      '@agent-teams/agent-context':
+        specifier: workspace:*
+        version: link:../../..
+      '@get-modular/assembly':
+        specifier: catalog:foundation-test
+        version: 0.8.0
+      '@get-modular/conformance':
+        specifier: catalog:foundation-test
+        version: 0.5.3(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(@get-modular/resources@0.2.3)
+      '@get-modular/core':
+        specifier: catalog:foundation-test
+        version: 0.8.0
+      '@get-modular/effect':
+        specifier: catalog:foundation-test
+        version: 0.1.2(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(effect@4.1.4)
+      '@get-modular/observation':
+        specifier: catalog:foundation-test
+        version: 0.2.2(@get-modular/resources@0.2.3)
+      '@get-modular/resources':
+        specifier: catalog:foundation-test
+        version: 0.2.3
+      '@mikro-orm/core':
+        specifier: 'catalog:'
+        version: 7.2.13(patch_hash=8490c7095f473a77897f0b66c74de59a015136781045b3665a851a3ecb7db58e)
+      '@mikro-orm/postgresql':
+        specifier: 'catalog:'
+        version: 7.2.13(@mikro-orm/core@7.2.13(patch_hash=8490c7095f473a77897f0b66c74de59a015136781045b3665a851a3ecb7db58e))
+      effect:
+        specifier: catalog:foundation-test
+        version: 4.1.4
+      pg:
+        specifier: 'catalog:'
+        version: 8.23.1
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.5
+      '@types/pg':
         specifier: 'catalog:'
         version: 8.23.1
 
@@ -306,27 +408,27 @@ importers:
 
 packages:
 
-  '@agent-teams/docs-protocol-agent-teams@0.11.0':
-    resolution: {integrity: sha512-5y086eLb4/a+QBdcB/Bb3hloWfC5xszTUEjQOrSgeQ9mg6LgHx47iZVAw6J/uTyhpnNZjpFM4RYqEq0JZUdBaA==}
+  '@agent-teams/docs-protocol-agent-teams@0.11.2':
+    resolution: {integrity: sha512-g93QL2s8dqdAE/Tm/9B2/aHmYQRiTZzX0XkuFnXW5C1fXHcvP3+jUhSjKqToklL9xXfw5HkaomceoIlLE0JH3w==}
     engines: {node: ^24.18.0 || ^26.0.0, pnpm: '>=11.17.0 <12'}
     hasBin: true
 
-  '@agent-teams/docs-protocol@0.7.1':
-    resolution: {integrity: sha512-0cMXTDO1zUS4wQOurTbm/Nun9fEF6lVHQ8Rk/RQBSncm79UosUpUBdQhGggwmcljRU+5z/9MfQZs7OWuR7gHqg==}
+  '@agent-teams/docs-protocol@0.7.3':
+    resolution: {integrity: sha512-Dyk3LwShC7kR6qWv5TnQ2DwSq6H31IdrsVNhwnvDh8+8JJcxs6dgjkOdtn2suZt6T1YKZ+nMRJxyxatNhl8lEA==}
     engines: {node: ^24.18.0 || ^26.0.0, pnpm: '>=11.17.0 <12'}
     hasBin: true
 
-  '@agent-teams/document-authoring@0.3.9':
-    resolution: {integrity: sha512-a6SOuytNOoKJVW+pp51AUMhrjzTvbYvro6nUuAFqmu0l0G63xkSAnhpwlaPJbHSbSBvoIawm8z+nL8OVMFIY3A==}
+  '@agent-teams/document-authoring@0.3.10':
+    resolution: {integrity: sha512-GwwoWOwBD61qi0mnyCNGUxSmx+iaH8iA9C0UirnoUm8M2XoIWbJL6MoLQ8ZRXnFcN46gI64bandjLLGnDDTuqg==}
     engines: {node: ^24.18.0 || ^26.0.0, pnpm: '>=11.17.0 <12'}
 
-  '@agent-teams/engineering-foundation@4.2.2':
-    resolution: {integrity: sha512-9kn3vOqPyiENER+ymrJjhcMhDo5PhpA/FZ3s5+iBvhaR2IREzj0isRsQESvMVPO9YqldJ6mHek+tQvlCMglbuA==}
+  '@agent-teams/engineering-foundation@4.3.2':
+    resolution: {integrity: sha512-Zs+0NB0J+J/Tt+n6hfF71SwmqUqq/2yDKzZuLnZuiP7lvc4BgfBW7iq+tF4RglZGUjU5NMkwZOoALIkqFGrODg==}
     engines: {node: ^24.18.0 || ^26.0.0, pnpm: '>=11.17.0 <12'}
     hasBin: true
 
-  '@agent-teams/feature-module-standard@0.4.3':
-    resolution: {integrity: sha512-O7I7f4GxVQFS18VsrbxtomNla+Taw/KEif2tlneYlzMYnO7QJS25X5BL5+dIe8+p6LLXIOR5i+mijC7Wta6O0g==}
+  '@agent-teams/feature-module-standard@0.4.15':
+    resolution: {integrity: sha512-lR/Ll/2xottN/J/69Wz32Q4YYuOqk6x8HSlmj+fqm20XPokTXEyQyX491PuOvWd2bBax80QXEWzXzQ8Go2EODw==}
     engines: {node: ^24.18.0 || ^26.0.0, pnpm: '>=11.17.0 <12'}
     peerDependencies:
       '@agent-teams/engineering-foundation': ^1.8.0 || ^2.0.0 || ^3.0.0 || ^4.0.0
@@ -369,6 +471,12 @@ packages:
 
   '@bufbuild/protobuf@2.16.0':
     resolution: {integrity: sha512-FWa0sPlqYGJgpTs6OxBRcL/AW4JT0OIO+W1ajerluoTVh8CV0B7XM1qsNCRgnkSCkRCgOICKHRQlY17jrsm0+Q==}
+
+  '@cacheable/memory@2.2.0':
+    resolution: {integrity: sha512-CTLKqLItRCEixEAewD3/j9DB3/o96gpTPD4eJ1v+DGOlxZRZncRQkGYqqnAGCscYd6RNeXfGeiuCphsPtqyIfQ==}
+
+  '@cacheable/utils@2.5.0':
+    resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
   '@chevrotain/types@11.1.2':
     resolution: {integrity: sha512-U+HFai5+zmJCkK86QsaJtoITlboZHBqrVketcO2ROv865xfCMSFpELQoz1GkX5GzME8pTa+3kbKrZHQtI0gdbw==}
@@ -896,12 +1004,12 @@ packages:
     resolution: {integrity: sha512-EriSTlt5OC9/7SXkRSCAhfSxxoSUgBm33OH+IkwbdpgoqsSsUg7y3uh+IICI/Qg4BBWr3U2i39RpmycbxMq4ew==}
     engines: {node: ^12.0.0 || ^14.0.0 || >=16.0.0}
 
-  '@eslint/config-array@0.23.5':
-    resolution: {integrity: sha512-Y3kKLvC1dvTOT+oGlqNQ1XLqK6D1HU2YXPc52NmAlJZbMMWDzGYXMiPRJ8TYD39muD/OTjlZmNJ4ib7dvSrMBA==}
+  '@eslint/config-array@0.23.7':
+    resolution: {integrity: sha512-Ix1tmZjA7/OmE7ROAfORe83hVnqlDzLpZVHFjHQt5mvLm1U03qMexpaxKqFIL362QV32SoPaZqmKQr3tdqFY2w==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@eslint/config-helpers@0.5.5':
-    resolution: {integrity: sha512-eIJYKTCECbP/nsKaaruF6LW967mtbQbsw4JTtSVkUQc9MneSkbrgPJAbKl9nWr0ZeowV8BfsarBmPpBzGelA2w==}
+  '@eslint/config-helpers@0.7.0':
+    resolution: {integrity: sha512-DObd/KKUsU+FaFv4PLxSRenpXfQWmPXXP3pPZ6/K1PCrMu2vQpMDMuQe/BqYeoLcz8ro0bVDF1RxOJgfVEdhUw==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
   '@eslint/core@1.2.1':
@@ -912,8 +1020,8 @@ packages:
     resolution: {integrity: sha512-vqTaUEgxzm+YDSdElad6PiRoX4t8VGDjCtt05zn4nU810UIx/uNEV7/lZJ6KwFThKZOzOxzXy48da+No7HZaMw==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@eslint/plugin-kit@0.7.2':
-    resolution: {integrity: sha512-+CNAzxglkrpNf/kKywqQfk74QjtceuOE7Qm+AF8miRvPF/wmmK5+OJOgVh3AVTT3RP2mH3+FOaxlE5v72owk0A==}
+  '@eslint/plugin-kit@0.7.3':
+    resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
   '@exodus/bytes@1.15.1':
@@ -924,6 +1032,40 @@ packages:
     peerDependenciesMeta:
       '@noble/hashes':
         optional: true
+
+  '@get-modular/assembly@0.8.0':
+    resolution: {integrity: sha512-UJjGxv+sXY6BzKXm+ffGAFC9gBK1CehDKQwz24LeLthUdhKT6WkZCjRPj8/Gr8XbFVx83pxdhxNtAXAdN/G5DQ==}
+    engines: {node: '>=24.18.0 <25 || >=26.10.0 <27'}
+
+  '@get-modular/conformance@0.5.3':
+    resolution: {integrity: sha512-jY4PesoXSNjQcMUkAIsVWArYzwEEujBV/5P3RHcmTvaKhnxb3O+joFZNJ4j1Opmh2yrdL1mnPnHLgAYYMhUwjA==}
+    engines: {node: '>=24.18.0 <25 || >=26.10.0 <27'}
+    peerDependencies:
+      '@get-modular/assembly': ^0.8.0
+      '@get-modular/core': ^0.8.0
+      '@get-modular/resources': ^0.2.3
+
+  '@get-modular/core@0.8.0':
+    resolution: {integrity: sha512-c2zLxvmvSAZPtHXbURkT4LNydqVY2YGRbcoF58hc2tvNe/JzH/6cVZbpO3XEQZXJ2z4W3eBPK9vpN8U9wmXMMQ==}
+    engines: {node: '>=24.18.0 <25 || >=26.10.0 <27'}
+
+  '@get-modular/effect@0.1.2':
+    resolution: {integrity: sha512-Pa2XGLrwbP+qNq/5xfOqS4m2j9fP1j37GmprNC9fWJXzrq26iv93ZzvQ780XupeHS52eMw5Qgo5qAQ+BLRsOAw==}
+    engines: {node: '>=24.18.0 <25 || >=26.10.0 <27'}
+    peerDependencies:
+      '@get-modular/assembly': ^0.8.0
+      '@get-modular/core': ^0.8.0
+      effect: 4.1.4
+
+  '@get-modular/observation@0.2.2':
+    resolution: {integrity: sha512-Ls2/TxRBJ+q4QKXH/V+gkednuSM/KF6UL3gCEzHcT8pmjIK9m6NoEoLDYzit1GW8OPAWR6hTtoox0WShW8qzww==}
+    engines: {node: '>=24.18.0 <25 || >=26.10.0 <27'}
+    peerDependencies:
+      '@get-modular/resources': ^0.2.3
+
+  '@get-modular/resources@0.2.3':
+    resolution: {integrity: sha512-+xIC7t81AsDIzWQRcP1qLplnJE0BmGou+6y2LkHJoDyu5lrwbDNKQyCMLC5OALfxbotJp0hdp1oN3OA5ocftZw==}
+    engines: {node: '>=24.18.0 <25 || >=26.10.0 <27'}
 
   '@grpc/grpc-js@1.14.6':
     resolution: {integrity: sha512-SgC/B3/VZ8lTyOZ4Cwk6f1skWhmkNAaVfiX90qd5u1rRXGKk1//8FTUEN9GvOUq7rfWIqAYkA3CoyumYVpOS6g==}
@@ -1109,6 +1251,15 @@ packages:
     peerDependencies:
       tslib: 2.9.1
 
+  '@keyv/bigmap@1.3.1':
+    resolution: {integrity: sha512-WbzE9sdmQtKy8vrNPa9BRnwZh5UF4s1KTmSK0KUVLo3eff5BlQNNWDnFOouNpKfPKDnms9xynJjsMYjMaT/aFQ==}
+    engines: {node: '>= 18'}
+    peerDependencies:
+      keyv: ^5.6.0
+
+  '@keyv/serialize@1.1.1':
+    resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
+
   '@likec4/core@1.59.2':
     resolution: {integrity: sha512-UTxJkWe7SFIbPGgu2aIGOFQNkveTiBlylRjYHlPW5zdRot+uPSg1m7u6vg0GvDH9F6ALtnBPQIy6CZUjmzkDPw==}
 
@@ -1133,6 +1284,27 @@ packages:
   '@microsoft/tsdoc@0.17.1':
     resolution: {integrity: sha512-VHyYyyoH63jFoO3shpw9Zfijk5v/9p/VrClW35z0/q6ooK7sSmxpzOkS4iZPxs3vO4XtBW4H38HRAKkAMIK7DA==}
 
+  '@mikro-orm/core@7.2.13':
+    resolution: {integrity: sha512-KvSwvt3sHVh0tmd2cxfXcDdR4zDMKZR4daInDSRftODQAmcH42lkFhsDxrnM6MWAV2lsQgGDB5pRc3vTJNbm+A==}
+    engines: {node: '>= 22.17.0'}
+    peerDependencies:
+      dataloader: 2.2.3
+    peerDependenciesMeta:
+      dataloader:
+        optional: true
+
+  '@mikro-orm/postgresql@7.2.13':
+    resolution: {integrity: sha512-BSO860Mrzvmu7WCMNIvWFORD++Vrbn0DuCjqJVprCQyRexGBl/m9IhByAh6nodg1ZXYGq3RnguxdPlE7eZG9Lw==}
+    engines: {node: '>= 22.17.0'}
+    peerDependencies:
+      '@mikro-orm/core': 7.2.13
+
+  '@mikro-orm/sql@7.2.13':
+    resolution: {integrity: sha512-xoRl9kfpH+sIdg0Zen7C9L5DMAS4jzIaSjwt26p5aJ63fZZLuQ1lHsZceZaIxw6dJ6RuWBIuVnsaFJQhLAsUcQ==}
+    engines: {node: '>= 22.17.0'}
+    peerDependencies:
+      '@mikro-orm/core': 7.2.13
+
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     resolution: {integrity: sha512-oTXEIha4SsuXdTA4Iyskj0kpdx2yVXdhd75c2v3xGrHFfVMsbhTPZU/nMPL4sWKo4pBHm3aucLaqGlF696dTyQ==}
     engines: {node: ^22.20 || ^24.12 || >=25}
@@ -1142,13 +1314,6 @@ packages:
 
   '@napi-rs/wasm-runtime@0.2.4':
     resolution: {integrity: sha512-9zESzOO5aDByvhIAsOy9TbpZ0Ur2AJbUI7UT73kcUTS2mxAMHOBaa1st/jAymNoCtvrit99kkzT1FZuXVcgfIQ==}
-
-  '@napi-rs/wasm-runtime@1.2.3':
-    resolution: {integrity: sha512-UMduMbqO5s5zF2NkNacMT/yK5Y5QiKvWr2+50bzIIxFDwVJ2h49b+oyjaCGPhJxd2/gC2x39EHv/gHVuu36x2Q==}
-    engines: {node: ^20.19.0 || ^22.13.0 || >=23.5.0}
-    peerDependencies:
-      '@emnapi/core': ^1.7.1 || ^2.0.0-alpha.4
-      '@emnapi/runtime': ^1.7.1 || ^2.0.0-alpha.4
 
   '@napi-rs/wasm-runtime@1.2.7':
     resolution: {integrity: sha512-zJccwplOAbgfZju95IUHazLnx9RAPtPN2YGJXI6UbrgeaR9QfPjGrQL6ERkSAtnVCA4Q+83ApGyaX5zdpCaKkQ==}
@@ -2356,9 +2521,6 @@ packages:
     os: [linux]
     libc: [musl]
 
-  '@tybys/wasm-util@0.10.3':
-    resolution: {integrity: sha512-F3fo1MYrRJYL3zER0OUOmkutjr1Vp23m7OsSgp7nq4SP6OqX6C/56XFIPAl5bt3zaBRjmW7SGz3u/6LwFpYcOg==}
-
   '@tybys/wasm-util@0.10.5':
     resolution: {integrity: sha512-dOGOPxlaNV+G046mZzN+9C0dAcQZeSKcXiVaM0TYy/LM4ttTmgSBDxYfovcYI8Em3+eAbiAYpvWLOv8+ZVRJKA==}
 
@@ -2851,6 +3013,9 @@ packages:
     peerDependencies:
       esbuild: '>=0.18'
 
+  cacheable@2.5.0:
+    resolution: {integrity: sha512-60cyAOytib/OzBw1JNSoSV/boK1AtHryDIjvVBk7XbN4ugfkM3+Sry7fEjNgPMGgOjuaZPAp8ruZ0Cxafwyq9g==}
+
   call-bind-apply-helpers@1.0.2:
     resolution: {integrity: sha512-Sp1ablJ0ivDkSzjcaJdxEunN5/XvksFJ2sMBFfq6x0ryhQV/2b/KwFe21cMpmHtPOSij8K99/wSfoEuTObmuMQ==}
     engines: {node: '>= 0.4'}
@@ -2954,8 +3119,8 @@ packages:
     resolution: {integrity: sha512-pKRrRagItwk9rGIStcUyMxFX34x56zoX3KDf9HJ4ttwkXIK1qxK63EvXvEDmlxI9AdPJ+Y7TEKRftRlW5eSS7A==}
     engines: {node: '>=18'}
 
-  cross-spawn@7.0.6:
-    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
+  cross-spawn@7.1.2:
+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
     engines: {node: '>= 8'}
 
   cspell-config-lib@10.0.1:
@@ -3240,6 +3405,9 @@ packages:
     resolution: {integrity: sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==}
     engines: {node: '>= 0.4'}
 
+  effect@4.1.4:
+    resolution: {integrity: sha512-Tgrv/9FN+TZYyOn8XSli+fVqAfwDrDAkiX5Uu9vztINb675VTQdhD0gWI5Kzvhlh9QqzjZvw72iugqw5pwoghQ==}
+
   ejs@5.0.1:
     resolution: {integrity: sha512-COqBPFMxuPTPspXl2DkVYaDS3HtrD1GpzOGkNTJ1IYkifq/r9h8SVEFrjA3D9/VJGOEoMQcrlhpntcSUrM8k6A==}
     engines: {node: '>=0.12.18'}
@@ -3401,8 +3569,8 @@ packages:
     resolution: {integrity: sha512-tD40eHxA35h0PEIZNeIjkHoDR4YjjJp34biM0mDvplBe//mB+IHCqHDGV7pxF+7MklTvighcCPPZC7ynWyjdTA==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  eslint@10.3.0:
-    resolution: {integrity: sha512-XbEXaRva5cF0ZQB8w6MluHA0kZZfV2DuCMJ3ozyEOHLwDpZX2Lmm/7Pp0xdJmI0GL1W05VH5VwIFHEm1Vcw2gw==}
+  eslint@10.16.0:
+    resolution: {integrity: sha512-Xu3PRLG/wCaZWZ20gkExUcNqL2mWWsXTR+Lln3Sof4Y9WuA678fH9hrlQ8B6UNwbTnsKdDdBYOd2jxtycXVTGQ==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
     hasBin: true
     peerDependencies:
@@ -3498,9 +3666,8 @@ packages:
     resolution: {integrity: sha512-yaduQFRKLXYOGgEn6AZau90j3ggSOyiqXU0F9JZfeXYhNa+Jk4X+s45A2zg5jns87GAFa34BBm2kXw4XpNcbdg==}
     engines: {node: '>=8'}
 
-  file-entry-cache@8.0.0:
-    resolution: {integrity: sha512-XXTUwCvisa5oacNGRP9SfNtYBNAMi+RPwBFmblZEF7N7swHYQS6/Zfk7SRwx4D5j3CH211YNRco1DEMNVfZCnQ==}
-    engines: {node: '>=16.0.0'}
+  file-entry-cache@11.1.5:
+    resolution: {integrity: sha512-+PFTHITI08JIGhnNpGNI8T8inUpgZfk3GNEqfT9R2zZV2iFXg3CvqzSl/uEhs7TSGujYRELEANyDvS8Fj7+S7Q==}
 
   fill-range@7.1.1:
     resolution: {integrity: sha512-YsGpe3WHLK8ZYi4tWDg2Jy3ebRz2rXowDxnld4bkQB00cc/1Zw9AWnC0i9ztDJitivtQvaI9KaLyKrc+hBW0yg==}
@@ -3510,9 +3677,8 @@ packages:
     resolution: {integrity: sha512-78/PXT1wlLLDgTzDs7sjq9hzz0vXD+zn+7wypEe4fXQxCmdmqfGsEPQxmiCSQI3ajFV91bVSsvNtrJRiW6nGng==}
     engines: {node: '>=10'}
 
-  flat-cache@4.0.1:
-    resolution: {integrity: sha512-f7ccFPK3SXFHpx15UIGyRJ/FJQctuKZ0zVuN3frBo4HnK3cay9VEW0R6yPYFHC0AgqhukPzKjq22t5DmAyqGyw==}
-    engines: {node: '>=16'}
+  flat-cache@6.1.23:
+    resolution: {integrity: sha512-f++BY9pTk+983xK1FLzlLpmM0i0z+jHmx3QESGkURMXujQZz1k5wzwX6hjnQ8goaD0B+sYnDK1yZ6MTyZfUaqA==}
 
   flat@5.0.2:
     resolution: {integrity: sha512-b6suED+5/3rTpUBdG1gupIl8MPFCAMA0QXwmljLhvCUKcUvdE4gWky9zpuGCcXHOsz4J9wPGNWq6OKpmIzz3hQ==}
@@ -3636,6 +3802,10 @@ packages:
     resolution: {integrity: sha512-NqADB8VjPFLM2V0VvHUewwwsw0ZWBaIdgo+ieHtK3hasLz4qeCRjYcqfB6AQrBggRKppKF8L52/VqdVsO47Dlw==}
     engines: {node: '>= 0.4'}
 
+  hashery@1.5.1:
+    resolution: {integrity: sha512-iZyKG96/JwPz1N55vj2Ie2vXbhu440zfUfJvSwEqEbeLluk7NnapfGqa7LH0mOsnDxTF85Mx8/dyR6HfqcbmbQ==}
+    engines: {node: '>=20'}
+
   hasown@2.0.4:
     resolution: {integrity: sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==}
     engines: {node: '>= 0.4'}
@@ -3643,6 +3813,12 @@ packages:
   heap-js@2.7.1:
     resolution: {integrity: sha512-EQfezRg0NCZGNlhlDR3Evrw1FVL2G3LhU7EgPoxufQKruNBSYA8MiRPHeWbU+36o+Fhel0wMwM+sLEiBAlNLJA==}
     engines: {node: '>=10.0.0'}
+
+  hookified@1.15.1:
+    resolution: {integrity: sha512-MvG/clsADq1GPM2KGo2nyfaWVyn9naPiXrqIe4jYjXNZQt238kWyOGrsyc/DmRAQ+Re6yeo6yX/yoNCG5KAEVg==}
+
+  hookified@2.2.0:
+    resolution: {integrity: sha512-p/LgFzRN5FeoD3DLS6bkUapeye6E4SI6yJs6KetENd18S+FBthqYq2amJUWpt5z0EQwwHemidjY5OqJGEKm5uA==}
 
   html-encoding-sniffer@6.0.0:
     resolution: {integrity: sha512-CV9TW3Y3f8/wT0BRFc1/KAVQ3TUHiXmaAb6VW9vtiMFf7SLoMd1PdAc4W3KFOFETBJUb90KatHqlsZMWV+R9Gg==}
@@ -3811,9 +3987,6 @@ packages:
       canvas:
         optional: true
 
-  json-buffer@3.0.1:
-    resolution: {integrity: sha512-4bV5BfR2mqfQTJm+V5tPPdf+ZpuhiIvTuAB5g8kcrXOZpTT/QwwVRWBywX1ozr6lEuPdbHxwaJlm9G6mI2sfSQ==}
-
   json-schema-traverse@0.4.1:
     resolution: {integrity: sha512-xbbCH5dCYU5T8LcEhhuh7HJ88HXuW3qsI3Y0zOZFKfZEHcpWiHU/Jxzk629Brsab/mMiHQti9wMP+845RPe3Vg==}
 
@@ -3842,11 +4015,15 @@ packages:
     resolution: {integrity: sha512-IMPntbRLOU+eu88XDiFKqQ8Akhr9Tv7jDMXqPhjG9SI1JMA4DIgXk4x9k4skJz2NZJXBRbC+2pYBLj9olqcZow==}
     hasBin: true
 
-  keyv@4.5.4:
-    resolution: {integrity: sha512-oxVHkHR/EJf2CNXnWxRLW6mg7JyCCUcG0DtEGmL2ctUo1PNTin1PUil+r/+4r5MpVgC/fn1kjsx7mjSujKqIpw==}
+  keyv@5.6.0:
+    resolution: {integrity: sha512-CYDD3SOtsHtyXeEORYRx2qBtpDJFjRTGXUtmNEMGyzYOKj1TE3tycdlho7kA1Ufx9OYWZzg52QFBGALTirzDSw==}
 
   khroma@2.1.0:
     resolution: {integrity: sha512-Ls993zuzfayK269Svk9hzpeGUKob/sIgZzyHYdjQoAdQetRKpOLj+k/QQQ/6Qi0Yz65mlROrfd+Ev+1+7dz9Kw==}
+
+  kysely@0.29.9:
+    resolution: {integrity: sha512-K48ErswC3MlIcBqR0pYIIEl+n9rIgwxgzaM1FxKHMXn7egxr1NHj7bCeF98mXl9A3/QoL5I7mo5S/mLXgeDgGA==}
+    engines: {node: '>=22.0.0'}
 
   layout-base@1.0.2:
     resolution: {integrity: sha512-8h2oVEZNktL4BH2JCOI90iD1yXwL6iNW7KcCKT2QZgQJR2vbqDsldCTPRU9NifTCqHZci57XvQQ15YTu+sTYPg==}
@@ -4423,6 +4600,11 @@ packages:
   pg-connection-string@2.14.1:
     resolution: {integrity: sha512-qR3kGNPBLpCNtz0evbKA0Y/MRFXwSSdT+pTJvYp/bXTcReZbvX1kzF0IyTc1QnxqF7AZbOeBhNL8R5mYQZV/MA==}
 
+  pg-cursor@2.22.1:
+    resolution: {integrity: sha512-X10ldv3wwBONQkOSwgWEbaEITMGLd92V2Zd+xsFPhDt3nhhU3hpAT08SERBChnIFmomczLax6lKXLJrHPPXfxA==}
+    peerDependencies:
+      pg: ^8
+
   pg-int8@1.0.1:
     resolution: {integrity: sha512-WCtabS6t3c8SkpDBUlb1kjOs7l66xsGdKpIPZsg4wR+B3+u9UAum2odSsF9tnvxg80h4ZxLWMy4pRjOsFIqQpw==}
     engines: {node: '>=4.0.0'}
@@ -4486,6 +4668,10 @@ packages:
     resolution: {integrity: sha512-VpZrUqU5A69eQyW2c5CA1jtLecCsN2U/bD6VilrFDWq5+5UIEVO7nazS3TEcHf1zuPYO/sqGvUvW62g86RXZuA==}
     engines: {node: '>=4'}
 
+  postgres-array@3.0.4:
+    resolution: {integrity: sha512-nAUSGfSDGOaOAEGwqsRY27GPOea7CNipJPOA7lPbdEpx5Kg3qzdP0AaWC5MlhTWV9s4hFX39nomVZ+C4tnGOJQ==}
+    engines: {node: '>=12'}
+
   postgres-bytea@1.0.1:
     resolution: {integrity: sha512-5+5HqXnsZPE65IJZSMkZtURARZelel2oXUEO8rH83VS/hxH5vv1uHquPg5wZs8yMAfdv971IU+kcPUczi7NVBQ==}
     engines: {node: '>=0.10.0'}
@@ -4494,9 +4680,17 @@ packages:
     resolution: {integrity: sha512-suDmjLVQg78nMK2UZ454hAG+OAW+HQPZ6n++TNDUX+L0+uUlLywnoxJKDou51Zm+zTCjrCl0Nq6J9C5hP9vK/Q==}
     engines: {node: '>=0.10.0'}
 
+  postgres-date@2.1.0:
+    resolution: {integrity: sha512-K7Juri8gtgXVcDfZttFKVmhglp7epKb1K4pgrkLxehjqkrgPhfG6OO8LHLkfaqkbpjNRnra018XwAr1yQFWGcA==}
+    engines: {node: '>=12'}
+
   postgres-interval@1.2.0:
     resolution: {integrity: sha512-9ZhXKM/rw350N1ovuWHbGxnGh/SNJ4cnxHiM0rxE4VN41wsg8P8zWn9hv/buK00RP4WvlOyr/RBDiptyxVbkZQ==}
     engines: {node: '>=0.10.0'}
+
+  postgres-interval@4.1.0:
+    resolution: {integrity: sha512-nJLACcOHi2iyRuMJeW6CuIA0Dc0i1YEpRr26XDyHAfxPjYUJOFxwZjmOc5oFFctTTh/OlRAMlnlXEJvr170fJg==}
+    engines: {node: '>=12'}
 
   postgres@3.4.9:
     resolution: {integrity: sha512-GD3qdB0x1z9xgFI6cdRD6xu2Sp2WCOEoe3mtnyB5Ee0XrrL5Pe+e4CCnJrRMnL1zYtRDZmQQVbvOttLnKDLnaw==}
@@ -4531,6 +4725,10 @@ packages:
 
   pure-rand@8.4.2:
     resolution: {integrity: sha512-vvuOGgcuPJAirlHvuQw1TrOiw7ptaIXXmIbNuiNOY6lNGJJH49PQ1Kj4nd783nPdQhQdicgOjVI2yI/9BD6/Ng==}
+
+  qified@0.10.1:
+    resolution: {integrity: sha512-+Owyggi9IxT1ePKGafcI87ubSmxol6smwJ+RAHDQlx9+9cPwFWDiKFFCPuWhr9ignlGpZ9vDQLw67N4dcTVFEA==}
+    engines: {node: '>=20'}
 
   queue-microtask@1.2.3:
     resolution: {integrity: sha512-NuaNSa6flKT5JaSYQzJok04JzTL1CA6aGhv5rfLW3PgqA+M2ChpZQnAC8h8i4ZFkBS8X5RqkDBHA7r4hej3K9A==}
@@ -4721,12 +4919,12 @@ packages:
     resolution: {integrity: sha512-l0x1D6vhnsNUGPFVDx45eif0y6eedVC8nm5uACTrVFJFtl2mLRW17aWtVyxFCpn5t94VUPkjU8vSLwIuwwqtJQ==}
     engines: {node: '>=12.0.0'}
 
-  stack-toolchain@0.3.1:
-    resolution: {integrity: sha512-chxhm1Hn/lfE/y+ttOeqL6JmjJqq8IVNXs6fdEUNDmdVHmmXXbhBfHLVh2W9EUBhp+s+DrskUaKy6QbehLUE3w==}
+  stack-toolchain@0.6.0:
+    resolution: {integrity: sha512-iNSdyShrQCyeCFRc9rtXuSLCZwfTDiocgPdogrM9HQESahO7oJ3g0NsiGBVwtOeQVl224019gfjdZCd18QGI6Q==}
     engines: {node: ^24.18.0 || ^26.0.0}
     hasBin: true
     peerDependencies:
-      eslint: 10.3.0
+      eslint: 10.16.0
     peerDependenciesMeta:
       eslint:
         optional: true
@@ -5128,32 +5326,32 @@ packages:
 
 snapshots:
 
-  '@agent-teams/docs-protocol-agent-teams@0.11.0':
+  '@agent-teams/docs-protocol-agent-teams@0.11.2':
     dependencies:
-      '@agent-teams/docs-protocol': 0.7.1
+      '@agent-teams/docs-protocol': 0.7.3
       '@agent-teams/repository-mutation': 0.5.2
       ajv: 8.20.0
       jsonc-parser: 3.3.1
       yaml: 2.9.0
 
-  '@agent-teams/docs-protocol@0.7.1':
+  '@agent-teams/docs-protocol@0.7.3':
     dependencies:
-      '@agent-teams/document-authoring': 0.3.9
+      '@agent-teams/document-authoring': 0.3.10
       '@agent-teams/repository-mutation': 0.5.2
       ajv: 8.20.0
       ajv-formats: 3.0.1(ajv@8.20.0)
       minisearch: 7.2.0
       yaml: 2.9.0
 
-  '@agent-teams/document-authoring@0.3.9':
+  '@agent-teams/document-authoring@0.3.10':
     dependencies:
       '@agent-teams/repository-mutation': 0.5.2
       ajv: 8.20.0
       yaml: 2.9.0
 
-  '@agent-teams/engineering-foundation@4.2.2':
+  '@agent-teams/engineering-foundation@4.3.2':
     dependencies:
-      '@agent-teams/document-authoring': 0.3.9
+      '@agent-teams/document-authoring': 0.3.10
       '@agent-teams/repository-mutation': 0.5.2
       '@microsoft/api-extractor-model': 7.33.10(@types/node@24.13.3)
       '@microsoft/tsdoc': 0.16.0
@@ -5167,9 +5365,9 @@ snapshots:
       typescript: 7.0.2
       yaml: 2.9.0
 
-  '@agent-teams/feature-module-standard@0.4.3(@agent-teams/engineering-foundation@4.2.2)':
+  '@agent-teams/feature-module-standard@0.4.15(@agent-teams/engineering-foundation@4.3.2)':
     optionalDependencies:
-      '@agent-teams/engineering-foundation': 4.2.2
+      '@agent-teams/engineering-foundation': 4.3.2
 
   '@agent-teams/repository-mutation@0.5.2': {}
 
@@ -5198,10 +5396,10 @@ snapshots:
 
   '@asamuzakjp/nwsapi@2.3.9': {}
 
-  '@boundaries/elements@3.1.0(eslint@10.3.0(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@boundaries/elements@3.1.0(eslint@10.16.0(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       eslint-import-resolver-node: 0.3.9(supports-color@7.2.0)
-      eslint-module-utils: 2.12.1(eslint-import-resolver-node@0.3.9(supports-color@7.2.0))(eslint@10.3.0(supports-color@7.2.0))(supports-color@7.2.0)
+      eslint-module-utils: 2.12.1(eslint-import-resolver-node@0.3.9(supports-color@7.2.0))(eslint@10.16.0(supports-color@7.2.0))(supports-color@7.2.0)
       handlebars: 4.7.10
       is-core-module: 2.16.1
       micromatch: 4.0.8
@@ -5219,6 +5417,18 @@ snapshots:
       css-tree: 3.2.1
 
   '@bufbuild/protobuf@2.16.0': {}
+
+  '@cacheable/memory@2.2.0':
+    dependencies:
+      '@cacheable/utils': 2.5.0
+      '@keyv/bigmap': 1.3.1(keyv@5.6.0)
+      hookified: 1.15.1
+      keyv: 5.6.0
+
+  '@cacheable/utils@2.5.0':
+    dependencies:
+      hashery: 1.5.1
+      keyv: 5.6.0
 
   '@chevrotain/types@11.1.2': {}
 
@@ -5621,14 +5831,14 @@ snapshots:
   '@esbuild/win32-x64@0.28.1':
     optional: true
 
-  '@eslint-community/eslint-utils@4.10.1(eslint@10.3.0(supports-color@7.2.0))':
+  '@eslint-community/eslint-utils@4.10.1(eslint@10.16.0(supports-color@7.2.0))':
     dependencies:
-      eslint: 10.3.0(supports-color@7.2.0)
+      eslint: 10.16.0(supports-color@7.2.0)
       eslint-visitor-keys: 3.4.3
 
   '@eslint-community/regexpp@4.12.2': {}
 
-  '@eslint/config-array@0.23.5(supports-color@7.2.0)':
+  '@eslint/config-array@0.23.7(supports-color@7.2.0)':
     dependencies:
       '@eslint/object-schema': 3.0.5
       debug: 4.4.3(supports-color@7.2.0)
@@ -5636,7 +5846,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@eslint/config-helpers@0.5.5':
+  '@eslint/config-helpers@0.7.0':
     dependencies:
       '@eslint/core': 1.2.1
 
@@ -5646,12 +5856,36 @@ snapshots:
 
   '@eslint/object-schema@3.0.5': {}
 
-  '@eslint/plugin-kit@0.7.2':
+  '@eslint/plugin-kit@0.7.3':
     dependencies:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
   '@exodus/bytes@1.15.1': {}
+
+  '@get-modular/assembly@0.8.0':
+    dependencies:
+      '@get-modular/core': 0.8.0
+
+  '@get-modular/conformance@0.5.3(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(@get-modular/resources@0.2.3)':
+    dependencies:
+      '@get-modular/assembly': 0.8.0
+      '@get-modular/core': 0.8.0
+      '@get-modular/resources': 0.2.3
+
+  '@get-modular/core@0.8.0': {}
+
+  '@get-modular/effect@0.1.2(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(effect@4.1.4)':
+    dependencies:
+      '@get-modular/assembly': 0.8.0
+      '@get-modular/core': 0.8.0
+      effect: 4.1.4
+
+  '@get-modular/observation@0.2.2(@get-modular/resources@0.2.3)':
+    dependencies:
+      '@get-modular/resources': 0.2.3
+
+  '@get-modular/resources@0.2.3': {}
 
   '@grpc/grpc-js@1.14.6':
     dependencies:
@@ -5844,6 +6078,14 @@ snapshots:
       '@jsonjoy.com/codegen': 17.67.0(tslib@2.9.1)
       tslib: 2.9.1
 
+  '@keyv/bigmap@1.3.1(keyv@5.6.0)':
+    dependencies:
+      hashery: 1.5.1
+      hookified: 1.15.1
+      keyv: 5.6.0
+
+  '@keyv/serialize@1.1.1': {}
+
   '@likec4/core@1.59.2':
     dependencies:
       immer: 11.1.15
@@ -5878,6 +6120,27 @@ snapshots:
 
   '@microsoft/tsdoc@0.17.1': {}
 
+  '@mikro-orm/core@7.2.13(patch_hash=8490c7095f473a77897f0b66c74de59a015136781045b3665a851a3ecb7db58e)': {}
+
+  '@mikro-orm/postgresql@7.2.13(@mikro-orm/core@7.2.13(patch_hash=8490c7095f473a77897f0b66c74de59a015136781045b3665a851a3ecb7db58e))':
+    dependencies:
+      '@mikro-orm/core': 7.2.13(patch_hash=8490c7095f473a77897f0b66c74de59a015136781045b3665a851a3ecb7db58e)
+      '@mikro-orm/sql': 7.2.13(@mikro-orm/core@7.2.13(patch_hash=8490c7095f473a77897f0b66c74de59a015136781045b3665a851a3ecb7db58e))
+      kysely: 0.29.9
+      pg: 8.23.1
+      pg-connection-string: 2.14.1
+      pg-cursor: 2.22.1(pg@8.23.1)
+      postgres-array: 3.0.4
+      postgres-date: 2.1.0
+      postgres-interval: 4.1.0
+    transitivePeerDependencies:
+      - pg-native
+
+  '@mikro-orm/sql@7.2.13(@mikro-orm/core@7.2.13(patch_hash=8490c7095f473a77897f0b66c74de59a015136781045b3665a851a3ecb7db58e))':
+    dependencies:
+      '@mikro-orm/core': 7.2.13(patch_hash=8490c7095f473a77897f0b66c74de59a015136781045b3665a851a3ecb7db58e)
+      kysely: 0.29.9
+
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     optional: true
 
@@ -5887,11 +6150,11 @@ snapshots:
       '@emnapi/runtime': 1.11.2
       '@tybys/wasm-util': 0.9.0
 
-  '@napi-rs/wasm-runtime@1.2.3(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.1)':
+  '@napi-rs/wasm-runtime@1.2.7(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.1)':
     dependencies:
       '@emnapi/core': 1.11.1
       '@emnapi/runtime': 1.11.1
-      '@tybys/wasm-util': 0.10.3
+      '@tybys/wasm-util': 0.10.5
     optional: true
 
   '@napi-rs/wasm-runtime@1.2.7(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)':
@@ -6359,7 +6622,7 @@ snapshots:
     dependencies:
       '@emnapi/core': 1.11.1
       '@emnapi/runtime': 1.11.1
-      '@napi-rs/wasm-runtime': 1.2.3(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.1)
+      '@napi-rs/wasm-runtime': 1.2.7(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.1)
     optional: true
 
   '@rolldown/binding-win32-arm64-msvc@1.1.5':
@@ -6621,11 +6884,6 @@ snapshots:
     optional: true
 
   '@tsrs/linux-x64-musl@0.18.0-ts7.1.0-dev.20260929':
-    optional: true
-
-  '@tybys/wasm-util@0.10.3':
-    dependencies:
-      tslib: 2.9.1
     optional: true
 
   '@tybys/wasm-util@0.10.5':
@@ -7113,6 +7371,14 @@ snapshots:
       esbuild: 0.28.1
       load-tsconfig: 0.2.5
 
+  cacheable@2.5.0:
+    dependencies:
+      '@cacheable/memory': 2.2.0
+      '@cacheable/utils': 2.5.0
+      hookified: 1.15.1
+      keyv: 5.6.0
+      qified: 0.10.1
+
   call-bind-apply-helpers@1.0.2:
     dependencies:
       es-errors: 1.3.0
@@ -7200,7 +7466,7 @@ snapshots:
     dependencies:
       luxon: 3.7.2
 
-  cross-spawn@7.0.6:
+  cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
@@ -7557,6 +7823,8 @@ snapshots:
       es-errors: 1.3.0
       gopd: 1.2.0
 
+  effect@4.1.4: {}
+
   ejs@5.0.1: {}
 
   electron-to-chromium@1.5.463: {}
@@ -7664,38 +7932,38 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-import-resolver-oxc@0.15.0(eslint@10.3.0(supports-color@7.2.0))(oxc-resolver@11.24.2)(vite@8.1.5(@types/node@26.6.5)(esbuild@0.28.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.0))(webpack@5.112.2(@swc/core@1.16.20)(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.23)(uglify-js@3.19.3)):
+  eslint-import-resolver-oxc@0.15.0(eslint@10.16.0(supports-color@7.2.0))(oxc-resolver@11.24.2)(vite@8.1.5(@types/node@26.6.5)(esbuild@0.28.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.0))(webpack@5.112.2(@swc/core@1.16.20)(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.23)(uglify-js@3.19.3)):
     dependencies:
-      eslint: 10.3.0(supports-color@7.2.0)
+      eslint: 10.16.0(supports-color@7.2.0)
       oxc-resolver: 11.24.2
       stable-hash-x: 0.1.1
     optionalDependencies:
       vite: 8.1.5(@types/node@26.6.5)(esbuild@0.28.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.0)
       webpack: 5.112.2(@swc/core@1.16.20)(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.23)(uglify-js@3.19.3)
 
-  eslint-module-utils@2.12.1(eslint-import-resolver-node@0.3.9(supports-color@7.2.0))(eslint@10.3.0(supports-color@7.2.0))(supports-color@7.2.0):
+  eslint-module-utils@2.12.1(eslint-import-resolver-node@0.3.9(supports-color@7.2.0))(eslint@10.16.0(supports-color@7.2.0))(supports-color@7.2.0):
     dependencies:
       debug: 3.2.7(supports-color@7.2.0)
     optionalDependencies:
-      eslint: 10.3.0(supports-color@7.2.0)
+      eslint: 10.16.0(supports-color@7.2.0)
       eslint-import-resolver-node: 0.3.9(supports-color@7.2.0)
     transitivePeerDependencies:
       - supports-color
 
-  eslint-parser-oxc@0.1.1(eslint@10.3.0(supports-color@7.2.0)):
+  eslint-parser-oxc@0.1.1(eslint@10.16.0(supports-color@7.2.0)):
     dependencies:
       '@typescript-eslint/scope-manager': 8.73.0
       '@typescript-eslint/visitor-keys': 8.73.0
-      eslint: 10.3.0(supports-color@7.2.0)
+      eslint: 10.16.0(supports-color@7.2.0)
       oxc-parser: 0.148.0
 
-  eslint-plugin-boundaries@7.1.0(eslint@10.3.0(supports-color@7.2.0))(supports-color@7.2.0):
+  eslint-plugin-boundaries@7.1.0(eslint@10.16.0(supports-color@7.2.0))(supports-color@7.2.0):
     dependencies:
-      '@boundaries/elements': 3.1.0(eslint@10.3.0(supports-color@7.2.0))(supports-color@7.2.0)
+      '@boundaries/elements': 3.1.0(eslint@10.16.0(supports-color@7.2.0))(supports-color@7.2.0)
       chalk: 4.1.2
-      eslint: 10.3.0(supports-color@7.2.0)
+      eslint: 10.16.0(supports-color@7.2.0)
       eslint-import-resolver-node: 0.3.9(supports-color@7.2.0)
-      eslint-module-utils: 2.12.1(eslint-import-resolver-node@0.3.9(supports-color@7.2.0))(eslint@10.3.0(supports-color@7.2.0))(supports-color@7.2.0)
+      eslint-module-utils: 2.12.1(eslint-import-resolver-node@0.3.9(supports-color@7.2.0))(eslint@10.16.0(supports-color@7.2.0))(supports-color@7.2.0)
       handlebars: 4.7.10
       micromatch: 4.0.8
     transitivePeerDependencies:
@@ -7715,20 +7983,20 @@ snapshots:
 
   eslint-visitor-keys@5.0.1: {}
 
-  eslint@10.3.0(supports-color@7.2.0):
+  eslint@10.16.0(supports-color@7.2.0):
     dependencies:
-      '@eslint-community/eslint-utils': 4.10.1(eslint@10.3.0(supports-color@7.2.0))
+      '@eslint-community/eslint-utils': 4.10.1(eslint@10.16.0(supports-color@7.2.0))
       '@eslint-community/regexpp': 4.12.2
-      '@eslint/config-array': 0.23.5(supports-color@7.2.0)
-      '@eslint/config-helpers': 0.5.5
+      '@eslint/config-array': 0.23.7(supports-color@7.2.0)
+      '@eslint/config-helpers': 0.7.0
       '@eslint/core': 1.2.1
-      '@eslint/plugin-kit': 0.7.2
+      '@eslint/plugin-kit': 0.7.3
       '@humanfs/node': 0.16.8
       '@humanwhocodes/module-importer': 1.0.1
       '@humanwhocodes/retry': 0.4.3
       '@types/estree': 1.0.9
       ajv: 6.15.0
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       debug: 4.4.3(supports-color@7.2.0)
       escape-string-regexp: 4.0.0
       eslint-scope: 9.1.2
@@ -7737,7 +8005,7 @@ snapshots:
       esquery: 1.7.0
       esutils: 2.0.3
       fast-deep-equal: 3.1.3
-      file-entry-cache: 8.0.0
+      file-entry-cache: 11.1.5
       find-up: 5.0.0
       glob-parent: 6.0.2
       ignore: 5.3.2
@@ -7818,9 +8086,9 @@ snapshots:
     dependencies:
       escape-string-regexp: 1.0.5
 
-  file-entry-cache@8.0.0:
+  file-entry-cache@11.1.5:
     dependencies:
-      flat-cache: 4.0.1
+      flat-cache: 6.1.23
 
   fill-range@7.1.1:
     dependencies:
@@ -7831,10 +8099,11 @@ snapshots:
       locate-path: 6.0.0
       path-exists: 4.0.0
 
-  flat-cache@4.0.1:
+  flat-cache@6.1.23:
     dependencies:
+      cacheable: 2.5.0
       flatted: 3.4.3
-      keyv: 4.5.4
+      hookified: 1.15.1
 
   flat@5.0.2: {}
 
@@ -7948,11 +8217,19 @@ snapshots:
     dependencies:
       has-symbols: 1.1.0
 
+  hashery@1.5.1:
+    dependencies:
+      hookified: 1.15.1
+
   hasown@2.0.4:
     dependencies:
       function-bind: 1.1.2
 
   heap-js@2.7.1: {}
+
+  hookified@1.15.1: {}
+
+  hookified@2.2.0: {}
 
   html-encoding-sniffer@6.0.0:
     dependencies:
@@ -8096,8 +8373,6 @@ snapshots:
     transitivePeerDependencies:
       - '@noble/hashes'
 
-  json-buffer@3.0.1: {}
-
   json-schema-traverse@0.4.1: {}
 
   json-schema-traverse@1.0.0: {}
@@ -8120,11 +8395,13 @@ snapshots:
     dependencies:
       commander: 8.3.0
 
-  keyv@4.5.4:
+  keyv@5.6.0:
     dependencies:
-      json-buffer: 3.0.1
+      '@keyv/serialize': 1.1.1
 
   khroma@2.1.0: {}
+
+  kysely@0.29.9: {}
 
   layout-base@1.0.2: {}
 
@@ -9079,6 +9356,10 @@ snapshots:
 
   pg-connection-string@2.14.1: {}
 
+  pg-cursor@2.22.1(pg@8.23.1):
+    dependencies:
+      pg: 8.23.1
+
   pg-int8@1.0.1: {}
 
   pg-pool@3.14.0(pg@8.23.1):
@@ -9138,13 +9419,19 @@ snapshots:
 
   postgres-array@2.0.0: {}
 
+  postgres-array@3.0.4: {}
+
   postgres-bytea@1.0.1: {}
 
   postgres-date@1.0.7: {}
 
+  postgres-date@2.1.0: {}
+
   postgres-interval@1.2.0:
     dependencies:
       xtend: 4.0.2
+
+  postgres-interval@4.1.0: {}
 
   postgres@3.4.9: {}
 
@@ -9181,6 +9468,10 @@ snapshots:
   punycode@2.3.1: {}
 
   pure-rand@8.4.2: {}
+
+  qified@0.10.1:
+    dependencies:
+      hookified: 2.2.0
 
   queue-microtask@1.2.3: {}
 
@@ -9402,12 +9693,12 @@ snapshots:
 
   stable-hash-x@0.1.1: {}
 
-  stack-toolchain@0.3.1(eslint@10.3.0(supports-color@7.2.0)):
+  stack-toolchain@0.6.0(eslint@10.16.0(supports-color@7.2.0)):
     dependencies:
       '@eslint/core': 1.2.1
       '@typescript-eslint/scope-manager': 8.73.0
       '@typescript-eslint/visitor-keys': 8.73.0
-      eslint-parser-oxc: 0.1.1(eslint@10.3.0(supports-color@7.2.0))
+      eslint-parser-oxc: 0.1.1(eslint@10.16.0(supports-color@7.2.0))
       jsonc-parser: 3.3.1
       node-or-bun: 0.2.5
       oxfmt: 0.74.0
@@ -9416,7 +9707,7 @@ snapshots:
       typescript: 7.0.2
     optionalDependencies:
       bun: 1.4.3
-      eslint: 10.3.0(supports-color@7.2.0)
+      eslint: 10.16.0(supports-color@7.2.0)
       tsrs: 0.18.0-ts7.1.0-dev.20260929
     transitivePeerDependencies:
       - '@astrojs/compiler-rs'

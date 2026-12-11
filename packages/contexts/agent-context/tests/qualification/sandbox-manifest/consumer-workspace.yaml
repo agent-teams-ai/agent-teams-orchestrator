@@ -1,0 +1,7 @@
+packages: []
+strictPeerDependencies: true
+engineStrict: true
+autoInstallPeers: false
+minimumReleaseAge: 0
+patchedDependencies:
+  "@mikro-orm/core@7.2.13": patches/@mikro-orm__core@7.2.13.patch

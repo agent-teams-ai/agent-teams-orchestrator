@@ -14,6 +14,7 @@ related:
   - ADR-0051
   - ADR-0052
   - ADR-0114
+  - ADR-0122
   - ADR-0115
   - OD-021
   - architecture.persistence
@@ -30,15 +31,18 @@ uses one application database with context-owned schemas. A local Target owns
 one durable bundled cluster under the Local Supervisor; Desktop is a client of
 the local or server Host and never a second persistence authority.
 
-The shared TypeScript persistence adapter uses asynchronous `node-postgres` and
-adapter-local Drizzle. Context schemas, immutable SQL migrations, codecs, and
-semantic suites are reused within a qualified capability matrix. SQLite,
-PGlite, and a second dialect tree are not implementation fallbacks.
+The shared TypeScript persistence adapter uses MikroORM on the asynchronous
+`node-postgres` driver. Context-owned entity metadata, immutable SQL migrations,
+codecs, and semantic suites are reused within a qualified capability matrix.
+SQLite, PGlite, and a second dialect tree are not implementation fallbacks.
 
 ADR-0114 preserves capability-scoped Units of Work and post-commit external
 effects from ADR-0025; single authority and logical transfer from ADR-0048; and
-adapter-local Drizzle with a direct-driver contingency from ADR-0052. It removes
-their local SQLite-specific implementation requirements. ADR-0047 still governs
+the exact-value and concurrency requirements of ADR-0049 and ADR-0050.
+ADR-0122 supersedes ADR-0052's Drizzle selection with MikroORM for
+TypeScript/PostgreSQL application persistence. Existing feature-owned immutable
+SQL migrations remain authoritative; the Host-owned owner-role DDL path is a
+narrow native exception, not permission for new direct-pg CRUD. ADR-0047 still governs
 feature-owned migration plans and context-level assembly. ADR-0049's exact-value
 and microsecond mappings apply through its PostgreSQL column. ADR-0050's real
 concurrency evidence now applies to both profiles.
@@ -448,8 +452,8 @@ bounded-context restore remains a separate logical and reconciliation workflow.
 
 ## Decisions required
 
-- the pre-production Drizzle readiness result and exact materialized dependency
-  versions after checking for a compatible GA release;
+- the MikroORM stable-family qualification, exact materialized dependency
+  versions, strict peer graph, and effective TypeScript/Node compatibility;
 - exact native PostgreSQL engine, wrapper, platform artifacts, driver, and
   configuration tuple, including collation and extension compatibility;
 - concrete capability Unit of Work and PostgreSQL concurrency profiles after initial

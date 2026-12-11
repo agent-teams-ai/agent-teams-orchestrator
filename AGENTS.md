@@ -1,12 +1,17 @@
 # Agent Navigation and Guardrails
 
+**Live-update-first:** before applicable module design, implementation or review, read the [organization rule and maintained executable examples](https://github.com/agent-teams-ai/.github/blob/main/docs/engineering-quality-standard.md#live-update-first-start-here). Check the current example sources and qualification status before copying them; use LMU only for qualified target profiles and keep any temporary fallback explicit in the owning plan/ADR.
+
 This file routes coding agents to canonical project knowledge. It is not a second
 copy of the architecture.
 
+For new or materially changed launch paths for finite external commands in maintained JS/TS code, follow the [shared node-or-bun rule](https://github.com/agent-teams-ai/.github/blob/main/docs/development-tools.md#node-or-bun-process-execution): use node-or-bun directly or an existing qualified runner that delegates the actual launch to it. A runner is qualified only if it preserves bounded stdout/stderr, timeout/cancellation and direct-child cleanup semantics, has real-process consumer tests on the target runtime, and does not reimplement those mechanisms. Select the Node/Bun adapter explicitly at the existing entrypoint; never autodetect. Exceptions are limited to capabilities outside the current contract (PTY, interactive stdin, live streaming, supervision, detached descendants/process-tree control, OS-specific or Electron/Host lifecycle); record the exact gap and existing owner. Develop reusable gaps upstream. Preserve existing Host custody, native qualification and trusted CI authority. Do not migrate unrelated code.
+
 ## Fast start
 
-- [Organization Foundation-first vision](https://github.com/agent-teams-ai/.github/blob/main/docs/architecture/ecosystem-vision.md)
-- [Universal SDK engineering standard](https://github.com/agent-teams-ai/.github/blob/main/docs/universal-sdk-standard.md) — this repository's Service profile is recorded in [SDK and Transports](docs/architecture/sdk-and-transports.md#universal-sdk-service-profile-alignment). — global product and shared foundation boundaries; plan the whole system before expanding main greenfield implementation, preserve the existing module foundation and admission gates.
+- [Organization Foundation-first vision](https://github.com/agent-teams-ai/.github/blob/main/docs/architecture/ecosystem-vision.md) — global product and shared foundation boundaries; preserve the existing module foundation and admission gates when planning implementation.
+- [Universal SDK engineering standard](https://github.com/agent-teams-ai/.github/blob/main/docs/universal-sdk-standard.md) — required for SDK work; follow this repository's [Service profile and authoring route](docs/architecture/sdk-and-transports.md#universal-sdk-service-profile-alignment).
+- [Offline client integration](docs/architecture/sdk-and-transports.md#offline-client-integration) — reuse Sync Foundation at its qualified boundary while preserving feature-owned commands, receipts, authorization and the existing queue owner.
 
 - [Proposed shared research integration](docs/research/shared-research-integration-plan.md)
 
@@ -47,14 +52,17 @@ and [public HTTP Host boundary](docs/architecture/sdk-and-transports.md#public-h
 Follow the pinned central reference and local owners; do not copy the stack
 catalog, update dependency pins implicitly, or include frontend choices.
 
-The repository is in architecture definition. Do not introduce production
-behavior, runtime dependencies, transports, databases, or framework scaffolding
-until the owning boundary and required decision are accepted.
+The broader product remains in architecture definition. Introduce production
+behavior only within an accepted owning boundary and its exact admitted scope.
 
-The first production vertical slice is additionally blocked by the five
-[implementation readiness gates](docs/architecture/implementation-readiness-gates.md).
-Research, deterministic contract fixtures, diagrams, and disposable spikes may
-proceed while a gate is in review.
+The [implementation readiness record](docs/architecture/implementation-readiness-gates.md)
+separates five broad business gates from the bounded
+[ADR-0103 sandbox](docs/decisions/0103-first-sandbox-runtime-migration-slice-admission.md).
+The sandbox retains its accepted scope and the applicable foundation, native
+consumer and first-materialization prerequisites. Broader implementation still
+requires its own admission; a passing shared-library fixture cannot establish
+product readiness. Research, deterministic contract fixtures, diagrams and
+disposable spikes may proceed while an applicable gate is in review.
 
 When work depends on an unresolved choice:
 
@@ -98,7 +106,7 @@ before a high-cost boundary violation.
   consumer-owned port plus ACL. Never deep-import another context or write its
   tables.
 - NATS, Temporal, AR, PostgreSQL, Electron, HTTP, provider SDKs, Dapr, and
-  Drizzle remain adapters or composition concerns. Get Modular imports and
+  MikroORM remain adapters or composition concerns. Get Modular imports and
   descriptors remain in composition and tests.
 - Public transport models, integration events, domain events, application models,
   and provider contracts are separate surfaces. See
@@ -346,3 +354,19 @@ Apply it with this repository's instructions, accepted decisions and local
 adoption profiles. This reference does not change pinned architecture contracts
 or certify existing code as conformant.
 <!-- agent-teams:quality-standard:end -->
+
+## Required persistence stack
+
+Follow the organization [MikroORM-first rule](https://github.com/agent-teams-ai/.github/blob/main/docs/backend-stack.md#orm-first-persistence-and-direct-driver-exceptions)
+and its [stable family and qualification evidence](https://github.com/agent-teams-ai/.github/blob/main/docs/backend-stack-versions.md#mikroorm--selected-stable-orm).
+**All new TypeScript/PostgreSQL application persistence uses MikroORM**, not
+Drizzle, Prisma, TypeORM, a standalone query builder or direct pg CRUD.
+Qualify and pin the newest compatible stable package family. Keep ORM types
+and explicit metadata inside the owning persistence adapter, with an
+operation-scoped EntityManager and Host-owned connections. Existing legacy
+adapters remain for essential maintenance only until their qualified
+replacement; do not expand them or broaden source-policy permissions for new
+features. Direct driver operations require a narrow owner-approved exception
+with evidence and an exit condition. Follow [adoption issue #161](https://github.com/agent-teams-ai/agent-teams-orchestrator/issues/161).
+Preserve migrations, ports, behavior and required tests. No unrelated implementation
+or toolchain upgrades are authorized by this instruction.

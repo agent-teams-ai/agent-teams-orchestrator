@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "required": [
+    {
+      "file": "scripts/ci/native-selection.test.ts",
+      "names": [
+        "native selection binds an unrelated complete change to its exact checkout"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/ci/native-selection.test.ts",
+      "names": [
+        "native selection includes deletions and both sides of a renamed input"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/ci/native-selection.test.ts",
+      "names": [
+        "native selection includes shared inputs from the actual merge checkout"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/ci/native-selection.test.ts",
+      "names": [
+        "native selection requires shared, unknown, helper, map and runner changes"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/ci/native-selection.test.ts",
+      "names": [
+        "native selection never omits for missing history, missing rules or overlapping affected inputs"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/ci/manifest-foundation-selection.test.ts",
+      "names": [
+        "Manifest native inputs include its implementation, installed cohort, tests and owning tooling"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/ci/manifest-foundation-selection.test.ts",
+      "names": [
+        "Manifest native omission is limited to independently owned inputs"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/ci/nested-growth-selection.test.ts",
+      "names": [
+        "nested growth selection includes generated-source tooling and the actual installed cohort"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/ci/nested-growth-selection.test.ts",
+      "names": [
+        "nested growth omission retains complete independently owned change limits"
+      ],
+      "kind": "test"
+    }
+  ],
+  "exceptions": []
+}

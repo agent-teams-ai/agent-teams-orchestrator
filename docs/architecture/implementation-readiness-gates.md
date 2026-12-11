@@ -6,6 +6,7 @@ owner: architecture
 summary: Mandatory evidence gates that must pass before the first production orchestration vertical slice is implemented.
 related:
   - ADR-0117
+  - ADR-0121
   - ADR-0103
   - contract.migration.desktop-first-slice.v1
   - ADR-0071
@@ -63,9 +64,12 @@ related:
 
 ## Purpose
 
-The first production orchestration package or vertical slice must not be
-implemented until all five gates below pass. Documentation, research, diagrams,
-contract fixtures, deterministic models, and disposable spikes remain allowed.
+Broad first-V1 orchestration implementation requires the five gates below.
+The separately accepted [ADR-0103 sandbox admission](#scoped-sandbox-implementation-admission)
+keeps its exact bounded scope; it does not pass the broader product gates.
+Foundation preparation, corrections to admitted behavior, documentation,
+research, contract fixtures and disposable qualification may proceed under
+their existing owner decisions.
 
 These gates admit the first V1 orchestration slice and profile advertising. The
 required Fully Local implementation increment follows its separate OD-040
@@ -83,6 +87,12 @@ expensive architecture decision.
 
 ## Gate status
 
+This table records business and deployment admission. It is not an inventory of
+unfinished shared libraries. The
+[foundation reconciliation](composition-and-dependency-injection.md#foundation-reconciliation--11-december-2026)
+separately records available GM, EF, LMU, MikroORM, SDK tooling and Sync mechanisms,
+their actual Orchestrator use and the remaining integration evidence.
+
 | Gate                                                           | Current state | Owning authorities                                                                                        |
 | -------------------------------------------------------------- | ------------- | --------------------------------------------------------------------------------------------------------- |
 | Run, Work, and topology semantics                              | In review     | Run Orchestration, Work Coordination, Team Topology                                                       |
@@ -91,7 +101,7 @@ expensive architecture decision.
 | Temporal-ready durable process boundaries                      | In review     | Run Orchestration application and workflow scheduling adapters                                            |
 | Deployment authority, target fencing, and runtime connectivity | In review     | Access Control, composition, clients, runtime gateway                                                     |
 
-`In review` is blocking. A gate becomes `passed` only when its exit evidence is
+`In review` blocks the affected broad product scope. A gate becomes `passed` only when its exit evidence is
 linked from this document and the owning accepted artifacts. An unresolved
 product choice may be explicitly excluded from the first slice; it cannot be
 silently assigned a default.
@@ -134,8 +144,19 @@ implementation and deployment proofs follow their owning contracts.
 selects a manual after-turn portable continuation design only. Its additional
 Context, Run and Runtime capabilities have no implementation admission here.
 The current sandbox rows above and the five broader gate statuses are unchanged.
-Scoped implementation-start admission remains pending; an owning implementation
-must also satisfy the existing first-materialization role gate before acceptance.
+ADR-0119's implementation-start admission remains pending; its owning
+implementation must also satisfy the existing first-materialization role gate
+before acceptance.
+
+[ADR-0121](../decisions/0121-first-server-manifest-summary-profile.md) records the
+owner's three first-server manifest-summary selections: bounded metadata
+disclosure, one active Linux x64 Host with PostgreSQL reconciliation, and
+action-bound human confirmation for activation and executable changes.
+It does not pass an implementation gate or expand ADR-0103. Exact private
+authority/presence/freshness, O3/O4 schema/receipt/CAS/exclusion and restart
+contracts, common foundation qualification and the first-materialization role
+gate remain prerequisites. Broader OD-043, local materialization and the other
+pending ADRs retain their existing status.
 
 ## Incremental implementation route
 
@@ -171,7 +192,9 @@ new or expanded business module assembly. It does not rewrite the five business
 gates or retract ADR-0103's exact sandbox evidence. Existing admission is not
 evidence that the new module foundation has passed.
 
-The current implementation state is **pending**. The owner's 26 November
+The common Orchestrator adoption gate remains **pending**; this does not mean
+that the shared mechanisms or existing installed qualification are unimplemented.
+The owner's 26 November
 clarification requires the [full foundation plan](composition-and-dependency-injection.md#full-foundation-implementation-plan),
 including all module and engineering capabilities, before broad business
 expansion. Foundation work, migration of actual seams, disposable qualification
@@ -196,26 +219,68 @@ V1 still requires Managed, Standalone and Fully Local under ADR-0115.
 
 | Common evidence | Required result | Current state |
 | --- | --- | --- |
-| Artifact and tool reconciliation | Proposed ADR-0118 cohort, immutable CMS/FMS identities, installed archive/peer/physical identity and complete TS >=7.0.2 closure; coherent tooling migration | Pending; current accepted 0.5.0 pins remain unchanged |
+| Artifact and tool reconciliation | Proposed ADR-0118 cohort, immutable CMS/FMS identities, installed archive/peer/physical identity and complete TS >=7.0.2 closure; coherent tooling migration | Current engineering and TEST package selections are in the manifest/catalog/locks; the [reconciliation](composition-and-dependency-injection.md#foundation-reconciliation--11-december-2026) distinguishes them from the retained accepted production 0.5.0 adoption record |
 | Real seam migration | Sandbox Manifest and every applicable materialized seam use one GM path; pure helpers classified explicitly; no Awilix or handwritten fallback graph | Pending |
-| Nested source conformance | Deepest ownership, visibility, direct-parent assembly, one-level republication, composition-only imports, type-use/load cycles and complete descriptor-map parity/conflicts | Construct activation blocked until real rejecting source fixtures pass |
-| Representative installed consumers | Same portable behavior in two independent test Hosts with their own drivers, adapters and lifetime owners; real nesting, meaningful profiles, public packed imports and independent optional/many wiring oracle | Pending |
-| Resources and repeated instances | Invalid wiring starts zero factories; runs isolate state; late setup, cancellation, borrowed inputs, raw work, original close, cleanup debt and retry retain correct ownership | Pending |
-| Observation, commands and hooks | Real latest-state projection and load settlement; owner-defined hook order/failure; durable occurrences and current authorization cannot be lost through coalescing | Pending |
-| Native Effect | Installed native construction, typed failure/defect/interruption, provider sharing, private Layer and borrowed lifetime; dedicated native tests | Pending; Promise smoke/isolation is not native evidence |
-| Representative hundreds of modules | 100- and 500-entry Orchestrator-shaped nested/complete-map source fixtures on the supported compiler, with fixed measured budgets and actual source gates | Pending; 500 is the proposed common-foundation target |
+| Nested source conformance | Deepest ownership, visibility, direct-parent assembly, one-level republication, composition-only imports, type-use/load cycles and complete descriptor-map parity/conflicts | Private F7 TEST fixture passed seven rejecting source controls, three compiler controls and the wrong-provider runtime control in PR #152; production construct adoption still requires its owning admission |
+| Representative installed consumers | Same portable behavior in two independent test Hosts with their own drivers, adapters and lifetime owners; real nesting, meaningful profiles, public packed imports and independent optional/many wiring oracle | Private two-Host TEST qualification passed in PR #150 and on main; private F7 nesting passed in PR #152; common admission remains pending |
+| Resources and repeated instances | Invalid wiring starts zero factories; runs isolate state; late setup, cancellation, borrowed inputs, raw work, original close, cleanup debt and retry retain correct ownership | Private installed TEST cases passed; common and product adoption remain pending |
+| Observation, commands and hooks | Real latest-state projection and load settlement; owner-defined hook order/failure; durable occurrences and current authorization cannot be lost through coalescing | Private projection, hook and settlement cases passed; F5 current-authority evidence remains open |
+| Native Effect | Installed native construction, typed failure/defect/interruption, provider sharing, private Layer and borrowed lifetime; dedicated native tests | Private native construction cases passed; active PostgreSQL cancellation is not qualified |
+| Representative hundreds of modules | 100- and 500-entry Orchestrator-shaped nested/complete-map source fixtures on the supported compiler, with fixed measured budgets and actual source gates | Private installed common 8/100/500 series passed on PR #152 and merged main `d463ab7`, with independently read source, compiler, runtime and cleanup evidence; common foundation admission remains pending |
+
+The Manifest persistence prerequisite is already implemented and qualified through
+[ADR-0122 and its adapter evidence](persistence-boundary.md#adapter-local-mikroorm).
+Do not repeat that migration or add a generic ORM wrapper. SDK and offline
+readiness use the [Universal SDK Service profile](sdk-and-transports.md#universal-sdk-service-profile-alignment)
+and existing Sync reference; their library results do not pass product SDK,
+current authorization, Target or restore-continuity gates.
+
+The [private installed Manifest qualification](composition-and-dependency-injection.md#private-installed-manifest-qualification)
+passed the bounded F3–F6 TEST route with a distinct consumer,
+two independent Host drivers, exact registry peers and a packed owning feature.
+Its strict source and frozen installation checks are separate from its required
+twelve-plus-two behavioral identities. PR #150 source `5a600d2` and merged main
+`7440638` both passed the required native PostgreSQL execution in Node 26 and
+Node 24; the linked qualification record binds the exact sources and runs.
+Synthetic TEST authorization leaves
+the F5 current-authority row open; native construction interruption does not
+qualify cancellation of an active PostgreSQL query. This candidate does not
+close the common foundation or profile-execution gate by itself.
+
+The [F7 qualification record](composition-and-dependency-injection.md#private-installed-nested-growth-qualification)
+binds the successful hosted common series to source
+`e758fb171ea934af8e9989fe006fd65b015edcbf`, its clean test merge, Architecture
+run `47664049911` and independently read artifact `15994245702`. The 500-entry
+row completed in 54.661 seconds, including its 23.799-second source stage;
+the original 60/180/120/600-second stage and row caps remain unchanged.
+Both ordinary Linux lanes also completed the required eight-entry and
+controlled worker-death identities. Earlier local and hosted failures remain
+recorded against their original sources.
+
+Merged main `d463ab75478badf8fa1ec51689cbac418b1c462e` repeated the selected
+common series in Architecture run `47666874312`. Independently read artifact
+`15995486047` binds that exact clean checkout and retained original evidence.
+The 500-entry row completed in 83.829 seconds, including its 41.332-second
+source stage, within the unchanged limits. The composition owner retains the
+final PR and main bindings, artifact digests and separate measurements.
 
 The separate larger-growth target is 1,000 entries, with its own compiler,
-runtime/source envelope and declared limits. Its status is pending. It is outside
-the common acceptance table and does not block that table's 500-entry target;
-support at 1,000 cannot be claimed until its own evidence passes.
+runtime/source envelope and declared limits. The explicit common CLI runs
+8, 100 and 500 in order; `--1000` selects only the separate row. Its manual
+hosted run `47667108388` on that main failed at the 60-second
+`nested-source` deadline, with 7,013 source files retained in artifact
+`15995291478`. No source stage completed; compiler and runtime were not reached.
+Qualified guard cleanup does not make the row pass. The row remains outside
+the common acceptance table and does not block that table's qualified private
+500-entry target; support at 1,000 remains unqualified.
 
-The [current source review](../research/orchestrator-full-foundation-review-2026-11-26.md#scale-and-source-enforcement)
-finds new upstream 500-entry team-map and packed 1,000-declaration evidence. It
-does not close the older difficult inherited/nested fixture that timed out at
-500. Re-run that shape with the current complete descriptor-union recipe;
-retain both the original result and the corrected receipt. No private compiler,
-wiring cast, weaker map or silently increased timeout can substitute for proof.
+The [26 November source review](../research/orchestrator-full-foundation-review-2026-11-26.md#scale-and-source-enforcement)
+retains upstream 500-entry team-map and packed 1,000-declaration evidence, as
+well as the older difficult inherited/nested timeout. The later F7 result
+qualifies the maintained nested complete-descriptor-union fixture on its exact
+installed cohort; it does not turn those historical failures into passes.
+No private compiler, wiring cast, weaker map or silently increased timeout
+can substitute for the actual source, compiler and runtime evidence.
 
 Measure feature, entry, group, package, source depth, graph depth and execution
 counts separately. Reviewed Assembly limits include group depth 16, 4,096 total
@@ -458,9 +523,10 @@ complexity consequences, and the scope that can proceed independently.
 
 ## Implementation admission
 
-Before production code starts:
+Before production code for an admitted slice starts:
 
-1. each gate has a linked evidence matrix and no unacknowledged blocking fork;
+1. each applicable gate has a linked evidence matrix for that exact scope and no
+   unacknowledged blocking fork;
 2. every first-slice concept has one semantic owner and one authoritative writer;
 3. accepted ADRs and current architecture agree with context dossiers and
    machine-readable relationships;

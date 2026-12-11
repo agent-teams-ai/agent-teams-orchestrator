@@ -68,7 +68,7 @@ API without leaking framework descriptors into consumer business code.
 
 The complete successor foundation positively includes Resources, Observation,
 development Conformance and a native Effect qualification profile, together with
-the lifecycle candidate's owned integration decision. Their uses and exact
+the lifecycle kernel's scoped integration decision. Their uses and exact
 candidate artifacts are listed below; none is silently omitted because the MVP
 is small. Existing production pins do not yet activate these candidates. Pure
 and borrow-only modules do not acquire artificial scopes; state-free modules do
@@ -294,8 +294,8 @@ remain in force. Do not enlarge a budget to accommodate generated wiring.
 Current `architecture:feature-module-profile` and the quality topology check in
 `foundation:check` bind adoption and the construct activation boundary. They do not prove
 Get Modular graph or nested-source semantic conformance. Before the first
-production scope materializes, pin a compatible `@get-modular/conformance`
-development dependency and connect the standard's checks to the existing
+production scope materializes, qualify its exact pinned `@get-modular/conformance`
+development cohort and connect the standard's checks to the existing
 Foundation execution gate with declared test identities: `checkModuleLayout`,
 `checkNamespaces`, `isolate`, `smoke`, and an independent binding oracle checked
 by `checkWiring`. A capability with two implementations, including its fake,
@@ -310,10 +310,12 @@ Use `pnpm check:changed` during iteration, `pnpm check:fast` for handoff, and th
 complete `pnpm check` before a pull request. Passing document checks or installing
 0.5.0 does not qualify a running Host or distributed deployment.
 
-The [current compiler-closure blocker](repository-tooling.md#current-validation-limits)
-prevents executing those old Foundation-based aggregates until their qualified
-migration. Portable documentation checks remain available; they do not replace
-the blocked required gates.
+The earlier compiler and quality-profile migrations are implemented, and the
+existing Foundation-based aggregates remain the required executable gates.
+The [current validation limits](repository-tooling.md#current-validation-limits)
+describe qualification of the newly selected tooling and package cohort. Earlier
+source-bound passes do not qualify those new bytes; portable documentation
+checks do not replace the complete required gates.
 
 Replacing Core/Assembly changes composition and its conformance evidence. It
 must not require changes to domain behavior, application ports, public contracts,
@@ -352,9 +354,96 @@ are ready, but product adoption still needs its own evidence.
 
 This is the current preparation route for the owner's full-foundation request.
 The [dated source review](../research/orchestrator-full-foundation-review-2026-11-26.md)
-owns observations, comparisons and estimate uncertainty. ADR-0118 proposes the
-coherent artifact transition; the existing readiness document owns gate status.
-No runtime dependency or machine activation changes through this documentation.
+retains its original observations, comparisons and estimates. The reconciliation
+below records the current continuation of the same F0–F9 cards. ADR-0118 proposes
+the coherent artifact transition; the existing readiness document owns gate
+status. No runtime dependency or machine activation changes through this
+documentation.
+
+### Foundation reconciliation — 11 December 2026
+
+Prepare the existing foundation before expanding business modules. Reuse the
+shared implementations and their maintained qualifiers; completed library
+mechanisms do not need an Orchestrator replacement. Four distinct facts must
+remain visible: accepted architecture, installed TEST dependencies, actual
+production composition and admission for a selected deployment profile.
+
+ADR-0113/0117 retain the selected production Core/Assembly `0.5.0` architecture
+baseline. That is not the currently installed TEST version or evidence that a
+production graph has already migrated. The `foundation-test` catalog and
+[independent consumer](../../packages/contexts/agent-context/tests/qualification/sandbox-manifest/consumer-package.json)
+select Core/Assembly `0.8.0`, Resources `0.2.3`, Observation `0.2.2`,
+Conformance `0.5.3`, the native Effect adapter `0.1.2` and Effect `4.1.4`.
+The catalog, ordinary root and consumer locks, exact archive record and installed
+identity assertions change together. Their existing commands must qualify this
+exact cohort; earlier runs keep their original package and source bindings.
+
+The current upstream review is Get Modular
+[`9ead0ae89e8907486f75cf55c8da532fbb235db3`](https://github.com/agent-teams-ai/get-modular/tree/9ead0ae89e8907486f75cf55c8da532fbb235db3).
+The [proposed ADR-0118 snapshot](../decisions/0118-full-foundation-capability-adoption.md#reviewed-candidate-cohort)
+binds the complete current CMS document and package candidates. Upstream
+[ADR-0045](https://github.com/agent-teams-ai/get-modular/blob/9ead0ae89e8907486f75cf55c8da532fbb235db3/docs/decisions/0045-admit-public-lifecycle-kernel-releases.md)
+admits the public lifecycle kernel `0.1.0`. Public availability does not add it
+to this consumer: the local kernel records synchronous generation/call/custody
+facts; LMU still coordinates updates and the actual native owner retains physical
+execution and cleanup. Do not insert a second lifecycle owner or a runtime
+dependency without an identified use and its qualification.
+
+| Existing cards | Delivered implementation or evidence to reuse | Remaining consumer obligation |
+| --- | --- | --- |
+| F0/F1: inventory, artifacts and tools | The owning manifest/catalog/locks select the current engineering toolchain and strict TypeScript 7.0.2 closure. [MikroORM Manifest persistence](persistence-boundary.md#adapter-local-mikroorm) is already implemented and qualified for its bounded profile. | Complete the current source, tool and archive qualification together; record the successor CMS adoption before production activation. Reuse the [Universal SDK Service profile](sdk-and-transports.md#universal-sdk-service-profile-alignment) and its Sync Foundation ownership guidance. |
+| F2/F3: enforcement and composition | Existing F7 source/compiler rejection controls and two independently authored installed Manifest Hosts exercise real GM public roots. Their TEST entries call the canonical Manifest factory. | Migrate the actual production factory seam and activate only the nested constructs its source checks cover. Keep Local Host Discovery's fixed borrowed dependencies ordinary code until a real selectable graph exists. |
+| F4: resource ownership | Installed resource cases cover late setup, cancellation, borrowed dependencies, original cleanup, retained debt and retry. | Attach the existing resource owner to each actual acquisition boundary; prove its physical release on the selected native profile. |
+| F5/F6: observation and native Effect | Existing installed projection, policy, settlement, native construction, typed failure, defect and interruption cases already exist. Native PostgreSQL cancellation also has a separate provider diagnostic. | Qualify current authority at protected disclosure and cancellation of actual in-flight query work. A synthetic permission counter or `pg_cancel_backend` diagnostic does not implement an application cancellation boundary. |
+| F7: nested growth | The maintained difficult descriptor-map fixture already exercises 8/100/500 and its independent rejecting controls. Original PR/main records below remain valid for their exact sources. | Run the existing selected common series on the updated cohort under unchanged budgets. The separate 1,000-entry row retains its own result; no source-only substitute or throughput claim. |
+| F8/F9: roles and dynamic profiles | EF and LMU supply contribution/artifact and cooperative-update mechanisms. Their independent fixtures do not require a new Orchestrator framework. | The actual role/Host owns authenticated Target scope, current grants, confirmation, canonical state, original receipts and native exclusion/recovery. Complete the selected product and environment exits at those owners. |
+
+EF's [merged private author profile](https://github.com/agent-teams-ai/extension-foundation/blob/8ba4ee3bbb5eb4cea2f125201f74df96fd7d5ef9/docs/architecture/plugin-delivery-plan.md#plugin-only-e2e-completion-2026-12-11)
+includes exact point/operation/payload tuples and the signed installed author
+journey from #85/#86. LMU's
+[retained private delivery](https://github.com/agent-teams-ai/live-module-updates/blob/9fe378faf3f6f8dbc349b77812960107d4405714/docs/plans/competitive-extension-implementation-plan.md#supported-private-delivery-contract)
+already provides the cooperative operation through an immutable archive; npm
+publication is not a prerequisite for that selected private route. Reuse those
+owners and exact artifacts. Their completed profiles do not supply production
+permissions, a public stable extension SPI, hostile-code containment or an
+Orchestrator Control Host. The private candidate
+[PR #174](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/174)
+keeps its own source evidence and `productionAdmission:false`; this plan neither
+reimplements that work nor accepts the separate proposed admission in #172.
+
+The four GM patch archives were downloaded and matched their registry SRI and
+SHA-256 in the [archive record](../../packages/contexts/agent-context/tests/qualification/sandbox-manifest/public-artifacts.json).
+The current preparation also executed native Agent Context clean/build/prepack,
+ordinary pnpm `11.28.10` consumer-lock generation, a strict frozen consumer
+installation and the existing physical-identity assertion. The lock was generated
+against the actual newly packed source, preserving MikroORM dependencies and its
+patch. These bounded checks do not substitute for the complete installed
+PostgreSQL/Effect, common growth and repository checks on the final source.
+Earlier failed local setup/build attempts are not successful qualification.
+
+Continue the existing cards in this order: reconcile artifacts and current
+authorities in F0/F1; migrate the admitted seam with its source controls in
+F2/F3; qualify actual resource, authority and cancellation behavior in F4–F6;
+then run F7 against the same installed cohort. F8/F9 retain their selected-role
+and profile prerequisites. Keep domain/application ports independent of ORM,
+transport and composition types throughout this work.
+
+| Bounded continuation of existing cards | Remaining handwritten runtime LOC | Tests/configuration LOC | Documentation LOC | Complexity / reliability / confidence |
+| --- | --- | --- | --- | --- |
+| F0/F1: reconcile and qualify the current cohort and references | 0 | 40–120 | 100–220 | 3 / 8 / 9 |
+| F2/F3: migrate the existing Manifest composition seam and enforce its exact scope | 150–350 | 250–500 | 60–120 | 5 / 8 / 7 |
+| F4–F6: close demonstrated resource/current-authority/native-cancellation gaps at existing ports | 250–650 | 400–900 | 60–120 | 7 / 8 / 6 |
+| F7: execute the maintained common series and correct only demonstrated integration defects | 0–80 | 0–120 | 20–50 | 4 / 8 / 8 |
+
+These are incremental planning judgments on a 1–10 scale, not code-size targets
+or measured reliability. Higher complexity means harder implementation; higher
+reliability/confidence means stronger expected behavior/evidence. Generated locks,
+vendor code and previously delivered fixtures are excluded. F4–F6 assume an
+existing qualified authority provider and native cancellation mechanism can serve
+the narrow owning ports; implementing missing IAM or a new Control Host is not
+hidden in that estimate. Re-estimate the owning F8/F9 profile when selected,
+without charging shared GM/EF/LMU mechanisms again. The cards below remain the
+implementation backlog; this reconciliation does not create a second one.
 
 ### Complete capability coverage
 
@@ -376,7 +465,7 @@ work or a success stub is not an implementation of a row.
 | Durable occurrences and processes | Context-owned Work, Run, audit and integration event handlers | Common proof uses owned port contracts and realistic outbox/inbox, JetStream and workflow fixtures; actual business transitions stay in admitted feature increments; duplicates, replay, gaps and ambiguous effects remain separate from Observation |
 | Module and architecture conformance | Architecture/tooling plus contract owners | Conformance isolation/smoke/contract suites/namespaces/wiring/layout and handle diagnostics; actual shared source facts and FMS checks, not a second parser |
 | Native Effect | A representative resource-owning asynchronous execution/integration profile | Native GM Effect construction with exact errors/requirements, interruption, provider sharing and borrowed inputs; private Layer details stay inside modules; no parallel inter-module resolver |
-| Executable generation lifecycle | Host adapter and LMU, with the actual executor owning physical execution | Stable facade, operation affinity, admission, current receiver fence, original-attempt outcome and retained-work/cleanup custody; private lifecycle candidate only through its reviewed owner contract |
+| Executable generation lifecycle | Host adapter and LMU, with the actual executor owning physical execution | Stable facade, operation affinity, admission, current receiver fence, original-attempt outcome and retained-work/cleanup custody; optional public kernel use follows its scoped owner contract |
 | Extension trust and typed contribution | Extension Foundation plus owning product contract | Verified immutable artifact/closure, owner-defined namespaced contribution revisions, required/optional outcomes and rejecting evidence before evaluation |
 | Installation, update and state | Product installation/publication/state owners plus LMU algorithm | Durable enablement/head/attempt records, current-grant checks, CAS/unknown reconciliation, schema/retention policy, exact retirement and safe rollback |
 | Browser, Desktop and isolated execution | Frontend, Local Host/Runtime and protected product receivers | Actual environment, privilege, crash, reconnect, old-client asset and physical containment evidence; presentation stays outside domain/application |
@@ -390,10 +479,11 @@ inventories. A module is not automatically a package, service or plugin.
 
 ### Common foundation task cards
 
-Cards below name proposed implementation work, not executed evidence. New source
-uses ordinary strictly checked `.ts`. No production path is created in this
-planning change. Each implementation PR binds exact files, test identities and
-an evidence location to its owner before materialization.
+Cards below define the required implementation scope and exits, not completion
+claims. The private qualification records below bind executed TEST evidence to
+its exact sources. New source uses ordinary strictly checked `.ts`. Each
+implementation PR binds exact files, test identities and an evidence location
+to its owner before materialization; TEST evidence does not admit production.
 
 F0–F7 form the common gate, using existing admitted seams and substantive test
 consumers. The role and dynamic cards F8/F9 below are separate dependent gates;
@@ -403,9 +493,9 @@ requiring a new role feature to exist before its own foundation can qualify.
 | Card and owner | Concrete work and source boundary | Entrance and independently observable exit |
 | --- | --- | --- |
 | F0 — architecture/composition | Inventory actual composition seams, capability owners, process profiles, borrowed/owned resources, contribution/update boundaries and exact source/artifact states in the adoption record | Full table above and OD-043 target rows have owners, failure contracts and evidence; proposed ADR-0118 transition contains no invented public API or implicitly upgraded pin |
-| F1 — engineering/tooling | Execute the [coherent tooling migration](repository-tooling.md#full-foundation-tooling-adoption), including old embedded compilers, quality v5, FMS/Stack and managed Docs dependencies | Exact installed closure respects TS >=7.0.2; frozen/strict-peer profiles and original rejecting quality gates pass; rollout and rollback preserve recovery state |
+| F1 — engineering/tooling | Qualify the current candidate through the [coherent tooling migration](repository-tooling.md#full-foundation-tooling-adoption), reusing delivered compiler, quality v5 and source-coverage changes across Foundation/FMS/Stack/Docs | Exact installed closure respects TS >=7.0.2; frozen/strict-peer profiles and original rejecting quality gates pass; rollout and rollback preserve recovery state |
 | F2 — architecture/tooling | Extend `architecture/feature-module-standard-profile.json`, existing source/topology profiles and `tooling/architecture-conformance` through shared source facts and FMS/CMS kernels; register tests in `architecture/foundation/required-quality-tests.json` | A real nested consumer and source-derived forbidden child access, indirect parent assembly, skipped republication, type/load cycles and composition-import failures run in required gates; activate constructs only with this proof |
-| F3 — feature and Host composition | Migrate the existing Sandbox Manifest seam in `packages/contexts/agent-context/src/features/sandbox-manifest/composition/feature-module-factory.ts`; classify Local Host discovery without turning pure code into artificial modules; add curated entries/groups/roots in the owning package | Same portable behavior through two independently wired test Hosts with their own drivers, adapters and lifetime owners; installed public roots, meaningful profiles, exact optional/many rows and wrong-wiring oracle; keep application semantics |
+| F3 — feature and Host composition | Migrate the existing Sandbox Manifest seam in `packages/contexts/agent-context/src/features/sandbox-manifest/composition/feature-module-factory.ts`; classify Local Host discovery without turning pure code into artificial modules; add curated entries/groups/roots in the owning package | Same portable behavior through two independently wired test Hosts with their own Host-owned MikroORM instances, elevated DDL migration pools, adapters and lifetime owners; installed public roots, meaningful profiles, exact optional/many rows and wrong-wiring oracle; keep application semantics |
 | F4 — Host and resource owners | Integrate Resources around actual acquisition, inbound subscription/session and repeated-instance boundaries; original factory remains implementation code | Failed/aborted partial startup closes owned resources, late setup is retained, raw unsettled work cannot release borrowed dependencies, close reentry/debt/retry are witnessed independently |
 | F5 — projection and hook owners | Connect one real latest-state projection, one ordered policy capability collection and existing command/durable-event ports | Coalescing is observed without losing durable work; hook order/failure/denial is explicit; latest-only load settles before release; disclosure and revocation use current owning authority |
 | F6 — integration and composition | Qualify a native Effect version of a representative resource-owning integration graph, using installed GM/Effect roots and shared source/typed diagnostics | Native success, typed failure, defect, interruption, private Layer finalization, sharing and borrowed lifetime pass; Promise `isolate`/`smoke` is not claimed as native evidence |
@@ -435,6 +525,280 @@ the installed required runner; merely adding a file beside tests is insufficient
 Packed consumers use built public exports and installed declarations. Runtime
 and type identity, absence of deep imports and deliberate rejecting mutations
 must be tested from the installed artifacts, not inferred from workspace tests.
+
+### Private installed Manifest qualification
+
+The F3–F6 candidate lives in the owning package's
+[private test workspace](../../packages/contexts/agent-context/tests/qualification/sandbox-manifest/package.json).
+Its declared workspace dependencies supply the public declarations for strict
+source checking. The maintained TypeScript remains in the existing package test
+compiler project and the complete source-dependency census. The separate
+[consumer manifest](../../packages/contexts/agent-context/tests/qualification/sandbox-manifest/consumer-package.json),
+frozen lock and workspace templates define each independently installed TEST
+Host. The materializer copies those reviewed templates into each external
+consumer before its frozen installation. This fixture does not establish
+production package adoption or an application Host.
+
+The named `foundation-test` development catalog selects Core and Assembly
+`0.8.0`, Resources `0.2.3`, Observation `0.2.2`, Conformance `0.5.3`, the native
+Effect adapter `0.1.2`, and Effect `4.1.4`. The
+[archive record](../../packages/contexts/agent-context/tests/qualification/sandbox-manifest/public-artifacts.json)
+binds the published registry bytes and integrity values. In particular, Core's
+registry archive digest beginning `39a20572` is an archive identity, not a source
+revision or the identity of a source-built archive with the same version.
+The accepted production Core/Assembly `0.5.0` adoption record remains unchanged.
+
+`pnpm qualification:manifest` packs the existing Manifest implementation through
+its native clean/build/prepack route and materializes two consumers outside the
+checkout. Both install the same candidate archive and frozen dependency closure.
+The batch and request Hosts are separately authored: each owns its MikroORM
+instance and underlying node-postgres pool, a separate elevated DDL migration
+pool, and the complete lifetime. Their typed entries call the Host-only
+`createSandboxManifestFeature` module factory. Handwritten Conformance expectations
+check roots, optional selection and ordered `many` providers independently of the
+compiled plan. Negative instants retain the existing Manifest contract.
+
+The [batch contract](../../packages/contexts/agent-context/tests/qualification/sandbox-manifest/batch.required.json)
+requires twelve identities; the
+[request contract](../../packages/contexts/agent-context/tests/qualification/sandbox-manifest/request.required.json)
+requires two. The installed public required runner rejects missing, skipped and
+failed selected identities. Receipts compare the archive, frozen lock, package
+metadata and distinct physical public roots of the two installations. The
+[tooling route](repository-tooling.md#installed-manifest-and-mikroorm-persistence-qualification) owns
+CI selection and strict preparation; the original thirty quality identities
+retain their own unchanged contract.
+
+Resources cases require useful file acquisition and release, aborted and failed
+startup, late raw setup, independent instances, original close results, pending
+and failed cleanup debt, and retry. Each Host reuses the canonical owned
+PostgreSQL TEST fixture through a fixed source URL and a runtime-checked consumed ORM, migration-pool and cleanup ports. The adapter keeps the original cleanup receiver; it introduces
+no alternate PostgreSQL lifecycle.
+
+Observation drives an actual Manifest query projection while registration still
+writes durable outbox occurrences. The cases require ordered policies,
+coalescing, owned subscriptions, listener failure reporting and settlement of an
+aborted load before its borrowed pools close. Both Hosts use synthetic TEST
+authorization. F5's current-authority disclosure and revocation obligation
+remains open and needs its owning authorization evidence.
+
+Native Effect uses installed `implement` and `effectFor`, shared capabilities,
+a private Layer and an acquired PostgreSQL connection. Its cases require typed
+failure, defect and interruption to remain distinct and dependency finalization
+to follow dependent finalization. Interruption is exercised during suspended
+native construction. Cancellation of an already running PostgreSQL Promise or
+query remains outside this evidence.
+
+Local Host Discovery retains its existing ordinary application factory. It
+borrows one source, one clock and immutable freshness policy, reads once per
+call, and owns no acquired process, connection or subscription. Its present
+implementation has no independently selected construction graph to migrate.
+A future owning Host composes its real adapters when that seam is materialized.
+
+The earlier installed Host cohort passed on 6 December 2026 in
+[PR #150](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/150),
+source `5a600d23561c8ce374e13cedda5817bd7b3eb7d6`, and again on merged main
+`7440638957acc46ff28e36c0e7353d94b89c72f3`. Their source trees match. Both Linux
+Node 26 and Node 24 lanes completed the mandatory outer identity, which requires
+all twelve batch and two request identities without exceptions, equal archive
+and frozen-lock receipts, and distinct physical installed public roots.
+
+| Subject | Architecture | Documentation | Documentation Protocol |
+| --- | --- | --- | --- |
+| Reviewed PR source | [47652352419](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47652352419) | [47652352265](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47652352265) | [47652352586](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47652352586) |
+| Merged main | [47654142932](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47654142932) | [47654142950](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47654142950) | [47654143317](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47654143317) |
+
+All listed runs passed. Each Linux Architecture lane also completed the thirty
+quality and seven shared selector identities before the installed qualification.
+The actual native fixture used `/usr/lib/postgresql/16/bin`. The outer runner's
+success proves its child completion and receipt assertions; it does not expose
+the child stdout or diagnostic receipt JSON as independently retained CI
+artifacts. Earlier local Unix-socket setup failures remain failed attempts and
+do not replace these hosted results. This closes the private two-Host TEST row,
+while the current-authority, active PostgreSQL cancellation, production artifact
+adoption and common foundation limitations above remain in force.
+
+### Private installed nested growth qualification
+
+F7 extends the same installed TEST cohort with an Orchestrator-shaped nested
+feature tree and complete descriptor maps. The maintained fixture uses the
+public Foundation source facts and FMS checks through one repository-owned
+checker. Its independent oracle retains the whole generated source census,
+seven rejecting source controls with restoration, three rejecting compiler
+controls and the wrong-provider runtime control. No second parser or alternative
+assembly graph supplies acceptance.
+
+The [owning tooling route](repository-tooling.md#installed-nested-growth-tests)
+runs the common series in order: 8, 100, then 500 entries. The eight-entry row
+qualifies the rejecting controls; the larger rows retain the actual nested and
+complete-map shape. Compiler measurements distinguish cold output, unchanged
+incremental compilation, a leaf edit and a shared-contract edit. Source checking,
+compiler diagnostics and runtime observations remain separate evidence. Fixed
+limits are 60 seconds per source stage, 180 seconds per compiler stage,
+120 seconds per runtime stage and 600 seconds for each complete row.
+
+Two separate mandatory identities protect the eight-entry qualification and
+controlled worker-death cleanup, with no exceptions. A live Linux TEST guard
+retains ownership of its process group when the worker dies with a live native
+descendant, then terminates that same group itself. The rejecting witness
+observes the original descendant's identity and stopped heartbeat. Unexpected
+guard death or a missing cleanup handshake leaves descendant cleanup
+unqualified; this bounded mechanism does not establish product execution
+custody or external containment.
+
+#### Hosted common result — 6 December 2026
+
+The selected common series passed on PR #152 source
+[`e758fb171ea934af8e9989fe006fd65b015edcbf`](https://github.com/agent-teams-ai/agent-teams-orchestrator/tree/e758fb171ea934af8e9989fe006fd65b015edcbf)
+in [Architecture run 47664049911](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47664049911),
+job `Nested Growth (common)` (`146127907623`). The actual clean checkout was
+test merge `0d8d2ff9c77f36845f37dbc103bfa37cbb35adc1`, whose parents are accepted
+main `1b51b7dfa2d74d574da064590950aac549bad24d` and that PR source. Both source
+and test merge have tree `c5ac3b11bb23d2361acca94e457c82a0c342c56c`.
+
+The downloaded [artifact 15994245702](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47664049911/artifacts/15994245702)
+has SHA-256 `b772a13feee034889ea8436a40a259d307452cd37f74fa0c0a945b73d7438d2b`.
+Its original selection, execution, series and per-attempt receipts were read
+independently of the job result. Selection was true, the completed size order
+was exactly 8/100/500, and every row had `completeStages: true`, zero worker
+exit and `custodyQualified: true`. Each report binds the clean checkout, all
+eighteen maintained fixture files, the installed-consumer helper, the root
+source checker and the root lock. Result hashes match `execution.json`.
+
+| Entries | Completed stages | Source stage, seconds | Cold compiler, seconds | Baseline runtime, seconds | Whole row, seconds |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 8 | 8 | 1.245 | 0.673 | 0.091 | 6.603 |
+| 100 | 9 | 1.842 | 1.555 | 0.297 | 10.587 |
+| 500 | 9 | 23.799 | 8.800 | 2.275 | 54.661 |
+
+The retained source census contains 69/713/3,513 files and 127/1,507/7,507
+source edges respectively. All seven source controls rejected their changes
+and restored the original bytes. The eight-entry compiler rejected the
+complete-map omission with `TS2344` and both unused conflicts with `TS2320`;
+the compiled wrong-provider variant was rejected by the independent wiring
+oracle and produced the distinct expected root 25,484. The 100/500 rows passed
+unchanged incremental compilation, leaf edits and shared-contract edits, with
+the original source restored and the final emitted variant retained.
+
+For baseline, leaf and shared-contract variants, independent arithmetic matched
+every runtime value at seeds 17 and 23. The baseline roots were
+24,612/603,377 at eight entries, 452,417/948,032 at 100 and
+750,269/886,955 at 500. The leaf edit changed only the final value by one;
+the shared-contract edit preserved the baseline results. The smoke runs
+completed 17/201/1,001 ordered normal, failure and abort attempts, with
+80/10,200/251,000 factory calls and complete, settled cleanup throughout.
+The artifact retains generated sources, final outputs, packed Manifest bytes,
+frozen locks, inventories and raw stage logs. Installed `node_modules` are
+excluded; the reviewed public-root archive-member checks retain their declared
+scope rather than asserting a complete third-party archive closure. These are
+measurements of this TEST cohort, not product throughput or cold native-cache
+claims.
+
+Both ordinary Linux lanes also completed the separate required two-identity
+contract on this source and test merge:
+[Node 26 job 146127907578](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47664049911/job/146127907578)
+and [Node 24 job 146127907234](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47664049911/job/146127907234).
+The installed Foundation runner validates the exact eight-entry and controlled
+worker-death identities before emitting its completion count of two; the
+contract has no exceptions. This completes the bounded common growth and
+guard-witness evidence without changing the common foundation admission gate.
+
+#### Merged main and separate growth result — 6 December 2026
+
+[PR #152](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/152)
+merged as `d463ab75478badf8fa1ec51689cbac418b1c462e`, with tree
+`e557eaa4a76eaeac1846373519f9c8013b7fdd5f`. The final PR head
+`eb1ce811730e6cd5a4fb3619208af343cf9a6cd2` and clean test merge
+`6e4ebf40d1476ddbf8820fb32c260167c32ffc48` have that same tree.
+Its final PR common artifact `15995075470` was independently read in full,
+including after recovery from a disconnected local executor; no CI rerun was
+needed to recover the retained evidence.
+
+The merged-main common job `146136755047` in
+[Architecture run 47666874312](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47666874312)
+also passed the exact selected 8/100/500 series. The downloaded
+[artifact 15995486047](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47666874312/artifacts/15995486047)
+has SHA-256 `570b8ccc4d8da327a6b32fac0175b731c3e37911537cc884c407400fafe7e9ed`.
+Independent readback verified all source, result, stage and runtime bindings,
+the original generated and emitted bytes, rejecting controls, source restoration
+and qualified live-guard cleanup. Every row has complete stages and zero worker
+exit. The whole rows took 10.073/15.873/83.829 seconds respectively; the
+500-entry source stage took 41.332 seconds. These are separate observations
+from the earlier PR measurements, with the same unchanged limits.
+
+The separate manual `1000` target ran against that exact main in
+[Architecture run 47667108388](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47667108388),
+job `146137518490`. It failed with `source deadline: nested-source` at the
+60,000-millisecond source limit after retaining 7,013 generated source files.
+The whole attempt took 64.856 seconds; no stage completed, and compiler and
+runtime execution were not reached. Its downloaded
+[artifact 15995291478](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47667108388/artifacts/15995291478)
+has SHA-256 `dbc8062a2473e33ce090df37a9914a178cea5282fcddec70298631827062232e`.
+Original source hashes, installed cohort and failure receipts were read
+independently. The live guard completed matching process-group cleanup with
+`custodyQualified: true`; `completeStages: false` and the failed final result
+still leave the 1,000-entry row unqualified. The last worker report is a
+`running` checkpoint preserved by termination, not a successful final result.
+
+This evidence identifies the bounded source-stage deadline. It does not locate
+the elapsed time within the FMS check versus the subsequent source-graph
+observation, and it does not qualify compiler or runtime behavior at 1,000.
+The separate growth failure does not replace or invalidate the common
+500-entry result. No limit, source shape, required gate or production pin was
+changed to obtain either outcome.
+
+#### Historical failed attempts and remaining scope
+
+The local 6 December checkpoint
+`ffe34f822ac1df783ffcacce850e5b8b49ba8b03` retained these outcomes before the
+subsequent supervisor correction. They remain evidence for that checkpoint:
+
+| Recorded local attempt | Actual result | Qualification limit |
+| --- | --- | --- |
+| `common-ffe34f8`, 8 entries | Passed the bounded source, compiler and runtime controls | Evidence for that checkpoint only |
+| `common-ffe34f8`, 100 entries | Passed source, compiler and runtime measurements | Evidence for that checkpoint only |
+| `common-ffe34f8`, 500 entries | Source stage passed in 52.838 seconds; cold compiler ended with `SIGKILL` after 6.609 seconds | Failed; runtime was not reached |
+| `thousand-ffe34f8`, 1,000 entries | Generated 7,013 source files; source stage reached its 60-second deadline | Failed; compiler and runtime were not reached |
+
+The original attempt trees and raw logs under
+`/home/agent/f7-qualification-tmp` were lost during an environment reconnect.
+The persistent recovery summary `native-attempts-before-guard.json` records
+the observed outcomes, source bindings, timings and original record hashes,
+including the earlier 500-entry source timeout at
+`ec5de5ab379ef0841762154425d09c33a5f48b72`. These historical summaries do not
+replace complete retained native artifacts. A successful source-only diagnostic
+replay does not qualify the complete row or establish the cause of an earlier
+timeout. The hosted common result above qualifies its exact corrected source
+and preserves these earlier failures. The later hosted `--1000` attempt above
+also failed its source deadline; a passing result cannot be inferred from
+common-series success.
+Neither route changes production pins, accepts ADR-0118 or qualifies a product
+Host. F5 current authority and active PostgreSQL query cancellation remain open.
+
+At corrected supervisor source `56d23b1807962d4d60713ca056f706b9456e04a2`, the
+standalone controlled worker-death witness passed. The full owning
+`qualification:nested-growth` attempt then ended with `SIGKILL` after
+6.670 seconds, without a completed stage for the eight-entry row. The persistent
+`required-two-56d23b1-failure.json` and `guard-independent-review.json` summaries
+retain that outcome, the original record hashes and the controlled witness
+readback; the full local attempt trees and raw logs are no longer available.
+A standalone witness did not complete the two-identity contract; the later
+hosted executions above provide that source-bound evidence.
+
+Two earlier hosted attempts also remain failed evidence:
+
+- Source `d881cc52a32a9ec1aa28e9372d8829dae58825f3`,
+  [run 47662583515](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47662583515),
+  failed workflow validation with no jobs or artifacts.
+- Source `afc5608dbd5cdcd183a6cac4504086735b8ca36b`,
+  [run 47662995282](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/47662995282),
+  selected the common series but the raw Node invocation omitted the owning
+  pnpm environment. The first eight-entry worker failed before any native
+  stage at the existing `npm_execpath` assertion. Artifact `15993039095`
+  retains the failure, with ZIP SHA-256
+  `d91d1a2135e6738ebe3ce16cd00feb8110ece37d5d8d86eedd345eba6a09a78c`.
+
+The successful successor uses the actual pinned pnpm command and preserves
+the helper assertion, all rejecting controls and the original fixed caps.
 
 ### State, lifetime and upgrade boundaries designed now
 
@@ -566,7 +930,7 @@ the [module foundation gate](implementation-readiness-gates.md#module-foundation
 The exact Core/Assembly baseline is selected by ADR-0113, but not installed by this reconciliation; no
 runtime, scale, browser, or complete source conformance is claimed.
 
-At reviewed main `98f653172215e2a2c73cc484db3fa4fe72ed21ba`, the materialized
+At reviewed main `2526abd0080782a2ff9627cfbf0624ee7396af76`, the materialized
 `agent-context/sandbox-manifest/composition/feature-module-factory.ts` remains a
 known migration seam. `packages/platform/local-host-control` also requires
 classification of actual independently assembled seams; pure utilities do not
