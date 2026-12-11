@@ -147,17 +147,30 @@ bindings.
 | Engineering Foundation | `4.2.2` | `4.3.2` | Retain the public runner, source coverage, registry lifecycle and existing mandatory gates |
 | Feature Module Standard implementation | `0.4.11` | `0.4.15` | Preserve the accepted v1.1 authority and current projection; a package update does not admit new production constructs |
 | Stack Toolchain | `0.3.1` | `0.6.0` | Preserve the existing TS `7.0.2` and typed lint configuration; new Effect and test-integrity presets require separate explicit adoption |
-| Docs Protocol | `0.7.1` | `0.7.3` | Use the ordinary installed authoring route and current document-authoring fixes |
-| Agent Teams Docs adapter | `0.11.0` | `0.11.2` | Match the ordinary Docs package without rewriting managed recovery fixtures |
+| Docs Protocol | `0.7.1` | `0.7.2` | Use the ordinary installed authoring route and document-authoring `0.3.10` fixes through an admitted producer contract |
+| Agent Teams Docs adapter | `0.11.0` | `0.11.1` | Match the ordinary Docs package without rewriting managed recovery fixtures |
 
 Foundation and FMS were published from
 [`28b149fd`](https://github.com/agent-teams-ai/engineering-foundation/tree/28b149fd6bc763b2ca83407328e69075704ecefb)
 through [Release 48833164725](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48833164725).
-Docs, its adapter and Stack were published from
+Stack was published from
 [`839ac1be`](https://github.com/agent-teams-ai/engineering-foundation/tree/839ac1be3839717a6068de5cdda58fdad91ca0a9)
 through [Release 48425884095](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48425884095).
+Docs and its adapter were published from
+[`bac7c275`](https://github.com/agent-teams-ai/engineering-foundation/tree/bac7c27527dca1d88d57f2301734fee11145c17a)
+through [Release 47583555348](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/47583555348).
 Successful publication and provenance verification establish artifact identity;
 the final Orchestrator head still requires its own consumer qualification.
+
+The newer published Docs `0.7.3` / adapter `0.11.2` pair is not selected.
+Its [trusted consumer attempt](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/48847266568)
+rejected the producer invocation/eligibility contract: three protected profile
+helpers changed outside the complete reviewed Central contract. The selected
+`0.7.2` source matches all 28 protected files and the admitted workflow, release
+scripts and authority profiles, while retaining document-authoring `0.3.10`.
+Adopting the later pair requires its complete producer contract to be reviewed
+through the owning Central route. Keep the caller, required gate and historical
+receipts unchanged; publication alone does not grant consumer admission.
 
 Stack's optional ESLint host peer changes to `10.16.0`. Even without a direct
 ESLint declaration, the peer installed for the existing boundary tooling must

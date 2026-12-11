@@ -374,8 +374,9 @@ production graph has already migrated. The `foundation-test` catalog and
 [independent consumer](../../packages/contexts/agent-context/tests/qualification/sandbox-manifest/consumer-package.json)
 select Core/Assembly `0.8.0`, Resources `0.2.3`, Observation `0.2.2`,
 Conformance `0.5.3`, the native Effect adapter `0.1.2` and Effect `4.1.4`.
-The catalog, ordinary root and consumer locks, exact archive record and installed
-identity assertions change together. Their existing commands must qualify this
+The catalog, ordinary root and consumer locks, exact archive record,
+[nested selected-member receipt](../../packages/contexts/agent-context/tests/qualification/nested-growth/selected-artifact-members.json)
+and installed identity assertions change together. Their existing commands must qualify this
 exact cohort; earlier runs keep their original package and source bindings.
 
 The current upstream review is Get Modular
