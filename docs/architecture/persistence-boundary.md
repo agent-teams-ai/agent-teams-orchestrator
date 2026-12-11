@@ -426,6 +426,53 @@ repository, base repository hierarchy, dialect framework, or a second local
 repository tree. A measured correctness difference receives an explicit binding
 and conformance evidence rather than a deployment branch in a use case.
 
+#### Replacing the persistence library
+
+The owning application defines operations in its own language. For Manifest,
+[`ManifestStore`](../../packages/contexts/agent-context/src/features/sandbox-manifest/application/ports/manifest-store.ts)
+exposes scoped `read` and immutable `seed`, with plain owner facts and typed
+application failures. Its contract includes one atomic state/outbox effect,
+idempotent same-identity reconciliation and explicit unknown outcomes. It does
+not expose entity metadata, lazy ORM references, query builders, `flush`, a
+transaction handle or a database client. New ports follow the same rule for their
+own useful operations; they do not copy the ORM API into a generic repository.
+
+The existing `createSandboxManifestFeature` belongs to the technical `./module`
+composition entrypoint. Its MikroORM and elevated PostgreSQL pool inputs are
+Host integration details. The root feature API and `./api` stay independent of
+those inputs. The private server implementation package still installs its ORM;
+an independent contract-only consumer uses its owning contract package when that
+boundary is materialized, rather than installing the server implementation.
+
+Follow the owning stack/adoption decision for a selected library change. Its
+implementation route is:
+
+1. Preserve the owning port, domain/application models, public API and observable
+   consistency contract. Record any intentional semantic or schema change at its
+   existing owner before changing those contracts.
+2. Implement the port in the outbound persistence adapter. Return detached owner
+   values and safe application errors; keep mapping, transactions and storage
+   details inside that adapter.
+3. Change the selected composition binding, Host resource initialization and
+   package/lock inputs together. The Host still closes its own connections;
+   replacing a library does not create a second pool owner or cross-context
+   transaction. A preserved PostgreSQL schema can retain its immutable migrations.
+4. Run the existing native persistence and installed-Host cases against that
+   adapter: tenant isolation, concurrent duplicate/conflicting writes, atomic
+   outbox failure, exact timestamps, restart and lost-response reconciliation.
+   A mock port proves application isolation, not these database guarantees.
+5. Retire the previous selected binding and obsolete dependency/patch after the
+   replacement qualifies. Do not branch use cases on an ORM name or keep two
+   production assembly paths without an owning migration requirement.
+
+The required [source-boundary regression](../../scripts/architecture/source-dependencies-v3.test.ts)
+uses the installed Foundation CLI and the actual Manifest source/policy. It
+accepts the owner-port path and rejects ORM type imports, type reexports and
+import-type queries in core/API, plus concrete-adapter and technical-composition
+exports into those boundaries. The full source gate remains responsible for
+the complete governed repository; these cases do not add another parser or
+replace the native behavioral qualification.
+
 ### Exact quantities, money, and instants
 
 ADR-0046 governs authoritative counts, quantities, rates, and money.

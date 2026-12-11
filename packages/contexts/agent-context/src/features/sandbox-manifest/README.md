@@ -45,6 +45,11 @@ use case owns validation and authorized seeding. `ManifestAuthorization` supplie
 current scope authority; `ManifestStore` is feature-owned. Domain fingerprints
 contain explicit immutable facts and no persistence or transport DTO.
 
+[`ManifestStore`](application/ports/manifest-store.ts) also records the observable
+replacement contract: scoped detached reads, immutable idempotent registration,
+atomic outbox intent and same-identity recovery after an uncertain commit.
+Application factories take that port, not an ORM session or ORM repository object.
+
 ## Adapters and composition
 
 The Host owns the MikroORM instance and its PostgreSQL pool for the Host
@@ -55,6 +60,13 @@ migration; ordinary reads and writes use MikroORM under
 [ADR-0122](../../../../../../docs/decisions/0122-mikroorm-postgresql-persistence.md).
 ORM types do not enter the public feature API. No provider SDK dependency enters
 this feature.
+
+`./module` is the technical Host composition surface; its ORM inputs must not be
+reexported through the root API or `./api`. A future qualified library change
+replaces the persistence adapter and its Host/composition binding while retaining
+the application port and use cases. Follow the
+[replacement workflow](../../../../../../docs/architecture/persistence-boundary.md#replacing-the-persistence-library)
+and the existing native contract cases; a generic ORM facade is unnecessary.
 
 The workspace carries a declaration-only patch for
 `@mikro-orm/core@7.2.13`'s `CleanTypeConfig` mapping so strict exact-optional

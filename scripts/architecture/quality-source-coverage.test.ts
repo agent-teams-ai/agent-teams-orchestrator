@@ -405,7 +405,7 @@ test("adoption pins the installed Foundation and Docs adapter", async () => {
   assert.throws(() => foundationRequire.resolve("@microsoft/api-extractor/package.json"), {
     code: "MODULE_NOT_FOUND",
   });
-  assert.equal(dependencies["@agent-teams/docs-protocol-agent-teams"], "0.11.1");
+  assert.equal(dependencies["@agent-teams/docs-protocol-agent-teams"], "0.11.2");
   const adapterRoot = dirname(
     fileURLToPath(import.meta.resolve("@agent-teams/docs-protocol-agent-teams/package.json")),
   );

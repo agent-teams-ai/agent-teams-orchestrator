@@ -131,7 +131,7 @@ before a high-cost boundary violation.
   harnesses use 800, 250, 30, 5, and 6. Split responsibilities before the gate,
   rather than adding a local lint exception.
 - The selected Host assembles capabilities once through the exact Get Modular
-  Core/Assembly `0.5.0` pair. Meaningful composition seams use typed entries and
+  Core/Assembly `0.8.0` pair selected by ADR-0123. Meaningful composition seams use typed entries and
   static groups; private helpers stay direct imports. Never retain a parallel
   Awilix graph or reconstruct a remote role's features in transport service factories.
   Follow the [composition profile](docs/architecture/composition-and-dependency-injection.md),
@@ -143,8 +143,9 @@ before a high-cost boundary violation.
   including all module and engineering capabilities, before broad feature
   expansion. Follow its common and target-specific qualification gates, including
   real nested source enforcement and representative hundreds-of-modules evidence.
-  ADR-0118 proposes the newer artifact transition; do not silently replace the
-  accepted pins or call static success full foundation completion. Source-built
+  ADR-0123 records the owner's current-artifact and replaceable-persistence
+  direction. ADR-0118 still proposes the complete capability transition;
+  do not call static success full foundation completion. Source-built
   unpublished candidates may be qualified through the documented artifact lane.
   Do not create a second handwritten assembly path.
 - Keep both convenient one-agent operation and enterprise execution within the

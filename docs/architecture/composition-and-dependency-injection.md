@@ -5,6 +5,7 @@ status: accepted
 owner: architecture/composition
 summary: Mandatory Get Modular composition, scope, and lifecycle rules for independently assembled TypeScript capabilities.
 related:
+  - ADR-0123
   - ADR-0117
   - ADR-0042
   - ADR-0030
@@ -31,13 +32,15 @@ The owner clarified on 26 November 2026 that the complete module and engineering
 foundation must be designed and prepared before broad business expansion. The
 [full foundation implementation plan](#full-foundation-implementation-plan)
 replaces the earlier interpretation of a Core/Assembly-only starter. The current
-accepted artifact table below remains truthful until the proposed
-[ADR-0118 adoption transition](../decisions/0118-full-foundation-capability-adoption.md)
-is qualified and recorded; full capability coverage is required now.
+artifact selection follows the owner's 11 December instruction in
+[ADR-0123](../decisions/0123-current-shared-artifacts-and-replaceable-persistence.md).
+The complete [ADR-0118 capability transition](../decisions/0118-full-foundation-capability-adoption.md)
+retains its separate qualification and activation gates; full capability coverage
+is required now.
 
-ADR-0113 selects the exact static Get Modular baseline. ADR-0117 reconciles the
-broader mandatory scope and foundation requirement from the parallel owner
-work without changing that baseline. The historical ADR-0110 pin is superseded;
+ADR-0113 records the earlier static Get Modular baseline. ADR-0117 reconciles the
+broader mandatory scope and foundation requirement. ADR-0123 updates only their
+artifact/CMS selection fields; their other rules remain applicable. The historical ADR-0110 pin is superseded;
 Awilix and competing handwritten production assembly remain prohibited.
 The following is the local Consumer Module Standard adoption profile; the
 [feature profile](feature-module-standard.md) separately owns FMS v1.1.
@@ -46,10 +49,10 @@ The following is the local Consumer Module Standard adoption profile; the
 |---|---|
 | Standard repository | `agent-teams-ai/get-modular` |
 | Standard path and anchor | `docs/architecture/common-assembly.md#consumer-module-standard` |
-| Immutable commit | `a3a079baca2c6af48c9d45bc08992825be1c2bbd` |
-| SHA-256 of complete document | `e5cb510c5ea83e54a6833cc40b6ad31fc5cf8c70d9838e4e0c6923edc6f70919` |
-| Core and Assembly | `@get-modular/core@0.5.0`, `@get-modular/assembly@0.5.0`, exact pair |
-| Accepting decision | `ADR-0113` for the exact baseline; `ADR-0117` for reconciled scope and foundation |
+| Immutable commit | `9ead0ae89e8907486f75cf55c8da532fbb235db3` |
+| SHA-256 of complete document | `c54d74ee921f892c0982c7551402e4dcc9b17b5ec10e0d8e5ea191b8756df7e3` |
+| Core and Assembly | `@get-modular/core@0.8.0`, `@get-modular/assembly@0.8.0`, exact pair |
+| Accepting decision | `ADR-0123` for the current artifact/CMS selection; `ADR-0113` and `ADR-0117` for retained scope and foundation rules |
 | Production scope | Applicable independently assembled TypeScript capabilities under `apps/**` and `packages/**`; each actual composition surface is inventoried before activation |
 | Composition owner | One selected Host process role, with context-owned entries and curated context handles |
 | Lifecycle owner | Each Host for its application resources; Local Supervisor or hosted platform for component availability |
@@ -57,7 +60,7 @@ The following is the local Consumer Module Standard adoption profile; the
 | Exceptions | None declared |
 | Current implementation status | Selected architecture; production materialization and first-scope conformance remain gated |
 
-The immutable [upstream standard](https://github.com/agent-teams-ai/get-modular/blob/a3a079baca2c6af48c9d45bc08992825be1c2bbd/docs/architecture/common-assembly.md#consumer-module-standard)
+The immutable [upstream standard](https://github.com/agent-teams-ai/get-modular/blob/9ead0ae89e8907486f75cf55c8da532fbb235db3/docs/architecture/common-assembly.md#consumer-module-standard)
 owns the exact authoring rules. Every applicable production composition seam
 uses Get Modular, including meaningful platform, integration, SDK, contract,
 and testing-package assembly, not only Host/context package families. Pure
@@ -69,8 +72,8 @@ API without leaking framework descriptors into consumer business code.
 The complete successor foundation positively includes Resources, Observation,
 development Conformance and a native Effect qualification profile, together with
 the lifecycle kernel's scoped integration decision. Their uses and exact
-candidate artifacts are listed below; none is silently omitted because the MVP
-is small. Existing production pins do not yet activate these candidates. Pure
+selected artifacts are listed below; none is silently omitted because the MVP
+is small. Version selection does not activate a production capability. Pure
 and borrow-only modules do not acquire artificial scopes; state-free modules do
 not acquire stores. A competing resource, composition or lifecycle framework is
 not the fallback. Core and Assembly adoption alone does not activate
@@ -308,7 +311,7 @@ an explicit accepted exception rather than a weaker local substitute.
 
 Use `pnpm check:changed` during iteration, `pnpm check:fast` for handoff, and the
 complete `pnpm check` before a pull request. Passing document checks or installing
-0.5.0 does not qualify a running Host or distributed deployment.
+the selected packages does not qualify a running Host or distributed deployment.
 
 The earlier compiler and quality-profile migrations are implemented, and the
 existing Foundation-based aggregates remain the required executable gates.
@@ -355,8 +358,9 @@ are ready, but product adoption still needs its own evidence.
 This is the current preparation route for the owner's full-foundation request.
 The [dated source review](../research/orchestrator-full-foundation-review-2026-11-26.md)
 retains its original observations, comparisons and estimates. The reconciliation
-below records the current continuation of the same F0–F9 cards. ADR-0118 proposes
-the coherent artifact transition; the existing readiness document owns gate
+below records the current continuation of the same F0–F9 cards. ADR-0123 selects
+the current artifacts; ADR-0118 proposes the complete capability transition.
+The existing readiness document owns gate
 status. No runtime dependency or machine activation changes through this
 documentation.
 
@@ -368,9 +372,10 @@ mechanisms do not need an Orchestrator replacement. Four distinct facts must
 remain visible: accepted architecture, installed TEST dependencies, actual
 production composition and admission for a selected deployment profile.
 
-ADR-0113/0117 retain the selected production Core/Assembly `0.5.0` architecture
-baseline. That is not the currently installed TEST version or evidence that a
-production graph has already migrated. The `foundation-test` catalog and
+ADR-0113/0117 retain the historical Core/Assembly `0.5.0` selection in their
+original bodies. ADR-0123 replaces those active artifact/CMS fields with the
+current selection above; it is not evidence that a production graph has already
+migrated. The `foundation-test` catalog and
 [independent consumer](../../packages/contexts/agent-context/tests/qualification/sandbox-manifest/consumer-package.json)
 select Core/Assembly `0.8.0`, Resources `0.2.3`, Observation `0.2.2`,
 Conformance `0.5.3`, the native Effect adapter `0.1.2` and Effect `4.1.4`.
@@ -381,8 +386,9 @@ exact cohort; earlier runs keep their original package and source bindings.
 
 The current upstream review is Get Modular
 [`9ead0ae89e8907486f75cf55c8da532fbb235db3`](https://github.com/agent-teams-ai/get-modular/tree/9ead0ae89e8907486f75cf55c8da532fbb235db3).
-The [proposed ADR-0118 snapshot](../decisions/0118-full-foundation-capability-adoption.md#reviewed-candidate-cohort)
-binds the complete current CMS document and package candidates. Upstream
+The [ADR-0118 inventory](../decisions/0118-full-foundation-capability-adoption.md#reviewed-candidate-cohort)
+retains the complete current CMS document and capability candidates; ADR-0123
+accepts only the artifact selection. Upstream
 [ADR-0045](https://github.com/agent-teams-ai/get-modular/blob/9ead0ae89e8907486f75cf55c8da532fbb235db3/docs/decisions/0045-admit-public-lifecycle-kernel-releases.md)
 admits the public lifecycle kernel `0.1.0`. Public availability does not add it
 to this consumer: the local kernel records synchronous generation/call/custody
@@ -392,7 +398,7 @@ dependency without an identified use and its qualification.
 
 | Existing cards | Delivered implementation or evidence to reuse | Remaining consumer obligation |
 | --- | --- | --- |
-| F0/F1: inventory, artifacts and tools | The owning manifest/catalog/locks select the current engineering toolchain and strict TypeScript 7.0.2 closure. [MikroORM Manifest persistence](persistence-boundary.md#adapter-local-mikroorm) is already implemented and qualified for its bounded profile. | Complete the current source, tool and archive qualification together; record the successor CMS adoption before production activation. Reuse the [Universal SDK Service profile](sdk-and-transports.md#universal-sdk-service-profile-alignment) and its Sync Foundation ownership guidance. |
+| F0/F1: inventory, artifacts and tools | The owning manifest/catalog/locks select the current engineering toolchain and strict TypeScript 7.0.2 closure; ADR-0123 records current artifact/CMS selection. [MikroORM Manifest persistence](persistence-boundary.md#adapter-local-mikroorm) is already implemented and qualified for its bounded profile. | Complete the current source, tool, archive and actual Host qualification together before production activation. Reuse the [Universal SDK Service profile](sdk-and-transports.md#universal-sdk-service-profile-alignment) and its Sync Foundation ownership guidance. |
 | F2/F3: enforcement and composition | Existing F7 source/compiler rejection controls and two independently authored installed Manifest Hosts exercise real GM public roots. Their TEST entries call the canonical Manifest factory. | Migrate the actual production factory seam and activate only the nested constructs its source checks cover. Keep Local Host Discovery's fixed borrowed dependencies ordinary code until a real selectable graph exists. |
 | F4: resource ownership | Installed resource cases cover late setup, cancellation, borrowed dependencies, original cleanup, retained debt and retry. | Attach the existing resource owner to each actual acquisition boundary; prove its physical release on the selected native profile. |
 | F5/F6: observation and native Effect | Existing installed projection, policy, settlement, native construction, typed failure, defect and interruption cases already exist. Native PostgreSQL cancellation also has a separate provider diagnostic. | Qualify current authority at protected disclosure and cancellation of actual in-flight query work. A synthetic permission counter or `pg_cancel_backend` diagnostic does not implement an application cancellation boundary. |
@@ -402,7 +408,7 @@ dependency without an identified use and its qualification.
 EF's [merged private author profile](https://github.com/agent-teams-ai/extension-foundation/blob/8ba4ee3bbb5eb4cea2f125201f74df96fd7d5ef9/docs/architecture/plugin-delivery-plan.md#plugin-only-e2e-completion-2026-12-11)
 includes exact point/operation/payload tuples and the signed installed author
 journey from #85/#86. LMU's
-[retained private delivery](https://github.com/agent-teams-ai/live-module-updates/blob/9fe378faf3f6f8dbc349b77812960107d4405714/docs/plans/competitive-extension-implementation-plan.md#supported-private-delivery-contract)
+[retained private delivery](https://github.com/agent-teams-ai/live-module-updates/blob/e0b1ce2b67e3aab8a90a24dceea807fd7256f713/docs/plans/competitive-extension-implementation-plan.md#supported-private-delivery-contract)
 already provides the cooperative operation through an immutable archive; npm
 publication is not a prerequisite for that selected private route. Reuse those
 owners and exact artifacts. Their completed profiles do not supply production
@@ -547,7 +553,9 @@ Effect adapter `0.1.2`, and Effect `4.1.4`. The
 binds the published registry bytes and integrity values. In particular, Core's
 registry archive digest beginning `39a20572` is an archive identity, not a source
 revision or the identity of a source-built archive with the same version.
-The accepted production Core/Assembly `0.5.0` adoption record remains unchanged.
+ADR-0123 selects this current cohort for further foundation work. The historical
+Core/Assembly `0.5.0` decision bodies and receipts remain unchanged; version
+selection alone does not establish production materialization.
 
 `pnpm qualification:manifest` packs the existing Manifest implementation through
 its native clean/build/prepack route and materializes two consumers outside the
@@ -772,8 +780,9 @@ timeout. The hosted common result above qualifies its exact corrected source
 and preserves these earlier failures. The later hosted `--1000` attempt above
 also failed its source deadline; a passing result cannot be inferred from
 common-series success.
-Neither route changes production pins, accepts ADR-0118 or qualifies a product
-Host. F5 current authority and active PostgreSQL query cancellation remain open.
+Those historical qualification routes did not change production pins, accept
+ADR-0118 or qualify a product Host. ADR-0123 subsequently selected the current
+artifacts. F5 current authority and active PostgreSQL query cancellation remain open.
 
 At corrected supervisor source `56d23b1807962d4d60713ca056f706b9456e04a2`, the
 standalone controlled worker-death witness passed. The full owning
@@ -928,8 +937,9 @@ and a distributed application that can only change all services together.
 
 ADR-0117 preserves the mandatory framework choice. Production activation is pending
 the [module foundation gate](implementation-readiness-gates.md#module-foundation-before-business-expansion).
-The exact Core/Assembly baseline is selected by ADR-0113, but not installed by this reconciliation; no
-runtime, scale, browser, or complete source conformance is claimed.
+ADR-0123 selects the current exact Core/Assembly pair and CMS snapshot. Actual
+production materialization and runtime, scale, browser and complete source
+conformance still require their owning evidence.
 
 At reviewed main `2526abd0080782a2ff9627cfbf0624ee7396af76`, the materialized
 `agent-context/sandbox-manifest/composition/feature-module-factory.ts` remains a

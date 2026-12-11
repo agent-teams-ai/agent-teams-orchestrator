@@ -663,8 +663,8 @@ therefore remain deployment diagnostics, not stable SDK error contracts.
 
 [Sync Foundation](https://github.com/agent-teams-ai/sync-foundation) owns portable
 command settlement and optional PowerSync/Get Modular adapters. Its
-[Library profile adoption](https://github.com/agent-teams-ai/sync-foundation/blob/b573e072e989b25713e0200ce698c70b60406467/docs/integration/universal-sdk.md)
-and [consumer readiness](https://github.com/agent-teams-ai/sync-foundation/blob/b573e072e989b25713e0200ce698c70b60406467/docs/integration/consumer-readiness.md)
+[Library profile adoption](https://github.com/agent-teams-ai/sync-foundation/blob/bcf920df7e3f248789f267f1bc631800f28215b5/docs/integration/universal-sdk.md)
+and [consumer readiness](https://github.com/agent-teams-ai/sync-foundation/blob/bcf920df7e3f248789f267f1bc631800f28215b5/docs/integration/consumer-readiness.md)
 provide reusable examples and the existing Work metadata mapping. Reuse those
 owners before adding a local synchronization mechanism. They are reference
 evidence, not an Orchestrator product adoption or a second API definition.
@@ -685,7 +685,7 @@ command/receipt owner across direct and replicated paths; do not copy a Notes
 Host's SQL, DTOs or numeric revision rules into Work.
 
 For the first optional metadata connection, refresh Sync's
-[Work mapping](https://github.com/agent-teams-ai/sync-foundation/blob/b573e072e989b25713e0200ce698c70b60406467/docs/integration/consumer-readiness.md#work-metadata-adoption-contract)
+[Work mapping](https://github.com/agent-teams-ai/sync-foundation/blob/bcf920df7e3f248789f267f1bc631800f28215b5/docs/integration/consumer-readiness.md#work-metadata-adoption-contract)
 against the current [Work owner](../domain/contexts/work-coordination/README.md)
 and [sandbox contract](../contracts/desktop-runtime-migration-admission-v1.md).
 Preserve masked absence versus explicit clear, opaque ETags, the original request
@@ -710,7 +710,14 @@ automatic restore continuity or additional platforms.
 | Published `@agent-teams/sync-foundation@0.1.0` | Existing registry release; it predates the `./contracts` entry |
 | Qualified `0.2.0` source candidate | Use only its exact retained archive and native lock for the qualified profile until separate registry publication is verified |
 | Private `@agent-teams/sync-contracts` archive | Contract-only qualification; not a public npm dependency |
-| [Standalone Notes application PR #24](https://github.com/agent-teams-ai/sync-foundation/pull/24) | Separate developer-experience candidate, open at this reconciliation; consult its own final evidence before reuse |
+| [Standalone Notes application PR #24](https://github.com/agent-teams-ai/sync-foundation/pull/24) | Merged at `bcf920df7e3f248789f267f1bc631800f28215b5`; independently installed Node/Linux/Chromium startup, offline restart and reconnect journey; retain its exact source/archive and target limits |
+
+The merged [standalone developer journey](https://github.com/agent-teams-ai/sync-foundation/blob/bcf920df7e3f248789f267f1bc631800f28215b5/docs/plans/standalone-developer-experience-plan.md)
+provides a usable application reference with its own setup, build, service and
+foreground stop/start commands. Reuse that maintained guide and its evidence
+before designing another demonstration Host. Its disposable SQL admission does
+not change Orchestrator's MikroORM persistence rule, and the application archive
+does not establish a new npm publication or an Orchestrator integration.
 
 The SDK archive embeds its public contract declarations. Consumers do not need a
 private workspace override or Foundation at runtime. Keep publication,

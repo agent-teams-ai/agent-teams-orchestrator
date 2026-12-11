@@ -5,6 +5,7 @@ status: proposed
 owner: architecture/composition
 summary: Proposes the complete Get Modular and engineering foundation adoption transition with exact source artifacts and profile-specific qualification.
 related:
+  - ADR-0123
   - ADR-0113
   - ADR-0117
   - ADR-0096
@@ -28,11 +29,12 @@ scope; it must not reduce the foundation to Core/Assembly factories and postpone
 the remaining architectural boundaries. Unpublished source artifacts may be
 evaluated immediately.
 
-ADR-0113 currently pins Core/Assembly 0.5.0 and an older Consumer Module Standard.
+ADR-0113 originally pinned Core/Assembly 0.5.0 and an older Consumer Module Standard.
 ADR-0117 extends mandatory composition across applicable TypeScript families.
-Neither accepted body is rewritten by this proposal. The accepted Get Modular
-runtime pins, CMS profile and product activation evidence remain unchanged until
-their coherent adoption migration passes. The separately authorized compiler
+Neither accepted body is rewritten by this proposal. ADR-0123 now records the
+owner's 11 December approval of the current artifact/CMS selection before further
+implementation. This full capability proposal and product activation evidence
+retain their separate gates. The separately authorized compiler
 and repository-tooling candidate is described below. The owner's full-coverage direction is recorded
 in the current [composition plan](../architecture/composition-and-dependency-injection.md#full-foundation-implementation-plan);
 this proposed record specifies its next artifact and qualification transition.
@@ -73,8 +75,8 @@ The current review, dated 11 December 2026, uses Get Modular
 Its complete [Consumer Module Standard document](https://github.com/agent-teams-ai/get-modular/blob/9ead0ae89e8907486f75cf55c8da532fbb235db3/docs/architecture/common-assembly.md)
 is 88,337 bytes, Git blob `daa5695bc70bf257721595b936d96f0e9fa54d3c`, with SHA-256
 `c54d74ee921f892c0982c7551402e4dcc9b17b5ec10e0d8e5ea191b8756df7e3`.
-This is the proposed successor snapshot, not an accepted replacement for the
-ADR-0113/0117 adoption record. Retain the organization FMS v1.1 identity and
+ADR-0123 accepts this bounded artifact/CMS selection without accepting this whole
+capability transition. Retain the organization FMS v1.1 identity and
 immutable digest from ADR-0113.
 
 The earlier review used source
@@ -172,7 +174,9 @@ source-graph tooling candidate described in the
 Its required consumer checks and centrally admitted managed Docs transition
 remain separate completion conditions. This scoped instruction does not turn
 this whole proposed foundation ADR into accepted product/runtime adoption.
-Preserve all other accepted pins, old receipts and outstanding target gates.
+The owner's later ADR-0123 direction also selects current artifacts and requires
+replaceable persistence. Preserve historical receipts and outstanding target
+gates; neither scoped instruction accepts this entire proposed ADR.
 
 ### Activation and completion
 

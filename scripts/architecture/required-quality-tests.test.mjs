@@ -78,7 +78,7 @@ test("mandatory selection rejects dropping a whole protected file", async () => 
     process.execPath,
     [
       join(repositoryRoot, "scripts/architecture/run-required-quality-tests.mjs"),
-      "scripts/architecture/source-dependencies-v3.test.mjs",
+      "scripts/architecture/source-dependencies-v3.test.ts",
     ],
     { cwd: repositoryRoot, encoding: "utf8", timeout: 60_000 },
   );
@@ -96,7 +96,7 @@ test("mandatory contract rejects removing a critical identity while all protecte
     const path = join(root, "contract.json");
     await writeFile(path, original);
     const contract = await readReviewedContract(path);
-    assert.equal(contract.required.length, 30);
+    assert.equal(contract.required.length, 31);
     const files = [...new Set(contract.required.map(({ file }) => file))];
     assert.equal(files.length, 4);
     requireCompleteSelection(contract, files);

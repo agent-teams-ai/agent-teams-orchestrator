@@ -16,6 +16,7 @@
     "tooling/architecture-conformance-fixtures/valid/**/*.mts",
     "tooling/architecture-conformance-fixtures/valid/**/*.cts",
     "scripts/architecture/validate-quality-topology.ts",
+    "scripts/architecture/source-dependencies-v3.test.ts",
     "scripts/architecture/quality-source-coverage.test.ts",
     "scripts/architecture/nested-feature-source-fixture.ts",
     "scripts/architecture/nested-feature-source.test.ts",

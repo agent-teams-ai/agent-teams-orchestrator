@@ -41,6 +41,7 @@ discovery. The lifecycle lists below remain the complete status ledger.
 
 ## Accepted decisions
 
+- [ADR-0123: Current Shared Artifacts and Replaceable Persistence](0123-current-shared-artifacts-and-replaceable-persistence.md)
 - [ADR-0122: MikroORM PostgreSQL Persistence](0122-mikroorm-postgresql-persistence.md)
 
 - [ADR-0121: First Server Manifest Summary Profile](0121-first-server-manifest-summary-profile.md)
