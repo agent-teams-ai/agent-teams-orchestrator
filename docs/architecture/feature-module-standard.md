@@ -73,8 +73,10 @@ the same change as their source-derived rejecting fixtures and required-runner
 identities. Shared FMS rules own visibility, direct-parent assembly and one-level
 republication; a local parallel parser or alternate feature standard is not the
 implementation. The GM/CMS runtime transition remains proposed in ADR-0118.
-Its separately authorized compiler/tooling candidate is implemented with its own
-validation and still-pending managed admission; it does not activate nesting.
+The separately authorized compiler/tooling candidate follows the current
+[ordinary Docs validation route](repository-tooling.md#current-validation-limits).
+A future managed migration requires its separately qualified owner route; this
+tooling work does not activate nesting.
 
 ## Scope mapping
 
