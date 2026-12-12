@@ -136,6 +136,59 @@ cancelled run keyed by that run and attributed to the approving person; budget,
 manual and company holds are independent
 ([source audit](https://github.com/agent-teams-ai/engineering-research/blob/1a42829/docs/competitors/paperclip-capability-audit-2026-12-03.md#implications-and-limits)).
 
+## Open research: resource signals visible to agents (2026-12-09)
+
+The [harness review](../research/shared-research-integration-plan.md#native-harness-calibration-review-2026-12-09) raises a distinct usability and performance question,
+not a change to accounting authority or accepted limit enforcement.
+
+The existing accounting, reservations, overshoot and hard-hold semantics are
+necessary. The inspected interactive Runtime SPI has technical queue/byte/time
+bounds and usage observations, but no explicit model-facing remaining-budget
+contract. That does not prove a provider or higher-level prompt never supplies
+such information. Investigate the actual selected composition before adding
+any field or tool.
+
+- Separate remaining context window, completion/output budget, monetary
+  allowance, reserved capacity and elapsed/deadline time. None is interchangeable.
+  Distinguish measured, estimated, stale and unknown values, especially delayed
+  cumulative usage, caching, subscription quotas, child work and corrections.
+- Compare native provider parameters, a scoped on-demand resource query, and
+  compact event-driven guidance. Do not create another balance owner, a
+  periodically injected countdown, a global clock service or a second effort
+  setting when existing profile/native mechanisms suffice.
+- Soft pacing guidance can cause premature handoff even without hard
+  enforcement; an unknown or small estimate must not imply a stop, additional
+  grant or permission to overspend. Never disclose another tenant's balances,
+  secrets or commercial details to the model.
+- Evaluate identical tasks with accurate signals, absent signals and
+  deliberately stale/undersized signals, holding actual enforced limits
+  constant. Measure completion, cost, unnecessary handoffs and recovery.
+  Include budget reduction during execution and independent child accounting.
+
+Further review: native [task budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets)
+and [session budgets](https://platform.claude.com/docs/en/managed-agents/budgets)
+have different scopes; avoid double-decrementing a provider's own countdown.
+Inventory exact model/version and account route before adding an advisory
+signal. A limit-induced handoff is not Work completion or proof of scheduled
+continuation. Compare accurate, unknown and stale advice with the same
+enforced limits; keep elapsed active time distinct from queued/wait time.
+See the ten-pass review in the shared research plan for falsifiers.
+
+Runtime's existing proposed
+[ADR-0099](https://github.com/agent-teams-ai/agent-runtime/blob/7960ced3c4bd3d7d367ea42e311045c677c01ba4/docs/decisions/0099-published-provider-allowance-window-observation.md)
+already defines an optional read-only provider-window observation, and
+proposed ADR-0094 covers actionable provider failure. Neither is a real
+reservation or accepted production contract. Compare shared-binding use,
+stale window and missing reported values; a reset instant is not permission
+to retry or proof of sufficient remaining allowance. Reuse the owning
+proposal if selected rather than creating another read API or poller.
+
+Risk if neglected: 7/10, medium confidence; source-level interface gap is
+observed, user-visible harm and the appropriate mechanism are unmeasured.
+Consumption Governance retains allowance authority; Run Orchestration owns
+business deadline/continuation; Runtime owns technical bounds and native
+provider materialization. No implementation or new gate is selected here.
+
 ## Acceptance criteria
 
 - bounded contexts have distinct language, ownership, lifecycle, and consistency

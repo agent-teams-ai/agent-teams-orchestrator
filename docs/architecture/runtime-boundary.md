@@ -208,16 +208,35 @@ Orchestration combines current runtime evidence with the promoted
 `RunPlanVersion` and `RunPolicySnapshot` to derive participant readiness, Run
 health, and continuation behavior.
 
-Applying a context manifest is not a provider-visible Work operation. AR exposes
-a capability-specific context-application result with stable idempotency and
-binding identity. A provider adapter that supports a no-turn or `noReply`
-mechanism uses it internally. Unexpected assistant or tool output during a
-declared no-turn application is a typed anomaly, not successful Work.
+Applying a context manifest is not a provider-visible Work operation. The
+accepted boundary requires a capability-specific context-application result
+with stable idempotency and binding identity. A qualified provider adapter uses
+its supported no-turn mechanism internally. Unexpected assistant or tool output
+during declared no-turn application is a typed anomaly, not successful Work.
+[ADR-0119](../decisions/0119-manual-after-turn-portable-continuation-design.md)
+records the missing application capability and pending implementation admission;
+this contract description does not assert that the current API implements it.
 
 Technical evidence carries the freshness and binding information required by the
 AR Published Language. The orchestrator never treats cached installation,
 authentication, model inventory, process liveness, or an old bootstrap response
 as current execution proof.
+
+Under [ADR-0073](../decisions/0073-separate-agent-context-bounded-context.md),
+native transcript reduction stays inside the selected execution backend. AR
+owns its qualified provider adapter, capability boundary and technical evidence;
+Orchestrator does not add a second native compaction loop. Agent Context retains
+semantic source selection, required contributions and provenance, while Run
+Orchestration retains activation. Lossless control state and current authority
+come from their owners, never from a lossy model summary alone.
+
+A native compaction observation is neither successful portable context
+application nor evidence that required facts survived or that a participant may
+resume. A missing signal stays unavailable or unknown under its owning contract.
+It is not a new authenticated Work request. Provider-specific clearing, cache,
+anchor and asynchronous replacement details remain below this boundary; the
+[context review](../research/shared-research-integration-plan.md#context-reduction-review-and-owner-mapping-2026-12-12)
+records candidate evidence without selecting a universal event or API shape.
 
 AR v1 never reuses one `ProviderHostInstance` across `RuntimeSession`
 identities. A backing provider service, machine, or process topology may still
