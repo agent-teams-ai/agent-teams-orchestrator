@@ -73,8 +73,10 @@ the same change as their source-derived rejecting fixtures and required-runner
 identities. Shared FMS rules own visibility, direct-parent assembly and one-level
 republication; a local parallel parser or alternate feature standard is not the
 implementation. The GM/CMS runtime transition remains proposed in ADR-0118.
-Its separately authorized compiler/tooling candidate is implemented with its own
-validation and still-pending managed admission; it does not activate nesting.
+The separately authorized compiler/tooling candidate follows the current
+[ordinary Docs validation route](repository-tooling.md#current-validation-limits).
+A future managed migration requires its separately qualified owner route; this
+tooling work does not activate nesting.
 
 ## Scope mapping
 
@@ -464,14 +466,14 @@ not require serializing its values through Protobuf.
 
 [ADR-0117](../decisions/0117-reconcile-mandatory-module-composition.md) reconciles
 mandatory use across applicable TypeScript package families with ADR-0113's
-unchanged exact Core/Assembly baseline and FMS v1.1 adoption. An independently
+FMS v1.1 adoption. ADR-0123 updates only the current artifact/CMS selection. An independently
 assembled SDK or integration capability is not exempt merely because it is not
 a business context. Pure contracts and helpers need no artificial module. The
 [foundation gate](implementation-readiness-gates.md#module-foundation-before-business-expansion)
 requires actual seam inventory, migration, source checks and bounded qualification
 before broad expansion. No new construct is activated by this reconciliation.
 
-ADR-0113 selects the exact `@get-modular/core` and `@get-modular/assembly` 0.5.0
+ADR-0123 selects the exact `@get-modular/core` and `@get-modular/assembly` 0.8.0
 pair for static composition. GM descriptors, `implement`, `input`, `group`,
 `entriesOf`, and `prepare({ modules })` belong to `composition/**` and composition
 tests. Domain, application, public contracts, and adapters expose ordinary

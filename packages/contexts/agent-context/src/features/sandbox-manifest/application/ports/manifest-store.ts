@@ -8,6 +8,13 @@ export interface ManifestAuthorization {
   ): Promise<void>;
 }
 export interface ManifestStore {
+  /** Return detached owner facts in the requested tenant/project, or undefined when absent. */
   read(context: ManifestRequestContext, name: string): Promise<ManifestFacts | undefined>;
+  /**
+   * Atomically register immutable facts and their one outbox intent. Repeating
+   * the same identity/facts is idempotent; changed facts produce CONFLICT.
+   * An uncertain commit produces UNAVAILABLE for same-identity reconciliation.
+   * Persistence transactions, entities and query APIs stay inside the adapter.
+   */
   seed(context: ManifestRequestContext, manifest: ManifestFacts): Promise<void>;
 }

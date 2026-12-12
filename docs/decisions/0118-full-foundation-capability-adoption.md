@@ -5,6 +5,7 @@ status: proposed
 owner: architecture/composition
 summary: Proposes the complete Get Modular and engineering foundation adoption transition with exact source artifacts and profile-specific qualification.
 related:
+  - ADR-0123
   - ADR-0113
   - ADR-0117
   - ADR-0096
@@ -28,11 +29,12 @@ scope; it must not reduce the foundation to Core/Assembly factories and postpone
 the remaining architectural boundaries. Unpublished source artifacts may be
 evaluated immediately.
 
-ADR-0113 currently pins Core/Assembly 0.5.0 and an older Consumer Module Standard.
+ADR-0113 originally pinned Core/Assembly 0.5.0 and an older Consumer Module Standard.
 ADR-0117 extends mandatory composition across applicable TypeScript families.
-Neither accepted body is rewritten by this proposal. The accepted Get Modular
-runtime pins, CMS profile and product activation evidence remain unchanged until
-their coherent adoption migration passes. The separately authorized compiler
+Neither accepted body is rewritten by this proposal. ADR-0123 now records the
+owner's 11 December approval of the current artifact/CMS selection before further
+implementation. This full capability proposal and product activation evidence
+retain their separate gates. The separately authorized compiler
 and repository-tooling candidate is described below. The owner's full-coverage direction is recorded
 in the current [composition plan](../architecture/composition-and-dependency-injection.md#full-foundation-implementation-plan);
 this proposed record specifies its next artifact and qualification transition.
@@ -53,7 +55,7 @@ cohesive helpers remain ordinary code. Domain/application layers use owned ports
 Get Modular declarations and carrier types remain in composition and tests.
 
 The adoption inventory covers Core, Assembly, Resources, Observation, Conformance,
-native Effect and the private lifecycle candidate. Every row names a real use or
+native Effect and the optional public lifecycle kernel. Every row names a real use or
 qualification profile, owner, exact artifact, positive/negative evidence and
 activation state. An incompatible or private surface cannot be omitted as
 "optional later" or imported as if it were a released API. Maximum useful
@@ -68,34 +70,62 @@ pending. Existing OD-041/042/043 and deployment acceptance floors remain intact.
 
 ### Reviewed candidate cohort
 
-The reviewed Get Modular source is
-[`50a7148387a3c01163b319da76052ba07e0dbd84`](https://github.com/agent-teams-ai/get-modular/tree/50a7148387a3c01163b319da76052ba07e0dbd84).
-Its complete `docs/architecture/common-assembly.md` SHA-256 is
-`ef5044eef1da7a01f3ca40323cd17d9f2597fc22b5abb905c7c77e5318b408d7`.
-Retain the organization FMS v1.1 identity and immutable digest from ADR-0113.
+The current review, dated 11 December 2026, uses Get Modular
+[`9ead0ae89e8907486f75cf55c8da532fbb235db3`](https://github.com/agent-teams-ai/get-modular/tree/9ead0ae89e8907486f75cf55c8da532fbb235db3).
+Its complete [Consumer Module Standard document](https://github.com/agent-teams-ai/get-modular/blob/9ead0ae89e8907486f75cf55c8da532fbb235db3/docs/architecture/common-assembly.md)
+is 88,337 bytes, Git blob `daa5695bc70bf257721595b936d96f0e9fa54d3c`, with SHA-256
+`c54d74ee921f892c0982c7551402e4dcc9b17b5ec10e0d8e5ea191b8756df7e3`.
+ADR-0123 accepts this bounded artifact/CMS selection without accepting this whole
+capability transition. Retain the organization FMS v1.1 identity and
+immutable digest from ADR-0113.
+
+The earlier review used source
+`50a7148387a3c01163b319da76052ba07e0dbd84` and complete-document SHA-256
+`ef5044eef1da7a01f3ca40323cd17d9f2597fc22b5abb905c7c77e5318b408d7`,
+with Resources `0.2.2`, Observation `0.2.1`, Conformance `0.5.2` and Effect
+adapter `0.1.1`. Earlier test and archive receipts remain bound to that cohort;
+this updated proposal does not relabel them as evidence for new package bytes.
 
 | Candidate | Intended adoption |
 | --- | --- |
 | Core 0.8.0 and Assembly 0.8.0 | Exact compatible pair; object/raw validation, typed descriptors, complete maps, entries/groups, explicit profiles, borrowed inputs and reusable templates |
-| Resources 0.2.2 | Ordinary cooperative ownership for acquired resources; Host retains control, original close and cleanup debt |
-| Observation 0.2.1 | Latest-state projections, snapshots, watch/load and owned subscriptions; never a durable command, audit or revocation channel |
-| Conformance 0.5.2 | Development-only module, contract, wiring and layout evidence; independent expectations remain consumer-owned |
-| Effect adapter 0.1.1 with Effect 4.1.4 | Real native asynchronous/resource profile; native construction, interruption, error and lifetime tests, not a Promise wrapper |
-| Lifecycle kernel 0.1.0 | Private source candidate reviewed through its actual shared lifecycle owner; no independent Orchestrator lifecycle engine or private deep import |
+| Resources 0.2.3 | Ordinary cooperative ownership for acquired resources; Host retains control, original close and cleanup debt |
+| Observation 0.2.2 | Latest-state projections, snapshots, watch/load and owned subscriptions; never a durable command, audit or revocation channel |
+| Conformance 0.5.3 | Development-only module, contract, wiring and layout evidence; independent expectations remain consumer-owned |
+| Effect adapter 0.1.2 with Effect 4.1.4 | Real native asynchronous/resource profile; native construction, interruption, error and lifetime tests, not a Promise wrapper |
+| Lifecycle kernel 0.1.0 | Public package admitted upstream by ADR-0045; evaluate only at an identified local generation/custody boundary. It is not added to Orchestrator or substituted for LMU/native ownership by this proposal |
 
-The six public Get Modular versions have release evidence at the review date;
-the lifecycle candidate is private. A source tree and a published archive sharing
-a version string are not assumed to have identical bytes. Before activation,
-record the actual archive integrity, source/build identity, public exports,
-resolved peer closure and one physical identity-bearing package copy per
-interacting Host/realm.
+All seven Get Modular packages above are available in the public registry at
+this checkpoint. Upstream [ADR-0045](https://github.com/agent-teams-ai/get-modular/blob/9ead0ae89e8907486f75cf55c8da532fbb235db3/docs/decisions/0045-admit-public-lifecycle-kernel-releases.md)
+supersedes the earlier kernel-private restriction while retaining G1, product
+adoption and physical-cleanup boundaries. The actual Orchestrator TEST cohort
+selects the six existing packages; no kernel runtime dependency is introduced.
+Observation `0.2.2` and Conformance `0.5.3` require the updated Resources peer
+`^0.2.3`; the native Effect peer stays exactly `4.1.4`.
 
-Engineering Foundation, FMS, Stack and Docs migrate as a coordinated owner
+The [current archive record](../../packages/contexts/agent-context/tests/qualification/sandbox-manifest/public-artifacts.json)
+binds actual downloaded tarballs, SHA-256 and registry SRI. Update the root
+catalog/lock, independent consumer manifest/lock and installed-identity assertions
+together. A source tree and a published archive sharing a version string are not
+assumed to have identical bytes. Before activation, record source/build identity,
+public exports, resolved peer closure and one physical identity-bearing package
+copy per interacting Host/realm, then qualify the actual installed consumer.
+
+Engineering Foundation, FMS, Stack and Docs follow their coordinated owner
 packet under the [tooling adoption plan](../architecture/repository-tooling.md#full-foundation-tooling-adoption).
-That packet resolves current old-compiler initialization, quality profile v1 to
-v5, actual source coverage and managed Docs compatibility. A package-only bump
-cannot satisfy it. The exact package/profile/lock tuple is completed from the
-qualified artifacts; this proposal does not invent that receipt.
+Earlier old-compiler and quality-profile migrations retain their completed
+source-bound evidence; they are not fresh implementation tasks. The current
+manifest/catalog/locks select the next tooling candidate, whose strict compiler
+closure, source coverage, authoring and repository checks still require its own
+results. A package-only bump cannot supply that qualification.
+
+The [11 December foundation reconciliation](../architecture/composition-and-dependency-injection.md#foundation-reconciliation--11-december-2026)
+owns the current F0–F9 status and bounded continuation estimates. The existing
+Manifest MikroORM adapter, GM TEST composition, nested controls and EF/LMU shared
+mechanisms are implemented. The production Manifest factory seam, current Target
+and disclosure authority, application/native-query cancellation and selected
+Host admission retain their real missing work. This proposal neither recreates
+those shared mechanisms nor marks the five broad business gates passed.
 
 ### Source artifacts and adoption
 
@@ -144,7 +174,9 @@ source-graph tooling candidate described in the
 Its required consumer checks and centrally admitted managed Docs transition
 remain separate completion conditions. This scoped instruction does not turn
 this whole proposed foundation ADR into accepted product/runtime adoption.
-Preserve all other accepted pins, old receipts and outstanding target gates.
+The owner's later ADR-0123 direction also selects current artifacts and requires
+replaceable persistence. Preserve historical receipts and outstanding target
+gates; neither scoped instruction accepts this entire proposed ADR.
 
 ### Activation and completion
 

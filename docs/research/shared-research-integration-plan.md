@@ -806,7 +806,8 @@ source reviews and this document are not executed E2E or live-model results.
 
 This is the handoff for owner review, not a new implementation program.
 Keep the accepted Foundation-first sequence and existing owners. The
-initial ten-pass risk matrix remains the single disposition list. Do not
+[updated risk matrix](#risk-by-risk-questions-evidence-and-disposition) remains
+the single disposition list. Do not
 create thirteen features or new issue trackers simply because it has
 thirteen rows.
 
@@ -1218,3 +1219,95 @@ matrix remains advisory; NH-01 now has stronger direct source evidence
 of scoped restrictions, NH-02/13 have existing proposed owner routes,
 and no current production incident or mandatory architecture change has
 been established.
+
+## Context reduction review and owner mapping (2026-12-12)
+
+This source review concerns [Agent Context Engineering](https://x.com/xiangnong111/status/2131323608366764503)
+by `@xiangnong111`, published 2026-12-11, read through its
+[public article copy](https://xitter.gq/xiangnong111/article/2131323608366764503).
+It is distinct from the 8 December native-harness article above. Its examples
+combine tool-result clearing, compaction, external notes and background context
+replacement. They motivate bounded checks; they do not establish Agent Teams
+performance, a universal reduction policy or another context service.
+
+Primary references checked on 12 December are the
+[context strategy cookbook](https://platform.claude.com/cookbook/tool-use-context-engineering-context-engineering-tools),
+[context editing reference](https://platform.claude.com/docs/en/build-with-claude/context-editing),
+[background session example](https://platform.claude.com/cookbook/misc-session-memory-compaction)
+and [prompt caching reference](https://platform.claude.com/docs/en/build-with-claude/prompt-caching).
+These are moving provider sources, not qualification of an installed tuple.
+The cookbook uses a synthetic research corpus; its examples cannot establish
+coding-task quality or our tenant, authorization and recovery guarantees.
+No model, cost or end-to-end campaign was executed for this review.
+
+### Current source reconciliation
+
+The 9 December paragraphs retain their dated inspected revisions and evidence.
+This follow-up read Orchestrator main `580678ddc06af6425db32c28881cb47e27eadffb`
+and Runtime main `fa88c15e58525f6e0043e24b9c279cc6ae287450` on 12 December.
+Later design acceptance and actual API delivery remain separate facts.
+
+| Inspected source | Established fact and remaining boundary |
+| --- | --- |
+| [Manifest API](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/580678ddc06af6425db32c28881cb47e27eadffb/packages/contexts/agent-context/src/features/sandbox-manifest/application/api.ts) and [feature](https://github.com/agent-teams-ai/agent-teams-orchestrator/blob/580678ddc06af6425db32c28881cb47e27eadffb/packages/contexts/agent-context/src/features/sandbox-manifest/README.md) | Immutable source-reference retrieval and Host seeding exist; `workSnapshotRef` is optional. This is not general prompt composition, context application or model-quality evidence. The bounded manifest metadata summary is not conversation compaction. |
+| Runtime [session API](https://github.com/agent-teams-ai/agent-runtime/blob/fa88c15e58525f6e0043e24b9c279cc6ae287450/packages/contexts/agent-execution/src/features/interactive-agent-session/contracts/interactive-session.ts) and [provider SPI](https://github.com/agent-teams-ai/agent-runtime/blob/fa88c15e58525f6e0043e24b9c279cc6ae287450/packages/contexts/agent-execution/src/features/interactive-agent-session/application/ports/outbound/interactive-provider-driver.ts) | Neither inspected surface exposes separate no-turn context application. The API event union has no native compaction observation. Provider capabilities and technical design records do not imply those missing public capabilities are implemented. |
+| [ADR-0073](../decisions/0073-separate-agent-context-bounded-context.md), [ADR-0119](../decisions/0119-manual-after-turn-portable-continuation-design.md) and [readiness gates](../architecture/implementation-readiness-gates.md) | Ownership and bounded portable continuation design are accepted. Required Work coverage and actual application evidence still need their owning implementation admission. The five broader gates remain in review. |
+| [OD-033](../open-decisions/OD-033-ooda-convergence-and-context-activation.md) and [OD-053](../open-decisions/OD-053-agent-working-memory.md) | Context activation details and reusable working memory remain open. Their existing source, revision, trust and recovery constraints already address important risks raised by the article. |
+
+### Mechanism, owner and useful counterexample
+
+The accepted [Runtime boundary](../architecture/runtime-boundary.md#readiness-and-context-application)
+keeps native transcript reduction in the selected execution backend. Runtime
+owns the qualified adapter and technical evidence, Agent Context owns semantic
+selection and provenance, and Run Orchestration owns activation. This is a
+clarification of existing owners, not admission of a universal compactor.
+
+| Mechanism | Existing owner and bounded evidence question |
+| --- | --- |
+| Sticky clearing of old tool results | Native provider implementation through Runtime qualification. Preserve the selected protocol's call/result identities and pending/parallel results; test repeated requests, large final parallel batches and newly completed results. Count actual reduction without breaking pairing. A generic last-N rule is not selected. |
+| Compaction anchor and required facts | Native serialization stays provider-specific; Agent Context retains authoritative source references and required coverage. Test repeated compaction plus resume with user corrections and unresolved Work. A verbatim anchor or plausible summary cannot replace source revisions, approvals or delivery state. |
+| Trigger and bounded reduction | Runtime qualifies counting and native policy exposed by the selected backend; Agent Context owns required versus optional semantic content. Test the active context, reserved output and a reduction that saves no space. Avoid repeated compaction of the same basis; overflow or failed reduction needs an explicit outcome. No universal threshold or retry count follows. |
+| External notes and pre-compaction save | OD-053 owns memory admission; AR materializes bytes. An active-Run local candidate does not authorize canonical sync-back before proven stop. Test partial write, lost acknowledgement, newer revision and deletion before save; a model's confirmation cannot advance the durable source cursor. |
+| Background replacement | Native provider mechanics and the existing Run/Context revision boundaries. Test stale completion, cancellation, a newer correction and a growing tail not covered by the summary. Preserve exact basis and eligible tail at replacement; single-flight scheduling alone cannot establish freshness or authority. |
+
+The article's implementation sketches and cookbook thresholds are examples,
+not cross-provider contracts. The background example's positional offsets
+depend on its message layout; copy neither its arithmetic nor a summary prompt
+as a universal algorithm. Preserve enough real source evidence to diagnose
+loss, subject to the owning privacy and retention rules. Retained audit history
+does not imply reinserting that history into every model request.
+
+Prompt caching changes processing and billing for a matching prefix; it does
+not make those tokens disappear from the model's context window. Under the
+provider's documented semantics, fresh input, cache writes and cache reads may
+be reported separately. Inspect that tuple before counting context pressure or
+spend, and do not double-count it. Compare cold and warm execution separately;
+no savings percentage from a cookbook becomes our budget or product claim.
+
+### Bounded follow-through and evidence
+
+For the first admitted consumer, extend the relevant owner fixtures for pairing,
+required facts, stale replacement, tail preservation and unknown outcomes. Then,
+only with an authorized exact model/profile and resources, compare unchanged
+native behavior with one optional reduction intervention on held-out tasks.
+Separate structural correctness from actual recall and task completion; record
+latency, repeated retrieval, input/cache/output usage and failed attempts. A
+smaller prompt is not sufficient evidence of a better agent. This refines
+NH-04/06/12 and the existing evaluation route without a new CI or release gate.
+
+The owner-requested documentation increment uses this research record,
+`architecture.runtime-boundary`, OD-033 and OD-053, with one writer per file.
+Its prerequisites are the inspected sources and accepted decisions above;
+its result is a coherent handoff to the existing Runtime and Orchestrator owners.
+It changes no production API, dependency, provider profile or implementation
+admission. P = 0 production LOC; T = 0 test LOC; about 120-200 documentation
+lines and less than one engineer-day, excluding queue time. Confidence 9/10,
+expected documentation reliability 9/10 and complexity 3/10 are scoped planning
+judgments, not execution or model-performance measurements.
+
+Review checks ownership and immutable history, then stale/unknown/loss cases,
+then references and admission claims. Validation uses the installed Docs
+Protocol discovery/context route, `docs:impact`, `docs:check`,
+`docs:protocol:check`, changed/fast/full repository checks and required exact-head
+CI. Actual results belong to the PR's revision-bound evidence. Rollback is the
+documentation diff only; no runtime state, data or frozen ADR is rewritten.

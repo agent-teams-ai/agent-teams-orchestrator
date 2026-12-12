@@ -333,6 +333,23 @@ count cannot prove successful recall or necessary context. This supports
 testing the reusable memory library and product context boundaries without
 requiring the provider transcript to become a second authoritative store.
 
+### A pre-compaction save is not completed memory persistence (2026-12-12)
+
+The [context review](../research/shared-research-integration-plan.md#context-reduction-review-and-owner-mapping-2026-12-12)
+includes an agent-written memory save before reduction. Such a save during an
+active Run can produce a local candidate only within the selected profile; it
+does not admit canonical sync-back before the proven-stop boundary under this
+open decision. A later memory owner still checks scope, source generation,
+expected revision, deletion and current authority. A successful file write,
+model acknowledgement or compaction completion is not that owner's commit.
+
+Keep failed, cancelled, partial and unknown save outcomes visible, and preserve
+their original attempt identity for bounded reconciliation. Do not advance a
+processed-source cursor on an attempted save or infer that unsaved facts remain
+recoverable after reduction. The candidate never becomes an instruction,
+approval, Work completion or cross-Project grant. No memory store, extraction
+default or active-Run publication contract is selected by this research.
+
 ## Resolution
 
 Open. When resolved, set `status: resolved`, add `resolved_by: ADR-NNNN`, and

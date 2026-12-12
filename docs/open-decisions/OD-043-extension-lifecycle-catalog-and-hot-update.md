@@ -883,8 +883,8 @@ Keep the following choices separate:
 - logical authority revocation, registered cleanup and observed physical exit;
 - reverting new-work selection and reconciling an uncertain external effect.
 
-The static GM/FMS choice is accepted under ADR-0113 and ADR-0117, with the
-current Core/Assembly 0.5.0 baseline and local foundation gate. It does not
+The static GM/FMS choice is accepted under ADR-0113 and ADR-0117. ADR-0123 selects
+the current Core/Assembly 0.8.0 artifacts while retaining the local foundation gate. It does not
 select a dynamic Host, release or adopt a private lifecycle-kernel candidate, or satisfy
 [OD-041](OD-041-shared-extension-foundation-and-artifact-distribution.md).
 The stricter product requirement for two independent integrations and its

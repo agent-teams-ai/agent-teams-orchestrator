@@ -19,36 +19,36 @@
   },
   {
     "package": "@get-modular/resources",
-    "archiveSha256": "1851b36614f4a7f7ff896dba25754e6b5b053db725bb58f6f68c1173c6041707",
+    "archiveSha256": "c9cad3a6f2d20074f5dbbb412529552f3e12547f17f8196c1b2a57f6698d5fb4",
     "selectedMembers": {
-      "package/package.json": "23e26f650af54d8eed37132ff5a3259fb17093eaf55afe01ac94102129cedb7f",
+      "package/package.json": "8c27cec3a9c8e94ba3d04caddad49ec6d56fe96ddf8878f2aac8a809472b8ce8",
       "package/dist/index.js": "b7f636c0944add3e5926e0eda6c48e2847a09bf460e879fc59a45ab6b31010bb",
       "package/dist/index.d.ts": "73b2e6eb35dcdf88cb040715495b8160a96f099a03b6c096d4b25a5b37141afa"
     }
   },
   {
     "package": "@get-modular/observation",
-    "archiveSha256": "b3da996eef13034b3f814f17da078749091d6baf5a87bc8756aa9e7333306837",
+    "archiveSha256": "03f7056e7c90ab7c750f70124b059a13dc9c28a4b9d9d50433c3fa925c5ff30a",
     "selectedMembers": {
-      "package/package.json": "41f4d8627449fa9bdf3019d4344b1e8eebd923387d1affab3186145a5b307a10",
+      "package/package.json": "78f2d553f60bdbbf2b992503f838daf73a3765256ff1dbf4c3645841e5fc4238",
       "package/dist/index.js": "41ed0de3425e2d60afbf8a6bdca3570b0471e01e2b178b53040afed3ee45b8c6",
       "package/dist/index.d.ts": "361fc5b4b73384358acd32ab4c9e31e1120de9c70194710092f89bda1f270ca6"
     }
   },
   {
     "package": "@get-modular/conformance",
-    "archiveSha256": "5203f6b71083e536fb24fea53fd09289b7a5243800599146d712fbfe30c5e608",
+    "archiveSha256": "2cb1eb7536c0ec561ee9151a3eebc386aa0e769084936e134fd7ec5017ed9cda",
     "selectedMembers": {
-      "package/package.json": "57b2b88218ca7b3f5cae9dbb8371d5155adfcdec994ec46123e8b764608ec040",
+      "package/package.json": "23c101ac9991122f53b80a6590c87a0930b72674ce462017d14e0cac9ec4f586",
       "package/dist/index.js": "458ed4134f1bc663cc36a6a772e1c820fedfad363797c2ad29f07cded52c2891",
       "package/dist/index.d.ts": "e7ba8d9a3973ab59cba2c376c03da5247f7f23c5b75627c2f92e234c5491223c"
     }
   },
   {
     "package": "@get-modular/effect",
-    "archiveSha256": "42b6950b41230686335f1ae072a2d3326a03c4e10235460415d794984c05e29e",
+    "archiveSha256": "f161d47e6c60bba2e58c8bc0e6ae1956588cf24dba59781b6c06acfb424501bc",
     "selectedMembers": {
-      "package/package.json": "ab200a437fc40f4769779c56fb948fff8225928b0af20caeba26f18d7f81dcd3",
+      "package/package.json": "e54a5d3ac1b9f9f0a4c453f8a51c38bf018a2e1f339ed0277e7abb7e80f35384",
       "package/dist/index.js": "163fbccafb6795c3ea1db781fbdf5dafaf9b4db67b102d0a9e2c158a3fdae1fb",
       "package/dist/index.d.ts": "a0c631afe30fb6d9d14c3624eb2ad2313ab977dedc14958752b4e09f77f39995"
     }

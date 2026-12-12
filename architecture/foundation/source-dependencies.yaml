@@ -359,6 +359,7 @@ boundaries:
         - "@agent-teams/engineering-foundation"
         - "@agent-teams/feature-module-standard"
         - ajv
+        - node-or-bun
         - oxc-parser
         - yaml
       builtins:

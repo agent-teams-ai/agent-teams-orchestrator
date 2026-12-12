@@ -367,6 +367,37 @@ with unavailable data, and retain freshness, stop and effect safeguards.
 This remains an open design question; no general no-turn mechanism or
 new gate is selected.
 
+### Context reduction and delayed publication (2026-12-12)
+
+The [context review](../research/shared-research-integration-plan.md#context-reduction-review-and-owner-mapping-2026-12-12)
+refines NH-04/06/12 within the existing owner split. The reminder comparison
+above concerns the legacy delivery path. It does not replace
+[ADR-0119](../decisions/0119-manual-after-turn-portable-continuation-design.md)'s
+separate-application contract: an inline-only target remains unsupported for
+that selected portable continuation profile. A proposed next-turn contribution
+needs its own qualified capability and cannot claim context was already applied.
+
+For the eventual admitted asynchronous path, test a frozen source basis against
+a newer user correction, stop, authority revision and runtime generation. A
+late summary must neither discard the remaining tail nor overwrite a newer
+published basis. Bounded single-flight work alone does not prove freshness.
+The owning receiver validates replacement eligibility and preserves the
+required context and control state; the selected backend owns native mechanics
+through the qualified Runtime adapter. Recheck target fit at the applicable
+publication/action boundary using the summary, eligible tail, new input,
+current tool definitions and reserved output. A fitting frozen snapshot does
+not prove the final request fits.
+Unknown, failed or insufficient reduction needs a bounded outcome rather than
+unlimited retries or a fabricated ready observation. These are refinements of
+the existing concurrency and activation questions, not a new coordinator.
+
+Keep provider observation, technical replacement, semantic required-content
+coverage and actual task quality separate. Use structural fixtures to reject
+stale publication or lost tail, and matched real-model comparisons to assess
+useful recall and task completion. Record both under the existing
+qualification owners when that consumer is admitted, without creating a new
+CI service or changing the five broader readiness gates.
+
 ## Decisions still open
 
 1. Exact aggregate and process boundary for Run-owned context activation.

@@ -18,20 +18,20 @@ importers:
         specifier: 0.8.0
         version: 0.8.0
       '@get-modular/conformance':
-        specifier: 0.5.2
-        version: 0.5.2(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(@get-modular/resources@0.2.2)
+        specifier: 0.5.3
+        version: 0.5.3(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(@get-modular/resources@0.2.3)
       '@get-modular/core':
         specifier: 0.8.0
         version: 0.8.0
       '@get-modular/effect':
-        specifier: 0.1.1
-        version: 0.1.1(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(effect@4.1.4)
+        specifier: 0.1.2
+        version: 0.1.2(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(effect@4.1.4)
       '@get-modular/observation':
-        specifier: 0.2.1
-        version: 0.2.1(@get-modular/resources@0.2.2)
-      '@get-modular/resources':
         specifier: 0.2.2
-        version: 0.2.2
+        version: 0.2.2(@get-modular/resources@0.2.3)
+      '@get-modular/resources':
+        specifier: 0.2.3
+        version: 0.2.3
       '@mikro-orm/core':
         specifier: 7.2.13
         version: 7.2.13(patch_hash=8490c7095f473a77897f0b66c74de59a015136781045b3665a851a3ecb7db58e)
@@ -55,7 +55,7 @@ importers:
 packages:
 
   '@agent-teams/agent-context@file:artifacts/agent-context.tgz':
-    resolution: {integrity: sha512-3T4/PU4JeoU8OrddvRcUh0R9wL6gkD3mhdQDnWEAGLid75qk93A9xdEwzfVdhUlT/mjCxor4TkMhEel78ZcQmQ==, tarball: file:artifacts/agent-context.tgz}
+    resolution: {integrity: sha512-1peBhUj6BbrdybNcEpnwgmO5221qVxymYVMIODmXUfgoS7VlImFHRyCZc5S8wp50J2ATggRh/sMsvSqh4XRUEQ==, tarball: file:artifacts/agent-context.tgz}
     version: 0.0.0
     engines: {node: '>=24.21.0 <25 || >=26.0.0 <27'}
 
@@ -71,34 +71,34 @@ packages:
     resolution: {integrity: sha512-UJjGxv+sXY6BzKXm+ffGAFC9gBK1CehDKQwz24LeLthUdhKT6WkZCjRPj8/Gr8XbFVx83pxdhxNtAXAdN/G5DQ==}
     engines: {node: '>=24.18.0 <25 || >=26.10.0 <27'}
 
-  '@get-modular/conformance@0.5.2':
-    resolution: {integrity: sha512-phBRU1FLri+nd/mkrity16d20el7doKA9oO8aomcGQcJnhdVkygcBOdNdlPB1BFLkAphONJSu2tCuzZkXsKN4Q==}
+  '@get-modular/conformance@0.5.3':
+    resolution: {integrity: sha512-jY4PesoXSNjQcMUkAIsVWArYzwEEujBV/5P3RHcmTvaKhnxb3O+joFZNJ4j1Opmh2yrdL1mnPnHLgAYYMhUwjA==}
     engines: {node: '>=24.18.0 <25 || >=26.10.0 <27'}
     peerDependencies:
       '@get-modular/assembly': ^0.8.0
       '@get-modular/core': ^0.8.0
-      '@get-modular/resources': ^0.2.2
+      '@get-modular/resources': ^0.2.3
 
   '@get-modular/core@0.8.0':
     resolution: {integrity: sha512-c2zLxvmvSAZPtHXbURkT4LNydqVY2YGRbcoF58hc2tvNe/JzH/6cVZbpO3XEQZXJ2z4W3eBPK9vpN8U9wmXMMQ==}
     engines: {node: '>=24.18.0 <25 || >=26.10.0 <27'}
 
-  '@get-modular/effect@0.1.1':
-    resolution: {integrity: sha512-4aXowsB0rhJXS3xnDzbdUdvC7gnKK0vuK1/ItVmaDkI3N/9ybZnSDbJpTDjixd0a7tnuACCKSBNHaw8zNtRxjQ==}
+  '@get-modular/effect@0.1.2':
+    resolution: {integrity: sha512-Pa2XGLrwbP+qNq/5xfOqS4m2j9fP1j37GmprNC9fWJXzrq26iv93ZzvQ780XupeHS52eMw5Qgo5qAQ+BLRsOAw==}
     engines: {node: '>=24.18.0 <25 || >=26.10.0 <27'}
     peerDependencies:
       '@get-modular/assembly': ^0.8.0
       '@get-modular/core': ^0.8.0
       effect: 4.1.4
 
-  '@get-modular/observation@0.2.1':
-    resolution: {integrity: sha512-84zVj+ZMLHZZIw6a3CJhgKlDKZygcBxwVTlmXk8NT9OyOPP3HRqNMva0S3rmVhTH6sCA8wV6+AoxX10RFXVVRw==}
+  '@get-modular/observation@0.2.2':
+    resolution: {integrity: sha512-Ls2/TxRBJ+q4QKXH/V+gkednuSM/KF6UL3gCEzHcT8pmjIK9m6NoEoLDYzit1GW8OPAWR6hTtoox0WShW8qzww==}
     engines: {node: '>=24.18.0 <25 || >=26.10.0 <27'}
     peerDependencies:
-      '@get-modular/resources': ^0.2.2
+      '@get-modular/resources': ^0.2.3
 
-  '@get-modular/resources@0.2.2':
-    resolution: {integrity: sha512-gqBT2h3hz33hpKxuP21kqoP+JgMpAp735nWFqnNgCkkCxwtTE3rZdGzS2a5Oxlj0loo9t3R+2J0cODQ4ZX7D7w==}
+  '@get-modular/resources@0.2.3':
+    resolution: {integrity: sha512-+xIC7t81AsDIzWQRcP1qLplnJE0BmGou+6y2LkHJoDyu5lrwbDNKQyCMLC5OALfxbotJp0hdp1oN3OA5ocftZw==}
     engines: {node: '>=24.18.0 <25 || >=26.10.0 <27'}
 
   '@mikro-orm/core@7.2.13':
@@ -237,25 +237,25 @@ snapshots:
     dependencies:
       '@get-modular/core': 0.8.0
 
-  '@get-modular/conformance@0.5.2(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(@get-modular/resources@0.2.2)':
+  '@get-modular/conformance@0.5.3(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(@get-modular/resources@0.2.3)':
     dependencies:
       '@get-modular/assembly': 0.8.0
       '@get-modular/core': 0.8.0
-      '@get-modular/resources': 0.2.2
+      '@get-modular/resources': 0.2.3
 
   '@get-modular/core@0.8.0': {}
 
-  '@get-modular/effect@0.1.1(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(effect@4.1.4)':
+  '@get-modular/effect@0.1.2(@get-modular/assembly@0.8.0)(@get-modular/core@0.8.0)(effect@4.1.4)':
     dependencies:
       '@get-modular/assembly': 0.8.0
       '@get-modular/core': 0.8.0
       effect: 4.1.4
 
-  '@get-modular/observation@0.2.1(@get-modular/resources@0.2.2)':
+  '@get-modular/observation@0.2.2(@get-modular/resources@0.2.3)':
     dependencies:
-      '@get-modular/resources': 0.2.2
+      '@get-modular/resources': 0.2.3
 
-  '@get-modular/resources@0.2.2': {}
+  '@get-modular/resources@0.2.3': {}
 
   '@mikro-orm/core@7.2.13(patch_hash=8490c7095f473a77897f0b66c74de59a015136781045b3665a851a3ecb7db58e)': {}
 
