@@ -233,8 +233,8 @@ test("pins current direct roots while package release-age waiting stays disabled
   const roots = {
     "@agent-teams/docs-protocol": "0.7.3",
     "@agent-teams/docs-protocol-agent-teams": "0.11.2",
-    "@agent-teams/engineering-foundation": "4.3.2",
-    "@agent-teams/feature-module-standard": "0.4.15",
+    "@agent-teams/engineering-foundation": "4.3.3",
+    "@agent-teams/feature-module-standard": "0.4.16",
   };
   assert.deepEqual(
     Object.fromEntries(

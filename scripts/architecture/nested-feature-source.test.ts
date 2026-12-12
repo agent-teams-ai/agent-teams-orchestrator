@@ -65,7 +65,7 @@ async function installedCohort(): Promise<string> {
   );
   const fms: unknown = JSON.parse(await readFile(fmsManifest, "utf8"));
   assert.ok(fms !== null && typeof fms === "object" && "version" in fms);
-  assert.equal(fms.version, "0.4.15");
+  assert.equal(fms.version, "0.4.16");
   assert.equal(
     await realpath(
       createRequire(fmsManifest).resolve("@agent-teams/engineering-foundation/package.json"),
