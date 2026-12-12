@@ -137,23 +137,28 @@ rejected by CI.
 The published Engineering Foundation, Stack Toolchain and FMS selections are
 exact root development dependencies in [`package.json`](../../package.json).
 
-The 11 December 2026 foundation refresh selects the following published tuple.
+The current published tuple follows the 11 December 2026 foundation refresh
+and the 12 December 2026 Foundation/FMS patch adoption.
 The manifest and native lockfile remain authoritative for installed versions;
 the older planning and managed-recovery records below retain their original
 bindings.
 
 | Development capability | Previous selection | Selected version | Adoption consequence |
 | --- | --- | --- | --- |
-| Engineering Foundation | `4.2.2` | `4.3.2` | Retain the public runner, source coverage, registry lifecycle and existing mandatory gates |
-| Feature Module Standard implementation | `0.4.11` | `0.4.15` | Preserve the accepted v1.1 authority and current projection; a package update does not admit new production constructs |
+| Engineering Foundation | `4.3.2` | `4.3.3` | Retain the public runner, source coverage, registry lifecycle and existing mandatory gates |
+| Feature Module Standard implementation | `0.4.15` | `0.4.16` | Preserve the accepted v1.1 authority and current projection; a package update does not admit new production constructs |
 | Stack Toolchain | `0.3.1` | `0.6.0` | Preserve the existing TS `7.0.2` and typed lint configuration; new Effect and test-integrity presets require separate explicit adoption |
 | Docs Protocol | `0.7.1` | `0.7.3` | Use the latest ordinary authoring package; qualify its complete producer contract through the Central successor route |
 | Agent Teams Docs adapter | `0.11.0` | `0.11.2` | Match the ordinary Docs package without rewriting managed recovery fixtures |
 | Finite process execution | Transitive dependency only | `node-or-bun@0.3.0` | Direct development dependency for the maintained source-boundary qualifier; retain bounded output, timeout and cleanup outcomes |
 
-Foundation and FMS were published from
+The selected Foundation `4.3.3` and FMS `0.4.16` were published from
+[`c7253c80`](https://github.com/agent-teams-ai/engineering-foundation/tree/c7253c803529f57aef94c259cdbcaefd75fe1b79)
+through [Release 48923000124, attempt 1](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48923000124/attempts/1).
+The preceding 11 December tuple, Foundation `4.3.2` / FMS `0.4.15`, was published from
 [`28b149fd`](https://github.com/agent-teams-ai/engineering-foundation/tree/28b149fd6bc763b2ca83407328e69075704ecefb)
 through [Release 48833164725](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48833164725).
+Its evidence stays bound to that earlier tuple.
 Stack was published from
 [`839ac1be`](https://github.com/agent-teams-ai/engineering-foundation/tree/839ac1be3839717a6068de5cdda58fdad91ca0a9)
 through [Release 48425884095](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48425884095).

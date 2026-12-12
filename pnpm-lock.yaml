@@ -189,11 +189,11 @@ importers:
         specifier: 0.11.2
         version: 0.11.2
       '@agent-teams/engineering-foundation':
-        specifier: 4.3.2
-        version: 4.3.2
+        specifier: 4.3.3
+        version: 4.3.3
       '@agent-teams/feature-module-standard':
-        specifier: 0.4.15
-        version: 0.4.15(@agent-teams/engineering-foundation@4.3.2)
+        specifier: 0.4.16
+        version: 0.4.16(@agent-teams/engineering-foundation@4.3.3)
       '@dbos-inc/dbos-sdk':
         specifier: 'catalog:'
         version: 5.3.0
@@ -428,13 +428,13 @@ packages:
     resolution: {integrity: sha512-GwwoWOwBD61qi0mnyCNGUxSmx+iaH8iA9C0UirnoUm8M2XoIWbJL6MoLQ8ZRXnFcN46gI64bandjLLGnDDTuqg==}
     engines: {node: ^24.18.0 || ^26.0.0, pnpm: '>=11.17.0 <12'}
 
-  '@agent-teams/engineering-foundation@4.3.2':
-    resolution: {integrity: sha512-Zs+0NB0J+J/Tt+n6hfF71SwmqUqq/2yDKzZuLnZuiP7lvc4BgfBW7iq+tF4RglZGUjU5NMkwZOoALIkqFGrODg==}
+  '@agent-teams/engineering-foundation@4.3.3':
+    resolution: {integrity: sha512-ZA5kMmw6ZrZqpb1Twe6fsO1fMKdlQKq4x3en/+SK5KCej/ZXDGVuZGETuS/IyvxWTOvJAunV/ECiCdkMsH8izg==}
     engines: {node: ^24.18.0 || ^26.0.0, pnpm: '>=11.17.0 <12'}
     hasBin: true
 
-  '@agent-teams/feature-module-standard@0.4.15':
-    resolution: {integrity: sha512-lR/Ll/2xottN/J/69Wz32Q4YYuOqk6x8HSlmj+fqm20XPokTXEyQyX491PuOvWd2bBax80QXEWzXzQ8Go2EODw==}
+  '@agent-teams/feature-module-standard@0.4.16':
+    resolution: {integrity: sha512-Q1uOd8by4AqOAmNtUfx/5B/3d4whluSVyjeoLEnPvRS4Mj8ijugEX26eNH5Bv8ofQNT8EXYWOzAttTMtiiOv0Q==}
     engines: {node: ^24.18.0 || ^26.0.0, pnpm: '>=11.17.0 <12'}
     peerDependencies:
       '@agent-teams/engineering-foundation': ^1.8.0 || ^2.0.0 || ^3.0.0 || ^4.0.0
@@ -5359,7 +5359,7 @@ snapshots:
       ajv: 8.20.0
       yaml: 2.9.0
 
-  '@agent-teams/engineering-foundation@4.3.2':
+  '@agent-teams/engineering-foundation@4.3.3':
     dependencies:
       '@agent-teams/document-authoring': 0.3.10
       '@agent-teams/repository-mutation': 0.5.2
@@ -5375,9 +5375,9 @@ snapshots:
       typescript: 7.0.2
       yaml: 2.9.0
 
-  '@agent-teams/feature-module-standard@0.4.15(@agent-teams/engineering-foundation@4.3.2)':
+  '@agent-teams/feature-module-standard@0.4.16(@agent-teams/engineering-foundation@4.3.3)':
     optionalDependencies:
-      '@agent-teams/engineering-foundation': 4.3.2
+      '@agent-teams/engineering-foundation': 4.3.3
 
   '@agent-teams/repository-mutation@0.5.2': {}
 
