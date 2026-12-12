@@ -316,6 +316,57 @@ mapping, shadow manifest generation, comparison evidence, session pinning,
 read-only canaries, guarded action canaries, rollback, and a corpus proving that
 required commitments survive compaction and resume.
 
+## Open research: calibration of orchestration work (2026-12-09)
+
+See the [harness review](../research/shared-research-integration-plan.md#native-harness-calibration-review-2026-12-09). Risk 7/10 if implemented incorrectly;
+medium confidence in the risk, no observed production regression. OODA here
+is a cross-owner collaboration model, not a second inference loop. The
+existing no-op, coalescing, bounded fan-out, fairness, durable identity and
+required activation/resume evidence are positive contrary evidence.
+
+Investigate whether ordinary native model steps, reads or tool calls can
+continue within the selected grant/profile without a fresh external
+orientation, manifest rebuild, LLM triage or product Run transition. Compare
+one authorized agent on a stable task against the full selected composition.
+Do not bypass any required authorization, revocation, deletion, source-gap,
+freshness, effect or activation check; the comparison changes only optional
+cognitive orchestration and redundant work. A native action needing an
+owner-command remains on its qualified boundary.
+
+Suggested counterexamples: a burst of semantically unchanged events while
+an agent is working, a meaningful correction during a long turn, revoked
+authority during a queued wake, a duplicate result, and an uncertain write.
+Measure model calls, context bytes, wake/admission latency, durable writes,
+useful completions and safety-control progress. A faster run that misses a
+required wake or admits a stale effect is not a valid optimization.
+
+Check whether a native long-running objective can supply useful progress
+without a new scheduling owner; an agent-authored progress/problem report is
+advisory, not a terminal decision. Consider a bounded existing result or
+diagnostic surface for reporting blockers and environmental failures rather
+than automatically spawning another reviewer or retrying indefinitely.
+
+This is a research annotation for the existing activation/SLI decision,
+not an authorization for a new fast-path service, polling agent, queue,
+global OODA coordinator or weakened safety profile.
+
+Further review: measure source-to-wake and cognitive overhead separately
+from durable-control costs, and inspect actual prompt/profile contributions
+before claiming repeated native context work. Preserve the required
+progressive retrieval spine of OD-028. Test both stable no-op bursts and a
+real revocation/changed objective; neither a no-op cache nor a model report
+may suppress necessary safety work. See the ten-pass review and OD-052/053.
+
+The [legacy delivery trace](../research/shared-research-integration-plan.md#instruction-delivery-compaction-and-process-compliance)
+confirms a separate post-compaction reminder turn in the inspected Desktop
+path. Its cost is not yet measured. Compare preserving required context
+through the existing native capability or the next eligible turn, when
+qualified, against that bounded reminder. A provider context update is
+not a new authenticated Work request. Reconcile a valid empty roster
+with unavailable data, and retain freshness, stop and effect safeguards.
+This remains an open design question; no general no-turn mechanism or
+new gate is selected.
+
 ## Decisions still open
 
 1. Exact aggregate and process boundary for Run-owned context activation.

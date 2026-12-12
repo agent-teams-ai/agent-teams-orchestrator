@@ -440,6 +440,47 @@ The pinned Letta broadcast tool selects recipients by agent tags across the
 whole organization, ignoring projects
 ([LT-8 source audit](https://github.com/agent-teams-ai/engineering-research/blob/f54ad6de3e77cf6b507af53e3b54cbd13f82a385/docs/competitors/letta-capability-audit-2026-12-05.md#letta-lt-8)).
 
+## Open research: adaptive delivery and coordination (2026-12-09)
+
+The [harness review](../research/shared-research-integration-plan.md#native-harness-calibration-review-2026-12-09) identifies two separate questions.
+
+First, an important authorized correction during an active turn may arrive
+too late if every message is serialized until the next turn. ADR-0091 in
+Runtime deliberately defines sequential input handoff and independent
+interaction replies; the current interactive SPI does not declare steering.
+That is a scoped contract limit, not proof all providers lack steering or
+that sequential handoff is defective. Compare native steering where qualified,
+safe-point delivery, and durable next-turn delivery with explicit user-visible
+state. Preserve sender and principal provenance, scope, stable input identity,
+current receiver authority, generation fencing and tool/result attribution.
+Do not equate a provider acknowledgement with model consumption or cancel
+in-flight effects merely to deliver a note. Risk 7/10 for interactive use,
+medium confidence about impact until measured.
+
+Further provider review: distinguish Codex turn-bound steering, ACP versioned
+insertion/queue semantics and provider-native continuation. A new prompt may
+be a new operation rather than a steer; never substitute one after an
+ambiguous result. Record delivery/consumption uncertainty, stop and pending
+approval independently. Include late delivery after user stop and a
+correction arriving during a long-running tool. See the ten-pass review.
+
+The [interactive coding session study](https://arxiv.org/abs/2606.29957)
+motivates measuring useful corrections and unnecessary human interventions,
+not merely final task success or message count. It does not qualify
+mid-turn support. See the [matched comparison note](../research/shared-research-integration-plan.md#matched-comparisons-and-interactive-work)
+for proposed paired scenarios with changed requirements, a stop and an
+authorized continuation. Preserve all existing scope and delivery evidence.
+
+Second, optional peer coordination, shared project artifacts and native
+technical children should not automatically become canonical Work, Run or
+Team records. Compare ordinary peer messages, agent-selected delegation and
+user-defined structured teams; preserve explicit product effects and the
+current authorization and occupancy decisions. General scratch tools can be
+useful without giving an agent unrestricted access to canonical product SQL.
+Check overlap with existing Workspace and Memory owners first. Risk 6/10,
+low-to-medium confidence: no observed mandatory delegation or over-narrow
+production tool set. These questions add no new delivery API, role or gate.
+
 ## Resolution
 
 Open for tactical decisions. ADR-0068 resolves the strategic context split.
