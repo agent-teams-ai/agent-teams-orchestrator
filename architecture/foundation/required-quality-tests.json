@@ -2,21 +2,21 @@
   "schemaVersion": 1,
   "required": [
     {
-      "file": "scripts/architecture/source-dependencies-v3.test.mjs",
+      "file": "scripts/architecture/source-dependencies-v3.test.ts",
       "names": [
         "live source policy is schema v3 with root package and workspace package roots"
       ],
       "kind": "test"
     },
     {
-      "file": "scripts/architecture/source-dependencies-v3.test.mjs",
+      "file": "scripts/architecture/source-dependencies-v3.test.ts",
       "names": [
         "oxlint counterexample fixtures are classified as fixture.lint"
       ],
       "kind": "test"
     },
     {
-      "file": "scripts/architecture/source-dependencies-v3.test.mjs",
+      "file": "scripts/architecture/source-dependencies-v3.test.ts",
       "names": [
         "source v3 rejects includeRootPackage as an unknown public field"
       ],
@@ -149,7 +149,7 @@
       "kind": "test"
     },
     {
-      "file": "scripts/architecture/source-dependencies-v3.test.mjs",
+      "file": "scripts/architecture/source-dependencies-v3.test.ts",
       "names": [
         "source v3 rejects missing declared roots and unowned governed dist source"
       ],
@@ -208,6 +208,13 @@
       "file": "scripts/architecture/nested-feature-source.test.ts",
       "names": [
         "nested source rejects an observed runtime load cycle between siblings"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/architecture/source-dependencies-v3.test.ts",
+      "names": [
+        "live Manifest boundaries reject ORM types and concrete persistence in the core and public API"
       ],
       "kind": "test"
     }

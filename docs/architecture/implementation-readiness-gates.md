@@ -64,9 +64,12 @@ related:
 
 ## Purpose
 
-The first production orchestration package or vertical slice must not be
-implemented until all five gates below pass. Documentation, research, diagrams,
-contract fixtures, deterministic models, and disposable spikes remain allowed.
+Broad first-V1 orchestration implementation requires the five gates below.
+The separately accepted [ADR-0103 sandbox admission](#scoped-sandbox-implementation-admission)
+keeps its exact bounded scope; it does not pass the broader product gates.
+Foundation preparation, corrections to admitted behavior, documentation,
+research, contract fixtures and disposable qualification may proceed under
+their existing owner decisions.
 
 These gates admit the first V1 orchestration slice and profile advertising. The
 required Fully Local implementation increment follows its separate OD-040
@@ -84,6 +87,12 @@ expensive architecture decision.
 
 ## Gate status
 
+This table records business and deployment admission. It is not an inventory of
+unfinished shared libraries. The
+[foundation reconciliation](composition-and-dependency-injection.md#foundation-reconciliation--11-december-2026)
+separately records available GM, EF, LMU, MikroORM, SDK tooling and Sync mechanisms,
+their actual Orchestrator use and the remaining integration evidence.
+
 | Gate                                                           | Current state | Owning authorities                                                                                        |
 | -------------------------------------------------------------- | ------------- | --------------------------------------------------------------------------------------------------------- |
 | Run, Work, and topology semantics                              | In review     | Run Orchestration, Work Coordination, Team Topology                                                       |
@@ -92,7 +101,7 @@ expensive architecture decision.
 | Temporal-ready durable process boundaries                      | In review     | Run Orchestration application and workflow scheduling adapters                                            |
 | Deployment authority, target fencing, and runtime connectivity | In review     | Access Control, composition, clients, runtime gateway                                                     |
 
-`In review` is blocking. A gate becomes `passed` only when its exit evidence is
+`In review` blocks the affected broad product scope. A gate becomes `passed` only when its exit evidence is
 linked from this document and the owning accepted artifacts. An unresolved
 product choice may be explicitly excluded from the first slice; it cannot be
 silently assigned a default.
@@ -135,8 +144,9 @@ implementation and deployment proofs follow their owning contracts.
 selects a manual after-turn portable continuation design only. Its additional
 Context, Run and Runtime capabilities have no implementation admission here.
 The current sandbox rows above and the five broader gate statuses are unchanged.
-Scoped implementation-start admission remains pending; an owning implementation
-must also satisfy the existing first-materialization role gate before acceptance.
+ADR-0119's implementation-start admission remains pending; its owning
+implementation must also satisfy the existing first-materialization role gate
+before acceptance.
 
 [ADR-0121](../decisions/0121-first-server-manifest-summary-profile.md) records the
 owner's three first-server manifest-summary selections: bounded metadata
@@ -182,7 +192,9 @@ new or expanded business module assembly. It does not rewrite the five business
 gates or retract ADR-0103's exact sandbox evidence. Existing admission is not
 evidence that the new module foundation has passed.
 
-The current implementation state is **pending**. The owner's 26 November
+The common Orchestrator adoption gate remains **pending**; this does not mean
+that the shared mechanisms or existing installed qualification are unimplemented.
+The owner's 26 November
 clarification requires the [full foundation plan](composition-and-dependency-injection.md#full-foundation-implementation-plan),
 including all module and engineering capabilities, before broad business
 expansion. Foundation work, migration of actual seams, disposable qualification
@@ -207,7 +219,7 @@ V1 still requires Managed, Standalone and Fully Local under ADR-0115.
 
 | Common evidence | Required result | Current state |
 | --- | --- | --- |
-| Artifact and tool reconciliation | Proposed ADR-0118 cohort, immutable CMS/FMS identities, installed archive/peer/physical identity and complete TS >=7.0.2 closure; coherent tooling migration | Pending; current accepted 0.5.0 pins remain unchanged |
+| Artifact and tool reconciliation | ADR-0123 artifact/CMS selection, immutable FMS identity, installed archive/peer/physical identity and complete TS >=7.0.2 closure; coherent tooling migration | Current engineering and TEST package selections are in the manifest/catalog/locks; the [reconciliation](composition-and-dependency-injection.md#foundation-reconciliation--11-december-2026) separates accepted selection from actual production materialization. ADR-0118's complete capability transition retains its gates |
 | Real seam migration | Sandbox Manifest and every applicable materialized seam use one GM path; pure helpers classified explicitly; no Awilix or handwritten fallback graph | Pending |
 | Nested source conformance | Deepest ownership, visibility, direct-parent assembly, one-level republication, composition-only imports, type-use/load cycles and complete descriptor-map parity/conflicts | Private F7 TEST fixture passed seven rejecting source controls, three compiler controls and the wrong-provider runtime control in PR #152; production construct adoption still requires its owning admission |
 | Representative installed consumers | Same portable behavior in two independent test Hosts with their own drivers, adapters and lifetime owners; real nesting, meaningful profiles, public packed imports and independent optional/many wiring oracle | Private two-Host TEST qualification passed in PR #150 and on main; private F7 nesting passed in PR #152; common admission remains pending |
@@ -215,6 +227,13 @@ V1 still requires Managed, Standalone and Fully Local under ADR-0115.
 | Observation, commands and hooks | Real latest-state projection and load settlement; owner-defined hook order/failure; durable occurrences and current authorization cannot be lost through coalescing | Private projection, hook and settlement cases passed; F5 current-authority evidence remains open |
 | Native Effect | Installed native construction, typed failure/defect/interruption, provider sharing, private Layer and borrowed lifetime; dedicated native tests | Private native construction cases passed; active PostgreSQL cancellation is not qualified |
 | Representative hundreds of modules | 100- and 500-entry Orchestrator-shaped nested/complete-map source fixtures on the supported compiler, with fixed measured budgets and actual source gates | Private installed common 8/100/500 series passed on PR #152 and merged main `d463ab7`, with independently read source, compiler, runtime and cleanup evidence; common foundation admission remains pending |
+
+The Manifest persistence prerequisite is already implemented and qualified through
+[ADR-0122 and its adapter evidence](persistence-boundary.md#adapter-local-mikroorm).
+Do not repeat that migration or add a generic ORM wrapper. SDK and offline
+readiness use the [Universal SDK Service profile](sdk-and-transports.md#universal-sdk-service-profile-alignment)
+and existing Sync reference; their library results do not pass product SDK,
+current authorization, Target or restore-continuity gates.
 
 The [private installed Manifest qualification](composition-and-dependency-injection.md#private-installed-manifest-qualification)
 passed the bounded F3–F6 TEST route with a distinct consumer,
@@ -504,9 +523,10 @@ complexity consequences, and the scope that can proceed independently.
 
 ## Implementation admission
 
-Before production code starts:
+Before production code for an admitted slice starts:
 
-1. each gate has a linked evidence matrix and no unacknowledged blocking fork;
+1. each applicable gate has a linked evidence matrix for that exact scope and no
+   unacknowledged blocking fork;
 2. every first-slice concept has one semantic owner and one authoritative writer;
 3. accepted ADRs and current architecture agree with context dossiers and
    machine-readable relationships;

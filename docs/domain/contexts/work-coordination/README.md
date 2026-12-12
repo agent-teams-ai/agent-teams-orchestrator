@@ -99,6 +99,13 @@ rehydration, concurrent PostgreSQL transaction, response-loss and restart tests
 are required with implementation; their names follow the scenarios above.
 Synthetic admission models do not assert adapter or provider qualification.
 
+The [offline client boundary](../../../architecture/sdk-and-transports.md#offline-client-integration)
+links Sync Foundation's existing Work metadata mapping and qualified reference
+Hosts. A consuming implementation refreshes that mapping against this context's
+current commands, opaque ETags and original request/Operation identities. The
+example does not materialize a Task receiver or frontend, widen this metadata
+scope, or introduce another receipt, outbox or retry owner.
+
 ## Implementation links
 
 The package remains reserved until the canonical Plan/Apply scaffolder runs.

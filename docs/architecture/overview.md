@@ -35,9 +35,10 @@ follows from this integration.
 
 The 26 November owner clarification requires the
 [complete module and engineering foundation](composition-and-dependency-injection.md#full-foundation-implementation-plan)
-before broad business expansion. [ADR-0118](../decisions/0118-full-foundation-capability-adoption.md)
-proposes migration to the reviewed latest contracts and source artifacts. Current
-0.5.0 pins are retained until that coherent transition qualifies; a small MVP
+before broad business expansion. [ADR-0123](../decisions/0123-current-shared-artifacts-and-replaceable-persistence.md)
+records the 11 December selection of current artifacts, including Core/Assembly
+0.8.0, before implementation. [ADR-0118](../decisions/0118-full-foundation-capability-adoption.md)
+retains the complete capability transition and its qualification gates; a small MVP
 does not restrict the foundation to a minimal static composition skeleton.
 
 [ADR-0111](../decisions/0111-human-collaboration-and-execution-directory-terminology.md)
@@ -97,7 +98,7 @@ coarse application and worker roles. It is built with:
 - selective CQRS read models;
 - transactional outbox and idempotent inbox processing;
 - strict versioned contracts;
-- Get Modular 0.5.0 static capability composition under a selected Host profile.
+- Get Modular 0.8.0 capability composition under a qualified selected Host profile.
 
 ADR-0114 replaces the universal monolith-first placement with the
 [service role map](deployment-profiles.md#service-role-map). Selected roles are

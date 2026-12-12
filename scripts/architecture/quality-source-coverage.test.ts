@@ -380,9 +380,9 @@ test("active coverage binds exact tools, authority, scope and a single full type
 test("adoption pins the installed Foundation and Docs adapter", async () => {
   const pkg = await readJson(repositoryRoot, "package.json");
   const dependencies = record(pkg["devDependencies"]);
-  assert.equal(dependencies["@agent-teams/engineering-foundation"], "4.2.2");
-  assert.equal(dependencies["@agent-teams/feature-module-standard"], "0.4.11");
-  assert.equal(dependencies["stack-toolchain"], "0.3.1");
+  assert.equal(dependencies["@agent-teams/engineering-foundation"], "4.3.2");
+  assert.equal(dependencies["@agent-teams/feature-module-standard"], "0.4.15");
+  assert.equal(dependencies["stack-toolchain"], "0.6.0");
   assert.equal(foundation["version"], dependencies["@agent-teams/engineering-foundation"]);
   const stack = await readJson(stackRoot, "package.json");
   assert.equal(stack["version"], dependencies["stack-toolchain"]);
@@ -405,7 +405,7 @@ test("adoption pins the installed Foundation and Docs adapter", async () => {
   assert.throws(() => foundationRequire.resolve("@microsoft/api-extractor/package.json"), {
     code: "MODULE_NOT_FOUND",
   });
-  assert.equal(dependencies["@agent-teams/docs-protocol-agent-teams"], "0.11.0");
+  assert.equal(dependencies["@agent-teams/docs-protocol-agent-teams"], "0.11.2");
   const adapterRoot = dirname(
     fileURLToPath(import.meta.resolve("@agent-teams/docs-protocol-agent-teams/package.json")),
   );

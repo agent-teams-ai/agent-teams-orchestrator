@@ -91,7 +91,7 @@ async function installedRequiredRunner(): Promise<string> {
   const require = createRequire(join(repositoryRoot, "package.json"));
   const path = require.resolve("@agent-teams/engineering-foundation/package.json");
   const manifest = record(JSON.parse(await readFile(path, "utf8")));
-  assert.equal(manifest["version"], "4.2.2");
+  assert.equal(manifest["version"], "4.3.2");
   const compiler = record(JSON.parse(await readFile(createRequire(path).resolve("typescript/package.json"), "utf8")));
   assert.equal(compiler["version"], "7.0.2");
   const bin = record(manifest["bin"])["agent-teams-node-test"];

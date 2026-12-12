@@ -87,7 +87,7 @@ both roles expose separate modules and ports for each role.
 | SDK               | Published contracts and transport libraries                                              |
 
 Get Modular is mandatory at applicable independently assembled TypeScript
-composition seams under ADR-0117, using ADR-0113's exact baseline. Its imports
+composition seams under ADR-0117, using ADR-0123's current artifact/CMS selection. Its imports
 and descriptors belong in composition and tests; domain, application, external
 contracts, and adapters use ordinary APIs and consumer-owned ports. SDK clients
 must not expose framework types. A raw container, cradle, resolver, service

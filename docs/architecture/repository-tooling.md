@@ -89,8 +89,9 @@ is complete.
 
 The implementation state changes only with executable evidence in this
 repository. Documentation must not describe a planned dependency, wrapper, or
-gate as active. These are configured routes; the compiler blockers and migration
-below prevent treating their historical success as current toolchain qualification.
+gate as active. These are executable routes; each dependency refresh still needs
+the current consumer qualification below. Historical success does not qualify a
+later toolchain.
 
 ## Node.js compatibility qualification
 
@@ -135,6 +136,63 @@ rejected by CI.
 
 The published Engineering Foundation, Stack Toolchain and FMS selections are
 exact root development dependencies in [`package.json`](../../package.json).
+
+The 11 December 2026 foundation refresh selects the following published tuple.
+The manifest and native lockfile remain authoritative for installed versions;
+the older planning and managed-recovery records below retain their original
+bindings.
+
+| Development capability | Previous selection | Selected version | Adoption consequence |
+| --- | --- | --- | --- |
+| Engineering Foundation | `4.2.2` | `4.3.2` | Retain the public runner, source coverage, registry lifecycle and existing mandatory gates |
+| Feature Module Standard implementation | `0.4.11` | `0.4.15` | Preserve the accepted v1.1 authority and current projection; a package update does not admit new production constructs |
+| Stack Toolchain | `0.3.1` | `0.6.0` | Preserve the existing TS `7.0.2` and typed lint configuration; new Effect and test-integrity presets require separate explicit adoption |
+| Docs Protocol | `0.7.1` | `0.7.3` | Use the latest ordinary authoring package; qualify its complete producer contract through the Central successor route |
+| Agent Teams Docs adapter | `0.11.0` | `0.11.2` | Match the ordinary Docs package without rewriting managed recovery fixtures |
+| Finite process execution | Transitive dependency only | `node-or-bun@0.3.0` | Direct development dependency for the maintained source-boundary qualifier; retain bounded output, timeout and cleanup outcomes |
+
+Foundation and FMS were published from
+[`28b149fd`](https://github.com/agent-teams-ai/engineering-foundation/tree/28b149fd6bc763b2ca83407328e69075704ecefb)
+through [Release 48833164725](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48833164725).
+Stack was published from
+[`839ac1be`](https://github.com/agent-teams-ai/engineering-foundation/tree/839ac1be3839717a6068de5cdda58fdad91ca0a9)
+through [Release 48425884095](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48425884095).
+Docs and its adapter were published from
+[`839ac1be`](https://github.com/agent-teams-ai/engineering-foundation/tree/839ac1be3839717a6068de5cdda58fdad91ca0a9)
+through [Release 48425884095](https://github.com/agent-teams-ai/engineering-foundation/actions/runs/48425884095).
+Successful publication and provenance verification establish artifact identity;
+the final Orchestrator head still requires its own consumer qualification.
+
+The owner's subsequent 11 December direction requires the latest compatible
+shared versions before further implementation. The selected Docs `0.7.3` /
+adapter `0.11.2` pair therefore requires the owning Central producer-contract
+successor. The earlier [trusted consumer attempt](https://github.com/agent-teams-ai/agent-teams-orchestrator/actions/runs/48847266568)
+rejected the producer invocation/eligibility contract: three protected profile
+helpers changed outside the complete reviewed Central contract. The temporary
+`0.7.2` / `0.11.1` selection and its successful checks remain historical evidence
+for source `801f2646`; they do not qualify this updated selection. Preserve the
+complete 28-file comparison, workflow, release and authority checks when adding
+the reviewed producer. Activate only the qualified immutable successor caller;
+publication alone does not grant consumer admission. Historical recovery receipts
+retain their original bytes and versions.
+
+Stack's optional ESLint host peer changes to `10.16.0`. Even without a direct
+ESLint declaration, the peer installed for the existing boundary tooling must
+resolve coherently in the generated lockfile. Its existing minimatch paths must
+resolve to `11.0.10` and cross-spawn to `7.1.2`, as required by the published
+Stack migration. Refresh compatible transitive selections through the native
+package manager; a host-only update may retain older selections. Do not hand-edit
+a version or weaken peer strictness to manufacture compatibility. Verify the
+actual installed closure as well as the peer check.
+
+The selected GM TEST cohort and each remaining runtime adoption belong to the
+[foundation reconciliation](composition-and-dependency-injection.md#foundation-reconciliation--11-december-2026).
+The existing Architecture workflow selects native Manifest qualification and
+the common `8/100/500` series for root manifest, catalog or lock changes. Node 24
+and Node 26 both run the full repository gate with real PostgreSQL; the separate
+common `100/500` lane runs on Node 26. Existing archived evidence does not qualify
+this new tuple, and skipped or queued jobs do not count as passes.
+
 `quality.source-coverage` uses schema v5 while the
 root Foundation configuration remains v2. `quality:coverage:scope` still runs in
 `check:fast`; `lint:typed` still runs the full shared typed route once through
@@ -397,7 +455,7 @@ and evidence rather than inventing publishing or domain facts.
 | --- | --- |
 | `workspace.dependency-declarations` | Enabled; preserve exact catalog, workspace protocol and root-only managed development dependencies; qualify any manager/schema change |
 | `architecture.source-dependencies` | Enabled v3 with root authority; every materialized source/package has one owner, explicit public entrypoints and runtime/development edges; reject hidden packages, deep imports and both cycle kinds |
-| `quality.source-coverage` | Candidate enabled v5 with Foundation 4, neutral topology and Stack project authority; retain real defect/refusal evidence and the separate pending managed admission |
+| `quality.source-coverage` | Enabled v5 with Foundation 4, neutral topology and Stack project authority; retain real defect/refusal evidence and qualify each new installed tuple. A future managed transition has its own admission |
 | `quality.format-coverage` | Not enabled; evaluate current source, complete physical census, literal formatter negotiation and real alternate validators; no unsupported suffix, ignored input or successful no-op may disappear |
 | `quality.suppression-governance` | Enabled; preserve protected rules, expiring consumer waivers and rejection of blanket exceptions |
 | `quality.executable-specifications` | Enabled; retain consumer schema/model ownership and distinct real property, mutation and model gates; connectivity does not prove their execution |
@@ -546,12 +604,14 @@ explicit dependencies, not an instruction to duplicate them in O.
 ### Current validation limits
 
 The previous closure initialized dependency-cruiser/TS `6.0.3` and Foundation
-`1.7.2` → API Extractor `7.58.12` → TS `5.9.3`. The 27 November candidate removes
-both dependency chains through normal package/lock migration. Published
-Foundation `4.0.2` uses the native TS `7.0.2` SDK and the compiler-free API
-Extractor Model; the installed root and Stack compilers are both `7.0.2`.
-Metadata and CLI checks are permitted on this corrected closure. Never execute
-the historical closure as a regression negative control.
+`1.7.2` → API Extractor `7.58.12` → TS `5.9.3`. The completed compiler migration
+removed both dependency chains through the normal manifest/lock route. Current
+Foundation uses the native TS `7.0.2` SDK and the compiler-free API Extractor
+Model; the root and Stack selections retain TS `7.0.2`. The existing complete
+repository commands are executable on this closure. Each new dependency tuple
+still needs its own installed and native results; the retired compiler blocker
+is not an outstanding implementation task. Never execute the historical closure
+as a regression negative control.
 
 The existing graph command uses Foundation's public source graph, preserving
 useful cycle/unresolved/unsupported diagnostics. It is still advisory for product
