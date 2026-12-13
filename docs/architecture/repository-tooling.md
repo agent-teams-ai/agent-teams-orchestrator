@@ -878,7 +878,9 @@ installed eight-entry growth qualification reuse
 hashes, selected test files, identity counts, and timeouts remain with their
 respective owners. Engineering Foundation owns test accounting; the explicit
 Node adapter of node-or-bun owns bounded capture, cancellation, and direct-child
-cleanup. A shared adapter change selects all three suites. The separate growth
+cleanup. Cancellation observed before the wrapper completes refuses qualification,
+even when the child already exited successfully. A shared adapter change selects
+all three suites. The separate growth
 series and native descendant supervision retain their existing evidence and
 custody responsibilities.
 

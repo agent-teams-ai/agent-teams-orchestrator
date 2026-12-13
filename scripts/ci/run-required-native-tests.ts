@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createProcessExecutor } from "node-or-bun";
+import { createProcessExecutor, type ProcessRunResult } from "node-or-bun";
 import { createNodeProcessAdapter } from "node-or-bun/node";
 
 interface RequiredNativeTests {
@@ -12,6 +12,23 @@ interface RequiredNativeTests {
   readonly file: string;
   readonly identities: number;
   readonly timeoutMs: number;
+}
+
+/** A child exit alone does not qualify a cancelled consumer invocation. */
+export function assertRequiredNativeCompletion(
+  result: Pick<ProcessRunResult, "exitCode" | "signal" | "stdout">,
+  cancellation: AbortSignal,
+  identities: number,
+): void {
+  cancellation.throwIfAborted();
+  assert.equal(result.exitCode, 0, "Required native test execution failed");
+  assert.equal(result.signal, null, "Required native test execution was interrupted");
+  assert.ok(
+    result.stdout.split(/\r?\n/u).includes(
+      `Mandatory Node tests: ${identities} required identities completed or exactly excepted`,
+    ),
+    "Selected native test identities did not complete",
+  );
 }
 
 /** Bind the consumer's reviewed inputs; Foundation owns test accounting and node-or-bun owns execution. */
@@ -47,14 +64,7 @@ export async function runRequiredNativeTests(request: RequiredNativeTests): Prom
     });
     process.stdout.write(result.stdout);
     process.stderr.write(result.stderr);
-    assert.equal(result.exitCode, 0, "Required native test execution failed");
-    assert.equal(result.signal, null, "Required native test execution was interrupted");
-    assert.ok(
-      result.stdout.split(/\r?\n/u).includes(
-        `Mandatory Node tests: ${request.identities} required identities completed or exactly excepted`,
-      ),
-      "Selected native test identities did not complete",
-    );
+    assertRequiredNativeCompletion(result, cancellation.signal, request.identities);
   } finally {
     process.removeListener("SIGINT", cancel);
     process.removeListener("SIGTERM", cancel);
