@@ -217,6 +217,13 @@
         "live Manifest boundaries reject ORM types and concrete persistence in the core and public API"
       ],
       "kind": "test"
+    },
+    {
+      "file": "scripts/architecture/nested-feature-source.test.ts",
+      "names": [
+        "installed FMS Node runner enforces every materialized production module"
+      ],
+      "kind": "test"
     }
   ],
   "exceptions": []

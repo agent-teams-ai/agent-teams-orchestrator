@@ -6,7 +6,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const contractPath = "architecture/foundation/required-quality-tests.json";
-const reviewedContractSha256 = "d383afd9bb856efdc140327434c539ef7bd0d579cfd60084edabf89f1884b7f2";
+const reviewedContractSha256 = "35f8c0e3c4ed68941fb4f8557629204ebd09fea9f8a3023abcc63ce2db4cb5f5";
 
 // Bind the reviewed consumer identities without duplicating their inventory or
 // the shared runner's schema validation and execution accounting.
