@@ -1,12 +1,19 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { readFile, realpath } from "node:fs/promises";
+import { cp, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { STANDARD } from "@agent-teams/feature-module-standard";
-import type { DiagnosticCode, NodeReport } from "@agent-teams/feature-module-standard/node";
+import {
+  checkFeatureModuleOnDisk,
+  type DiagnosticCode,
+  type NodeCheckConfig,
+  type NodeReport,
+} from "@agent-teams/feature-module-standard/node";
+import { deriveQualityTopology } from "./validate-quality-topology.ts";
 import {
   assertFixtureRestored,
   fixtureFiles,
@@ -111,6 +118,100 @@ await test("installed FMS Node runner qualifies real nested ownership and useful
     assert.match(result.stdout, /5 required identities completed/u);
     await assertFixtureRestored(root);
   });
+});
+
+
+// Explicit acceptance inputs for the currently materialized modules. The
+// existing catalog/quality projection owns the source-root census; the native
+// runner owns source observation and FMS semantics. New production modules
+// must extend these curated surfaces, rather than silently evade this gate.
+const productionModules = [
+  {
+    sourceRoot: "packages/contexts/agent-context/src",
+    feature: "sandbox-manifest",
+    publicApi: [
+      "src/features/sandbox-manifest/index.ts",
+      "src/features/sandbox-manifest/api.ts",
+    ],
+    compositionSurface: [
+      "src/features/sandbox-manifest/composition/feature-module-factory.ts",
+    ],
+  },
+  {
+    sourceRoot: "packages/platform/local-host-control/src",
+    feature: "host-discovery",
+    publicApi: ["src/features/host-discovery/index.ts"],
+    compositionSurface: [],
+  },
+] as const;
+
+function productionConfig(
+  consumerRoot: string,
+  module: (typeof productionModules)[number],
+): NodeCheckConfig {
+  return {
+    consumerRoot,
+    sourceRoots: ["src"],
+    structure: {
+      featuresRoot: "src/features",
+      roleDirectories: {
+        domain: "domain",
+        application: "application",
+        contracts: "contracts",
+        adapters: "adapters",
+        composition: "composition",
+        "api.ts": "application",
+        "index.ts": "application",
+      },
+    },
+    surfaces: { public: module.publicApi, compositionSurface: module.compositionSurface },
+    useEdges: [],
+  };
+}
+
+async function assertProductionModule(
+  root: string,
+  module: (typeof productionModules)[number],
+): Promise<void> {
+  const report = await checkFeatureModuleOnDisk(productionConfig(root, module));
+  assertComplete(report);
+  assert.equal(report.ok, true, JSON.stringify(report.diagnostics));
+  assert.deepEqual(report.features.map(({ id }) => id), [module.feature]);
+}
+
+await test("installed FMS Node runner enforces every materialized production module", async () => {
+  const root = fileURLToPath(new URL("../../", import.meta.url));
+  const topology = await deriveQualityTopology(root);
+  assert.deepEqual(
+    [...topology.sourceRoots].toSorted(),
+    productionModules.map(({ sourceRoot }) => sourceRoot).toSorted(),
+  );
+  for (const module of productionModules) {
+    await assertProductionModule(join(root, dirname(module.sourceRoot)), module);
+  }
+
+  // Observe a real copied source tree, not an invented graph. Keep the
+  // repository checkout and its authority untouched throughout the control.
+  const manifest = productionModules[0];
+  const fixture = await mkdtemp(join(tmpdir(), "orchestrator-fms-production-"));
+  try {
+    await cp(join(root, manifest.sourceRoot), join(fixture, "src"), { recursive: true });
+    await assertProductionModule(fixture, manifest);
+    const domain = join(fixture, "src/features/sandbox-manifest/domain/manifest.ts");
+    const original = await readFile(domain, "utf8");
+    await writeFile(domain, original +
+      '\nimport type { SandboxManifestFeature } from "../composition/feature-module-factory.js";\nexport type ForbiddenComposition = SandboxManifestFeature;\n');
+    const rejected = await checkFeatureModuleOnDisk(productionConfig(fixture, manifest));
+    assertComplete(rejected);
+    assert.equal(rejected.ok, false);
+    assert.ok(rejected.diagnostics.some(({ code, path }) =>
+      code === "layer-direction" && path === "src/features/sandbox-manifest/domain/manifest.ts"),
+    JSON.stringify(rejected.diagnostics));
+    await writeFile(domain, original);
+    await assertProductionModule(fixture, manifest);
+  } finally {
+    await rm(fixture, { recursive: true, force: true });
+  }
 });
 
 type SourceControl = Readonly<{
