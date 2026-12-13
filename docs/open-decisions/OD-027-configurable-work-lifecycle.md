@@ -14,6 +14,7 @@ related:
   - OD-019
   - OD-032
   - OD-048
+  - research.proactive-work-and-assessment-boundaries-2026-12-13
 ---
 
 # OD-027: Configurable Work Lifecycle
@@ -272,6 +273,63 @@ a final artifact assessment as different interventions. Compare actual
 marginal evidence under the selected completion policy. The
 [coding-agent follow-up](../research/shared-research-integration-plan.md#coding-agent-evidence-and-exact-profile-follow-through-2026-12-09)
 records the study limits and local evidence sequence.
+
+### Requirements assessment integration (2026-12-13)
+
+The [dated assessment review](../research/proactive-work-and-assessment-boundaries-2026-12-13.md#requirements-assessment-and-hassans-research)
+connects Hassan's experimental OpenCodeReview implementation and Task
+Verification research to the existing ADR-0072 boundary. It does not select a
+provider, stable schema, invocation path or new automatic completion behavior.
+
+Keep three meanings distinct: a provider's investigation finished, its findings
+support a particular requirement, and the pinned Work-owned plan is ready for
+finalization. A provider may finish successfully while reporting violations.
+Passing tests, a model's confidence and an investigation status do not substitute
+for the applicable completion criteria.
+
+The consuming application owns the assessment request and evidence-admission
+boundary through a narrow port and adapter. Physical execution and coordination
+placement remain open; assessment is not necessarily a child Run, and the
+provider gains no Work or Run authority. Investigate reuse of the existing native
+assessment capability through that boundary without copying the verifier into
+Orchestrator. This does not adopt the current experimental provider.
+
+A provider verdict alone does not establish gate readiness. Admissibility and
+application remain governed by the pinned completion plan. A later qualified
+typed assessment may satisfy a selected semantic gate; this research neither
+requires a human for every result nor prohibits the verified automatic presets
+already accepted by ADR-0072. A typed mapping is not evidence of semantic
+accuracy, and the current experimental provider is not qualified here.
+
+Resolve these questions before accepting that consumer:
+
+- Which authentic request or applicable specification defines the requirements?
+  How are derived criteria admitted without silently expanding or weakening the
+  task? Source text and an agent-authored plan are not approval by themselves.
+- Which existing immutable candidate and completion-relevant facts does the
+  provider assess? How are mismatched, superseded or incomplete results
+  rejected? Reuse ADR-0072 identity; provider-local hashes are not Work IDs.
+- Which criterion outcomes and evidence coverage are sufficient for each
+  selected gate? Keep a violation, insufficient evidence, unsupported scope,
+  ambiguity, partial investigation and technical failure distinguishable.
+- Which provider/implementation basis is retained when evidence is consumed or
+  the provider changes? A hot update cannot silently change the interpretation
+  of a pinned candidate or already accepted facts.
+- How are legitimate conflicting assessments, delivery duplicates and
+  out-of-order results handled? Do not select the last network response or
+  repeatedly sample the unchanged candidate until it receives a favorable
+  verdict. Reassessment needs the selected plan's explicit policy.
+- What does the completion promise cover: an artifact, integration, deployment
+  or another outcome? The moving-target questions above remain open; an
+  assessment cannot prove an external effect that did not occur.
+
+The proposed comparison includes tests passing with a genuine unmet criterion,
+a completed investigation containing a violation, a partial investigation, two
+conflicting results and a late result after a material basis change. These are
+future qualification cases, not results executed by the documentation change.
+An admitted assessment can inform further action under
+[OD-033](OD-033-ooda-convergence-and-context-activation.md#continuation-after-requirements-assessment-2026-12-13);
+it does not itself request an unrestricted retry or finalize Work.
 
 ## Transition and automation draft
 

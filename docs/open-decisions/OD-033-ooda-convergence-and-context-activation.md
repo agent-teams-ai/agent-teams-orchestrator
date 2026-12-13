@@ -25,6 +25,7 @@ related:
   - OD-028
   - OD-031
   - OD-032
+  - research.proactive-work-and-assessment-boundaries-2026-12-13
 ---
 
 # OD-033: OODA Convergence and Context Activation
@@ -397,6 +398,57 @@ stale publication or lost tail, and matched real-model comparisons to assess
 useful recall and task completion. Record both under the existing
 qualification owners when that consumer is admitted, without creating a new
 CI service or changing the five broader readiness gates.
+
+## Continuation after requirements assessment (2026-12-13)
+
+[OD-027](OD-027-configurable-work-lifecycle.md#requirements-assessment-integration-2026-12-13)
+owns admissibility of an assessment against the Work completion candidate.
+This decision owns the existing convergence and activation questions after
+relevant feedback; it does not define another assessment-validity policy.
+Assessment findings, completion-policy application and further execution are
+different operations.
+
+The [continuation comparison](../research/proactive-work-and-assessment-boundaries-2026-12-13.md#open-alternatives-for-choosing-further-action)
+leaves bounded rules, bounded model proposals and a profile combining them
+open. They are ways to propose further action through existing owners, not new
+workflow engines. Compare the simpler alternatives before requiring a combined
+profile, mandatory planner/reviewer loop or a coordinator on every model turn.
+The physical execution owner for an assessment is not assigned by this section.
+
+Clarify the existing progress-witness question: new relevant information can
+be negative. A previously unknown failure or an authentic correction may change
+the owner's eligibility assessment even before the artifact improves. A new
+assessment ID or timestamp with the same substantive result does not establish
+progress. Neither finding automatically grants another activation; the selected
+policy still decides whether to act, wait, seek input or retain uncertainty.
+
+The desired product behavior is accountable continuation after a turn ends:
+unfinished work with an eligible authorized next action is not silently
+abandoned, and work that cannot proceed retains an explicit reason and the
+condition for reconsideration. Define the exact liveness and wait contract for
+the selected profile before implementation. Reuse existing Run holds, receipts,
+causal budgets and recovery; do not add a global progress ledger.
+
+Keep these cases distinct when comparing policies:
+
+- An unmet criterion can require repair; an unavailable source or ambiguous
+  criterion can require more evidence or input. Neither means blindly rewriting
+  the artifact or retrying a provider forever.
+- A queued or running external check remains a wait, with its existing identity
+  and owned result. On wake, observe that result rather than resubmit it or ask
+  the user to repeat the whole task. Independent eligible work may continue.
+- Stop, pause, changed scope and current authority constrain a prepared
+  proposal. Late assessment or approval cannot silently reverse a stop.
+  Unknown earlier effects retain their reconciliation obligation.
+- Repeated delivery keeps existing receipt and budget semantics. A bounded
+  successor attempt is different from replay, and exhausting its budget does
+  not mean the task was satisfied.
+
+Run Orchestration still owns admitted continuation and activation; Runtime
+owns technical execution. The existing manual portable continuation design is
+not qualification of an autonomous strategy. New-work discovery and the model
+of an ongoing responsibility remain with the questions in
+[OD-049](OD-049-trigger-originated-work.md#ongoing-responsibility-and-existing-work-2026-12-13).
 
 ## Decisions still open
 
