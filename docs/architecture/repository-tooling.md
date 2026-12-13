@@ -872,6 +872,18 @@ required batch identity and unchanged database deadlines. It qualifies raw
 work settlement, not cancellation of the server statement or product Host
 admission.
 
+The three finite native test entrypoints for Manifest, OD-043, and the
+installed eight-entry growth qualification reuse
+`scripts/ci/run-required-native-tests.ts`. The existing reviewed contract
+hashes, selected test files, identity counts, and timeouts remain with their
+respective owners. Engineering Foundation owns test accounting; the explicit
+Node adapter of node-or-bun owns bounded capture, cancellation, and direct-child
+cleanup. Cancellation observed before the wrapper completes refuses qualification,
+even when the child already exited successfully. A shared adapter change selects
+all three suites. The separate growth
+series and native descendant supervision retain their existing evidence and
+custody responsibilities.
+
 ### Installed nested growth tests
 
 The [private F7 qualification](composition-and-dependency-injection.md#private-installed-nested-growth-qualification)
