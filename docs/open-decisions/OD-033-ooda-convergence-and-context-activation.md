@@ -452,8 +452,8 @@ of an ongoing responsibility remain with the questions in
 
 ### Native continuation and durable wait follow-through (2026-12-13)
 
-The [native goal source comparison](https://github.com/agent-teams-ai/engineering-research/blob/9f1b83c66c9d868a8c011e44ac4b609ca2f16566/evidence/imports/proactive-work-2026-12-13/04-a-native-goals.md)
-and [shared findings register](https://github.com/agent-teams-ai/engineering-research/blob/9f1b83c66c9d868a8c011e44ac4b609ca2f16566/docs/studies/always-on-agents-open-questions-2026-12-05.md#proactive-execution-research-follow-through--2026-12-13) refine the existing continuation
+The [native goal source comparison](https://github.com/agent-teams-ai/engineering-research/blob/a5da08be737605faf32cca42e837f7956dc2df66/evidence/imports/proactive-work-2026-12-13/04-a-native-goals.md)
+and [shared findings register](https://github.com/agent-teams-ai/engineering-research/blob/a5da08be737605faf32cca42e837f7956dc2df66/docs/studies/always-on-agents-open-questions-2026-12-05.md#proactive-execution-research-follow-through--2026-12-13) refine the existing continuation
 question. Compare a supported native long turn, qualified native multi-turn
 continuation and explicit Run-owned continuation. Determine one current
 continuation admission owner for the selected execution scope. A native

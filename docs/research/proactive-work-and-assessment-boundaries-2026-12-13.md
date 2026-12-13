@@ -34,11 +34,11 @@ research records and are not new results from this change.
 ## Current research checkpoint (2026-12-13)
 
 The full follow-through is maintained in the shared
-[Engineering Research study](https://github.com/agent-teams-ai/engineering-research/blob/9f1b83c66c9d868a8c011e44ac4b609ca2f16566/docs/studies/always-on-agents-open-questions-2026-12-05.md#proactive-execution-research-follow-through--2026-12-13).
-The [provenance record](https://github.com/agent-teams-ai/engineering-research/blob/9f1b83c66c9d868a8c011e44ac4b609ca2f16566/evidence/imports/proactive-work-2026-12-13/provenance.json) preserves the initial report and the seven
+[Engineering Research study](https://github.com/agent-teams-ai/engineering-research/blob/a5da08be737605faf32cca42e837f7956dc2df66/docs/studies/always-on-agents-open-questions-2026-12-05.md#proactive-execution-research-follow-through--2026-12-13).
+The [provenance record](https://github.com/agent-teams-ai/engineering-research/blob/a5da08be737605faf32cca42e837f7956dc2df66/evidence/imports/proactive-work-2026-12-13/provenance.json) preserves the initial report and the seven
 dated follow-ups, including negative controls and their original limitations.
 The source commit is under [research PR #85](https://github.com/agent-teams-ai/engineering-research/pull/85).
-The [current comparison](https://github.com/agent-teams-ai/engineering-research/blob/9f1b83c66c9d868a8c011e44ac4b609ca2f16566/evidence/imports/proactive-work-2026-12-13/06-native-outcomes-and-custody.md) adds Claude Managed Agents outcomes,
+The [current comparison](https://github.com/agent-teams-ai/engineering-research/blob/a5da08be737605faf32cca42e837f7956dc2df66/evidence/imports/proactive-work-2026-12-13/06-native-outcomes-and-custody.md) adds Claude Managed Agents outcomes,
 workflow and session lifecycle, budgets and schedules, plus Inngest and
 OpenAI background execution. The product decisions remain here; do not
 duplicate the full shared corpus in this repository.

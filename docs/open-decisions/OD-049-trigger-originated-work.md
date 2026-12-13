@@ -310,7 +310,7 @@ correlation, Work and pending-effect outcomes before choosing its representation
 
 ## Follow-up comparison: occurrence and provider deployment (2026-12-13)
 
-The [shared research](https://github.com/agent-teams-ai/engineering-research/blob/9f1b83c66c9d868a8c011e44ac4b609ca2f16566/evidence/imports/proactive-work-2026-12-13/06-native-outcomes-and-custody.md#e-standing-work-and-provider-deployment-lifecycle)
+The [shared research](https://github.com/agent-teams-ai/engineering-research/blob/a5da08be737605faf32cca42e837f7956dc2df66/evidence/imports/proactive-work-2026-12-13/06-native-outcomes-and-custody.md#e-standing-work-and-provider-deployment-lifecycle)
 compares provider schedule semantics that distinguish a scheduled occurrence,
 session admission and execution. A provider may allow manual triggers while
 scheduled triggers are paused, skip missed occurrences, retain active sessions

@@ -333,8 +333,8 @@ it does not itself request an unrestricted retry or finalize Work.
 
 ### Follow-up comparison: native outcome evidence
 
-The [shared research](https://github.com/agent-teams-ai/engineering-research/blob/9f1b83c66c9d868a8c011e44ac4b609ca2f16566/docs/studies/always-on-agents-open-questions-2026-12-05.md#proactive-execution-research-follow-through--2026-12-13) and its
-[native outcome comparison](https://github.com/agent-teams-ai/engineering-research/blob/9f1b83c66c9d868a8c011e44ac4b609ca2f16566/evidence/imports/proactive-work-2026-12-13/06-native-outcomes-and-custody.md#b-native-outcome-is-a-useful-competitor-to-both-continuation-and-verification)
+The [shared research](https://github.com/agent-teams-ai/engineering-research/blob/a5da08be737605faf32cca42e837f7956dc2df66/docs/studies/always-on-agents-open-questions-2026-12-05.md#proactive-execution-research-follow-through--2026-12-13) and its
+[native outcome comparison](https://github.com/agent-teams-ai/engineering-research/blob/a5da08be737605faf32cca42e837f7956dc2df66/evidence/imports/proactive-work-2026-12-13/06-native-outcomes-and-custody.md#b-native-outcome-is-a-useful-competitor-to-both-continuation-and-verification)
 identify native artifact grading as an additional baseline alongside the
 existing supplied-requirements Task Verification candidate. Compare native
 grading, deterministic readback and an independent advisory assessment on
