@@ -14,10 +14,10 @@ export interface SandboxManifest {
   readonly createdAt: string;
 }
 export interface SandboxManifestApi {
-  getManifest(
+  readonly getManifest: (
     context: ManifestRequestContext,
     input: { readonly name: string },
-  ): Promise<SandboxManifest>;
+  ) => Promise<SandboxManifest>;
 }
 export class SandboxManifestError extends Error {
   constructor(
