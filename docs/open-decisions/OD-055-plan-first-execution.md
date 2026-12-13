@@ -100,6 +100,19 @@ Measure both separately; a simple change, a larger repository construction
 task and a changed approved revision should not be conflated.
 See the [coding-agent follow-up](../research/shared-research-integration-plan.md#coding-agent-evidence-and-exact-profile-follow-through-2026-12-09).
 
+### Follow-up: native goals, plans and evidence (2026-12-13)
+
+The [shared study](https://github.com/agent-teams-ai/engineering-research/blob/9f1b83c66c9d868a8c011e44ac4b609ca2f16566/docs/studies/always-on-agents-open-questions-2026-12-05.md#proactive-execution-research-follow-through--2026-12-13) distinguishes authentic requirements, an
+executor's working plan, an authorized exact plan revision where required,
+Run policy snapshot and the Work-owned completion plan. A native goal or
+outcome may simplify cognitive planning and continuation; it does not
+establish the authorized revision binding or current completion evidence.
+Compare direct work, native planning and a selected artifact/approval
+binding using the same actual outcome. Material changes must follow the
+applicable owner policy; ordinary permitted cognitive replanning does not
+itself require a new durable product Plan lifecycle. No planning mode,
+mandatory approval or new aggregate is selected.
+
 ## Options
 
 | Alternative | Confidence /10 | Complexity /10 | Reliability /10 | Production/integration TS LOC (P) | Test/fixture TS LOC (T) | Engineer-days |

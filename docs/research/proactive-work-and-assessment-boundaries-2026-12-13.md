@@ -31,6 +31,58 @@ Orchestrator integration or end-to-end autonomous-task experiment was run for
 this review. Provider qualification results below belong to their named
 research records and are not new results from this change.
 
+## Current research checkpoint (2026-12-13)
+
+The full follow-through is maintained in the shared
+[Engineering Research study](https://github.com/agent-teams-ai/engineering-research/blob/9f1b83c66c9d868a8c011e44ac4b609ca2f16566/docs/studies/always-on-agents-open-questions-2026-12-05.md#proactive-execution-research-follow-through--2026-12-13).
+The [provenance record](https://github.com/agent-teams-ai/engineering-research/blob/9f1b83c66c9d868a8c011e44ac4b609ca2f16566/evidence/imports/proactive-work-2026-12-13/provenance.json) preserves the initial report and the seven
+dated follow-ups, including negative controls and their original limitations.
+The source commit is under [research PR #85](https://github.com/agent-teams-ai/engineering-research/pull/85).
+The [current comparison](https://github.com/agent-teams-ai/engineering-research/blob/9f1b83c66c9d868a8c011e44ac4b609ca2f16566/evidence/imports/proactive-work-2026-12-13/06-native-outcomes-and-custody.md) adds Claude Managed Agents outcomes,
+workflow and session lifecycle, budgets and schedules, plus Inngest and
+OpenAI background execution. The product decisions remain here; do not
+duplicate the full shared corpus in this repository.
+
+**Most consequential refinements to compare before implementation:**
+
+| Observation | Product question and owning decision |
+| --- | --- |
+| Native Goals and Outcomes can continue across turns; some providers already evaluate artifacts | Compare native execution with external continuation and targeted independent assessment before adding either (OD-004, OD-027, OD-033). |
+| Native outcome, workflow end, foreground idle, artifact availability and product completion differ | Keep proof applicability and required effect settlement under ADR-0072/OD-027 and custody under OD-013/Run. |
+| A limit checked between requests may allow in-flight overrun | Distinguish proven reservation/exposure from a threshold and actual usage through existing usage and consumption owners (OD-024, OD-033). |
+| Replay can reproduce a historically correct but stale read | Revalidate the relevant owner facts for new admission, without changing historical evidence (OD-032, OD-033). |
+| Provider deployment pause, existing execution and revocation differ | Bind occurrence and current admission independently; select catch-up and disable policy in OD-049. |
+| Native helpers are not necessarily persistent product participants | Reuse qualified native delegation for scoped assistance; keep actual Work assignment, occupancy and completion under existing owners (ADR-0101, OD-006, OD-027). |
+
+For a finite task, compare native execution, a qualified native multi-turn
+objective and Run-owned explicit continuation as separate execution profiles.
+Do not activate two independent continuation owners for the same eligible
+execution. This is a comparison requirement, not a new public enum, default,
+scheduler or automatic fallback. The exact transition, authority, provider
+support and recovery contracts remain open. The optional ordinary coordinator
+is a staffing choice, not an alternative durability mechanism.
+
+Keep authentic Work requirements, a cognitive working plan, any authorized
+plan revision under OD-055, the Run policy snapshot and the CompletionPlanRevision
+distinct. Native or independent assessment needs exact applicable evidence;
+no provider verdict, elapsed iteration count or approved implementation plan
+is itself Work completion. Compare genuine independent evidence rather than
+an arbitrary number of reviewers.
+
+The shared research includes a disposable SQLite control with two competing
+reservations: 30/30 intentionally racy read-then-write trials over-admitted;
+0/30 serialized check-and-reserve trials did. Late settlement after premature
+release and actual consumption above a reservation also exceeded the synthetic
+cap. These results are neither product PostgreSQL qualification nor a
+provider billing guarantee. Reuse existing consumption ownership and qualify
+actual target behavior before advertising a strict bound.
+
+The next research compares one qualified execution profile, one authentic
+prospective task and an independent outcome oracle. The Task Verification
+TV-P5 limits and Runtime pause remain unchanged. No new production feature,
+automatic completion policy, memory store or standing-responsibility
+aggregate is accepted by this checkpoint.
+
 ## Findings and design options
 
 ### Product objective and existing owners

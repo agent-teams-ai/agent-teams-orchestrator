@@ -450,6 +450,35 @@ not qualification of an autonomous strategy. New-work discovery and the model
 of an ongoing responsibility remain with the questions in
 [OD-049](OD-049-trigger-originated-work.md#ongoing-responsibility-and-existing-work-2026-12-13).
 
+### Native continuation and durable wait follow-through (2026-12-13)
+
+The [native goal source comparison](https://github.com/agent-teams-ai/engineering-research/blob/9f1b83c66c9d868a8c011e44ac4b609ca2f16566/evidence/imports/proactive-work-2026-12-13/04-a-native-goals.md)
+and [shared findings register](https://github.com/agent-teams-ai/engineering-research/blob/9f1b83c66c9d868a8c011e44ac4b609ca2f16566/docs/studies/always-on-agents-open-questions-2026-12-05.md#proactive-execution-research-follow-through--2026-12-13) refine the existing continuation
+question. Compare a supported native long turn, qualified native multi-turn
+continuation and explicit Run-owned continuation. Determine one current
+continuation admission owner for the selected execution scope. A native
+automatic turn and an external wake may race; delivering relevant evidence,
+applying context and starting a turn are separate operations. Do not select
+a universal external prompt loop, nor claim an unsupported native profile
+from upstream documentation. Handover, cutoff and prior effect custody
+remain with existing owners.
+
+A retained wait is a durable owner obligation, not a notification edge.
+Compare event-before-registration, missed notification after recheck,
+duplicate claim and process rollover. Reconcile current applicable evidence
+under the existing owner; exact replay retains the original identity and
+debit. A recorded historical read is not current permission. A new revision,
+native objective replacement or repeated report cannot renew causal quota
+by itself. Coordinate with Consumption Governance on actual reservations,
+thresholds and late usage; native budget counters are not product allowance.
+
+Test conditional liveness and truthful unresolved disposition separately
+from model quality. Native idle, budget exhaustion or a timeout cannot
+establish that all technical work stopped. Preserve ADR-0064 and ADR-0101.
+The exact custody after Run settlement remains in OD-005/OD-006; effect
+identity and unknown outcomes remain in OD-032/OD-013. No scheduler,
+automatic mode transition, numerical SLO or budget policy is selected.
+
 ## Decisions still open
 
 1. Exact aggregate and process boundary for Run-owned context activation.

@@ -308,6 +308,23 @@ The useful comparison case is a responsibility that discovers work resembling
 an existing task and is then disabled during admission: record the expected
 correlation, Work and pending-effect outcomes before choosing its representation.
 
+## Follow-up comparison: occurrence and provider deployment (2026-12-13)
+
+The [shared research](https://github.com/agent-teams-ai/engineering-research/blob/9f1b83c66c9d868a8c011e44ac4b609ca2f16566/evidence/imports/proactive-work-2026-12-13/06-native-outcomes-and-custody.md#e-standing-work-and-provider-deployment-lifecycle)
+compares provider schedule semantics that distinguish a scheduled occurrence,
+session admission and execution. A provider may allow manual triggers while
+scheduled triggers are paused, skip missed occurrences, retain active sessions
+and apply its cap per session instead of cumulatively. These are documented
+provider choices, not our default policy.
+
+In addition to the existing correlation and disable questions, compare an
+occurrence whose admission failed with an accepted ordinary Work, version and
+current authority at admission, pause of future intake versus manual intake,
+missed-fire disposition and cumulative responsibility limits. Preserve existing
+accepted Work and unknown effects under their owners. No independent
+responsibility aggregate or provider schedule contract is accepted by this
+comparison.
+
 ## Resolution
 
 Open. When resolved, set `status: resolved`, add `resolved_by: ADR-NNNN`, and

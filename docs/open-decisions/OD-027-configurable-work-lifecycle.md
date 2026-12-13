@@ -331,6 +331,27 @@ An admitted assessment can inform further action under
 [OD-033](OD-033-ooda-convergence-and-context-activation.md#continuation-after-requirements-assessment-2026-12-13);
 it does not itself request an unrestricted retry or finalize Work.
 
+### Follow-up comparison: native outcome evidence
+
+The [shared research](https://github.com/agent-teams-ai/engineering-research/blob/9f1b83c66c9d868a8c011e44ac4b609ca2f16566/docs/studies/always-on-agents-open-questions-2026-12-05.md#proactive-execution-research-follow-through--2026-12-13) and its
+[native outcome comparison](https://github.com/agent-teams-ai/engineering-research/blob/9f1b83c66c9d868a8c011e44ac4b609ca2f16566/evidence/imports/proactive-work-2026-12-13/06-native-outcomes-and-custody.md#b-native-outcome-is-a-useful-competitor-to-both-continuation-and-verification)
+identify native artifact grading as an additional baseline alongside the
+existing supplied-requirements Task Verification candidate. Compare native
+grading, deterministic readback and an independent advisory assessment on
+the same authentic requirements and applicable immutable candidate. Select
+additional evaluation only if it supplies useful independently corroborated
+evidence. A native satisfied result can refer to a different rubric,
+artifact or target; artifact availability may lag the reported outcome.
+An exhausted evaluation or incomplete evidence is not proof of satisfaction.
+
+A required child's matching evidence, a hard Work dependency and any
+selected required effect settlement differ from optional assistance. Do not
+infer completion from native parent/child idle, or add a universal wait-all
+gate. Existing owners retain outstanding cleanup and effects regardless of
+the selected completion gate. Use the current authorized plan, candidate and
+first-terminal-commit boundary. No native grader, independent evaluator
+count, automatic gate or new dependency model is accepted here.
+
 ## Transition and automation draft
 
 ```text
