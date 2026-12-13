@@ -4,6 +4,8 @@ import { Client, Pool } from "pg";
 import { createManifestApi } from "../../../dist/features/sandbox-manifest/application/create-manifest-api.js";
 import { createManifestRegistration } from "../../../dist/features/sandbox-manifest/application/register-sandbox-manifest.js";
 import { SandboxManifestError } from "../../../dist/features/sandbox-manifest/application/api.js";
+import type { ManifestRequestContext, SandboxManifest, SandboxManifestApi } from "../../../dist/features/sandbox-manifest/application/api.js";
+import type { ManifestAuthorization, ManifestStore } from "../../../dist/features/sandbox-manifest/application/ports/manifest-store.js";
 import { migrateSandboxManifest } from "../../../dist/features/sandbox-manifest/adapters/outbound/persistence/migrations/postgres-migrator.js";
 
 test("manifest read and registration retain entry authority while authorization is pending", async () => {
@@ -59,6 +61,91 @@ test("manifest read and registration retain entry authority while authorization 
       observed,
       write ? { context: scope, facts: manifest } : { context: scope, name: manifest.name },
     );
+  }
+});
+
+test("Manifest ports reject narrower implementations during strict typechecking", () => {
+  type NarrowContext = ManifestRequestContext & { readonly requiredExtra: true };
+  type NarrowAuthorization = {
+    assertAuthorized: (context: ManifestRequestContext, action: "context.read", resource: string) => Promise<void>;
+  };
+  type NarrowRead = {
+    read: (context: NarrowContext, name: string) => ReturnType<ManifestStore["read"]>;
+  };
+  type NarrowSeed = {
+    seed: (context: NarrowContext, manifest: SandboxManifest) => Promise<void>;
+  };
+  type NarrowApi = {
+    getManifest: (context: NarrowContext, input: { readonly name: string }) => Promise<SandboxManifest>;
+  };
+  const rejected: [
+    NarrowAuthorization extends ManifestAuthorization ? false : true,
+    NarrowRead extends Pick<ManifestStore, "read"> ? false : true,
+    NarrowSeed extends Pick<ManifestStore, "seed"> ? false : true,
+    NarrowApi extends SandboxManifestApi ? false : true,
+  ] = [true, true, true, true];
+  assert.deepEqual(rejected, [true, true, true, true]);
+});
+
+test("Manifest activation retains original port receivers and evaluates current authorization", async () => {
+  const context = {
+    tenantId: "TEST_tenant",
+    projectId: "tenants/TEST_tenant/projects/TEST_project",
+    principalId: "TEST_subject",
+  };
+  const manifest = {
+    name: `${context.projectId}/contextManifests/one`,
+    workspace: `${context.projectId}/workspaces/one`,
+    agentProfileVersion: `${context.projectId}/agentProfileVersions/one`,
+    runPolicySnapshot: `${context.projectId}/runPolicySnapshots/one`,
+    instructionRef: "instructions:one",
+    createdAt: "1",
+  };
+  for (const write of [false, true]) {
+    const { promise: gate, resolve: release } = Promise.withResolvers<null>();
+    const calls: string[] = [];
+    const authorization = {
+      allowed: true,
+      async assertAuthorized() {
+        assert.equal(this, authorization);
+        if (!this.allowed) {
+          throw new SandboxManifestError("PERMISSION_DENIED", "TEST authority denied");
+        }
+        calls.push("authorize");
+        await gate;
+      },
+    };
+    const store = {
+      async read() {
+        assert.equal(this, store);
+        calls.push("read");
+        return manifest;
+      },
+      async seed() {
+        assert.equal(this, store);
+        calls.push("seed");
+      },
+    };
+    const dependencies = { authorization, store };
+    const api = createManifestApi(dependencies);
+    const register = createManifestRegistration(dependencies);
+    const invoke = () => write ? register(context, manifest) : api.getManifest(context, { name: manifest.name });
+    const held = invoke();
+    const unexpected = async (): Promise<never> => {
+      throw new Error("TEST replacement must not receive original activation");
+    };
+    dependencies.store = { read: unexpected, seed: unexpected };
+    dependencies.authorization = { allowed: true, assertAuthorized: unexpected };
+    store.read = unexpected;
+    store.seed = unexpected;
+    authorization.assertAuthorized = unexpected;
+    release(null);
+    await held;
+    assert.deepEqual(calls, ["authorize", write ? "seed" : "read"]);
+    authorization.allowed = false;
+    await assert.rejects(invoke(), (error: unknown) =>
+      error instanceof SandboxManifestError && error.code === "PERMISSION_DENIED");
+    assert.deepEqual(calls, ["authorize", write ? "seed" : "read"]);
   }
 });
 
