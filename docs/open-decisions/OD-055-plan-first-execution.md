@@ -102,8 +102,10 @@ See the [coding-agent follow-up](../research/shared-research-integration-plan.md
 
 ### Follow-up: native goals, plans and evidence (2026-12-13)
 
-The [shared study](https://github.com/agent-teams-ai/engineering-research/blob/a5da08be737605faf32cca42e837f7956dc2df66/docs/studies/always-on-agents-open-questions-2026-12-05.md#proactive-execution-research-follow-through--2026-12-13) distinguishes authentic requirements, an
-executor's working plan, an authorized exact plan revision where required,
+The [shared study](https://github.com/agent-teams-ai/engineering-research/blob/a5da08be737605faf32cca42e837f7956dc2df66/docs/studies/always-on-agents-open-questions-2026-12-05.md#proactive-execution-research-follow-through--2026-12-13)
+and the [planning-boundary analysis](https://github.com/agent-teams-ai/engineering-research/blob/a5da08be737605faf32cca42e837f7956dc2df66/evidence/imports/proactive-work-2026-12-13/04-a-native-goals.md#3-planning-must-have-its-own-semantic-question-not-its-own-unnecessary-service)
+inform this follow-up. For this product, distinguish authentic requirements,
+an executor's working plan, an authorized exact plan revision where required,
 Run policy snapshot and the Work-owned completion plan. A native goal or
 outcome may simplify cognitive planning and continuation; it does not
 establish the authorized revision binding or current completion evidence.
