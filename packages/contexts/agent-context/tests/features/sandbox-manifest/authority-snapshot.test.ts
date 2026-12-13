@@ -87,6 +87,10 @@ test("Manifest ports reject narrower implementations during strict typechecking"
   assert.deepEqual(rejected, [true, true, true, true]);
 });
 
+async function unexpected(): Promise<never> {
+  throw new Error("TEST replacement must not receive original activation");
+}
+
 test("Manifest activation retains original port receivers and evaluates current authorization", async () => {
   const context = {
     tenantId: "TEST_tenant",
@@ -131,9 +135,6 @@ test("Manifest activation retains original port receivers and evaluates current 
     const register = createManifestRegistration(dependencies);
     const invoke = () => write ? register(context, manifest) : api.getManifest(context, { name: manifest.name });
     const held = invoke();
-    const unexpected = async (): Promise<never> => {
-      throw new Error("TEST replacement must not receive original activation");
-    };
     dependencies.store = { read: unexpected, seed: unexpected };
     dependencies.authorization = { allowed: true, assertAuthorized: unexpected };
     store.read = unexpected;
