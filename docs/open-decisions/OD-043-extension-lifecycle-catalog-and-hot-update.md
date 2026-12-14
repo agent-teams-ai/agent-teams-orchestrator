@@ -25,7 +25,11 @@ The joined private TEST scenario keeps installed artifact loading separate from
 the PostgreSQL update journey. A compiled consumer bridge uses public author
 and LMU package exports, without widening the actual Manifest summary surface
 or adding a product lifecycle owner. Historical retained LMU artifact evidence
-remains distinct from current-release qualification.
+remains distinct from current-release qualification. The current TEST selection
+is LMU 0.5.0 from the [verified release run](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49307751613).
+The exact registry archive, digest and source identity are checked by the
+maintained qualifier; the joined PostgreSQL scenario must execute against
+that installed version before it counts as current-release evidence.
 
 The owner requested completion of the remaining plugin plan after the private
 EF/LMU C6a milestone. The [shared current plan](https://github.com/agent-teams-ai/extension-foundation/blob/85db130f3ff7b217c0dc8666afc0d8df7e0cebba/docs/architecture/plugin-delivery-plan.md#remaining-c6b-execution-2026-12-10)

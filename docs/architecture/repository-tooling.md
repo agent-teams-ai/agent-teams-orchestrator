@@ -890,8 +890,13 @@ The native joined experiment invokes the separately compiled installed consumer
 bridge through its own built entrypoint. That bridge imports the actual public
 LMU and author package exports; the repository TEST loader only supplies a
 narrow runtime view and the existing private Manifest feature seams. Neither
-installed author nor LMU is loaded by a private package path. This retains the
-historical exact archive binding; it does not qualify a newer LMU release.
+installed author nor LMU is loaded by a private package path. The selected
+private TEST input is now the exact released LMU 0.5.0 archive from the
+[trusted release run](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49307751613).
+The qualifier verifies its byte length, SHA-256, SHA-512 integrity, installed
+identity and public declarations before the joined scenario. Historical
+0.1.0 evidence remains bound to its original bytes; the current release
+requires a fresh joined qualification and does not establish product admission.
 
 The [ADR-0121](../decisions/0121-first-server-manifest-summary-profile.md)
 continuation keeps its useful receiver in the existing Agent Context feature

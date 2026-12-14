@@ -13,14 +13,15 @@ const packageRoot = resolve(packetRoot, "../../..");
 const repositoryRoot = resolve(packageRoot, "../../..");
 const contractName = "@orchestrator-c6b/manifest-summary-contract";
 const authors = ["concise", "lines"] as const;
-const retainedLmu = Object.freeze({
+const qualifiedLmu = Object.freeze({
   name: "live-module-updates",
-  version: "0.1.0",
-  sourceCommit: "31e19fb825d8652bd709a30ec292fe281bf1edb9",
-  retentionCommit: "e525b13352b2f17c3e04750797ec4fe899eacd5b",
-  sha256: "031ce6ed83d25c95807117948642dc38aace357f96faeed42950d4fbcbe1a8c8",
-  bytes: 30580,
-  url: "https://raw.githubusercontent.com/agent-teams-ai/live-module-updates/e525b13352b2f17c3e04750797ec4fe899eacd5b/tests/module/fixtures/lmu/31e19fb825d8652bd709a30ec292fe281bf1edb9/live-module-updates-0.1.0.tgz",
+  version: "0.5.0",
+  sourceCommit: "52f3f7f323575d3974137f156b23b34e5d63bfde",
+  releaseRunId: 49307751613,
+  sha256: "d871f414d3ea140a7066a918b9e7f0cae469362ffde96a7a672ad624dda024ad",
+  integrity: "sha512-E5DqDoSQ3Qddn990kpY8bva/skhj2mS10pT2MfEFTMrilXxXa70iSFGyHjkPhu2eksvoxmeKWOonQzC/ls/Gsw==",
+  bytes: 55448,
+  url: "https://registry.npmjs.org/live-module-updates/-/live-module-updates-0.5.0.tgz",
 });
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -51,7 +52,7 @@ interface Packed {
   readonly bytes: number;
   readonly entrySourceSha256: string;
 }
-interface RetainedArchive {
+interface QualifiedArchive {
   readonly name: string;
   readonly version: string;
   readonly archive: string;
@@ -136,16 +137,17 @@ async function installed(tools: Tools, root: string): Promise<string> {
   return digest(lock);
 }
 
-async function downloadRetainedLmuArchive(tools: Tools, destination: string): Promise<RetainedArchive> {
-  const response = await fetch(retainedLmu.url, tools.signal === undefined ? {} : { signal: tools.signal });
-  assert.equal(response.status, 200, "The immutable retained LMU archive must be reachable");
+async function downloadQualifiedLmuArchive(tools: Tools, destination: string): Promise<QualifiedArchive> {
+  const response = await fetch(qualifiedLmu.url, tools.signal === undefined ? {} : { signal: tools.signal });
+  assert.equal(response.status, 200, "The exact released LMU archive must be reachable");
   const bytes = new Uint8Array(await response.arrayBuffer());
-  assert.equal(bytes.byteLength, retainedLmu.bytes);
-  assert.equal(digest(bytes), retainedLmu.sha256, "The retained LMU archive changed from its verified main bytes");
-  const archive = join(destination, "live-module-updates-0.1.0.tgz");
+  assert.equal(bytes.byteLength, qualifiedLmu.bytes);
+  assert.equal(digest(bytes), qualifiedLmu.sha256, "The released LMU archive must match the verified release bytes");
+  assert.equal(`sha512-${createHash("sha512").update(bytes).digest("base64")}`, qualifiedLmu.integrity);
+  const archive = join(destination, `${qualifiedLmu.name}-${qualifiedLmu.version}.tgz`);
   await writeFile(archive, bytes);
-  return { name: retainedLmu.name, version: retainedLmu.version, archive,
-    sha256: retainedLmu.sha256, bytes: bytes.byteLength };
+  return { name: qualifiedLmu.name, version: qualifiedLmu.version, archive,
+    sha256: qualifiedLmu.sha256, bytes: bytes.byteLength };
 }
 
 async function stageContract(tools: Tools, producer: string, artifacts: string): Promise<Packed> {
@@ -199,8 +201,8 @@ export async function qualifyManifestSummaryAuthors(signal?: AbortSignal) {
     }
     await rm(producers, { recursive: true });
 
-    const lmuArchive = await downloadRetainedLmuArchive(tools, artifacts);
-    const dependencies: readonly (Packed | RetainedArchive)[] = [...packages, lmuArchive];
+    const lmuArchive = await downloadQualifiedLmuArchive(tools, artifacts);
+    const dependencies: readonly (Packed | QualifiedArchive)[] = [...packages, lmuArchive];
     const consumer = join(root, "consumer");
     await mkdir(join(consumer, "src"), { recursive: true });
     await cp(join(packetRoot, "harness/installed-consumer.case.ts"), join(consumer, "src/index.ts"));
@@ -216,6 +218,9 @@ export async function qualifyManifestSummaryAuthors(signal?: AbortSignal) {
       assert.equal(digest(await readFile(item.archive)), item.sha256);
       const packagePath = await realpath(join(consumer, "node_modules", item.name));
       assert.ok(packagePath.startsWith(await realpath(consumer) + sep), "Installed package escaped its consumer");
+      const installedManifest = await metadata(join(packagePath, "package.json"));
+      assert.equal(installedManifest["name"], item.name);
+      assert.equal(installedManifest["version"], item.version);
     }
     await writeFile(join(consumer, "src/lmu-typecheck.ts"), [
       'import { createUpdateRuntime } from "live-module-updates";',
@@ -265,8 +270,8 @@ export async function qualifyManifestSummaryAuthors(signal?: AbortSignal) {
     const evidence = { profile: "private-test", compiler: "7.0.2", processAdapter: "node-or-bun/node@0.3.0",
       artifacts: packages.map(({ name, version, sha256, bytes, entrySourceSha256 }) => ({ name, version, sha256, bytes, entrySourceSha256 })), lockSha256,
       contractSourceSha256: contract.entrySourceSha256,
-      lmuArchive: { sourceCommit: retainedLmu.sourceCommit, retentionCommit: retainedLmu.retentionCommit,
-        sha256: lmuArchive.sha256, bytes: lmuArchive.bytes },
+      lmuArchive: { version: lmuArchive.version, sourceCommit: qualifiedLmu.sourceCommit, releaseRunId: qualifiedLmu.releaseRunId,
+        sha256: lmuArchive.sha256, integrity: qualifiedLmu.integrity, bytes: lmuArchive.bytes },
       lmuJoin,
       authorFocusedTests: 4, producersRemovedBeforeConsumer: true,
       completed: receipt["completed"], productionAdmission: false };
