@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 2,
+  "project": {
+    "id": "orchestrator-portable-live-foundation"
+  },
+  "capabilities": {
+    "architecture.source-dependencies": {
+      "configPath": "source-policy.yaml"
+    }
+  }
+}
