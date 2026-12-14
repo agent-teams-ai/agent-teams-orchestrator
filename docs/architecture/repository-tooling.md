@@ -140,7 +140,11 @@ adoption is pending. The [mandatory quality contract](../../architecture/foundat
 includes three identity-bound checks using the actual FMS production census and
 the existing Foundation source policy. They refuse an omitted or new owner,
 an unclassified TypeScript/JavaScript file under `/composition/`, selected-pair
-drift and runtime mechanisms without admission. Development-only qualification
+drift and runtime mechanisms without admission. The dependency census includes
+the root workspace importer and every materialized production package; private
+qualification manifests are not production owners. The Sync Foundation package
+and its private contract package also require explicit admission before a
+runtime declaration or runtime source permission. Development-only qualification
 remains allowed. The inventory does not infer assembly logic from function
 bodies outside those directories. The source-policy runner retains import
 enforcement and FMS retains layer and visibility rules;
