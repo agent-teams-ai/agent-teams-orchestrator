@@ -181,12 +181,13 @@ async function checkPostgres(root: string, directory: string) {
   assert.equal(first["held"], "A:3");
   assert.equal(reopened["served"], "B:1");
   assert.equal(reopened["noInitialReevaluation"], true);
+  assert.equal(reopened["disabledWithoutPreparation"], true);
   assert.deepEqual(first["released"], ["A", "B"]);
   assert.deepEqual(reopened["released"], ["B"]);
   assert.notEqual(first["pid"], reopened["pid"]);
   assert.notEqual(first["ownerEpoch"], reopened["ownerEpoch"]);
   assert.deepEqual(first["receipt"], reopened["receipt"]);
-  return { heldACompletedAfterB: true, durableReceiptRetained: true, disabledRecovered: true, generationReconstructed: "B", productionAdmission: false };
+  return { heldACompletedAfterB: true, durableReceiptRetained: true, disabledRecovered: true, disabledWithoutPreparation: true, generationReconstructed: "B", productionAdmission: false };
 }
 
 const root = await realpath(await mkdtemp(join(tmpdir(), "TEST-orchestrator-live-foundation-")));

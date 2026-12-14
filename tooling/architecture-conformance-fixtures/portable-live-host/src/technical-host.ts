@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { assemblyFor, declareModule, defineContract, implement, input, type CapabilitiesOf } from "@get-modular/assembly";
 import { required } from "@get-modular/core";
 import { scoped } from "@get-modular/resources";
-import type { CandidateDescription, CompatibilityPort, UpdateLimits } from "live-module-updates";
+import type { CandidateDescription, CompatibilityPort, PreparationPort, UpdateLimits } from "live-module-updates";
 import { createResourcesPreparation } from "live-module-updates/resources";
 
 export type Mode = "run" | "hold";
@@ -30,12 +30,15 @@ export function technicalHost(directory: string) {
   const resume = Promise.withResolvers<true>();
   const handles = new Map<string, FileHandle>();
   const released: string[] = [];
+  const captured: string[] = [];
+  const preparedGenerations: string[] = [];
   const hostInput = input<CapabilityMap>()(declareModule({
     moduleId: "test-foundation/input", implementationId: "test-foundation/input", owner,
     provides: [Borrowed.provide()], slots: [],
   }));
-  const preparation = createResourcesPreparation<readonly [Mode], string>(async ({ request }, resources) => {
+  const resourcePreparation = createResourcesPreparation<readonly [Mode], string>(async ({ request }, resources) => {
     const generation = request.candidate.generationId;
+    preparedGenerations.push(generation);
     assert.ok(generation === "A" || generation === "B");
     assert.deepEqual(request.candidate, candidate(generation));
     const declaration = declareModule({
@@ -66,6 +69,12 @@ export function technicalHost(directory: string) {
     if (result.status !== "succeeded") { assert.fail(JSON.stringify(result)); }
     return { invoke: (_context, mode) => result.roots.entry.invoke(mode) };
   });
-  return { state, entered, resume, handles, released, preparation };
+  const preparation: PreparationPort<readonly [Mode], string> = {
+    open(context) {
+      captured.push(context.request.candidate.generationId);
+      return resourcePreparation.open(context);
+    },
+  };
+  return { state, entered, resume, handles, released, captured, preparedGenerations, preparation };
 }
 

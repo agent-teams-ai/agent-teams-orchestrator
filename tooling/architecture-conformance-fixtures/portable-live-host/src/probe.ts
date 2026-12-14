@@ -47,6 +47,8 @@ async function qualify(directory: string) {
     assert.equal(bad.status, "started");
     assert.equal((await bad.handle.completion).planning.status, "refused");
     assert.equal(host.handles.has("C"), false);
+    assert.deepEqual(host.captured, ["A"]);
+    assert.deepEqual(host.preparedGenerations, ["A"]);
     const update = runtime.startUpdate({ attemptId: "replace", candidate: candidate("B") });
     assert.equal(update.status, "started");
     assert.equal((await update.handle.firstPublication).status, "committed");
@@ -65,6 +67,8 @@ async function qualify(directory: string) {
     assert.deepEqual(host.released, ["A", "B"]);
     assert.equal(host.handles.get("B")?.fd, -1);
     assert.equal(host.state.count, 3);
+    assert.deepEqual(host.captured, ["A", "B"]);
+    assert.deepEqual(host.preparedGenerations, ["A", "B"]);
     return { heldACompletedAfterB: true, borrowedState: 3, released: host.released, incompatibleRefused: true, productionAdmission: false };
   } finally {
     host.resume.resolve(true);

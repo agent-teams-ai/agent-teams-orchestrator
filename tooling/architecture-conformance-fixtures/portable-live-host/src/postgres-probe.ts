@@ -54,14 +54,18 @@ async function reopen(session: PostgresHostSession, host: Host) {
   const disabled = await session.attach({ preparation: host.preparation, compatibility, limits });
   assert.equal(disabled.status, "disabled");
   assert.equal(host.handles.size, 0);
+  assert.deepEqual(host.captured, []);
+  assert.deepEqual(host.preparedGenerations, []);
   const receipt = await session.original(attemptId);
   assert.equal(receipt.status, "known");
   assert.equal(receipt.disposition, "completed");
   assert.equal(await session.setEnabled(true), "applied");
   const runtime = await attach(session, host);
   assert.deepEqual([...host.handles.keys()], ["B"]);
+  assert.deepEqual(host.captured, ["B"]);
+  assert.deepEqual(host.preparedGenerations, ["B"]);
   assert.deepEqual(await runtime.invoke("run"), { status: "returned", generationId: "B", value: "B:1" });
-  return { receipt, disabled: true, served: "B:1", noInitialReevaluation: true };
+  return { receipt, disabled: true, served: "B:1", noInitialReevaluation: true, disabledWithoutPreparation: true };
 }
 
 const [mode, socket, lockPath, directory] = process.argv.slice(2);
@@ -83,7 +87,10 @@ try {
   session = await (mode === "create" ? store.create(options) : store.openExisting(options));
   const evidence = mode === "create" ? await first(session, host) : await reopen(session, host);
   assert.equal((await session.close()).complete, true);
-  assert.deepEqual(host.released, mode === "create" ? ["A", "B"] : ["B"]);
+  const expected = mode === "create" ? ["A", "B"] : ["B"];
+  assert.deepEqual(host.captured, expected);
+  assert.deepEqual(host.preparedGenerations, expected);
+  assert.deepEqual(host.released, expected);
   assert.ok([...host.handles.values()].every(file => file.fd === -1));
   await store.close();
   console.log(`POSTGRES_FOUNDATION_RESULT ${JSON.stringify({ mode, ...evidence, pid: process.pid, ownerEpoch: session.inspect().ownerEpoch, released: host.released, productionAdmission: false })}`);
