@@ -97,6 +97,7 @@
     "quality:coverage:test": "node scripts/architecture/run-required-quality-tests.mjs",
     "qualification:manifest": "node scripts/ci/run-manifest-foundation.ts",
     "qualification:portable-live-foundation": "tsc --project scripts/architecture/tsconfig.live-foundation.json --noEmit --pretty false && node scripts/architecture/qualify-live-foundation.ts",
+    "qualification:postgres-live-foundation": "tsc --project scripts/architecture/tsconfig.live-foundation.json --noEmit --pretty false && bash scripts/ci/qualify-postgres-live-foundation.sh",
     "quality:selection:test": "agent-teams-node-test --contract architecture/foundation/native-selection-tests.json -- scripts/ci/native-selection.test.ts scripts/ci/manifest-foundation-selection.test.ts scripts/ci/nested-growth-selection.test.ts",
     "research:od043:typecheck": "tsc --project scripts/research/od043/tsconfig.json --noEmit --pretty false",
     "research:od043:check": "pnpm research:od043:typecheck && oxlint --config .oxlintrc.research.json --deny-warnings --disable-nested-config scripts/research/od043 && pnpm research:od043:selection-test",

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { cp, mkdir, mkdtemp, readFile, realpath, rm } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -8,13 +8,15 @@ import { createProcessExecutor } from "node-or-bun";
 import { createNodeProcessAdapter } from "node-or-bun/node";
 import { parse } from "yaml";
 
+const postgres = process.argv[2] === "--postgres";
+assert.ok(process.argv.length === (postgres ? 3 : 2), "Select the portable or PostgreSQL qualification");
 const fixture = fileURLToPath(new URL("../../tooling/architecture-conformance-fixtures/portable-live-host/", import.meta.url));
 const executor = createProcessExecutor(createNodeProcessAdapter());
 const cancellation = new AbortController();
 const cancel = () => { cancellation.abort(); };
 const environment: Record<string, string> = {};
 for (const [key, value] of Object.entries(process.env)) {
-  if (value !== undefined && key !== "NODE_TEST_CONTEXT") { environment[key] = value; }
+  if (value !== undefined && key !== "NODE_TEST_CONTEXT" && !key.startsWith("PG")) { environment[key] = value; }
 }
 
 function record(value: unknown): Record<string, unknown> {
@@ -29,9 +31,9 @@ async function json(path: string): Promise<Record<string, unknown>> {
   const value: unknown = JSON.parse(await readFile(path, "utf8"));
   return record(value);
 }
-async function run(root: string, args: readonly string[]): Promise<string> {
+async function run(root: string, args: readonly string[], command = process.execPath): Promise<string> {
   const result = await executor.run({
-    command: process.execPath, args, cwd: root, environment,
+    command, args, cwd: root, environment,
     timeoutMs: 120_000, maxCaptureBytesTotal: 2_097_152, strictUtf8: true, signal: cancellation.signal,
   });
   cancellation.signal.throwIfAborted();
@@ -42,20 +44,48 @@ async function run(root: string, args: readonly string[]): Promise<string> {
 
 async function stage(root: string): Promise<void> {
   await mkdir(join(root, "src"));
-  for (const file of ["package.json", "pnpm-workspace.yaml", "artifacts.json", "tsconfig.json", "foundation.config.yaml", "source-policy.yaml", "src/probe.ts"]) {
+  for (const file of ["package.json", "pnpm-workspace.yaml", "artifacts.json", "tsconfig.json", "foundation.config.yaml", "source-policy.yaml", "src/probe.ts", "src/technical-host.ts"]) {
     await cp(join(fixture, file), join(root, file));
   }
+  if (postgres) {
+    await stagePostgres(root);
+  }
+}
+
+async function stagePostgres(root: string): Promise<void> {
+  await cp(join(fixture, "src/postgres-probe.ts"), join(root, "src/postgres-probe.ts"));
+  const peerRows: unknown = JSON.parse(await readFile(join(fixture, "postgres-peers.json"), "utf8"));
+  const baseRows: unknown = JSON.parse(await readFile(join(root, "artifacts.json"), "utf8"));
+  assert.ok(Array.isArray(peerRows) && peerRows.length === 2);
+  assert.ok(Array.isArray(baseRows) && baseRows.length === 4);
+  const peers: readonly unknown[] = peerRows;
+  const artifacts: readonly unknown[] = baseRows;
+  const dependencies = Object.fromEntries(peers.map((value) => {
+    const row = record(value);
+    return [string(row["name"]), string(row["version"])];
+  }));
+  const manifestPath = join(root, "package.json");
+  const manifest = await json(manifestPath);
+  await writeFile(manifestPath, JSON.stringify({ ...manifest, name: "@test/orchestrator-postgres-live-foundation", dependencies: { ...record(manifest["dependencies"]), ...dependencies } }));
+  await writeFile(join(root, "artifacts.json"), JSON.stringify([...artifacts, ...peers]));
+  const policyPath = join(root, "source-policy.yaml");
+  const policy = await json(policyPath);
+  const boundaries = policy["boundaries"];
+  assert.ok(Array.isArray(boundaries) && boundaries.length === 1);
+  const boundary = record(boundaries[0]);
+  await writeFile(policyPath, JSON.stringify({ ...policy, boundaries: [{ ...boundary, entrypoints: ["src/probe.ts", "src/postgres-probe.ts"] }] }));
 }
 
 async function install(root: string, pnpm: string): Promise<string> {
   const source: unknown = JSON.parse(await readFile(join(root, "artifacts.json"), "utf8"));
-  assert.ok(Array.isArray(source) && source.length === 4);
+  const expected = postgres ? 6 : 4;
+  assert.ok(Array.isArray(source) && source.length === expected);
   const rows: readonly unknown[] = source;
   const artifacts = rows.map((row) => {
     const item = record(row);
     return { name: string(item["name"]), version: string(item["version"]), integrity: string(item["integrity"]) };
   });
-  assert.equal(new Set(artifacts.map(({ name }) => name)).size, 4);
+  assert.equal(new Set(artifacts.map(({ name }) => name)).size, expected);
   const manifest = await json(join(root, "package.json"));
   assert.deepEqual(manifest["dependencies"], Object.fromEntries(artifacts.map(({ name, version }) => [name, version])));
   const flags = ["install", "--ignore-scripts", "--config.engine-strict=true", "--strict-peer-dependencies"];
@@ -64,7 +94,13 @@ async function install(root: string, pnpm: string): Promise<string> {
   const before = await readFile(lockPath, "utf8");
   const lock: unknown = parse(before);
   const packages = record(record(lock)["packages"]);
-  assert.equal(Object.keys(packages).some(key => key.startsWith("@mikro-orm/")), false, "Portable qualification must not install ORM peers");
+  assert.deepEqual(Object.keys(packages).filter(key => key.startsWith("@mikro-orm/")).toSorted(),
+    postgres ? ["@mikro-orm/core@7.2.14", "@mikro-orm/postgresql@7.2.14", "@mikro-orm/sql@7.2.14"] : [],
+    "Unexpected ORM closure for the selected qualification");
+  if (postgres) {
+    assert.equal(record(record(packages["@mikro-orm/sql@7.2.14"])["resolution"])["integrity"],
+      "sha512-1INnh4CsaJkcw2D8w+H0+fCHkgjjodQXiFa41y5SQ8mEdwabhTGIwS+AkF3CfggFDcnrRSEh+mCNuzxnz968Ng==");
+  }
   for (const { name, version, integrity } of artifacts) {
     assert.equal(record(record(packages[`${name}@${version}`])["resolution"])["integrity"], integrity);
   }
@@ -99,6 +135,11 @@ async function check(root: string): Promise<void> {
   await run(root, [join(dirname(compilerPath), "bin/tsc"), "--project", "tsconfig.json", "--pretty", "false"]);
   const directory = join(root, "native");
   await mkdir(directory);
+  if (postgres) {
+    const evidence = await checkPostgres(root, directory);
+    console.log(JSON.stringify({ profile: "postgres-live-foundation-test", node: process.version, compiler: "7.0.2", lockSha256, evidence }));
+    return;
+  }
   const result = await run(root, [join(root, "dist/probe.js"), directory]);
   const prefix = "LIVE_FOUNDATION_RESULT ";
   const receipts = result.split(/\r?\n/u).filter(line => line.startsWith(prefix));
@@ -108,6 +149,44 @@ async function check(root: string): Promise<void> {
   const evidence: unknown = JSON.parse(receipt.slice(prefix.length));
   assert.deepEqual(evidence, { heldACompletedAfterB: true, borrowedState: 3, released: ["A", "B"], incompatibleRefused: true, productionAdmission: false });
   console.log(JSON.stringify({ profile: "portable-live-foundation-test", node: process.version, compiler: "7.0.2", lockSha256, evidence }));
+}
+
+async function checkPostgres(root: string, directory: string) {
+  assert.equal(process.platform, "linux");
+  const socket = process.env.TEST_LIVE_POSTGRES_SOCKET;
+  assert.ok(socket && /^\/tmp\/TEST-orch-lmu-pg\.[a-zA-Z0-9]+\/socket$/u.test(socket), "Use the private qualification cluster");
+  assert.equal(await realpath(socket), socket);
+  const lock = join(directory, "owner.lock");
+  await writeFile(lock, "", { flag: "wx", mode: 0o600 });
+  const reports = [];
+  for (const mode of ["create", "reopen"]) {
+    const phase = join(directory, mode);
+    await mkdir(phase);
+    const output = await run(root, ["--no-fork", "--nonblock", "--conflict-exit-code=73", lock, process.execPath,
+      join(root, "dist/postgres-probe.js"), mode, socket, lock, phase], "flock");
+    const prefix = "POSTGRES_FOUNDATION_RESULT ";
+    const rows = output.split(/\r?\n/u).filter(line => line.startsWith(prefix));
+    assert.equal(rows.length, 1, output);
+    const row = rows[0];
+    assert.ok(row !== undefined);
+    const report = record(JSON.parse(row.slice(prefix.length)));
+    assert.equal(report["mode"], mode);
+    assert.equal(report["disabled"], true);
+    assert.equal(report["productionAdmission"], false);
+    reports.push(report);
+  }
+  const [first, reopened] = reports;
+  assert.ok(first && reopened);
+  assert.equal(first["served"], "B:2");
+  assert.equal(first["held"], "A:3");
+  assert.equal(reopened["served"], "B:1");
+  assert.equal(reopened["noInitialReevaluation"], true);
+  assert.deepEqual(first["released"], ["A", "B"]);
+  assert.deepEqual(reopened["released"], ["B"]);
+  assert.notEqual(first["pid"], reopened["pid"]);
+  assert.notEqual(first["ownerEpoch"], reopened["ownerEpoch"]);
+  assert.deepEqual(first["receipt"], reopened["receipt"]);
+  return { heldACompletedAfterB: true, durableReceiptRetained: true, disabledRecovered: true, generationReconstructed: "B", productionAdmission: false };
 }
 
 const root = await realpath(await mkdtemp(join(tmpdir(), "TEST-orchestrator-live-foundation-")));

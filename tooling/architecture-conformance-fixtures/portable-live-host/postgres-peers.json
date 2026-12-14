@@ -1,0 +1,12 @@
+[
+  {
+    "name": "@mikro-orm/core",
+    "version": "7.2.14",
+    "integrity": "sha512-fompiJbQlBhK0LjLUqJi1ebQu8FoG4OMK7McwWgEhtLL0k3S0tdZqAyvvDLd+OvB4izFyPUCday3eLIz6ExXFw=="
+  },
+  {
+    "name": "@mikro-orm/postgresql",
+    "version": "7.2.14",
+    "integrity": "sha512-8CspgMS3VBJyzwesnux2Mn1dxY+ANgvGhroP2EIktAnd4jFuG2QX6JiFD87PQFXBiJN7hdnXCda+itB+V9q3oQ=="
+  }
+]
