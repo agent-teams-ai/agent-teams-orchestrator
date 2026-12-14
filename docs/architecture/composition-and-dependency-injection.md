@@ -563,7 +563,11 @@ checkout. Both install the same candidate archive and frozen dependency closure.
 The batch and request Hosts are separately authored: each owns its MikroORM
 instance and underlying node-postgres pool, a separate elevated DDL migration
 pool, and the complete lifetime. Their typed entries call the Host-only
-`createSandboxManifestFeature` module factory. Handwritten Conformance expectations
+`createSandboxManifestFeature` module factory. That factory fixes the selected
+borrowed resources for one activation and returns closed feature/API handles;
+the owning Host remains responsible for releasing them. The real PostgreSQL
+feature test changes the caller options after construction and verifies that
+migration still uses the original owner pool. Handwritten Conformance expectations
 check roots, optional selection and ordered `many` providers independently of the
 compiled plan. Negative instants retain the existing Manifest contract.
 
@@ -574,8 +578,8 @@ requires two. The installed public required runner rejects missing, skipped and
 failed selected identities. Receipts compare the archive, frozen lock, package
 metadata and distinct physical public roots of the two installations. The
 [tooling route](repository-tooling.md#installed-manifest-and-mikroorm-persistence-qualification) owns
-CI selection and strict preparation; the original thirty quality identities
-retain their own unchanged contract.
+CI selection and strict preparation. The current required quality contract
+retains the original identities and the added production-source FMS control.
 
 Resources cases require useful file acquisition and release, aborted and failed
 startup, late raw setup, independent instances, original close results, pending

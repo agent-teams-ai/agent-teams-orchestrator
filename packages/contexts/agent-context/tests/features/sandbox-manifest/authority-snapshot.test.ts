@@ -7,6 +7,7 @@ import { SandboxManifestError } from "../../../dist/features/sandbox-manifest/ap
 import type { ManifestRequestContext, SandboxManifest, SandboxManifestApi } from "../../../dist/features/sandbox-manifest/application/api.js";
 import type { ManifestAuthorization, ManifestStore } from "../../../dist/features/sandbox-manifest/application/ports/manifest-store.js";
 import { migrateSandboxManifest } from "../../../dist/features/sandbox-manifest/adapters/outbound/persistence/migrations/postgres-migrator.js";
+import type { SandboxManifestFeature } from "../../../dist/features/sandbox-manifest/composition/feature-module-factory.js";
 
 test("manifest read and registration retain entry authority while authorization is pending", async () => {
   const scope = {
@@ -78,13 +79,17 @@ test("Manifest ports reject narrower implementations during strict typechecking"
   type NarrowApi = {
     getManifest: (context: NarrowContext, input: { readonly name: string }) => Promise<SandboxManifest>;
   };
+  type NarrowBootstrap = {
+    seedManifest: (context: NarrowContext, manifest: SandboxManifest) => Promise<void>;
+  };
   const rejected: [
     NarrowAuthorization extends ManifestAuthorization ? false : true,
     NarrowRead extends Pick<ManifestStore, "read"> ? false : true,
     NarrowSeed extends Pick<ManifestStore, "seed"> ? false : true,
     NarrowApi extends SandboxManifestApi ? false : true,
-  ] = [true, true, true, true];
-  assert.deepEqual(rejected, [true, true, true, true]);
+    NarrowBootstrap extends Pick<SandboxManifestFeature, "seedManifest"> ? false : true,
+  ] = [true, true, true, true, true];
+  assert.deepEqual(rejected, [true, true, true, true, true]);
 });
 
 async function unexpected(): Promise<never> {
