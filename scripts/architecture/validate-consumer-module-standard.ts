@@ -36,7 +36,7 @@ const selectedPair = Object.freeze({
 
 /** Scope of this pending admission, not a generic dependency classifier. */
 function sharedMechanism(name: string): boolean {
-  return /^(?:@get-modular\/|@extension-foundation\/|live-module-updates(?:$|[\/@])|awilix(?:$|[\/@]))/u.test(name);
+  return /^(?:@get-modular\/|@extension-foundation\/|live-module-updates(?:$|[/@])|awilix(?:$|[/@]))/u.test(name);
 }
 
 export function runtimeMechanisms(manifest: unknown): string[] {
