@@ -920,7 +920,17 @@ useful formats, the selected fields, Unicode and byte limits, original
 cancellation and refusal of private package subpaths. Source, archive and lock
 hashes distinguish that observation from a later build.
 
-The ordinary owning package test invokes this qualifier. Finite compiler,
+The ordinary owning package test invokes this qualifier, including the direct
+concise workspace test that builds its declared contract before execution.
+Both isolated installs explicitly require strict peers and engines. The parent
+qualifier owns the disposable native PostgreSQL fixture across two independent
+workers: the first retains the exact original receipts and finishes, the
+parent restarts the server, and the second opens the existing durable state.
+Both workers only own borrowed connections. Failure or cancellation of a
+worker still leaves the parent responsible for native stop and cleanup, and
+the two phases share the original joined deadline.
+
+Finite compiler,
 package-manager and runtime commands use the existing `node-or-bun` process
 executor with bounded output and original cancellation. The runner preserves
 independent child test execution and requires every expected author and

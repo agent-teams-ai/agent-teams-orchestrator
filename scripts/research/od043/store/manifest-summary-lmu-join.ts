@@ -4,24 +4,12 @@ import {
   loadManifestSummaryConsumer,
   type CandidateDescription,
   type ManifestAuthorization,
-  type ManifestContext,
-  type ManifestRecord,
   type ManifestSummaryInput,
   type Runtime,
 } from "./manifest-summary-lmu-consumer.ts";
-import { executable, fixture, prepared, publication } from "./fixture.ts";
+import { borrowedFixture, prepared, publication } from "./fixture.ts";
+import { closureId, conciseSha256, consumerRoot, contractId, contractRevision, contractSha256, linesSha256, manifest, manifestContext, socket } from "./manifest-summary-lmu-inputs.ts";
 
-const consumerRoot = process.env.TEST_OD043_CONSUMER_ROOT;
-assert.ok(typeof consumerRoot === "string" && consumerRoot.length > 0, "The installed packed consumer root is required");
-const conciseSha256 = process.env.TEST_OD043_CONCISE_SHA256;
-const linesSha256 = process.env.TEST_OD043_LINES_SHA256;
-const contractSha256 = process.env.TEST_OD043_CONTRACT_SHA256;
-assert.ok(conciseSha256 !== undefined && /^[a-f0-9]{64}$/u.test(conciseSha256), "Concise archive digest is required");
-assert.ok(linesSha256 !== undefined && /^[a-f0-9]{64}$/u.test(linesSha256), "Lines archive digest is required");
-assert.ok(contractSha256 !== undefined && /^[a-f0-9]{64}$/u.test(contractSha256), "Contract archive digest is required");
-const contractId = "@orchestrator-c6b/manifest-summary-contract";
-const contractRevision = "0.0.0";
-const closureId = (archiveSha256: string) => `sha256:${archiveSha256}:contract:${contractSha256}`;
 const candidateDigests = new Map([["A", conciseSha256], ["B", linesSha256], ["B-incompatible", linesSha256]]);
 function artifactDigest(candidate: CandidateDescription): string {
   const digest = candidateDigests.get(candidate.generationId);
@@ -33,21 +21,6 @@ function artifactDigest(candidate: CandidateDescription): string {
 }
 const { installed, concise, lines, featureModule, manifestSummaryModule } =
   await loadManifestSummaryConsumer(consumerRoot);
-const manifestContext: ManifestContext = Object.freeze({
-  tenantId: "TEST_tenant",
-  projectId: "tenants/TEST_tenant/projects/TEST_project",
-  principalId: "TEST_workload_principal",
-});
-const manifest: ManifestRecord = Object.freeze({
-  name: `${manifestContext.projectId}/contextManifests/LMU_join`,
-  workspace: `${manifestContext.projectId}/workspaces/main`,
-  agentProfileVersion: `${manifestContext.projectId}/agentProfileVersions/reviewer-4`,
-  runPolicySnapshot: `${manifestContext.projectId}/runPolicySnapshots/readonly-2`,
-  roleKey: "reviewer",
-  createdAt: "1735689600000",
-  instructionRef: "TEST_private:instruction-reference",
-  workSnapshotRef: "TEST_private:work-reference",
-});
 const input: ManifestSummaryInput = Object.freeze({
   name: manifest.name,
   workspace: manifest.workspace,
@@ -66,7 +39,7 @@ const artifact = (generationId: string, digest: string) => ({
 });
 const held = Promise.withResolvers<true>();
 const started = Promise.withResolvers<true>();
-const host = await fixture();
+const host = await borrowedFixture(socket, true);
 let runtime: Runtime | undefined;
 try {
   const { store, scope } = await host.installation("manifest-summary-lmu-join");
@@ -354,44 +327,15 @@ try {
   );
   assert.equal(authorizationCalls, 2, "cancellation during formatting must prevent final disclosure");
   assert.deepEqual(authorizationActions, ["context.read", "context.read"]);
-  await host.restart();
-  const restartedStore = host.store(scope);
-  const durable = await restartedStore.read();
-  assert.equal(durable.head.generationId, "B");
-  assert.equal(durable.executable.artifactDigest, linesSha256);
-  assert.equal(durable.executable.closureId, closureId(linesSha256));
-  assert.equal(durable.enabled, false);
-  assert.equal(durable.removed, true);
-  assert.deepEqual(await restartedStore.lookup(publishedCommand), durableReceipt);
-  assert.deepEqual(await restartedStore.lookup(disabledCommand), disabledReceipt);
-  assert.deepEqual(await restartedStore.lookup(removedCommand), removedReceipt);
-  assert.equal(await restartedStore.stage(durable.owner, executable("E"), "after-restart"), false);
-  const restartedOrm = await host.createRuntimeOrm();
-  const restartedFeature = featureModule.createSandboxManifestFeature({
-    orm: restartedOrm,
-    migrationPool: host.pools.owner,
-    authorization,
-    nextId: () => "TEST_manifest_summary_outbox_after_restart",
-  });
-  assert.deepEqual(await restartedFeature.api.getManifest(manifestContext, { name: manifest.name }), manifest);
-  const outboxCount = await host.pools.owner.query<{ count: string }>("SELECT count(*)::text AS count FROM agent_context.outbox");
-  assert.equal(outboxCount.rows[0]?.count, "1");
-  console.log(`OD043_LMU_JOIN_RESULT ${JSON.stringify({
-    profile: "private-test",
-    durableHead: durable.head,
-    durableExecutableDigest: durable.executable.artifactDigest,
-    durableReceipt: durableReceipt.status,
-    disabledReceipt: disabledReceipt.status,
-    removedReceipt: removedReceipt.status,
-    afterRestartRemoved: durable.removed,
-    manifestSurvivedRestart: true,
-    candidateArchives: { A: conciseSha256, B: linesSha256, contract: contractSha256 },
+  console.log(`OD043_LMU_BEFORE_RESTART ${JSON.stringify({
+    scope, durableReceipt, disabledReceipt, removedReceipt,
     oldInvocation: resultA.generationId,
     newInvocation: resultB.generationId,
     heldACompletedAfterB: true,
     adoption: completion.adoption.status,
     retention: stateWithA.retainedPredecessors,
     ownershipReleased: final.ownershipReleased,
+    candidateArchives: { A: conciseSha256, B: linesSha256, contract: contractSha256 },
     productionAdmission: false,
   })}`);
 } finally {

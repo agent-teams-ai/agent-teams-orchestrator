@@ -41,11 +41,11 @@
     },
     {
       "path": "packages/contexts/agent-context/tests/qualification/manifest-summary-authors/concise/package.json",
-      "sha256": "7d9d5a274fab7ef193e7420c3c0980face61398108a07b9360f2287ac1610b16"
+      "sha256": "3495078dfbe3a30ff23a2fcdc1daedaa45405b74507c1ec3cdc3405016752950"
     },
     {
       "path": "packages/contexts/agent-context/tests/qualification/manifest-summary-authors/contract/package.json",
-      "sha256": "ffc8eb04fcac4ad9c20abf3f0047ad6b1be4f802df2767c6a64c9b073fd11210"
+      "sha256": "9dca13fc293539331e1a2e317a2e66385ab88d078a70c400fd30816320021287"
     },
     {
       "path": "packages/contexts/agent-context/tests/qualification/manifest-summary-authors/lines/package.json",

@@ -115,11 +115,14 @@ boundaries:
       - scripts/research/od043/store/lost-reply-worker.ts
       - scripts/research/od043/store/manifest-summary-lmu-join.ts
       - scripts/research/od043/store/manifest-summary-lmu-consumer.ts
+      - scripts/research/od043/store/manifest-summary-lmu-inputs.ts
+      - scripts/research/od043/store/manifest-summary-lmu-recovery.ts
       - scripts/research/od043/native-selection.test.ts
     entrypoints:
       - scripts/research/od043/store/store.test.ts
       - scripts/research/od043/store/lost-reply-worker.ts
       - scripts/research/od043/store/manifest-summary-lmu-join.ts
+      - scripts/research/od043/store/manifest-summary-lmu-recovery.ts
     allow:
       boundaries:
         - research.od043.store
@@ -775,7 +778,8 @@ boundaries:
     entrypoints:
       - packages/contexts/agent-context/tests/qualification/manifest-summary-authors/harness/qualify.ts
     allow:
-      boundaries: []
+      boundaries:
+        - fixture.manifest-postgres-loader
       packages:
         - node-or-bun
       builtins:

@@ -7,6 +7,7 @@ import { basename, dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createProcessExecutor, type ProcessExecutor } from "node-or-bun";
 import { createNodeProcessAdapter } from "node-or-bun/node";
+import { ownedPostgres } from "../../sandbox-manifest/postgres-fixture-loader.ts";
 
 const packetRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const packageRoot = resolve(packetRoot, "../../..");
@@ -66,10 +67,11 @@ async function run(
   args: readonly string[],
   cwd: string,
   environmentOverrides: Readonly<Record<string, string>> = {},
+  timeoutMs = 120_000,
 ): Promise<string> {
   const result = await tools.executor.run({ command: process.execPath, args, cwd,
     environment: { ...tools.environment, ...environmentOverrides },
-    timeoutMs: 120_000, maxCaptureBytesTotal: 1_048_576, strictUtf8: true,
+    timeoutMs, maxCaptureBytesTotal: 1_048_576, strictUtf8: true,
     ...(tools.signal === undefined ? {} : { signal: tools.signal }) });
   tools.signal?.throwIfAborted();
   assert.equal(result.signal, null, result.stderr);
@@ -130,9 +132,10 @@ async function pack(tools: Tools, source: string, destination: string): Promise<
 }
 
 async function installed(tools: Tools, root: string): Promise<string> {
-  await run(tools, [tools.pnpm, "install", "--offline", "--ignore-scripts", "--lockfile-only"], root);
+  const args = [tools.pnpm, "install", "--offline", "--ignore-scripts", "--config.engine-strict=true", "--strict-peer-dependencies"];
+  await run(tools, [...args, "--lockfile-only"], root);
   const lock = await readFile(join(root, "pnpm-lock.yaml"), "utf8");
-  await run(tools, [tools.pnpm, "install", "--offline", "--ignore-scripts", "--frozen-lockfile"], root);
+  await run(tools, [...args, "--frozen-lockfile"], root);
   assert.equal(await readFile(join(root, "pnpm-lock.yaml"), "utf8"), lock);
   return digest(lock);
 }
@@ -180,6 +183,89 @@ async function stageAuthor(tools: Tools, name: string, producer: string, contrac
   return pack(tools, producer, artifacts);
 }
 
+function receiptFrom(output: string, prefix: string): Record<string, unknown> {
+  const receipts = output.split(/\r?\n/u).filter(line => line.startsWith(prefix));
+  assert.equal(receipts.length, 1, output);
+  const line = receipts[0];
+  assert.ok(line !== undefined);
+  return record(JSON.parse(line.slice(prefix.length)));
+}
+
+type JoinPostgres = Awaited<ReturnType<typeof ownedPostgres>>;
+
+/** The surviving qualifier owns the server, not either finite Node worker. */
+async function withJoinPostgres<T>(tools: Tools, action: (host: JoinPostgres, remaining: () => number) => Promise<T>): Promise<T> {
+  tools.signal?.throwIfAborted();
+  const deadline = performance.now() + 120_000;
+  const remaining = () => {
+    tools.signal?.throwIfAborted();
+    const milliseconds = Math.floor(deadline - performance.now());
+    assert.ok(milliseconds > 0, "The joined native qualification exceeded its original deadline");
+    return milliseconds;
+  };
+  const host = await ownedPostgres();
+  let result: T;
+  try {
+    remaining();
+    result = await action(host, remaining);
+    remaining();
+  } finally {
+    await host.stop();
+  }
+  remaining();
+  return result;
+}
+
+async function qualifyLmuJoin(tools: Tools, environment: Readonly<Record<string, string>>) {
+  return withJoinPostgres(tools, async (host, remaining) => {
+    const workerEnvironment = { ...environment, TEST_OD043_POSTGRES_SOCKET: join(host.root, "socket") };
+    const beforeOutput = await run(tools, [join(repositoryRoot, "scripts/research/od043/store/manifest-summary-lmu-join.ts")],
+      repositoryRoot, workerEnvironment, remaining());
+    const before = receiptFrom(beforeOutput, "OD043_LMU_BEFORE_RESTART ");
+    assert.equal(before["productionAdmission"], false);
+    remaining();
+    await host.restart();
+    const afterOutput = await run(tools, [join(repositoryRoot, "scripts/research/od043/store/manifest-summary-lmu-recovery.ts")],
+      repositoryRoot, { ...workerEnvironment, TEST_OD043_JOIN_BEFORE_RESTART: JSON.stringify(before) }, remaining());
+    const after = receiptFrom(afterOutput, "OD043_LMU_JOIN_RESULT ");
+    assert.equal(after["productionAdmission"], false);
+    return after;
+  });
+}
+
+/** Witness the same parent custody after real worker interruption, not a mocked stop. */
+async function qualifyInterruptedJoinCleanup(tools: Tools, root: string) {
+  const completed: string[] = [];
+  for (const expected of ["timeout", "cancelled"] as const) {
+    const marker = join(root, `postgres-worker-${expected}.ready`);
+    let fixtureRoot: string | undefined;
+    await assert.rejects(withJoinPostgres(tools, async (host, remaining) => {
+      fixtureRoot = host.root;
+      const cancellation = AbortSignal.timeout(5_000);
+      const signal = expected === "cancelled"
+        ? (tools.signal === undefined ? cancellation : AbortSignal.any([tools.signal, cancellation]))
+        : tools.signal;
+      const worker = [
+        'import { Pool } from "pg";',
+        'import { writeFile } from "node:fs/promises";',
+        'const pool = new Pool({ host: process.env.TEST_OD043_POSTGRES_SOCKET, user: "test_runtime", database: "postgres" });',
+        'await pool.query("SELECT 1");',
+        'await writeFile(process.env.TEST_OD043_CUSTODY_MARKER, "connected");',
+        'setInterval(() => {}, 1000);',
+      ].join("\n");
+      await run({ ...tools, signal }, ["--input-type=module", "--eval", worker], repositoryRoot, {
+        TEST_OD043_POSTGRES_SOCKET: join(host.root, "socket"), TEST_OD043_CUSTODY_MARKER: marker,
+      }, expected === "timeout" ? 5_000 : remaining());
+    }), (error: unknown) => isRecord(error) && error["code"] === expected);
+    tools.signal?.throwIfAborted();
+    assert.ok(fixtureRoot !== undefined);
+    assert.equal(await readFile(marker, "utf8"), "connected", "Interrupted child must have used the real server");
+    await assert.rejects(realpath(fixtureRoot), { code: "ENOENT" }, "The surviving owner must stop and remove the fixture");
+    completed.push(expected);
+  }
+  return completed;
+}
+
 /** Actual packed contract and independent author candidates; no product-authority claim. */
 export async function qualifyManifestSummaryAuthors(signal?: AbortSignal) {
   const tools = await selectedTools(signal);
@@ -188,6 +274,7 @@ export async function qualifyManifestSummaryAuthors(signal?: AbortSignal) {
     const producers = join(root, "producers");
     const artifacts = join(root, "artifacts");
     await mkdir(artifacts);
+    await run(tools, [tools.pnpm, "--filter", "@orchestrator-c6b/manifest-summary-concise", "test"], repositoryRoot);
     const contract = await stageContract(tools, join(producers, "contract"), artifacts);
     const packages: Packed[] = [contract];
     for (const name of authors) {
@@ -248,31 +335,23 @@ export async function qualifyManifestSummaryAuthors(signal?: AbortSignal) {
     assert.deepEqual(receipt["completed"], [...expected, "distinct-authored-results"]);
     assert.equal(receipt["productionAdmission"], false);
     let lmuJoin: unknown = { status: "not-run", reason: "TEST_POSTGRES_BIN is not configured" };
+    let interruptedJoinCleanup: readonly string[] = [];
     if (process.env.RUN_CONTEXT_OBSERVATION_PG === "1") {
       assert.ok(process.env.TEST_POSTGRES_BIN, "Native C6b join requires the selected PostgreSQL fixture binaries");
-      const lmuOutput = await run(tools,
-        [join(repositoryRoot, "scripts/research/od043/store/manifest-summary-lmu-join.ts")],
-        repositoryRoot,
-        {
-          TEST_OD043_CONSUMER_ROOT: consumer,
-          TEST_OD043_CONCISE_SHA256: packages.find(item => item.name.endsWith("manifest-summary-concise"))?.sha256 ?? "",
-          TEST_OD043_LINES_SHA256: packages.find(item => item.name.endsWith("manifest-summary-lines"))?.sha256 ?? "",
-          TEST_OD043_CONTRACT_SHA256: contract.sha256,
-        });
-      const lmuPrefix = "OD043_LMU_JOIN_RESULT ";
-      const lmuReceipts = lmuOutput.split(/\r?\n/u).filter(line => line.startsWith(lmuPrefix));
-      assert.equal(lmuReceipts.length, 1, lmuOutput);
-      const lmuReceiptLine = lmuReceipts[0];
-      assert.ok(lmuReceiptLine !== undefined);
-      lmuJoin = record(JSON.parse(lmuReceiptLine.slice(lmuPrefix.length)));
-      assert.equal(record(lmuJoin)["productionAdmission"], false);
+      lmuJoin = await qualifyLmuJoin(tools, {
+        TEST_OD043_CONSUMER_ROOT: consumer,
+        TEST_OD043_CONCISE_SHA256: packages.find(item => item.name.endsWith("manifest-summary-concise"))?.sha256 ?? "",
+        TEST_OD043_LINES_SHA256: packages.find(item => item.name.endsWith("manifest-summary-lines"))?.sha256 ?? "",
+        TEST_OD043_CONTRACT_SHA256: contract.sha256,
+      });
+      interruptedJoinCleanup = await qualifyInterruptedJoinCleanup(tools, root);
     }
     const evidence = { profile: "private-test", compiler: "7.0.2", processAdapter: "node-or-bun/node@0.3.0",
       artifacts: packages.map(({ name, version, sha256, bytes, entrySourceSha256 }) => ({ name, version, sha256, bytes, entrySourceSha256 })), lockSha256,
       contractSourceSha256: contract.entrySourceSha256,
       lmuArchive: { version: lmuArchive.version, sourceCommit: qualifiedLmu.sourceCommit, releaseRunId: qualifiedLmu.releaseRunId,
         sha256: lmuArchive.sha256, integrity: qualifiedLmu.integrity, bytes: lmuArchive.bytes },
-      lmuJoin,
+      lmuJoin, interruptedJoinCleanup,
       authorFocusedTests: 4, producersRemovedBeforeConsumer: true,
       completed: receipt["completed"], productionAdmission: false };
     await rm(root, { recursive: true });
