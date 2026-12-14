@@ -96,9 +96,9 @@ test("mandatory contract rejects removing a critical identity while all protecte
     const path = join(root, "contract.json");
     await writeFile(path, original);
     const contract = await readReviewedContract(path);
-    assert.equal(contract.required.length, 32);
+    assert.equal(contract.required.length, 35);
     const files = [...new Set(contract.required.map(({ file }) => file))];
-    assert.equal(files.length, 4);
+    assert.equal(files.length, 5);
     requireCompleteSelection(contract, files);
     for (const [index, removed] of contract.required.entries()) {
       const candidate = structuredClone(contract);

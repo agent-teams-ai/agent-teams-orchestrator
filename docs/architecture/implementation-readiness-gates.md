@@ -201,6 +201,13 @@ expansion. Foundation work, migration of actual seams, disposable qualification
 and corrections to already admitted behavior may proceed. A small business MVP
 does not reduce foundation design to an isolated static factory example.
 
+The owner's 14 December direction narrows current implementation to the
+[foundation-only continuation](composition-and-dependency-injection.md#foundation-only-continuation--14-december-2026).
+Do not create or expand business features or resume frozen PR #174. Existing
+admitted business code remains intact; its historical evidence does not grant
+new implementation scope. Qualify shared foundations and isolated technical
+Host consumers first, then obtain explicit owner direction for product work.
+
 Readiness has four explicit meanings:
 
 | State | Required evidence | Present state |
