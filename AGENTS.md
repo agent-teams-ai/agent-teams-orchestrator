@@ -9,7 +9,9 @@ For new or materially changed launch paths for finite external commands in maint
 
 ## Fast start
 
-- [Organization Foundation-first vision](https://github.com/agent-teams-ai/.github/blob/main/docs/architecture/ecosystem-vision.md) — global product and shared foundation boundaries; plan the whole system before expanding main greenfield implementation, preserve the existing module foundation and admission gates.
+- [Organization Foundation-first vision](https://github.com/agent-teams-ai/.github/blob/main/docs/architecture/ecosystem-vision.md) — global product and shared foundation boundaries; preserve the existing module foundation and admission gates when planning implementation.
+- [Universal SDK engineering standard](https://github.com/agent-teams-ai/.github/blob/main/docs/universal-sdk-standard.md) — required for SDK work; follow this repository's [Service profile and authoring route](docs/architecture/sdk-and-transports.md#universal-sdk-service-profile-alignment).
+- [Offline client integration](docs/architecture/sdk-and-transports.md#offline-client-integration) — reuse Sync Foundation at its qualified boundary while preserving feature-owned commands, receipts, authorization and the existing queue owner.
 
 - [Proposed shared research integration](docs/research/shared-research-integration-plan.md)
 
@@ -50,14 +52,17 @@ and [public HTTP Host boundary](docs/architecture/sdk-and-transports.md#public-h
 Follow the pinned central reference and local owners; do not copy the stack
 catalog, update dependency pins implicitly, or include frontend choices.
 
-The repository is in architecture definition. Do not introduce production
-behavior, runtime dependencies, transports, databases, or framework scaffolding
-until the owning boundary and required decision are accepted.
+The broader product remains in architecture definition. Introduce production
+behavior only within an accepted owning boundary and its exact admitted scope.
 
-The first production vertical slice is additionally blocked by the five
-[implementation readiness gates](docs/architecture/implementation-readiness-gates.md).
-Research, deterministic contract fixtures, diagrams, and disposable spikes may
-proceed while a gate is in review.
+The [implementation readiness record](docs/architecture/implementation-readiness-gates.md)
+separates five broad business gates from the bounded
+[ADR-0103 sandbox](docs/decisions/0103-first-sandbox-runtime-migration-slice-admission.md).
+The sandbox retains its accepted scope and the applicable foundation, native
+consumer and first-materialization prerequisites. Broader implementation still
+requires its own admission; a passing shared-library fixture cannot establish
+product readiness. Research, deterministic contract fixtures, diagrams and
+disposable spikes may proceed while an applicable gate is in review.
 
 When work depends on an unresolved choice:
 
@@ -126,7 +131,7 @@ before a high-cost boundary violation.
   harnesses use 800, 250, 30, 5, and 6. Split responsibilities before the gate,
   rather than adding a local lint exception.
 - The selected Host assembles capabilities once through the exact Get Modular
-  Core/Assembly `0.5.0` pair. Meaningful composition seams use typed entries and
+  Core/Assembly `0.8.0` pair selected by ADR-0123. Meaningful composition seams use typed entries and
   static groups; private helpers stay direct imports. Never retain a parallel
   Awilix graph or reconstruct a remote role's features in transport service factories.
   Follow the [composition profile](docs/architecture/composition-and-dependency-injection.md),
@@ -138,8 +143,9 @@ before a high-cost boundary violation.
   including all module and engineering capabilities, before broad feature
   expansion. Follow its common and target-specific qualification gates, including
   real nested source enforcement and representative hundreds-of-modules evidence.
-  ADR-0118 proposes the newer artifact transition; do not silently replace the
-  accepted pins or call static success full foundation completion. Source-built
+  ADR-0123 records the owner's current-artifact and replaceable-persistence
+  direction. ADR-0118 still proposes the complete capability transition;
+  do not call static success full foundation completion. Source-built
   unpublished candidates may be qualified through the documented artifact lane.
   Do not create a second handwritten assembly path.
 - Keep both convenient one-agent operation and enterprise execution within the

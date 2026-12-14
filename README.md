@@ -31,6 +31,8 @@ boundaries between the systems. ADR-0070 records the governance decision.
 
 - [Agent navigation and guardrails](AGENTS.md)
 - [Technical documentation map](docs/README.md)
+- [Universal SDK engineering standard and local Service profile](docs/architecture/sdk-and-transports.md#universal-sdk-service-profile-alignment)
+- [Offline client boundaries and Sync Foundation references](docs/architecture/sdk-and-transports.md#offline-client-integration)
 - [Architecture index](docs/architecture/README.md)
 - [Open decisions](docs/open-decisions/README.md)
 

@@ -551,6 +551,11 @@
       "id": "ADR-0122",
       "path": "docs/decisions/0122-mikroorm-postgresql-persistence.md",
       "immutableDigest": "sha256:17a75bd20006fc6d0170a4f524bc8bd37f88485b7c02f0eeca6f3a2ae6e040d2"
+    },
+    {
+      "id": "ADR-0123",
+      "path": "docs/decisions/0123-current-shared-artifacts-and-replaceable-persistence.md",
+      "immutableDigest": "sha256:baddc67635fd8cd3214de809642adda232afb027a1d24346195a0de8b8072a36"
     }
   ]
 }

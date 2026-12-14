@@ -269,6 +269,23 @@ The pinned Mastra supervisor appends model-written delegation instructions to
 the delegate's own system instructions, while delegation results are framed as
 data ([MS-4 source audit](https://github.com/agent-teams-ai/engineering-research/blob/18fd76e9774dabb0f4adf90afb2316d10d8f5fe3/docs/competitors/mastra-capability-audit-2026-12-05.md#mastra-ms-4)).
 
+## Open research: flexible native tools and progressive discovery (2026-12-09)
+
+The [ten-pass harness review](../research/shared-research-integration-plan.md#ten-pass-critical-follow-up-2026-12-09)
+distinguishes cognitive flexibility from product authority. General shell,
+scratch SQL, skills and programmatic tools may reduce planning overhead,
+but do not inherit authority over canonical product state or provider
+credentials. [AgentDojo](https://arxiv.org/abs/2406.13352) motivates paired
+ordinary and adversarial fixtures, not a particular containment mechanism.
+Compare scoped scratch capabilities and progressive tool discovery with
+existing narrow owner commands under equivalent effective grants. Test
+injected tool results, forged scope, revoked grants during discovery/invocation,
+unknown mutation outcome and late child effect. A stale schema cache,
+tool name, prompt or LLM verdict cannot substitute for receiver enforcement.
+Use existing Policy and Risk, Agent Context and Runtime owner boundaries;
+do not add a second SQL store, broker or universal classifier. No new profile
+or containment choice is accepted here.
+
 ## Resolution
 
 Open. When resolved, set `status: resolved`, add `resolved_by: ADR-NNNN`, and

@@ -35,10 +35,12 @@ boundaries:
       - scripts/ci
     entrypoints:
       - scripts/ci/native-selection.ts
+      - scripts/ci/run-required-native-tests.ts
     allow:
       boundaries: []
       packages:
         - "@agent-teams/engineering-foundation"
+        - node-or-bun
       builtins:
         - node:assert/strict
         - node:child_process
@@ -371,6 +373,7 @@ boundaries:
         - "@agent-teams/engineering-foundation"
         - "@agent-teams/feature-module-standard"
         - ajv
+        - node-or-bun
         - oxc-parser
         - yaml
       builtins:
