@@ -1,0 +1,12 @@
+{
+  "extends": "stack-toolchain/presets/typescript/node.json",
+  "compilerOptions": {
+    "types": [
+      "node"
+    ],
+    "noEmit": true
+  },
+  "include": [
+    "qualify-live-foundation.ts"
+  ]
+}
