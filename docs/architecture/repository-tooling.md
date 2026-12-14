@@ -132,6 +132,22 @@ blocking oracle; after parity, only Orchestrator-specific residue remains. The
 foundation checkout is accepted only through the guarded local lifecycle and is
 rejected by CI.
 
+### Consumer Module Standard selection gate
+
+The [selected CMS profile](../../architecture/consumer-module-standard.json)
+records the exact accepted standard and selected Core/Assembly pair. Production
+adoption is pending. The [mandatory quality contract](../../architecture/foundation/required-quality-tests.json)
+includes three identity-bound checks using the actual FMS production census and
+the existing Foundation source policy. They refuse an omitted or new owner,
+an unclassified TypeScript/JavaScript file under `/composition/`, selected-pair
+drift and runtime mechanisms without admission. Development-only qualification
+remains allowed. The inventory does not infer assembly logic from function
+bodies outside those directories. The source-policy runner retains import
+enforcement and FMS retains layer and visibility rules;
+this narrow gate neither implements a second source parser nor claims runtime
+adoption. The 35 required quality identities run through the existing
+`pnpm foundation:check` route.
+
 ### Source coverage adoption
 
 The published Engineering Foundation, Stack Toolchain and FMS selections are
