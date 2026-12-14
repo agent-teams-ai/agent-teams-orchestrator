@@ -1025,6 +1025,43 @@ select the whole suite. The decision retains the exact base, candidate, checkout
 and changed-path census. A database setup failure is a failed qualification,
 even when compilation and source review succeed.
 
+### Isolated live module qualification
+
+The foundation-only technical consumer in
+`tooling/architecture-conformance-fixtures/portable-live-host` uses the
+public Get Modular Core and Assembly 0.8.0, Resources 0.2.3, and
+Live Module Updates 0.5.0 artifacts. Its temporary installation uses the
+reviewed registry integrity records, strict engine and peer checks, a
+generated frozen lock, Foundation source rules, and TypeScript 7.0.2.
+The main workspace lock and production packages do not acquire these
+dependencies from the fixture.
+
+The full architecture check runs `qualification:portable-live-foundation`
+on the selected Node 24 and 26 Linux lanes. The technical consumer checks
+that a held A invocation finishes after B serves a new invocation, borrowed
+state survives the replacement, original native resources close, and an
+incompatible contract is refused before acquisition.
+
+The same preparation is used by `qualification:postgres-live-foundation`.
+This second profile requires PostgreSQL 19.0 with durable settings, the
+matched unpatched MikroORM 7.2.14 peers, a private Unix socket, and the
+native process-held exclusive file lock required by the public LMU API.
+The existing PostgreSQL 16 and product adapter checks remain unchanged.
+The two Linux jobs install the producer's pinned native tools after their
+existing full checks. The shell owns its disposable cluster, while the
+shared process executor owns the bounded consumer commands. Cleanup must
+report uncertain custody instead of deleting a possibly running cluster.
+
+The durable Host test publishes B, compares the original receipt, disables
+new invocations and closes the first process. A second process reopens the
+same durable domain, verifies disabled admission without preparation,
+enables explicitly, reconstructs B, and compares the exact retained receipt.
+This is a Host process restart, not a database crash or business-state
+recovery claim. The technical counter is borrowed within a process only.
+These tests do not admit production Host execution, grant product permissions,
+or activate any business feature. Native failure is a failed qualification;
+portable success is not a substitute.
+
 ### Durable workflow research tooling
 
 [OD-035](../open-decisions/OD-035-local-durable-workflow-engine.md) owns the

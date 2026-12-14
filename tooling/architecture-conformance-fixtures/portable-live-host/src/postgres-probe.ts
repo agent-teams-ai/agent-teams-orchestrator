@@ -39,7 +39,11 @@ async function first(session: PostgresHostSession, host: Host) {
   assert.equal(await session.setEnabled(false), "applied");
   assert.equal(session.inspect().serving, false);
   assert.equal(session.inspect().head.generationId, "B");
-  assert.deepEqual(await runtime.invoke("run"), { status: "refused", reason: "authority-unavailable" });
+  const refused = await runtime.invoke("run");
+  assert.equal(refused.status, "refused");
+  assert.equal(refused.reason, "authority-unavailable");
+  assert.ok(refused.cause instanceof Error);
+  assert.equal(refused.cause.message, "Durable authority admission is closed");
   assert.equal(host.state.count, 3);
   return { receipt, disabled: true, served: "B:2", held: "A:3" };
 }
