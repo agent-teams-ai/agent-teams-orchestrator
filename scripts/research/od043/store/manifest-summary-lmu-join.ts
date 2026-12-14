@@ -64,8 +64,8 @@ const artifact = (generationId: string, digest: string) => ({
   contract: { id: contractId, revision: contractRevision },
   profile: "cooperative-operation-v1" as const,
 });
-const held = Promise.withResolvers<undefined>();
-const started = Promise.withResolvers<undefined>();
+const held = Promise.withResolvers<true>();
+const started = Promise.withResolvers<true>();
 const host = await fixture();
 let runtime: Runtime | undefined;
 try {
@@ -224,7 +224,7 @@ try {
     initial: {
       candidate: artifact("A", conciseSha256),
       async invoke(_context: unknown, value: ManifestSummaryInput, signal: AbortSignal) {
-        started.resolve(undefined);
+        started.resolve(true);
         await held.promise;
         return summarizeA(manifestContext, { name: value.name }, { signal, authorization });
       },
@@ -314,7 +314,7 @@ try {
   const removedReceipt = await store.publish(removed.owner, removedCommand);
   assert.equal(removedReceipt.status, "rejected");
   assert.equal(removedReceipt.reason, "installation-disabled");
-  held.resolve(undefined);
+  held.resolve(true);
   const resultA = await inFlightA;
   assert.equal(resultA.status, "returned");
   assert.equal(resultA.generationId, "A");
@@ -395,7 +395,7 @@ try {
     productionAdmission: false,
   })}`);
 } finally {
-  held.resolve(undefined);
+  held.resolve(true);
   try {
     if (runtime !== undefined) {
       await runtime.close();
