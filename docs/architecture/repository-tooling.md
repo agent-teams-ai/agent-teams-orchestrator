@@ -884,6 +884,65 @@ all three suites. The separate growth
 series and native descendant supervision retain their existing evidence and
 custody responsibilities.
 
+### Independent manifest-summary author qualification
+
+The native joined experiment invokes the separately compiled installed consumer
+bridge through its own built entrypoint. That bridge imports the actual public
+LMU and author package exports; the repository TEST loader only supplies a
+narrow runtime view and the existing private Manifest feature seams. Neither
+installed author nor LMU is loaded by a private package path. The selected
+private TEST input is now the exact released LMU 0.5.0 archive from the
+[trusted release run](https://github.com/agent-teams-ai/live-module-updates/actions/runs/49307751613).
+The qualifier verifies its byte length, SHA-256, SHA-512 integrity, installed
+identity and public declarations before the joined scenario. Historical
+0.1.0 evidence remains bound to its original bytes; the current release
+requires a fresh joined qualification and does not establish product admission.
+
+The [ADR-0121](../decisions/0121-first-server-manifest-summary-profile.md)
+continuation keeps its useful receiver in the existing Agent Context feature
+and its independently authored formatter candidates in
+[`manifest-summary-authors`](../../packages/contexts/agent-context/tests/qualification/manifest-summary-authors/harness/qualify.ts).
+The pure contract and the concise and line-based authors are three explicitly
+owned private TEST workspace packages. Each has its own manifest, strict project
+and public declaration entrypoint. They are development-only owners in the
+existing source-dependency model, with one containing package root and separate
+non-overlapping quality roots. Their presence does not materialize another
+production package or expose the candidate through the product API.
+
+The contract's source must equal the canonical six-field application port byte
+for byte. Each author compiles against the separately packed contract and packs
+its actual maintained source. The qualifier then removes the producer trees,
+installs the three archives into a fresh isolated consumer and performs a
+frozen offline reinstall with strict peer and engine checks. The emitted
+consumer resolves only physically installed public exports, without TypeScript
+path aliases, repository symlinks or private source imports. It exercises both
+useful formats, the selected fields, Unicode and byte limits, original
+cancellation and refusal of private package subpaths. Source, archive and lock
+hashes distinguish that observation from a later build.
+
+The ordinary owning package test invokes this qualifier, including the direct
+concise workspace test that builds its declared contract before execution.
+Both isolated installs explicitly require strict peers and engines. The parent
+qualifier owns the disposable native PostgreSQL fixture across two independent
+workers: the first retains the exact original receipts and finishes, the
+parent restarts the server, and the second opens the existing durable state.
+Both workers only own borrowed connections. Failure or cancellation of a
+worker still leaves the parent responsible for native stop and cleanup, and
+the two phases share the original joined deadline.
+
+Finite compiler,
+package-manager and runtime commands use the existing `node-or-bun` process
+executor with bounded output and original cancellation. The runner preserves
+independent child test execution and requires every expected author and
+consumer completion. This does not introduce a second process runner or a
+generic plugin testing framework.
+
+These observations qualify author contracts and the unexposed receiver
+candidate. Actual LMU publication, PostgreSQL reconciliation, current product
+authority, action-bound human confirmation and stable package admission have
+their own exits in [OD-043](../open-decisions/OD-043-extension-lifecycle-catalog-and-hot-update.md).
+They cannot be inferred from a successful isolated formatting test.
+
 ### Installed nested growth tests
 
 The [private F7 qualification](composition-and-dependency-injection.md#private-installed-nested-growth-qualification)

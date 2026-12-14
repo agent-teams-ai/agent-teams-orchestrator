@@ -5,7 +5,12 @@
     "noEmit": true,
     "rootDir": ".",
     "types": ["node"],
-    "allowImportingTsExtensions": true
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "@orchestrator-c6b/manifest-summary-contract": ["./src/features/sandbox-manifest/application/ports/manifest-summary.ts"],
+      "@orchestrator-c6b/manifest-summary-concise": ["./tests/qualification/manifest-summary-authors/concise/src/index.ts"],
+      "@orchestrator-c6b/manifest-summary-lines": ["./tests/qualification/manifest-summary-authors/lines/src/index.ts"]
+    }
   },
   "include": ["tests/**/*.ts"],
   "references": []
