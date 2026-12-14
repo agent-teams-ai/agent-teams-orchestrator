@@ -84,6 +84,13 @@
         "native Effect interruption joins asynchronous Manifest finalization before returning its owned connection to the borrowed pool"
       ],
       "kind": "test"
+    },
+    {
+      "file": "packages/contexts/agent-context/tests/qualification/sandbox-manifest/native.case.ts",
+      "names": [
+        "native Effect interrupts an active owned PostgreSQL query before returning its borrowed pool lease"
+      ],
+      "kind": "test"
     }
   ],
   "exceptions": []

@@ -873,7 +873,7 @@ Nine required real-Git and owner-map identities exercise the shared selection in
 Manifest singleton contract is separate from the original thirty mandatory
 quality identities. Its public Foundation runner propagates nonzero exit,
 signals, missing completion, skipped identities and failed tests. The selected
-outer test requires all twelve batch and two request identities and compares
+outer test requires all thirteen batch and two request identities and compares
 the separate installations. PostgreSQL environment failure remains a failed
 qualification, with no local transport substitution or shortened contract.
 
@@ -887,6 +887,18 @@ the original close must finish and both pools must end. This uses the existing
 required batch identity and unchanged database deadlines. It qualifies raw
 work settlement, not cancellation of the server statement or product Host
 admission.
+
+A separate mandatory native Effect identity connects the existing selected
+Manifest TEST layer to an actual active PostgreSQL query. The disposable probe
+captures a non-superuser pool lease, verifies the exact running backend
+independently, and interrupts its native Effect construction. Its finalizer
+requests cancellation from the same role, joins the original SQLSTATE 57014
+result and the cancel reply before returning the lease, and verifies a useful
+query on that same connection and healthy independent work. Dependent and
+private Layer finalizers must complete in order, with both borrowed pools
+still open. The five-second native cancel budget is unchanged. This is
+test-only cancellation custody, not a new application adapter, production
+Manifest request cancellation, or a current-authority implementation.
 
 The three finite native test entrypoints for Manifest, OD-043, and the
 installed eight-entry growth qualification reuse
