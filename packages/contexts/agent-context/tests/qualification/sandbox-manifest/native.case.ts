@@ -187,10 +187,13 @@ async function releaseActiveRead(pool: Pool, read: ActiveRead, events: string[])
   }
 }
 
+function activeQueryFailure(cause: unknown): ManifestSessionFailure {
+  return new ManifestSessionFailure("TEST active native query failed", { cause });
+}
+
 function activeQueryProbe(pool: Pool, events: string[]) {
   const started = Promise.withResolvers<number>();
   void started.promise.catch(() => null);
-  const failure = (cause: unknown) => new ManifestSessionFailure("TEST active native query failed", { cause });
   const layer = Layer.effect(ActiveQuery, Effect.acquireRelease(
     Effect.tryPromise({
       try: async () => {
@@ -198,21 +201,21 @@ function activeQueryProbe(pool: Pool, events: string[]) {
         started.resolve(read.pid);
         return read;
       },
-      catch: (cause) => { const error = failure(cause); started.reject(error); return error; },
+      catch: (cause) => { const error = activeQueryFailure(cause); started.reject(error); return error; },
     }),
-    (read) => Effect.orDie(Effect.tryPromise({ try: () => releaseActiveRead(pool, read, events), catch: failure })),
+    (read) => Effect.orDie(Effect.tryPromise({ try: () => releaseActiveRead(pool, read, events), catch: activeQueryFailure })),
   ));
   const wait = Effect.gen(function* () {
     const read = yield* ActiveQuery;
     yield* Effect.tryPromise({
       try: async () => {
         const outcome = await read.result;
-        if (outcome.status === "failed") { throw failure(outcome.cause); }
+        if (outcome.status === "failed") { throw activeQueryFailure(outcome.cause); }
       },
-      catch: failure,
+      catch: activeQueryFailure,
     });
   });
-  return { ready: Effect.provide(wait, layer), entered: Effect.tryPromise({ try: () => started.promise, catch: failure }) };
+  return { ready: Effect.provide(wait, layer), entered: Effect.tryPromise({ try: () => started.promise, catch: activeQueryFailure }) };
 }
 
 async function observeActiveRead(pool: Pool, pid: number): Promise<void> {
@@ -237,13 +240,12 @@ await test("native Effect interrupts an active owned PostgreSQL query before ret
     const layer = preparation.prepared.layer(NativeRoots, { inputs: { borrowed: {
       [Manifest.id]: host.feature, [MigrationDatabase.id]: host.cluster.owner,
     } } });
-    const failure = (cause: unknown) => new ManifestSessionFailure("TEST active-query observation failed", { cause });
     const program = Effect.gen(function* () {
       const running = yield* Effect.forkChild(Effect.provide(NativeRoots, layer));
       const pid = yield* probe.entered;
-      yield* Effect.tryPromise({ try: () => observeActiveRead(host.cluster.owner, pid), catch: failure });
+      yield* Effect.tryPromise({ try: () => observeActiveRead(host.cluster.owner, pid), catch: activeQueryFailure });
       assert.equal(host.runtimePool.ended, false);
-      const before = yield* Effect.tryPromise({ try: () => host.runtimePool.query<{ healthy: number }>("SELECT 7 AS healthy"), catch: failure });
+      const before = yield* Effect.tryPromise({ try: () => host.runtimePool.query<{ healthy: number }>("SELECT 7 AS healthy"), catch: activeQueryFailure });
       assert.equal(before.rows[0]?.healthy, 7);
       const startedCancel = performance.now();
       yield* Fiber.interrupt(running);
@@ -256,7 +258,7 @@ await test("native Effect interrupts an active owned PostgreSQL query before ret
         "active-query-released", "reader-finalized", "connection-released"]);
       const after = yield* Effect.tryPromise({
         try: () => host.cluster.owner.query<{ state: string }>("SELECT state FROM pg_stat_activity WHERE pid=$1", [pid]),
-        catch: failure,
+        catch: activeQueryFailure,
       });
       assert.equal(after.rows[0]?.state, "idle");
     });
