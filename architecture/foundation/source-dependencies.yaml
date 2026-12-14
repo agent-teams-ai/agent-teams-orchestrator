@@ -112,6 +112,7 @@ boundaries:
       - scripts/research/od043/store/store.test.ts
       - scripts/research/od043/store/lost-reply-worker.ts
       - scripts/research/od043/store/manifest-summary-lmu-join.ts
+      - scripts/research/od043/store/manifest-summary-lmu-consumer.ts
       - scripts/research/od043/native-selection.test.ts
     entrypoints:
       - scripts/research/od043/store/store.test.ts

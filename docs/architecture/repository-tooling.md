@@ -809,6 +809,13 @@ admission.
 
 ### Independent manifest-summary author qualification
 
+The native joined experiment invokes the separately compiled installed consumer
+bridge through its own built entrypoint. That bridge imports the actual public
+LMU and author package exports; the repository TEST loader only supplies a
+narrow runtime view and the existing private Manifest feature seams. Neither
+installed author nor LMU is loaded by a private package path. This retains the
+historical exact archive binding; it does not qualify a newer LMU release.
+
 The [ADR-0121](../decisions/0121-first-server-manifest-summary-profile.md)
 continuation keeps its useful receiver in the existing Agent Context feature
 and its independently authored formatter candidates in

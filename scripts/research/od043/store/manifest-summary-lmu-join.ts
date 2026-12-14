@@ -1,6 +1,14 @@
 import assert from "node:assert/strict";
-import { dirname, join } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { setTimeout as delay } from "node:timers/promises";
+import {
+  loadManifestSummaryConsumer,
+  type CandidateDescription,
+  type ManifestAuthorization,
+  type ManifestContext,
+  type ManifestRecord,
+  type ManifestSummaryInput,
+  type Runtime,
+} from "./manifest-summary-lmu-consumer.ts";
 import { executable, fixture, prepared, publication } from "./fixture.ts";
 
 const consumerRoot = process.env.TEST_OD043_CONSUMER_ROOT;
@@ -23,138 +31,8 @@ function artifactDigest(candidate: CandidateDescription): string {
   assert.equal(candidate.contract.revision, contractRevision);
   return digest;
 }
-const lmuEntry = join(consumerRoot, "node_modules/live-module-updates/dist/index.js");
-const conciseEntry = join(consumerRoot, "node_modules/@orchestrator-c6b/manifest-summary-concise/dist/index.js");
-const linesEntry = join(consumerRoot, "node_modules/@orchestrator-c6b/manifest-summary-lines/dist/index.js");
-const repositoryRoot = join(dirname(fileURLToPath(import.meta.url)), "../../../../");
-const featureFactoryEntry = join(repositoryRoot, "packages/contexts/agent-context/dist/features/sandbox-manifest/composition/feature-module-factory.js");
-const manifestSummaryEntry = join(repositoryRoot, "packages/contexts/agent-context/dist/features/sandbox-manifest/application/create-manifest-summary.js");
-interface CandidateDescription {
-  readonly generationId: string; readonly closureId: string;
-  readonly contract: { readonly id: string; readonly revision: string };
-  readonly profile: "cooperative-operation-v1";
-}
-interface PublicationRequest {
-  readonly domainId: string; readonly attemptId: string; readonly candidate: CandidateDescription;
-  readonly expectedHead: { readonly generationId: string; readonly revision: string }; readonly basis: string;
-}
-type PublicationReceipt = { readonly status: "committed"; readonly request: PublicationRequest;
-  readonly previousHead: { readonly generationId: string; readonly revision: string };
-  readonly head: { readonly generationId: string; readonly revision: string } }
-  | { readonly status: "rejected"; readonly request: PublicationRequest;
-  readonly previousHead: { readonly generationId: string; readonly revision: string }; readonly reason: string };
-type PublicationResult = PublicationReceipt | { readonly status: "refused"; readonly request: PublicationRequest; readonly reason: string } | { readonly status: "unknown" };
-type ReceiptLookup = { readonly status: "known"; readonly receipt: PublicationReceipt } | { readonly status: "unknown" };
-interface UpdateSnapshot { readonly planning: { readonly status: string; readonly reason?: string }; readonly publication: { readonly status: string }; readonly adoption: { readonly status: string } }
-interface Runtime {
-  invoke(input: ManifestSummaryInput, signal: AbortSignal): Promise<{ readonly status: string; readonly generationId?: string; readonly value?: string }>;
-  startUpdate(request: { readonly attemptId: string; readonly candidate: CandidateDescription }):
-    | { readonly status: "started" | "replayed"; readonly handle: { readonly completion: Promise<UpdateSnapshot>; readonly inspect: () => UpdateSnapshot; readonly reconcile: () => Promise<UpdateSnapshot> } }
-    | { readonly status: "refused"; readonly reason: string };
-  inspect(): { readonly closed: boolean; readonly ownershipReleased: boolean; readonly retainedPredecessors: number;
-    readonly generations: readonly { readonly generationId: string; readonly pendingWork: number; readonly retained: boolean }[] };
-  close(): Promise<{ readonly complete: boolean }>;
-}
-interface JoinOptions {
-  readonly domainId: string;
-  readonly authority: {
-    readonly read: () => { readonly domainId: string; readonly head: { readonly generationId: string; readonly revision: string }; readonly basis: string };
-    readonly publish: (request: PublicationRequest) => Promise<PublicationResult>;
-    readonly lookup: (request: PublicationRequest) => Promise<ReceiptLookup>;
-  };
-  readonly compatibility: { readonly check: (input: { readonly candidate: CandidateDescription; readonly current: { readonly domainId: string; readonly head: { readonly generationId: string; readonly revision: string }; readonly basis: string } }) =>
-    | { readonly status: "compatible" }
-    | { readonly status: "refused"; readonly reason: string } };
-  readonly preparation: { readonly open: (context: { readonly request: { readonly attemptId: string; readonly candidate: CandidateDescription } }) => {
-    readonly prepare: () => Promise<{ readonly invoke: (context: unknown, input: ManifestSummaryInput, signal: AbortSignal) => Promise<string> }>;
-    readonly close: () => Promise<{ readonly complete: true; readonly settled: true; readonly debts: readonly [] }>;
-  } };
-  readonly initial: {
-    readonly candidate: CandidateDescription;
-    readonly invoke: (context: unknown, input: ManifestSummaryInput, signal: AbortSignal) => Promise<string>;
-    readonly release: () => Promise<{ readonly complete: true; readonly settled: true; readonly debts: readonly [] }>;
-  };
-  readonly limits: { readonly maxAttempts: number; readonly maxCandidates: number; readonly maxRetainedPredecessors: number; readonly maxActiveWork: number };
-  readonly adoption: { readonly args: readonly [ManifestSummaryInput, AbortSignal]; readonly accept: (value: string) => boolean };
-}
-interface ManifestSummaryInput { readonly name: string; readonly workspace: string; readonly agentProfileVersion: string; readonly runPolicySnapshot: string; readonly roleKey?: string; readonly createdAt: string }
-interface ManifestContext { readonly tenantId: string; readonly projectId: string; readonly principalId: string }
-interface ManifestRecord extends ManifestSummaryInput { readonly instructionRef: string; readonly workSnapshotRef?: string }
-interface ManifestAuthorization {
-  assertAuthorized(context: ManifestContext, action: "context.read" | "context.seed", resource: string): Promise<void>;
-}
-interface ManifestApi {
-  getManifest(context: ManifestContext, input: { readonly name: string }): Promise<ManifestRecord>;
-}
-interface ManifestFeature {
-  readonly api: ManifestApi;
-  migrate(): Promise<void>;
-  seedManifest(context: ManifestContext, manifest: ManifestRecord): Promise<void>;
-}
-interface ManifestSummaryUseCase {
-  (context: ManifestContext, input: { readonly name: string }, invocation: { readonly signal: AbortSignal; readonly authorization: ManifestAuthorization }): Promise<string>;
-}
-interface ManifestSummaryFormatter {
-  summarize(input: ManifestSummaryInput, request: { signal: AbortSignal }): Promise<string>;
-}
-interface ManifestSummaryModule {
-  createManifestSummary(dependencies: {
-    readonly manifests: ManifestApi;
-    readonly formatter: ManifestSummaryFormatter;
-  }): ManifestSummaryUseCase;
-}
-interface FormatterFactoryModule { createFormatter(): unknown }
-interface LmuModule { createUpdateRuntime(options: JoinOptions): Runtime }
-function record(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
-}
-function isLmuModule(value: unknown): value is LmuModule {
-  return record(value) && typeof value.createUpdateRuntime === "function";
-}
-function isFormatterFactoryModule(value: unknown): value is FormatterFactoryModule {
-  return record(value) && typeof value.createFormatter === "function";
-}
-function isManifestSummaryFormatter(value: unknown): value is ManifestSummaryFormatter {
-  return record(value) && typeof value.summarize === "function";
-}
-function isManifestFeatureModule(value: unknown): value is ManifestFeatureModule {
-  return record(value) && typeof value.createSandboxManifestFeature === "function";
-}
-function isManifestSummaryModule(value: unknown): value is ManifestSummaryModule {
-  return record(value) && typeof value.createManifestSummary === "function";
-}
-function delay(milliseconds: number): Promise<undefined> {
-  return new Promise(resolve => {
-    setTimeout(() => resolve(undefined), milliseconds);
-  });
-}
-const lmuLoaded: unknown = await import(pathToFileURL(lmuEntry).href);
-if (!isLmuModule(lmuLoaded)) { throw new Error("Installed LMU archive has no public update runtime"); }
-const lmu = lmuLoaded;
-const conciseLoaded: unknown = await import(pathToFileURL(conciseEntry).href);
-if (!isFormatterFactoryModule(conciseLoaded)) { throw new Error("Installed concise archive has no formatter factory"); }
-const conciseCandidate = conciseLoaded.createFormatter();
-if (!isManifestSummaryFormatter(conciseCandidate)) { throw new Error("Installed concise archive has an invalid formatter"); }
-const concise = conciseCandidate;
-const linesLoaded: unknown = await import(pathToFileURL(linesEntry).href);
-if (!isFormatterFactoryModule(linesLoaded)) { throw new Error("Installed lines archive has no formatter factory"); }
-const linesCandidate = linesLoaded.createFormatter();
-if (!isManifestSummaryFormatter(linesCandidate)) { throw new Error("Installed lines archive has an invalid formatter"); }
-const lines = linesCandidate;
-const featureLoaded: unknown = await import(pathToFileURL(featureFactoryEntry).href);
-if (!isManifestFeatureModule(featureLoaded)) { throw new Error("Built Manifest feature factory is unavailable"); }
-const featureModule = featureLoaded;
-const manifestSummaryLoaded: unknown = await import(pathToFileURL(manifestSummaryEntry).href);
-if (!isManifestSummaryModule(manifestSummaryLoaded)) { throw new Error("Built Manifest summary candidate is unavailable"); }
-const manifestSummaryModule = manifestSummaryLoaded;
-interface ManifestFeatureModule {
-  createSandboxManifestFeature(options: {
-    readonly orm: unknown;
-    readonly migrationPool: unknown;
-    readonly authorization: ManifestAuthorization;
-    readonly nextId?: () => string;
-  }): ManifestFeature;
-}
+const { installed, concise, lines, featureModule, manifestSummaryModule } =
+  await loadManifestSummaryConsumer(consumerRoot);
 const manifestContext: ManifestContext = Object.freeze({
   tenantId: "TEST_tenant",
   projectId: "tenants/TEST_tenant/projects/TEST_project",
@@ -186,8 +64,8 @@ const artifact = (generationId: string, digest: string) => ({
   contract: { id: contractId, revision: contractRevision },
   profile: "cooperative-operation-v1" as const,
 });
-const held = Promise.withResolvers<undefined>();
-const started = Promise.withResolvers<undefined>();
+const held = Promise.withResolvers<void>();
+const started = Promise.withResolvers<void>();
 const host = await fixture();
 let runtime: Runtime | undefined;
 try {
@@ -250,7 +128,7 @@ try {
   assert.notEqual(expectedA, expectedB, "independent installed authors must retain distinct useful behavior");
   assert.deepEqual(await manifestFeature.api.getManifest(manifestContext, { name: manifest.name }), manifest);
   assert.ok(authorizationActions.includes("context.read"));
-  runtime = lmu.createUpdateRuntime({
+  runtime = installed.createInstalledLmuRuntime({
     domainId,
     authority: {
       read: toAuthority,
@@ -346,7 +224,7 @@ try {
     initial: {
       candidate: artifact("A", conciseSha256),
       async invoke(_context: unknown, value: ManifestSummaryInput, signal: AbortSignal) {
-        started.resolve(undefined);
+        started.resolve();
         await held.promise;
         return summarizeA(manifestContext, { name: value.name }, { signal, authorization });
       },
@@ -436,7 +314,7 @@ try {
   const removedReceipt = await store.publish(removed.owner, removedCommand);
   assert.equal(removedReceipt.status, "rejected");
   assert.equal(removedReceipt.reason, "installation-disabled");
-  held.resolve(undefined);
+  held.resolve();
   const resultA = await inFlightA;
   assert.equal(resultA.status, "returned");
   assert.equal(resultA.generationId, "A");
@@ -517,7 +395,7 @@ try {
     productionAdmission: false,
   })}`);
 } finally {
-  held.resolve(undefined);
+  held.resolve();
   try {
     if (runtime !== undefined) {
       await runtime.close();

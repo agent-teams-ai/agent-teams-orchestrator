@@ -21,6 +21,12 @@ related:
 
 ## Manifest summary contract continuation, 2026-12-10
 
+The joined private TEST scenario keeps installed artifact loading separate from
+the PostgreSQL update journey. A compiled consumer bridge uses public author
+and LMU package exports, without widening the actual Manifest summary surface
+or adding a product lifecycle owner. Historical retained LMU artifact evidence
+remains distinct from current-release qualification.
+
 The owner requested completion of the remaining plugin plan after the private
 EF/LMU C6a milestone. The [shared current plan](https://github.com/agent-teams-ai/extension-foundation/blob/85db130f3ff7b217c0dc8666afc0d8df7e0cebba/docs/architecture/plugin-delivery-plan.md#remaining-c6b-execution-2026-12-10)
 owns cross-repository sequencing. This section records the product-owned

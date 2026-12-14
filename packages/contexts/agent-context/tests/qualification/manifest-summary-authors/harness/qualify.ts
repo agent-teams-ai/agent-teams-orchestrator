@@ -70,6 +70,7 @@ async function run(
     environment: { ...tools.environment, ...environmentOverrides },
     timeoutMs: 120_000, maxCaptureBytesTotal: 1_048_576, strictUtf8: true,
     ...(tools.signal === undefined ? {} : { signal: tools.signal }) });
+  tools.signal?.throwIfAborted();
   assert.equal(result.signal, null, result.stderr);
   assert.equal(result.exitCode, 0, `${result.stdout}\n${result.stderr}`);
   return result.stdout;
@@ -220,6 +221,8 @@ export async function qualifyManifestSummaryAuthors(signal?: AbortSignal) {
       'import { createUpdateRuntime } from "live-module-updates";',
       'import type { UpdateRuntimeOptions } from "live-module-updates";',
       'import type { ManifestSummaryInput } from "@orchestrator-c6b/manifest-summary-contract";',
+      'export { createFormatter as createConciseFormatter } from "@orchestrator-c6b/manifest-summary-concise";',
+      'export { createFormatter as createLinesFormatter } from "@orchestrator-c6b/manifest-summary-lines";',
       'export function createInstalledLmuRuntime(options: UpdateRuntimeOptions<[ManifestSummaryInput, AbortSignal], string>) {',
       '  return createUpdateRuntime(options);',
       "}",
