@@ -140,7 +140,11 @@ adoption is pending. The [mandatory quality contract](../../architecture/foundat
 includes three identity-bound checks using the actual FMS production census and
 the existing Foundation source policy. They refuse an omitted or new owner,
 an unclassified TypeScript/JavaScript file under `/composition/`, selected-pair
-drift and runtime mechanisms without admission. Development-only qualification
+drift and runtime mechanisms without admission. The dependency census includes
+the root workspace importer and every materialized production package; private
+qualification manifests are not production owners. The Sync Foundation package
+and its private contract package also require explicit admission before a
+runtime declaration or runtime source permission. Development-only qualification
 remains allowed. The inventory does not infer assembly logic from function
 bodies outside those directories. The source-policy runner retains import
 enforcement and FMS retains layer and visibility rules;
@@ -873,7 +877,7 @@ Nine required real-Git and owner-map identities exercise the shared selection in
 Manifest singleton contract is separate from the original thirty mandatory
 quality identities. Its public Foundation runner propagates nonzero exit,
 signals, missing completion, skipped identities and failed tests. The selected
-outer test requires all twelve batch and two request identities and compares
+outer test requires all thirteen batch and two request identities and compares
 the separate installations. PostgreSQL environment failure remains a failed
 qualification, with no local transport substitution or shortened contract.
 
@@ -887,6 +891,18 @@ the original close must finish and both pools must end. This uses the existing
 required batch identity and unchanged database deadlines. It qualifies raw
 work settlement, not cancellation of the server statement or product Host
 admission.
+
+A separate mandatory native Effect identity connects the existing selected
+Manifest TEST layer to an actual active PostgreSQL query. The disposable probe
+captures a non-superuser pool lease, verifies the exact running backend
+independently, and interrupts its native Effect construction. Its finalizer
+requests cancellation from the same role, joins the original SQLSTATE 57014
+result and the cancel reply before returning the lease, and verifies a useful
+query on that same connection and healthy independent work. Dependent and
+private Layer finalizers must complete in order, with both borrowed pools
+still open. The five-second native cancel budget is unchanged. This is
+test-only cancellation custody, not a new application adapter, production
+Manifest request cancellation, or a current-authority implementation.
 
 The three finite native test entrypoints for Manifest, OD-043, and the
 installed eight-entry growth qualification reuse
@@ -1040,6 +1056,43 @@ Selector changes, uncommitted inputs, unknown inputs or incomplete Git history
 select the whole suite. The decision retains the exact base, candidate, checkout
 and changed-path census. A database setup failure is a failed qualification,
 even when compilation and source review succeed.
+
+### Isolated live module qualification
+
+The foundation-only technical consumer in
+`tooling/architecture-conformance-fixtures/portable-live-host` uses the
+public Get Modular Core and Assembly 0.8.0, Resources 0.2.3, and
+Live Module Updates 0.5.0 artifacts. Its temporary installation uses the
+reviewed registry integrity records, strict engine and peer checks, a
+generated frozen lock, Foundation source rules, and TypeScript 7.0.2.
+The main workspace lock and production packages do not acquire these
+dependencies from the fixture.
+
+The full architecture check runs `qualification:portable-live-foundation`
+on the selected Node 24 and 26 Linux lanes. The technical consumer checks
+that a held A invocation finishes after B serves a new invocation, borrowed
+state survives the replacement, original native resources close, and an
+incompatible contract is refused before acquisition.
+
+The same preparation is used by `qualification:postgres-live-foundation`.
+This second profile requires PostgreSQL 19.0 with durable settings, the
+matched unpatched MikroORM 7.2.14 peers, a private Unix socket, and the
+native process-held exclusive file lock required by the public LMU API.
+The existing PostgreSQL 16 and product adapter checks remain unchanged.
+The two Linux jobs install the producer's pinned native tools after their
+existing full checks. The shell owns its disposable cluster, while the
+shared process executor owns the bounded consumer commands. Cleanup must
+report uncertain custody instead of deleting a possibly running cluster.
+
+The durable Host test publishes B, compares the original receipt, disables
+new invocations and closes the first process. A second process reopens the
+same durable domain, verifies disabled admission without preparation,
+enables explicitly, reconstructs B, and compares the exact retained receipt.
+This is a Host process restart, not a database crash or business-state
+recovery claim. The technical counter is borrowed within a process only.
+These tests do not admit production Host execution, grant product permissions,
+or activate any business feature. Native failure is a failed qualification;
+portable success is not a substitute.
 
 ### Durable workflow research tooling
 

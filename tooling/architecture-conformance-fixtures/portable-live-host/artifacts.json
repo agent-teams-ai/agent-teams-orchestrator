@@ -1,0 +1,34 @@
+[
+  {
+    "name": "@get-modular/assembly",
+    "version": "0.8.0",
+    "integrity": "sha512-UJjGxv+sXY6BzKXm+ffGAFC9gBK1CehDKQwz24LeLthUdhKT6WkZCjRPj8/Gr8XbFVx83pxdhxNtAXAdN/G5DQ==",
+    "sha256": "3720cacffc00385e5dbcba86423e643351dc3b971839279a77b0ace2a911a479",
+    "run": 49320187804,
+    "artifact": 16773195945
+  },
+  {
+    "name": "@get-modular/core",
+    "version": "0.8.0",
+    "integrity": "sha512-c2zLxvmvSAZPtHXbURkT4LNydqVY2YGRbcoF58hc2tvNe/JzH/6cVZbpO3XEQZXJ2z4W3eBPK9vpN8U9wmXMMQ==",
+    "sha256": "39a20572753b73713b9af8dc52946ed14cef3554e69b489e86956b90578bf419",
+    "run": 49320187804,
+    "artifact": 16773195945
+  },
+  {
+    "name": "@get-modular/resources",
+    "version": "0.2.3",
+    "integrity": "sha512-+xIC7t81AsDIzWQRcP1qLplnJE0BmGou+6y2LkHJoDyu5lrwbDNKQyCMLC5OALfxbotJp0hdp1oN3OA5ocftZw==",
+    "sha256": "c9cad3a6f2d20074f5dbbb412529552f3e12547f17f8196c1b2a57f6698d5fb4",
+    "run": 49320187804,
+    "artifact": 16773195945
+  },
+  {
+    "name": "live-module-updates",
+    "version": "0.5.0",
+    "integrity": "sha512-E5DqDoSQ3Qddn990kpY8bva/skhj2mS10pT2MfEFTMrilXxXa70iSFGyHjkPhu2eksvoxmeKWOonQzC/ls/Gsw==",
+    "sha256": "d871f414d3ea140a7066a918b9e7f0cae469362ffde96a7a672ad624dda024ad",
+    "run": 49307751613,
+    "artifact": 16762917471
+  }
+]

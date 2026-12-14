@@ -1,0 +1,19 @@
+{
+  "name": "@test/orchestrator-portable-live-foundation",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.28.10",
+  "engines": {
+    "node": "24.22.3 || 26.12.1"
+  },
+  "dependencies": {
+    "@get-modular/assembly": "0.8.0",
+    "@get-modular/core": "0.8.0",
+    "@get-modular/resources": "0.2.3",
+    "live-module-updates": "0.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5"
+  }
+}

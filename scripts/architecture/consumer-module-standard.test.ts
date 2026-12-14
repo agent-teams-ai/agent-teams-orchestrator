@@ -18,17 +18,26 @@ async function yaml(path: string): Promise<unknown> {
   return parse(await readFile(join(repositoryRoot, path), "utf8"));
 }
 
+async function observeRuntimeDependencies(
+  sourceRoots: readonly string[],
+  readManifest = json,
+): Promise<string[]> {
+  const paths = ["package.json", ...sourceRoots.map((root) => join(dirname(root), "package.json"))];
+  const manifests = await Promise.all(paths.map((path) => readManifest(path)));
+  return manifests.flatMap(runtimeMechanisms);
+}
+
 async function observeFacts(): Promise<CmsFacts> {
   const topology = await deriveQualityTopology(repositoryRoot);
   const sourcePaths = strings(await readProductionFeaturePaths(repositoryRoot, topology.censusRoots));
-  const manifests = await Promise.all(topology.sourceRoots.map((root) => json(join(dirname(root), "package.json"))));
+  const runtimeDependencies = await observeRuntimeDependencies(topology.sourceRoots);
   const catalogs = record(record(await yaml("pnpm-workspace.yaml"))["catalogs"]);
   const cohort = record(catalogs["foundation-test"]);
   return {
     sourceRoots: topology.sourceRoots,
     compositionFiles: sourcePaths.filter((path) =>
       path.includes("/composition/") && /\.[cm]?[jt]sx?$/u.test(path)),
-    runtimeDependencies: manifests.flatMap(runtimeMechanisms),
+    runtimeDependencies,
     runtimeAllowedPackages: runtimePolicyMechanisms(await yaml("architecture/foundation/source-dependencies.yaml")),
     selectedPair: {
       "@get-modular/core": cohort["@get-modular/core"],
@@ -61,7 +70,7 @@ test("selected CMS rejects an omitted owner, new composition seam or changed coh
   assert.throws(() => assertSelectedCms(profile, { ...facts, selectedPair: { ...facts.selectedPair, "@get-modular/core": "0.0.0" } }), /catalog selection drift/u);
 });
 
-test("selected CMS distinguishes TEST tooling from unadmitted production mechanisms", () => {
+test("selected CMS distinguishes TEST tooling from unadmitted production mechanisms", async () => {
   assertSelectedCms(profile, facts);
   const devDependencies = { "@get-modular/core": "catalog:foundation-test", "live-module-updates": "0.5.0" };
   assert.deepEqual(runtimeMechanisms({ devDependencies }), []);
@@ -69,6 +78,7 @@ test("selected CMS distinguishes TEST tooling from unadmitted production mechani
     { "@get-modular/core": "0.8.0" },
     { "live-module-updates": "0.5.0" },
     { "@extension-foundation/core": "0.1.0" },
+    { "@agent-teams/sync-foundation": "0.3.0" },
     { awilix: "1.0.0" },
     { alias: "npm:live-module-updates@0.5.0" },
   ]) {
@@ -78,6 +88,23 @@ test("selected CMS distinguishes TEST tooling from unadmitted production mechani
       assert.throws(() => assertSelectedCms(profile, { ...facts, runtimeDependencies: found }), /runtime packages require/u);
     }
   }
+  // The root is an actual workspace importer, even while its source is tooling-only.
+  // Inject one changed manifest at the existing discovery boundary, not just a
+  // precomputed dependency list. Development-only fixture dependencies remain legal.
+  const root = record(await json("package.json"));
+  const ownerManifestPaths = facts.sourceRoots.map((path) => join(dirname(path), "package.json"));
+  for (const target of ["package.json", ...ownerManifestPaths]) {
+    const base = record(await json(target));
+    const observed = await observeRuntimeDependencies(facts.sourceRoots, (path) =>
+      path === target ? Promise.resolve({ ...base, dependencies: {
+        ...record(base["dependencies"] ?? {}), "@get-modular/core": "catalog:foundation-test",
+      } }) : json(path));
+    assert.deepEqual(observed, ["@get-modular/core"]);
+    assert.throws(() => assertSelectedCms(profile, { ...facts, runtimeDependencies: observed }), /runtime packages require/u);
+  }
+  const development = await observeRuntimeDependencies(facts.sourceRoots, (path) =>
+    path === "package.json" ? Promise.resolve({ ...root, devDependencies: { ...record(root["devDependencies"] ?? {}), ...devDependencies } }) : json(path));
+  assert.deepEqual(development, facts.runtimeDependencies);
   const boundary = { allow: { packages: ["@get-modular/core"] } };
   assert.deepEqual(runtimePolicyMechanisms({ boundaries: [{ ...boundary, dependencyMode: "development" }] }), []);
   const runtimeAllowedPackages = runtimePolicyMechanisms({ boundaries: [boundary] });

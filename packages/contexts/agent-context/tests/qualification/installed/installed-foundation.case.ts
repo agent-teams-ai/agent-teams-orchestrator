@@ -133,7 +133,7 @@ await test("installed private Manifest foundation cohort qualifies two independe
     const requestRoot = join(root, "request");
     await materializeManifestConsumer(batchRoot, artifact);
     await materializeManifestConsumer(requestRoot, artifact);
-    const batch = await qualifyConsumer(batchRoot, "batch.required.json", 12);
+    const batch = await qualifyConsumer(batchRoot, "batch.required.json", 13);
     const request = await qualifyConsumer(requestRoot, "request.required.json", 2);
     const artifactSha256 = createHash("sha256").update(await readFile(artifact)).digest("hex");
     assert.equal(batch["artifactSha256"], artifactSha256);

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 3,
+  "workspace": {
+    "kind": "pnpm",
+    "manifest": "pnpm-workspace.yaml"
+  },
+  "packageRoots": [],
+  "rootPackage": true,
+  "governedRoots": [
+    "src"
+  ],
+  "boundaries": [
+    {
+      "id": "fixture.portable-live-host",
+      "dependencyMode": "development",
+      "roots": [
+        "src"
+      ],
+      "entrypoints": [
+        "src/probe.ts"
+      ],
+      "allow": {
+        "boundaries": [],
+        "packages": [
+          "@get-modular/assembly",
+          "@get-modular/core",
+          "@get-modular/resources",
+          "live-module-updates"
+        ],
+        "builtins": [
+          "node:assert/strict",
+          "node:fs/promises",
+          "node:path"
+        ],
+        "runtimeReferences": []
+      }
+    }
+  ]
+}
