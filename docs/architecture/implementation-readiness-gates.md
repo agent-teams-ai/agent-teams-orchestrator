@@ -201,6 +201,13 @@ expansion. Foundation work, migration of actual seams, disposable qualification
 and corrections to already admitted behavior may proceed. A small business MVP
 does not reduce foundation design to an isolated static factory example.
 
+The owner's 14 December direction narrows current implementation to the
+[foundation-only continuation](composition-and-dependency-injection.md#foundation-only-continuation--14-december-2026).
+Do not create or expand business features or resume frozen PR #174. Existing
+admitted business code remains intact; its historical evidence does not grant
+new implementation scope. Qualify shared foundations and isolated technical
+Host consumers first, then obtain explicit owner direction for product work.
+
 Readiness has four explicit meanings:
 
 | State | Required evidence | Present state |
@@ -243,9 +250,15 @@ twelve-plus-two behavioral identities. PR #150 source `5a600d2` and merged main
 `7440638` both passed the required native PostgreSQL execution in Node 26 and
 Node 24; the linked qualification record binds the exact sources and runs.
 Synthetic TEST authorization leaves
-the F5 current-authority row open; native construction interruption does not
-qualify cancellation of an active PostgreSQL query. This candidate does not
-close the common foundation or profile-execution gate by itself.
+the F5 current-authority row open; the historical native construction
+interruption did not qualify cancellation of an active PostgreSQL query.
+A successor mandatory batch identity exercises the actual non-superuser
+PostgreSQL cancel and original-query settlement through the native Effect
+Layer before release of its TEST lease. The new installed route requires
+thirteen batch and two request identities. Its current-source execution
+remains required; the historical fourteen-identity receipt does not qualify
+the added case. This is not production Manifest request cancellation and
+does not close the common foundation or profile-execution gate by itself.
 
 The [F7 qualification record](composition-and-dependency-injection.md#private-installed-nested-growth-qualification)
 binds the successful hosted common series to source
