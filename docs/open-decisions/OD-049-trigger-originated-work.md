@@ -18,6 +18,7 @@ related:
   - OD-032
   - OD-034
   - research.agent-harness-mechanism-options-2026-11-02
+  - research.proactive-work-and-assessment-boundaries-2026-12-13
 ---
 
 # OD-049: Trigger-Originated Work
@@ -264,6 +265,65 @@ created. The next occurrence must not silently acquire a broader grant. The
 LangGraph audit describes resolving an assistant's latest version on each fire;
 that is a comparison input, not the selected Team-version contract
 ([L-3 source audit](https://github.com/agent-teams-ai/engineering-research/blob/28f927f6936f8112c2ac36039fa140b84f6045c7/docs/competitors/langgraph-capability-audit-2026-12-04.md#langgraph-l-3)).
+
+## Ongoing responsibility and existing work (2026-12-13)
+
+The [dated responsibility comparison](../research/proactive-work-and-assessment-boundaries-2026-12-13.md#open-representation-of-an-ongoing-responsibility)
+distinguishes a task with completion criteria, continuation of admitted work
+and an ongoing responsibility. This distinction does not require all Work to
+be finite or accept a new `Goal` aggregate. The model, name and eventual owner
+remain open; this document's owner does not decide that future ownership.
+
+Compare a narrow policy in an existing owner's scope, an explicit domain object
+only when separate invariants justify it, and an external originator using
+ordinary Work commands. These are alternatives for representation and origin,
+independent of the continuation policy in
+[OD-033](OD-033-ooda-convergence-and-context-activation.md#continuation-after-requirements-assessment-2026-12-13).
+An external originator does not become a second lifecycle owner after Work is
+admitted, and its continued polling cannot be the only holder of an internal
+continuation obligation retained under the selected lifetime and authority
+policy. Preserve the `CLIENT_BOUND` and `DURABLE` distinction in
+[ADR-0064](../decisions/0064-explicit-attached-and-durable-run-lifetime.md),
+including sponsor-expiry cancellation where applicable.
+
+The remaining product questions are:
+
+- Which independently meaningful lifecycle or invariants, if any, cannot fit
+  an existing owner without mixing responsibilities?
+- When does an observation relate to existing Work, its continuation or a new
+  occurrence? What correlation prevents duplicate work without merging
+  distinct authorized tasks solely because they look similar?
+- What does disabling the responsibility affect: future observations,
+  admission already in progress or existing Work? Define each outcome rather
+  than inferring cancellation or completion from a disabled schedule.
+- Which current principal and scope authorize each proposed operation? An
+  organization-wide responsibility cannot widen project grants by implication.
+- Which missed-observation and overlap policies preserve accepted work and
+  uncertain-effect reconciliation after an originator or host restarts?
+
+Events, scheduled checks and recovery reconciliation are delivery choices
+under the existing selected engine and semantic owners. No fixed heartbeat,
+global polling agent, separate responsibility store or new package is selected.
+The useful comparison case is a responsibility that discovers work resembling
+an existing task and is then disabled during admission: record the expected
+correlation, Work and pending-effect outcomes before choosing its representation.
+
+## Follow-up comparison: occurrence and provider deployment (2026-12-13)
+
+The [shared research](https://github.com/agent-teams-ai/engineering-research/blob/a5da08be737605faf32cca42e837f7956dc2df66/evidence/imports/proactive-work-2026-12-13/06-native-outcomes-and-custody.md#e-standing-work-and-provider-deployment-lifecycle)
+compares provider schedule semantics that distinguish a scheduled occurrence,
+session admission and execution. A provider may allow manual triggers while
+scheduled triggers are paused, skip missed occurrences, retain active sessions
+and apply its cap per session instead of cumulatively. These are documented
+provider choices, not our default policy.
+
+In addition to the existing correlation and disable questions, compare an
+occurrence whose admission failed with an accepted ordinary Work, version and
+current authority at admission, pause of future intake versus manual intake,
+missed-fire disposition and cumulative responsibility limits. Preserve existing
+accepted Work and unknown effects under their owners. No independent
+responsibility aggregate or provider schedule contract is accepted by this
+comparison.
 
 ## Resolution
 
