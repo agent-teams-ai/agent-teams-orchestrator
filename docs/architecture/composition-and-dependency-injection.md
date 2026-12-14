@@ -394,7 +394,7 @@ records the selected ADR-0123 standard and its exact Core/Assembly pair, with
 production adoption explicitly pending. The existing mandatory quality runner
 checks actual materialized roots, composition files and the development/runtime
 boundary. An omitted owner, unclassified seam, changed selected pair or
-unadmitted runtime dependency fails the gate. Shared source and FMS checks
+a runtime dependency without admission fails the gate. Shared source and FMS checks
 remain responsible for actual dependency and layer semantics. A successor
 profile and its applicable qualification must precede production activation.
 

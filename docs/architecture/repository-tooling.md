@@ -139,8 +139,8 @@ records the exact accepted standard and selected Core/Assembly pair. Production
 adoption is pending. The [mandatory quality contract](../../architecture/foundation/required-quality-tests.json)
 includes three identity-bound checks using the actual FMS production census and
 the existing Foundation source policy. They refuse an omitted or new owner,
-an unclassified composition file, selected-pair drift and unadmitted runtime
-mechanisms. Development-only qualification remains allowed. The source-policy
+an unclassified composition file, selected-pair drift and runtime
+mechanisms without admission. Development-only qualification remains allowed. The source-policy
 runner retains import enforcement and FMS retains layer and visibility rules;
 this narrow gate neither implements a second source parser nor claims runtime
 adoption. The 35 required quality identities run through the existing
