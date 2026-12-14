@@ -46,6 +46,16 @@ only in disposable fixtures, never against the real repository.
 
 ## Current phase
 
+**Foundation only (owner direction, 14 December 2026).** Do not create or
+expand business features, including Agent Context and Observation, or resume
+frozen PR #174. Preserve admitted existing code. Work on architecture,
+engineering tooling, shared-library adoption and isolated technical qualification.
+Use the [foundation-only continuation](docs/architecture/composition-and-dependency-injection.md#foundation-only-continuation--14-december-2026),
+[TypeScript Foundation template](https://github.com/agent-teams-ai/typescript-foundation-template)
+and [organization contract-first and DX guidance](https://github.com/agent-teams-ai/.github/blob/main/docs/engineering-quality-standard.md#developer-experience-before-broad-module-and-plugin-adoption).
+A reviewed, qualified Host composition is not authority to start product work.
+Resume business implementation only on explicit owner direction.
+
 Before selecting or changing backend technologies, read the
 [shared backend adoption](docs/decisions/0114-canonical-backend-stack-and-distributed-role-adoption.md#shared-reference-and-local-adoption)
 and [public HTTP Host boundary](docs/architecture/sdk-and-transports.md#public-http-host).

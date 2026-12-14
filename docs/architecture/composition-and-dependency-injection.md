@@ -364,6 +364,58 @@ The existing readiness document owns gate
 status. No runtime dependency or machine activation changes through this
 documentation.
 
+### Foundation-only continuation — 14 December 2026
+
+The owner's current scope is foundation work only. Preserve existing admitted
+business code and the frozen [Manifest Summary prototype](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/174);
+do not use a business feature as the vehicle for new foundation development.
+This limits the execution scope of the F0–F9 cards, not the accepted decisions.
+The older plan and qualification observations below remain historical evidence
+and requirements for a future admitted production integration.
+
+The maintained [TypeScript Foundation template](https://github.com/agent-teams-ai/typescript-foundation-template/tree/19ceac62519271914db7058ce59412b5a1a5124e)
+is a reference consumer, not a product skeleton to copy wholesale. Its
+independent author and live-composition examples inform the neutral Host
+qualification. The [organization vision](https://github.com/agent-teams-ai/.github/blob/main/docs/architecture/ecosystem-vision.md#foundation-first-delivery)
+and current engineering guidance remain authoritative. The local package
+catalog and source policy retain their existing ownership.
+
+| Existing cards | Foundation-only execution and required evidence |
+| --- | --- |
+| F0/F1 | Reconcile exact artifacts, public APIs, peers, toolchain and template profile. Preserve the reviewed source and installed artifact identities. |
+| F2 | Bind the selected Consumer Module Standard to actual production roots and composition surfaces. Retain all existing native FMS and source checks; no production activation is inferred. |
+| F3/F4 | Qualify one small, independently wired technical consumer of the shared composition, resource and lifecycle APIs. No new business use case, repository, endpoint or feature package. |
+| F5/F6 | Exercise observation, authority boundaries, native cancellation and Effect with isolated technical fixtures at existing owners. Retain product authority and business persistence outside the fixture. |
+| F7 | Reuse the existing installed nested-growth campaign and budgets. Do not add a second graph engine or repeat successful upstream scale work without a consumer-specific reason. |
+| F8/F9 | Use the qualified shared EF/LMU artifact and lifecycle contracts through a technical Host profile. Verify admission, held work, refusal, disable/remove and recovery before proposing product activation. |
+
+The current machine-readable [CMS profile](../../architecture/consumer-module-standard.json)
+records the selected ADR-0123 standard and its exact Core/Assembly pair, with
+production adoption explicitly pending. The existing mandatory quality runner
+checks actual materialized roots, composition files and the development/runtime
+boundary. An omitted owner, unclassified seam, changed selected pair or
+unadmitted runtime dependency fails the gate. Shared source and FMS checks
+remain responsible for actual dependency and layer semantics. A successor
+profile and its applicable qualification must precede production activation.
+
+The current [LMU public delivery](https://github.com/agent-teams-ai/live-module-updates/pull/80)
+and [EF native recovery evidence](https://github.com/agent-teams-ai/extension-foundation/pull/107)
+supersede the need to develop competing lifecycle or publication mechanisms.
+The ongoing [LMU contract-first programme](https://github.com/agent-teams-ai/live-module-updates/pull/81),
+[EF authoring programme](https://github.com/agent-teams-ai/extension-foundation/pull/109)
+and [EF release](https://github.com/agent-teams-ai/extension-foundation/pull/97)
+must be assessed at their actual qualified versions. Do not treat open PRs as
+released APIs or change dependency pins without a verified compatible cohort.
+Host-specific grants, product authority and persistence remain at their owners.
+
+The first bounded increment adds only the consumer profile, quality checks and
+the explicit scope; approximately 240 lines of test/tooling/profile code,
+complexity 3/10, target reliability 9/10, confidence 8/10 before hosted
+qualification. Subsequent technical adoption must demonstrate the real
+installed Host path, not substitute another test harness for the shared APIs.
+No business implementation, accepted ADR, runtime dependency or production
+export is changed here.
+
 ### Foundation reconciliation — 11 December 2026
 
 Prepare the existing foundation before expanding business modules. Reuse the

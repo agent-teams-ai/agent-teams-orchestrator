@@ -224,6 +224,27 @@
         "installed FMS Node runner enforces every materialized production module"
       ],
       "kind": "test"
+    },
+    {
+      "file": "scripts/architecture/consumer-module-standard.test.ts",
+      "names": [
+        "selected CMS binds the accepted standard and every actual production seam"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/architecture/consumer-module-standard.test.ts",
+      "names": [
+        "selected CMS rejects an omitted owner, new composition seam or changed cohort"
+      ],
+      "kind": "test"
+    },
+    {
+      "file": "scripts/architecture/consumer-module-standard.test.ts",
+      "names": [
+        "selected CMS distinguishes TEST tooling from unadmitted production mechanisms"
+      ],
+      "kind": "test"
     }
   ],
   "exceptions": []

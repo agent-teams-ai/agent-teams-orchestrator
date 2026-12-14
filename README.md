@@ -15,6 +15,10 @@ See the [service role map](docs/architecture/deployment-profiles.md#service-role
 
 The repository is in architecture definition. Production code is gated by
 accepted boundaries, accepted decisions, and the first approved vertical slice.
+Current work is [foundation only](docs/architecture/composition-and-dependency-injection.md#foundation-only-continuation--14-december-2026):
+no new or expanded business features until explicit owner direction. The
+[TypeScript Foundation template](https://github.com/agent-teams-ai/typescript-foundation-template)
+is the reference consumer, not a replacement for this repository's architecture.
 
 ## Canonical repositories
 
