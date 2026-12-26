@@ -83,6 +83,20 @@ TV-P5 limits and Runtime pause remain unchanged. No new production feature,
 automatic completion policy, memory store or standing-responsibility
 aggregate is accepted by this checkpoint.
 
+## Documentation follow-through (2026-12-26)
+
+The 13 December observations and pinned evidence above remain historical.
+Use the [shared study on current main](https://github.com/agent-teams-ai/engineering-research/blob/main/docs/studies/always-on-agents-open-questions-2026-12-05.md)
+and [its owning follow-through PR #85](https://github.com/agent-teams-ai/engineering-research/pull/85)
+for later maintenance and delivery status. The immutable `a5da08be` links
+above identify the actual reviewed corpus; later publication does not change
+those claim bindings or establish product admission.
+
+The current [foundation-only continuation](../architecture/composition-and-dependency-injection.md#foundation-only-continuation--14-december-2026)
+permits architecture and research work while business implementation remains
+closed. This documentation follow-through does not resume frozen PR #174,
+Runtime development, or any proposed proactive-execution implementation.
+
 ## Findings and design options
 
 ### Product objective and existing owners
