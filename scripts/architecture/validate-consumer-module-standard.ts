@@ -26,8 +26,8 @@ const selectedStandard = Object.freeze({
   repository: "agent-teams-ai/get-modular",
   path: "docs/architecture/common-assembly.md",
   anchor: "consumer-module-standard",
-  commit: "9ead0ae89e8907486f75cf55c8da532fbb235db3",
-  sha256: "c54d74ee921f892c0982c7551402e4dcc9b17b5ec10e0d8e5ea191b8756df7e3",
+  commit: "a51f18dee264170b9e427aa85b4cacf5472b900f",
+  sha256: "10ab5f59997da8163b24fdab534d73782ef3bfe0af6365f110f99ad1b8a2de4c",
 });
 const selectedPair = Object.freeze({
   "@get-modular/core": "0.8.0",
@@ -36,7 +36,7 @@ const selectedPair = Object.freeze({
 
 /** Scope of this pending admission, not a generic dependency classifier. */
 function sharedMechanism(name: string): boolean {
-  return /^(?:@get-modular\/|@extension-foundation\/|live-module-updates(?:$|[/@])|awilix(?:$|[/@]))/u.test(name);
+  return /^(?:@get-modular\/|@extension-foundation\/|live-module-updates(?:$|[/@])|@agent-teams\/sync-(?:foundation|contracts)(?:$|[/@])|awilix(?:$|[/@]))/u.test(name);
 }
 
 export function runtimeMechanisms(manifest: unknown): string[] {
@@ -73,7 +73,7 @@ export function assertSelectedCms(profile: unknown, facts: CmsFacts): void {
   assert.equal(source["schemaVersion"], 1);
   assert.equal(source["status"], "selected-not-activated");
   assert.equal(source["owner"], "architecture/composition");
-  assert.equal(source["acceptingDecision"], "ADR-0123");
+  assert.equal(source["acceptingDecision"], "ADR-0124");
   assert.deepEqual(source["standard"], selectedStandard, "Selected CMS standard drift");
   assert.deepEqual(source["selectedPair"], selectedPair, "Selected GM pair drift");
   assert.deepEqual(facts.selectedPair, selectedPair, "Installed-test catalog selection drift");

@@ -93,6 +93,7 @@ timestamptz
 tsgolint
 TypeScript
 Ubiquitous
+unadmitted
 undispatched
 unredacted
 unrepresentable

@@ -1,0 +1,15 @@
+--- 9ead0ae89e8907486f75cf55c8da532fbb235db3
++++ a51f18dee264170b9e427aa85b4cacf5472b900f
+@@ -1164 +1164,2 @@
+-every such slot with its candidates and the `groupPath` of its consumer. An
++every such slot with its candidates and the `groupPath` of its consumer within
++the diagnostic allocation ceiling below. An
+@@ -1220,0 +1222,8 @@
++
++Profile completion also bounds the aggregate number of provider references in
++distinct candidate snapshots to 262144, including self-excluding snapshots.
++Repeated slot references to one snapshot do not consume this budget again.
++Exceeding this diagnostic allocation ceiling returns `assembly.prepare.limit`
++before Core or factories, without a partial unresolved-binding list. Explicit
++rows remain governed by the existing carrier limits and do not materialize
++self-excluding diagnostic lists for those slots.

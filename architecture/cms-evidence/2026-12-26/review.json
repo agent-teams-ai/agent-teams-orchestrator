@@ -1,0 +1,12 @@
+{
+  "reviewedAt": "2026-12-26",
+  "previousCommit": "9ead0ae89e8907486f75cf55c8da532fbb235db3",
+  "selectedCommit": "a51f18dee264170b9e427aa85b4cacf5472b900f",
+  "previousDocumentSha256": "c54d74ee921f892c0982c7551402e4dcc9b17b5ec10e0d8e5ea191b8756df7e3",
+  "selectedDocumentSha256": "10ab5f59997da8163b24fdab534d73782ef3bfe0af6365f110f99ad1b8a2de4c",
+  "consumerModuleStandardSectionSha256": "ec739208c3ef8770b200164c367b40057c42d5ea6a87d3910b958e6c6f508a34",
+  "sectionUnchanged": true,
+  "intermediateCommit": "053f0577e363ffce7dfd0375d5aefe8824ab6ec5",
+  "intermediateDocumentIdenticalToSelected": true,
+  "delta": "Only the non-CMS preparation diagnostic ceiling changes: aggregate candidate snapshots are bounded to 262144 provider references; unresolved-binding diagnostics respect that ceiling. No module-authoring or runtime-adoption rule changes."
+}

@@ -719,6 +719,28 @@ before designing another demonstration Host. Its disposable SQL admission does
 not change Orchestrator's MikroORM persistence rule, and the application archive
 does not establish a new npm publication or an Orchestrator integration.
 
+The subsequent [0.3.0 release record](https://github.com/agent-teams-ai/sync-foundation/blob/1c7c283303074fc86219ce2ffe0d372e85b250e6/docs/integration/qualification.md#released-030-and-exact-main-qualification-2026-12-13)
+binds the current published archive to
+`b0374e4eae27228f2b083497edc729ac8e62fa39` and
+[release run 49163776553](https://github.com/agent-teams-ai/sync-foundation/actions/runs/49163776553).
+Its portable public entry and type-only contracts are the selected reference
+for a future independently installed Orchestrator TEST consumer. The original
+SDK archive from [the no-WAN release artifact](https://github.com/agent-teams-ai/sync-foundation/actions/runs/49163776553/artifacts/16697326622)
+has SHA-256 `47d08019787f9304dd5629a1135aa37d9a03d775001bc530a8ff2bb31096e4c8`.
+The producer's release and native profiles passed; this does not establish
+Orchestrator product integration. No new Task or frontend feature is admitted.
+
+The newer `0.4.0` source candidate exposes a live entry with an exact LMU 0.4.0
+optional peer. The 26 December registry read still reports `0.3.0`, with optional
+Assembly `^0.8.0` and PowerSync common `^2.5.0` peers. The source manifest at
+[`1c7c283303074fc86219ce2ffe0d372e85b250e6`](https://github.com/agent-teams-ai/sync-foundation/blob/1c7c283303074fc86219ce2ffe0d372e85b250e6/packages/sync-foundation/package.json)
+also selects Core `^0.8.0` and Resources `^0.2.3`; that is source evidence, not
+a published `0.4.0` artifact. The independently qualified Orchestrator live test cohort
+selects LMU 0.5.0. Keep the portable Sync surface independent, and require a
+matching qualified successor before joining the live SDK entry to that cohort.
+Do not override the peer, add a second durable queue, or depend on the
+unpublished source candidate.
+
 The SDK archive embeds its public contract declarations. Consumers do not need a
 private workspace override or Foundation at runtime. Keep publication,
 independent fixture qualification and actual product adoption separate; a

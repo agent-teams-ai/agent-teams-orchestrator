@@ -41,6 +41,8 @@ discovery. The lifecycle lists below remain the complete status ledger.
 
 ## Accepted decisions
 
+- [ADR-0124: Refresh pending Consumer Module Standard selection](0124-refresh-pending-consumer-module-standard-selection.md)
+
 - [ADR-0123: Current Shared Artifacts and Replaceable Persistence](0123-current-shared-artifacts-and-replaceable-persistence.md)
 - [ADR-0122: MikroORM PostgreSQL Persistence](0122-mikroorm-postgresql-persistence.md)
 

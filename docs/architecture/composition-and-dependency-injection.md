@@ -49,10 +49,10 @@ The following is the local Consumer Module Standard adoption profile; the
 |---|---|
 | Standard repository | `agent-teams-ai/get-modular` |
 | Standard path and anchor | `docs/architecture/common-assembly.md#consumer-module-standard` |
-| Immutable commit | `9ead0ae89e8907486f75cf55c8da532fbb235db3` |
-| SHA-256 of complete document | `c54d74ee921f892c0982c7551402e4dcc9b17b5ec10e0d8e5ea191b8756df7e3` |
+| Immutable commit | `a51f18dee264170b9e427aa85b4cacf5472b900f` |
+| SHA-256 of complete document | `10ab5f59997da8163b24fdab534d73782ef3bfe0af6365f110f99ad1b8a2de4c` |
 | Core and Assembly | `@get-modular/core@0.8.0`, `@get-modular/assembly@0.8.0`, exact pair |
-| Accepting decision | `ADR-0123` for the current artifact/CMS selection; `ADR-0113` and `ADR-0117` for retained scope and foundation rules |
+| Accepting decision | `ADR-0124` for the refreshed CMS pin; `ADR-0123` for the artifact selection; `ADR-0113` and `ADR-0117` for retained scope and foundation rules |
 | Production scope | Applicable independently assembled TypeScript capabilities under `apps/**` and `packages/**`; each actual composition surface is inventoried before activation |
 | Composition owner | One selected Host process role, with context-owned entries and curated context handles |
 | Lifecycle owner | Each Host for its application resources; Local Supervisor or hosted platform for component availability |
@@ -60,7 +60,11 @@ The following is the local Consumer Module Standard adoption profile; the
 | Exceptions | None declared |
 | Current implementation status | Selected architecture; production materialization and first-scope conformance remain gated |
 
-The immutable [upstream standard](https://github.com/agent-teams-ai/get-modular/blob/9ead0ae89e8907486f75cf55c8da532fbb235db3/docs/architecture/common-assembly.md#consumer-module-standard)
+The [26 December pin review](../decisions/0124-refresh-pending-consumer-module-standard-selection.md)
+retains the original ADR-0123 bytes and both complete document snapshots.
+Production remains `selected-not-activated`.
+
+The immutable [upstream standard](https://github.com/agent-teams-ai/get-modular/blob/a51f18dee264170b9e427aa85b4cacf5472b900f/docs/architecture/common-assembly.md#consumer-module-standard)
 owns the exact authoring rules. Every applicable production composition seam
 uses Get Modular, including meaningful platform, integration, SDK, contract,
 and testing-package assembly, not only Host/context package families. Pure
@@ -366,6 +370,18 @@ documentation.
 
 ### Foundation-only continuation — 14 December 2026
 
+The owner approved deferral of the #182/#185/#183 live-Host and native-query
+cancellation series on 26 December 2026. Only the independent
+[root runtime-admission correction #184](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/184)
+continues to delivery. Preserve F0–F9, the dated results and experiment branches
+as reference; do not add those experimental dependencies, adapters or CI jobs.
+Return to live replacement for a concrete Host with admitted versions,
+compatibility before acquisition, an operational owner and useful acceptance
+criteria. Return to query cancellation for a real product request, using the
+native `@get-modular/effect` adapter and one connection-release owner. Reassess
+the optional lifecycle kernel when that dynamic scope resumes. The frozen #174
+and every unrelated workstream retain their existing status.
+
 The owner's current scope is foundation work only. Preserve existing admitted
 business code and the frozen [Manifest Summary prototype](https://github.com/agent-teams-ai/agent-teams-orchestrator/pull/174);
 do not use a business feature as the vehicle for new foundation development.
@@ -390,7 +406,7 @@ catalog and source policy retain their existing ownership.
 | F8/F9 | Use the qualified shared EF/LMU artifact and lifecycle contracts through a technical Host profile. Verify admission, held work, refusal, disable/remove and recovery before proposing product activation. |
 
 The current machine-readable [CMS profile](../../architecture/consumer-module-standard.json)
-records the selected ADR-0123 standard and its exact Core/Assembly pair, with
+records the refreshed ADR-0124 standard and ADR-0123 exact Core/Assembly pair, with
 production adoption explicitly pending. The existing mandatory quality runner
 checks actual materialized roots, TypeScript/JavaScript files under
 `/composition/` and the development/runtime boundary. An omitted owner,

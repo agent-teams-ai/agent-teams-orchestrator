@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "status": "selected-not-activated",
   "owner": "architecture/composition",
-  "acceptingDecision": "ADR-0123",
+  "acceptingDecision": "ADR-0124",
   "standard": {
     "repository": "agent-teams-ai/get-modular",
     "path": "docs/architecture/common-assembly.md",
     "anchor": "consumer-module-standard",
-    "commit": "9ead0ae89e8907486f75cf55c8da532fbb235db3",
-    "sha256": "c54d74ee921f892c0982c7551402e4dcc9b17b5ec10e0d8e5ea191b8756df7e3"
+    "commit": "a51f18dee264170b9e427aa85b4cacf5472b900f",
+    "sha256": "10ab5f59997da8163b24fdab534d73782ef3bfe0af6365f110f99ad1b8a2de4c"
   },
   "featureAuthority": "architecture/feature-module-standard-profile.json",
   "packageAuthority": [

@@ -135,13 +135,22 @@ rejected by CI.
 ### Consumer Module Standard selection gate
 
 The [selected CMS profile](../../architecture/consumer-module-standard.json)
-records the exact accepted standard and selected Core/Assembly pair. Production
+records the [reviewed ADR-0124 standard pin](../decisions/0124-refresh-pending-consumer-module-standard-selection.md)
+and ADR-0123 Core/Assembly pair. Production
 adoption is pending. The [mandatory quality contract](../../architecture/foundation/required-quality-tests.json)
 includes three identity-bound checks using the actual FMS production census and
 the existing Foundation source policy. They refuse an omitted or new owner,
 an unclassified TypeScript/JavaScript file under `/composition/`, selected-pair
-drift and runtime mechanisms without admission. Development-only qualification
-remains allowed. The inventory does not infer assembly logic from function
+drift and runtime mechanisms without admission. The dependency census includes
+the root workspace importer and every materialized production package; private
+qualification manifests are not production owners. The Sync Foundation package
+and its private contract package also require explicit admission before a
+runtime declaration or runtime source permission. Development-only qualification
+remains allowed. The mandatory regression mutates each actual manifest coordinate
+for dependencies, optional dependencies and peer dependencies, with catalog
+references and npm aliases; source imports remain enforced by Foundation.
+Retained full-document snapshots and the reviewed delta live in
+[`architecture/cms-evidence/2026-12-26`](../../architecture/cms-evidence/2026-12-26/review.json). The inventory does not infer assembly logic from function
 bodies outside those directories. The source-policy runner retains import
 enforcement and FMS retains layer and visibility rules;
 this narrow gate neither implements a second source parser nor claims runtime
