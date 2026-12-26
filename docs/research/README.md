@@ -8,6 +8,9 @@ summary: Navigation index for time-bounded practical evidence that supports but 
 
 # Research Evidence
 
+- [Proactive Work and Assessment Boundaries 2026-12-13](proactive-work-and-assessment-boundaries-2026-12-13.md)
+  connects requirements assessment to existing completion authority and compares
+  unselected continuation and ongoing-responsibility options.
 - [Shared Research Integration Plan](shared-research-integration-plan.md)
 - [Always-on implementation questions, 2026-12-05](shared-research-integration-plan.md#always-on-implementation-questions-2026-12-05)
   routes the article review to existing open decisions and preserves the planned
