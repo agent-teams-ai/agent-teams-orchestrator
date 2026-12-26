@@ -27,6 +27,13 @@ Agents should also follow the short repository-level
 
 ## Navigate by task
 
+For requirements assessment and proactive work, start with
+[completion evidence in OD-027](open-decisions/OD-027-configurable-work-lifecycle.md#requirements-assessment-integration-2026-12-13),
+[continuation in OD-033](open-decisions/OD-033-ooda-convergence-and-context-activation.md#continuation-after-requirements-assessment-2026-12-13)
+and [ongoing responsibility in OD-049](open-decisions/OD-049-trigger-originated-work.md#ongoing-responsibility-and-existing-work-2026-12-13).
+The [dated source review](research/proactive-work-and-assessment-boundaries-2026-12-13.md)
+keeps mechanisms open and records the existing assessment prototype's limits.
+
 | Task                                                           | Primary source                                                                                                                         | Supporting sources                                                                                                                                                                                                                                                                                                                                                                 |
 | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Prepare the complete module and engineering foundation | [Full foundation implementation plan](architecture/composition-and-dependency-injection.md#full-foundation-implementation-plan) | [Proposed artifact transition](decisions/0118-full-foundation-capability-adoption.md), [tooling migration](architecture/repository-tooling.md#full-foundation-tooling-adoption), [source review](research/orchestrator-full-foundation-review-2026-11-26.md), [dependent extension/update work](open-decisions/OD-043-extension-lifecycle-catalog-and-hot-update.md#full-foundation-integration-handoff) |
