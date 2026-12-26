@@ -556,6 +556,11 @@
       "id": "ADR-0123",
       "path": "docs/decisions/0123-current-shared-artifacts-and-replaceable-persistence.md",
       "immutableDigest": "sha256:baddc67635fd8cd3214de809642adda232afb027a1d24346195a0de8b8072a36"
+    },
+    {
+      "id": "ADR-0124",
+      "path": "docs/decisions/0124-refresh-pending-consumer-module-standard-selection.md",
+      "immutableDigest": "sha256:cbc46cb3e6a548663a4153e79ce444fbc779e9e905fffc58faa068965f4aeb0d"
     }
   ]
 }

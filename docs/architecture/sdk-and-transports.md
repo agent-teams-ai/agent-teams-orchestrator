@@ -730,8 +730,12 @@ has SHA-256 `47d08019787f9304dd5629a1135aa37d9a03d775001bc530a8ff2bb31096e4c8`.
 The producer's release and native profiles passed; this does not establish
 Orchestrator product integration. No new Task or frontend feature is admitted.
 
-The newer source candidate exposes a live entry with an exact LMU 0.4.0
-optional peer. The independently qualified Orchestrator live test cohort
+The newer `0.4.0` source candidate exposes a live entry with an exact LMU 0.4.0
+optional peer. The 26 December registry read still reports `0.3.0`, with optional
+Assembly `^0.8.0` and PowerSync common `^2.5.0` peers. The source manifest at
+[`1c7c283303074fc86219ce2ffe0d372e85b250e6`](https://github.com/agent-teams-ai/sync-foundation/blob/1c7c283303074fc86219ce2ffe0d372e85b250e6/packages/sync-foundation/package.json)
+also selects Core `^0.8.0` and Resources `^0.2.3`; that is source evidence, not
+a published `0.4.0` artifact. The independently qualified Orchestrator live test cohort
 selects LMU 0.5.0. Keep the portable Sync surface independent, and require a
 matching qualified successor before joining the live SDK entry to that cohort.
 Do not override the peer, add a second durable queue, or depend on the
