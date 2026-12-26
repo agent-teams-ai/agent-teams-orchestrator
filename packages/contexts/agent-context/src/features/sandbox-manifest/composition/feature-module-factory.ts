@@ -25,18 +25,20 @@ export interface SandboxManifestOptions {
 
 export interface SandboxManifestFeature {
   readonly api: SandboxManifestApi;
-  migrate(): Promise<void>;
+  readonly migrate: () => Promise<void>;
   /** Host-only sandbox bootstrap: exact immutable registered references, never public mutation. */
-  seedManifest(context: ManifestRequestContext, manifest: SandboxManifest): Promise<void>;
+  readonly seedManifest: (context: ManifestRequestContext, manifest: SandboxManifest) => Promise<void>;
 }
 
 export function createSandboxManifestFeature(
   options: SandboxManifestOptions,
 ): SandboxManifestFeature {
-  const store = createMikroOrmManifestStore(options.orm, options.nextId ?? randomUUID);
+  // Select borrowed Host resources once for this activation; never own their lifetime.
+  const { orm, migrationPool, authorization, nextId = randomUUID } = options;
+  const store = createMikroOrmManifestStore(orm, nextId);
   return Object.freeze({
-    api: createManifestApi({ store, authorization: options.authorization }),
-    migrate: () => migrateSandboxManifest(options.migrationPool),
-    seedManifest: createManifestRegistration({ store, authorization: options.authorization }),
+    api: Object.freeze(createManifestApi({ store, authorization })),
+    migrate: () => migrateSandboxManifest(migrationPool),
+    seedManifest: createManifestRegistration({ store, authorization }),
   });
 }

@@ -132,6 +132,22 @@ blocking oracle; after parity, only Orchestrator-specific residue remains. The
 foundation checkout is accepted only through the guarded local lifecycle and is
 rejected by CI.
 
+### Consumer Module Standard selection gate
+
+The [selected CMS profile](../../architecture/consumer-module-standard.json)
+records the exact accepted standard and selected Core/Assembly pair. Production
+adoption is pending. The [mandatory quality contract](../../architecture/foundation/required-quality-tests.json)
+includes three identity-bound checks using the actual FMS production census and
+the existing Foundation source policy. They refuse an omitted or new owner,
+an unclassified TypeScript/JavaScript file under `/composition/`, selected-pair
+drift and runtime mechanisms without admission. Development-only qualification
+remains allowed. The inventory does not infer assembly logic from function
+bodies outside those directories. The source-policy runner retains import
+enforcement and FMS retains layer and visibility rules;
+this narrow gate neither implements a second source parser nor claims runtime
+adoption. The 35 required quality identities run through the existing
+`pnpm foundation:check` route.
+
 ### Source coverage adoption
 
 The published Engineering Foundation, Stack Toolchain and FMS selections are
@@ -871,6 +887,18 @@ the original close must finish and both pools must end. This uses the existing
 required batch identity and unchanged database deadlines. It qualifies raw
 work settlement, not cancellation of the server statement or product Host
 admission.
+
+The three finite native test entrypoints for Manifest, OD-043, and the
+installed eight-entry growth qualification reuse
+`scripts/ci/run-required-native-tests.ts`. The existing reviewed contract
+hashes, selected test files, identity counts, and timeouts remain with their
+respective owners. Engineering Foundation owns test accounting; the explicit
+Node adapter of node-or-bun owns bounded capture, cancellation, and direct-child
+cleanup. Cancellation observed before the wrapper completes refuses qualification,
+even when the child already exited successfully. A shared adapter change selects
+all three suites. The separate growth
+series and native descendant supervision retain their existing evidence and
+custody responsibilities.
 
 ### Installed nested growth tests
 

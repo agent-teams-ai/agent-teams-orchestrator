@@ -6,6 +6,7 @@ import { dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { selectNative, type NativeInputs } from "./native-selection.ts";
+import { assertRequiredNativeCompletion } from "./run-required-native-tests.ts";
 
 const inputs: NativeInputs = {
   selectionSources: ["owner/map.ts", "owner/run.ts"],
@@ -133,4 +134,19 @@ await test("native selection never omits for missing history, missing rules or o
     assert.equal(result.selected, true);
     assert.equal(result.reason, "incomplete-history-or-selector");
   } finally { f.close(); }
+});
+
+await test("native execution refuses a completed result after caller cancellation", () => {
+  const cancellation = new AbortController();
+  const result = {
+    exitCode: 0,
+    signal: null,
+    stdout: "Mandatory Node tests: 2 required identities completed or exactly excepted\n",
+  };
+  assert.doesNotThrow(() => assertRequiredNativeCompletion(result, cancellation.signal, 2));
+  cancellation.abort();
+  assert.throws(
+    () => assertRequiredNativeCompletion(result, cancellation.signal, 2),
+    (error: unknown) => error === cancellation.signal.reason,
+  );
 });

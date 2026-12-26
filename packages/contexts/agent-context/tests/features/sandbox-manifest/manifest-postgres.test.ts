@@ -31,7 +31,8 @@ test(
       };
       const make = (runtimeOrm = orm) =>
         createSandboxManifestFeature({ orm: runtimeOrm, migrationPool: owner, authorization });
-      let feature = make();
+      const options = { orm, migrationPool: owner, authorization };
+      let feature = createSandboxManifestFeature(options);
       const unsafeLoggingOrm = await cluster.createRuntimeOrm({}, ["query", "query-params"]);
       assert.throws(() => make(unsafeLoggingOrm), /SQL logging/);
       const manifest = {
@@ -43,7 +44,14 @@ test(
         createdAt: "-1",
       };
 
+      // A later composition must not redirect the original Host activation.
+      const otherPool = cluster.createDirectPool();
+      options.orm = unsafeLoggingOrm;
+      options.migrationPool = otherPool;
+      assert.equal(Object.isFrozen(feature), true);
+      assert.equal(Object.isFrozen(feature.api), true);
       await feature.migrate();
+      assert.equal(otherPool.totalCount, 0, "migration must retain its original owner pool");
       await owner.query("GRANT USAGE ON SCHEMA agent_context TO test_runtime");
       await owner.query(
         "GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA agent_context TO test_runtime",

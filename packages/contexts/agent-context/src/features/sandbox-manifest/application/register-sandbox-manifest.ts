@@ -3,14 +3,17 @@ import type { ManifestAuthorization, ManifestStore } from "./ports/manifest-stor
 import { assertManifest } from "./manifest-validation.js";
 /** Host-only bootstrap use case. Registered source references never become execution authority. */
 export function createManifestRegistration(dependencies: {
-  store: Pick<ManifestStore, "seed">;
-  authorization: ManifestAuthorization;
+  readonly store: Pick<ManifestStore, "seed">;
+  readonly authorization: ManifestAuthorization;
 }) {
+  const { authorization, store } = dependencies;
+  const assertAuthorized = authorization.assertAuthorized.bind(authorization);
+  const seed = store.seed.bind(store);
   return async (context: ManifestRequestContext, manifest: SandboxManifest): Promise<void> => {
     context = structuredClone(context);
     manifest = structuredClone(manifest);
     assertManifest(context, manifest);
-    await dependencies.authorization.assertAuthorized(context, "context.seed", manifest.name);
-    await dependencies.store.seed(context, structuredClone(manifest));
+    await assertAuthorized(context, "context.seed", manifest.name);
+    await seed(context, structuredClone(manifest));
   };
 }

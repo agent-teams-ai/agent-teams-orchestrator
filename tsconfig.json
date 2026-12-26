@@ -21,6 +21,8 @@
     "scripts/architecture/nested-feature-source-fixture.ts",
     "scripts/architecture/nested-feature-source.test.ts",
     "scripts/architecture/check-nested-growth-source.ts",
+    "scripts/architecture/validate-consumer-module-standard.ts",
+    "scripts/architecture/consumer-module-standard.test.ts",
     "tooling/architecture-conformance/scripts/run-advisory-graph.ts",
     "tooling/architecture-conformance/scripts/run-advisory-graph.test.ts",
     "tooling/architecture-conformance/scripts/check-conformance.ts",

@@ -63,6 +63,13 @@
         "nested growth omission retains complete independently owned change limits"
       ],
       "kind": "test"
+    },
+    {
+      "file": "scripts/ci/native-selection.test.ts",
+      "names": [
+        "native execution refuses a completed result after caller cancellation"
+      ],
+      "kind": "test"
     }
   ],
   "exceptions": []

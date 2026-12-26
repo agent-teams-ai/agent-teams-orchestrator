@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "status": "selected-not-activated",
+  "owner": "architecture/composition",
+  "acceptingDecision": "ADR-0123",
+  "standard": {
+    "repository": "agent-teams-ai/get-modular",
+    "path": "docs/architecture/common-assembly.md",
+    "anchor": "consumer-module-standard",
+    "commit": "9ead0ae89e8907486f75cf55c8da532fbb235db3",
+    "sha256": "c54d74ee921f892c0982c7551402e4dcc9b17b5ec10e0d8e5ea191b8756df7e3"
+  },
+  "featureAuthority": "architecture/feature-module-standard-profile.json",
+  "packageAuthority": [
+    "package.json",
+    "pnpm-workspace.yaml",
+    "pnpm-lock.yaml"
+  ],
+  "selectedPair": {
+    "@get-modular/core": "0.8.0",
+    "@get-modular/assembly": "0.8.0"
+  },
+  "modules": [
+    {
+      "sourceRoot": "packages/contexts/agent-context/src",
+      "classification": "migration-pending",
+      "compositionSurfaces": [
+        "packages/contexts/agent-context/src/features/sandbox-manifest/composition/feature-module-factory.ts"
+      ],
+      "reason": "Existing admitted sandbox factory remains unchanged; the selected GM production composition is not yet admitted."
+    },
+    {
+      "sourceRoot": "packages/platform/local-host-control/src",
+      "classification": "ordinary",
+      "compositionSurfaces": [],
+      "reason": "Fixed borrowed discovery dependency; no independent selectable graph currently exists."
+    }
+  ],
+  "exceptions": []
+}

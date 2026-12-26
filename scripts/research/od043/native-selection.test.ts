@@ -6,7 +6,7 @@ await test("OD-043 native inputs include its store, shared tooling and borrowed 
   for (const path of [
     "scripts/research/od043/store/postgres.ts", "scripts/research/od043/required-tests.json",
     "scripts/research/od043/native-selection.ts", "scripts/research/od043/run-native.ts",
-    "scripts/ci/native-selection.ts", "architecture/foundation/source-dependencies.yaml",
+    "scripts/ci/native-selection.ts", "scripts/ci/run-required-native-tests.ts", "architecture/foundation/source-dependencies.yaml",
     "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", ".npmrc", ".node-version",
     "tsconfig.json", "toolchain.config.json", ".oxlintrc.common.json", ".oxlintrc.research.json",
     ".github/workflows/architecture.yml", "packages/contexts/agent-context/package.json",

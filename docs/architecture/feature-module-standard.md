@@ -643,6 +643,16 @@ The conformance harness in
 the root topology validator against disposable rejecting package fixtures.
 `architecture:topology` separately validates the checked-in repository.
 
+The mandatory quality contract also runs the installed FMS Node runner over
+every materialized production module selected by the existing quality topology.
+The current Manifest and Local Host Discovery surfaces are explicit acceptance
+inputs. New materialized modules must extend those inputs. A disposable copy
+of the actual Manifest source verifies rejection of a forbidden domain-to-
+composition type dependency and acceptance after restoration. This adds native
+semantic enforcement without replacing the stricter source-policy and topology
+checks. The nested construct activation guard remains unchanged until its
+first real nested consumer is qualified.
+
 Mechanical normalization retains the pinned standard identity, source-policy
 scope, construct-activation inventory, and maintainability caps. Its review
 binds before/after source hashes and finite AST/comment comparison for code;

@@ -61,6 +61,12 @@ migration; ordinary reads and writes use MikroORM under
 ORM types do not enter the public feature API. No provider SDK dependency enters
 this feature.
 
+Each feature activation retains its originally selected Host resources and
+port receivers. The returned feature and its read API are closed handles;
+creating another activation does not change the old migration pool or store.
+Current authority still evaluates every operation. Neither handle owns or
+closes the borrowed Host resources.
+
 `./module` is the technical Host composition surface; its ORM inputs must not be
 reexported through the root API or `./api`. A future qualified library change
 replaces the persistence adapter and its Host/composition binding while retaining

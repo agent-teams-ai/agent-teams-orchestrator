@@ -12,7 +12,7 @@ await test("nested growth selection includes generated-source tooling and the ac
     "packages/contexts/agent-context/tests/qualification/sandbox-manifest/consumer-workspace.yaml",
     "packages/contexts/agent-context/tsconfig.test.json",
     "pnpm-lock.yaml", "pnpm-workspace.yaml", "package.json", ".node-version",
-    "scripts/ci/run-nested-growth.ts", "scripts/ci/run-nested-growth-series.ts", "scripts/ci/manifest-foundation-selection.ts",
+    "scripts/ci/run-nested-growth.ts", "scripts/ci/run-required-native-tests.ts", "scripts/ci/run-nested-growth-series.ts", "scripts/ci/manifest-foundation-selection.ts",
     "scripts/architecture/check-nested-growth-source.ts",
     ".github/workflows/architecture.yml", "architecture/foundation/nested-growth-tests.json",
   ]) {

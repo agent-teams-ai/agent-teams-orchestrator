@@ -11,7 +11,7 @@ await test("Manifest native inputs include its implementation, installed cohort,
     "packages/contexts/agent-context/tests/qualification/installed/installed-manifest-consumer.ts",
     "packages/contexts/agent-context/tsconfig.test.json",
     "pnpm-lock.yaml", "pnpm-workspace.yaml", "package.json", ".node-version",
-    "scripts/ci/run-manifest-foundation.ts", ".github/workflows/architecture.yml",
+    "scripts/ci/run-manifest-foundation.ts", "scripts/ci/run-required-native-tests.ts", ".github/workflows/architecture.yml",
     "architecture/foundation/manifest-foundation-tests.json",
   ]) {
     assert.equal(manifestFoundationInputs.affected(path), true, path);
