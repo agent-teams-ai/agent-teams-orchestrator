@@ -95,6 +95,9 @@ accepted ADR plus an arbitrary file is not evidence.
 
 ## Concurrent execution target
 
+For a proposed comparison of first use and ongoing operational cost, see
+[the one-agent deployment review](../research/shared-research-integration-plan.md#first-agent-and-deployment).
+
 Owner direction recorded on 2026-11-05: Agent Teams must make one actually
 executing agent convenient on a supported native Fully Local or small-server
 profile, while the same product semantics and owned contracts can grow to tens

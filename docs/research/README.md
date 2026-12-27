@@ -12,6 +12,8 @@ summary: Navigation index for time-bounded practical evidence that supports but 
   connects requirements assessment to existing completion authority and compares
   unselected continuation and ongoing-responsibility options.
 - [Shared Research Integration Plan](shared-research-integration-plan.md)
+- [PraisonAI review for component owners](shared-research-integration-plan.md#praisonai-review-for-component-owners)
+  — SDK entry points, deployment, recovery and agent effectiveness.
 - [Always-on implementation questions, 2026-12-05](shared-research-integration-plan.md#always-on-implementation-questions-2026-12-05)
   routes the article review to existing open decisions and preserves the planned
   universal memory SDK/library direction without selecting an implementation.

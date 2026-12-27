@@ -19,6 +19,9 @@ related:
 
 # Shared Research Integration Plan
 
+For the first agent, execution adapters, recovery and evaluation, see the
+[PraisonAI review for component owners](#praisonai-review-for-component-owners).
+
 ## Scope and provenance
 
 Research integration proposal dated 2026-11-03. The shared
@@ -1311,3 +1314,76 @@ Protocol discovery/context route, `docs:impact`, `docs:check`,
 `docs:protocol:check`, changed/fast/full repository checks and required exact-head
 CI. Actual results belong to the PR's revision-bound evidence. Rollback is the
 documentation diff only; no runtime state, data or frozen ADR is rewritten.
+
+## PraisonAI review for component owners
+
+Advisory follow-through, 2026-12-27. The
+[shared comparison](https://github.com/agent-teams-ai/engineering-research/blob/065c4cf2f938fcea4dfff6373ffbfe5fe469e89a/docs/competitors/praisonai-and-agent-teams-architecture-review.md)
+pins the inspected implementations, scope, earlier observations and limits.
+Use the questions below when the corresponding slice is in scope. Record the
+supported behavior, excluded cases and evidence in its existing owner document.
+Keep an unresolved choice with that owner. This review selects no library,
+changes no accepted decision and opens no implementation or release gate.
+
+### First agent and deployment
+
+[SDK and placement evidence](https://github.com/agent-teams-ai/engineering-research/blob/065c4cf2f938fcea4dfff6373ffbfe5fe469e89a/docs/competitors/praisonai-and-agent-teams-architecture-review.md#1-make-the-first-call-simple-and-the-costs-visible).
+Start from a developer's first useful result. Compare a client using an
+existing server, a native installation and a small Standalone Compose server.
+Can the same SDK journey return an operation reference, reconnect and request
+cancellation without requiring the caller to understand internal roles?
+[Local bootstrap](../architecture/sdk-and-transports.md#local-bootstrap-and-target-selection)
+stays outside the ordinary SDK. An unreachable Target cannot silently change
+where data or work goes.
+
+For the [smallest supported profile](../architecture/deployment-profiles.md#concurrent-execution-target),
+consider explaining which components are installed, which run, where tools
+execute and why each dependency is required. Derive this from the declared
+composition. Keep capability selection, placement and capacity distinct.
+Compare the whole process tree through first execution and idle with a pending
+timer. Close the last client and restart before the timer fires. Account for
+the obligation and its recovery owner before considering lazy shutdown.
+
+ADR-0114, ADR-0115 and ADR-0116 retain role isolation and the native database
+and workflow choices. [OD-040](../open-decisions/OD-040-fully-local-package-materialization.md)
+still owns materialization. A compact placement or a separate one-shot helper
+with weaker guarantees remains research. Neither is a fallback for a Run.
+
+### Execution evidence and recovery
+
+[Adapter evidence](https://github.com/agent-teams-ai/engineering-research/blob/065c4cf2f938fcea4dfff6373ffbfe5fe469e89a/docs/competitors/praisonai-and-agent-teams-architecture-review.md#2-check-behavior-before-promising-an-adapter).
+For [OD-004](../open-decisions/OD-004-runtime-capability-ports.md), distinguish
+declared support, current availability, authority, acceptance and confirmed
+effect for the exact binding. Try an unsupported required option before
+dispatch. Then lose a start acknowledgement, restart the coordinator, request
+cancellation and deliver a late success. Count physical starts independently.
+Reject blind retries, premature release of occupied Agents and automatic Work
+completion. Preserve an unknown outcome when evidence is insufficient.
+
+[Branch recovery reproduction](https://github.com/agent-teams-ai/engineering-research/blob/065c4cf2f938fcea4dfff6373ffbfe5fe469e89a/docs/competitors/praisonai-and-agent-teams-architecture-review.md#3-preserve-the-chosen-path-and-the-provenance-of-partial-work).
+For [OD-005](../open-decisions/OD-005-temporal-workflow-boundary.md), interrupt
+a workflow after A selects C while B is next in declaration order. Compare
+the resumed path with uninterrupted execution, then change only the routing
+rule. Check decision identity and version compatibility separately. The
+observed discrepancy belongs to the cited Python Markdown path. For
+[OD-027](../open-decisions/OD-027-configurable-work-lifecycle.md), reverse
+parallel completion order and let a rejected branch write last. Preserve
+provenance and keep partial output distinct from an accepted candidate.
+
+### Agent effectiveness and discussion
+
+[Trials and speaker selection](https://github.com/agent-teams-ai/engineering-research/blob/065c4cf2f938fcea4dfff6373ffbfe5fe469e89a/docs/competitors/praisonai-and-agent-teams-architecture-review.md#4-measure-whether-coordination-makes-an-agent-better)
+refine [NH-04 and NH-05](#native-harness-calibration-review-2026-12-09).
+For [OD-033](../open-decisions/OD-033-ooda-convergence-and-context-activation.md),
+compare one Agent with and without optional coordination, then a Team, under
+the same total budget and mandatory controls. Use explicit acceptance criteria.
+Report successes per scored attempt and per attempted case, missing evidence,
+grading time and cost per accepted result. Keep evaluation separate from the
+ADR-0072 completion decision.
+
+For [OD-026](../open-decisions/OD-026-communication-notification-and-attention.md),
+compare bounded turns, mentions and explicit passes against model selection
+in one discussion mode. Replay a duplicate message and then a new human
+message. Check for duplicate turns, missed obligations and accidental resets
+of spending limits. Attention proposes participation and Run owns activation.
+No additional scheduler is selected.

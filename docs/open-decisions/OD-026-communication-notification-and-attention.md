@@ -342,6 +342,9 @@ payloads use fixed headlines and titles without an approve action
 
 ## Several Agents in one conversation (2026-12-04)
 
+Compare the [bounded discussion example](../research/shared-research-integration-plan.md#agent-effectiveness-and-discussion)
+when assessing mentions, passes and duplicate messages.
+
 A Conversation may contain several Agents and people under OD-048. Scenario:
 peer replies repeatedly create attention without advancing the Work. Refine
 the existing Communication, Attention and Run policies rather than selecting

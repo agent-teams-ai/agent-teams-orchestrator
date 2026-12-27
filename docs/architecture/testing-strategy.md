@@ -700,6 +700,9 @@ Automated checks must reject:
 
 ## Replay and simulation
 
+The [recovery research examples](../research/shared-research-integration-plan.md#execution-evidence-and-recovery)
+cover a lost reply, a changed route and rejected parallel output.
+
 Build a deterministic harness that can:
 
 - replay integration events into projections;

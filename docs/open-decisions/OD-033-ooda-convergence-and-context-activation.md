@@ -319,6 +319,9 @@ required commitments survive compaction and resume.
 
 ## Open research: calibration of orchestration work (2026-12-09)
 
+The [repeated trials comparison](../research/shared-research-integration-plan.md#agent-effectiveness-and-discussion)
+separates scored results, attempted cases and the cost of grading.
+
 See the [harness review](../research/shared-research-integration-plan.md#native-harness-calibration-review-2026-12-09). Risk 7/10 if implemented incorrectly;
 medium confidence in the risk, no observed production regression. OODA here
 is a cross-owner collaboration model, not a second inference loop. The
