@@ -234,6 +234,9 @@ integration for an artifact that has not been integrated.
 
 ### Open research: verification effort and configurable process (2026-12-09)
 
+Consider the [parallel branch example](../research/shared-research-integration-plan.md#execution-evidence-and-recovery)
+when a failed contribution leaves usable notes but cannot establish acceptance.
+
 The [harness review](../research/shared-research-integration-plan.md#native-harness-calibration-review-2026-12-09) distinguishes acceptance checks from model-level
 verification rituals. ADR-0072 already has a synchronous path and typed,
 pinned completion plans; that is contrary evidence to a claim that all Work

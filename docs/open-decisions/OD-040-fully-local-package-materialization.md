@@ -37,6 +37,9 @@ authorize package creation or qualify the native product.
 
 ## Why this remains open
 
+The [local profile research](../research/shared-research-integration-plan.md#first-agent-and-deployment)
+suggests checking which obligations survive after the last client closes.
+
 Package materialization starts implementation; it is not proof that Fully Local
 is production-qualified. Requiring final profile qualification before creating
 the packages would be circular because those packages are needed to produce the

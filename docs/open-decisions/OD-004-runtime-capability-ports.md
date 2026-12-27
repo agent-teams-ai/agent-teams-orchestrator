@@ -18,6 +18,9 @@ related:
 
 ## Decision required
 
+Use the [adapter comparison](../research/shared-research-integration-plan.md#execution-evidence-and-recovery)
+to challenge a capability claim when the start acknowledgement is lost.
+
 Complete a capability matrix against `ar`, OpenCode requirements, managed resume,
 streaming, runtime permissions, snapshots, topology, and recovery. Define exact
 consumer-owned port methods, application models, mappings, and conformance suites.

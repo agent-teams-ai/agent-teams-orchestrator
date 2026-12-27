@@ -9,6 +9,8 @@ summary: Canonical task-oriented map and authority index for all technical docum
 # Technical Documentation
 
 - [Shared Research Integration Plan](research/shared-research-integration-plan.md)
+- [PraisonAI review for component owners](research/shared-research-integration-plan.md#praisonai-review-for-component-owners)
+  — first agent, deployment cost, execution evidence, recovery and evaluation.
 
 This directory is the canonical architecture knowledge base for Agent Teams
 Orchestrator. Navigate by the question you need to answer; do not read the whole

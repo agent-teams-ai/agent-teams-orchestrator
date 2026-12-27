@@ -104,6 +104,9 @@ in-process business workflow.
 
 ## Agent graph integration question
 
+The [branch recovery example](../research/shared-research-integration-plan.md#execution-evidence-and-recovery)
+separates resuming the chosen route from detecting a changed definition.
+
 The backend-stack discussion on 2026-10-22 introduces LangGraph as a candidate,
 not an accepted dependency. If selected, a graph belongs to an execution-side
 capability behind its own adapter. It does not acquire Team, Run or Work state,

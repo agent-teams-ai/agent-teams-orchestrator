@@ -441,6 +441,9 @@ fixtures.
 
 ## Local bootstrap and target selection
 
+The [first-agent research scenario](../research/shared-research-integration-plan.md#first-agent-and-deployment)
+compares the same SDK journey across local and remote Targets.
+
 The public SDK and local process administration have different authority:
 
 ```text

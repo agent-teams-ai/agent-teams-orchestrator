@@ -67,6 +67,7 @@ PITR
 ponyfill
 ponyfills
 PostgreSQL
+PraisonAI
 preauthorized
 preflights
 Pydantic
