@@ -25,6 +25,8 @@ export async function ownedPostgres() {
   assert.ok("owner" in original && original.owner instanceof Pool);
   assert.ok("createRuntimeOrm" in original && callable(original.createRuntimeOrm));
   assert.ok("stop" in original && callable(original.stop));
+  assert.ok("restart" in original && callable(original.restart));
+  const restart = original.restart;
   const create = original.createRuntimeOrm;
   const stop = original.stop;
   return {
@@ -34,6 +36,10 @@ export async function ownedPostgres() {
       const orm: unknown = await create.call(original, driverOptions, debug);
       assert.ok(orm !== null && typeof orm === "object");
       return orm as MikroORM;
+    },
+    async restart(): Promise<void> {
+      const restarted: unknown = await restart.call(original);
+      assert.ok(restarted !== null && typeof restarted === "object" && "owner" in restarted && restarted.owner instanceof Pool);
     },
     async stop(): Promise<void> {
       assert.equal(await stop.call(original), undefined);

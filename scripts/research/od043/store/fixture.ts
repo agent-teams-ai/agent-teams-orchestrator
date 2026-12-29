@@ -1,5 +1,6 @@
+import assert from "node:assert/strict";
 import type { Pool } from "pg";
-import { ownedPostgres } from "./postgres-fixture-loader.ts";
+import { borrowedPostgres, ownedPostgres } from "./postgres-fixture-loader.ts";
 import { PostgresInstallationStore } from "./postgres.ts";
 import { installationSchema } from "./schema.ts";
 import { scopeValues, type ExecutableReference, type InstallationScope,
@@ -54,12 +55,14 @@ async function seed(owner: Pool, scope: InstallationScope) {
   `, [scope.installationId]);
 }
 
-export async function fixture() {
-  const postgres = await ownedPostgres();
+type PostgresFixture = Awaited<ReturnType<typeof ownedPostgres>> | Awaited<ReturnType<typeof borrowedPostgres>>;
+
+async function fixtureFor(postgres: PostgresFixture, initialize: boolean) {
   let pools = { owner: postgres.owner, runtime: postgres.runtime };
   try {
-    await pools.owner.query(installationSchema);
-    await pools.owner.query(`
+    if (initialize) {
+      await pools.owner.query(installationSchema);
+      await pools.owner.query(`
       GRANT USAGE ON SCHEMA od043_extension_host TO test_runtime;
       GRANT SELECT, UPDATE ON od043_extension_host.installations TO test_runtime;
       GRANT SELECT, UPDATE ON od043_extension_host.heads TO test_runtime;
@@ -68,13 +71,15 @@ export async function fixture() {
       GRANT SELECT, INSERT, UPDATE ON od043_extension_host.acquisitions TO test_runtime;
       CREATE TABLE od043_extension_host.unrelated_owner_data (id text PRIMARY KEY, value text NOT NULL);
       INSERT INTO od043_extension_host.unrelated_owner_data VALUES ('source-manifest-sentinel', 'unchanged');
-    `);
+      `);
+    }
   } catch (error) {
     await postgres.stop([pools.owner, pools.runtime]);
     throw error;
   }
   return {
     get pools() { return pools; },
+    createRuntimeOrm: () => postgres.createRuntimeOrm(),
     async installation(installationId: string) {
       const scope = { installationId, tenantId: "tenant-A", projectId: "project-A",
         targetId: "target-A", sourceIncarnation: "source-A" };
@@ -82,7 +87,19 @@ export async function fixture() {
       return { scope, store: new PostgresInstallationStore(pools.runtime, scope) };
     },
     store(scope: InstallationScope) { return new PostgresInstallationStore(pools.runtime, scope); },
-    async restart() { pools = await postgres.restart(); },
+    async restart() {
+      assert.ok("restart" in postgres, "A borrowed fixture cannot restart its server");
+      pools = await postgres.restart();
+    },
     async close() { await postgres.stop([pools.owner, pools.runtime]); },
   };
+}
+
+export async function fixture() {
+  return fixtureFor(await ownedPostgres(), true);
+}
+
+export async function borrowedFixture(socket: string, initialize: boolean) {
+  const { pools, createRuntimeOrm, installation, store, close } = await fixtureFor(await borrowedPostgres(socket), initialize);
+  return { pools, createRuntimeOrm, installation, store, close };
 }

@@ -1,0 +1,19 @@
+{
+  "name": "@orchestrator-c6b/manifest-summary-lines",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@orchestrator-c6b/manifest-summary-contract": "workspace:*"
+  }
+}

@@ -67,6 +67,9 @@ const profilePath = "architecture/foundation/quality-source-coverage.yaml";
 const moduleRoot = "packages/platform/local-host-control";
 const admittedRoots = ["packages/contexts/agent-context", "packages/platform/local-host-control"];
 const manifestTestPackageRoot = "packages/contexts/agent-context/tests/qualification/sandbox-manifest";
+const manifestSummaryTestPackageRoots = ["contract", "concise", "lines"].map(
+  (name) => `packages/contexts/agent-context/tests/qualification/manifest-summary-authors/${name}`,
+);
 function canonicalRelativePath(root: string, value: unknown, label: string): string {
   assert.ok(
     typeof value === "string" &&
@@ -614,7 +617,9 @@ test("neutral quality topology remains bound to the adopted v1.1 authority", asy
   assert.equal(Object.hasOwn(projection, "standard"), false);
   const authorityScope = record(record(authority["adoption"])["scope"]);
   assert.deepEqual(projection["censusRoots"], authorityScope["production_roots"]);
-  assert.deepEqual(projection["packageRoots"], [".", ...admittedRoots, manifestTestPackageRoot].toSorted());
+  assert.deepEqual(projection["packageRoots"], [
+    ".", ...admittedRoots, manifestTestPackageRoot, ...manifestSummaryTestPackageRoots,
+  ].toSorted());
   assert.deepEqual(
     projection["sourceRoots"],
     admittedRoots.map((root) => `${root}/src`),
@@ -628,17 +633,19 @@ test("neutral quality topology remains bound to the adopted v1.1 authority", asy
     records(projection["derivedFrom"]).some(({ path }) => path === authorityPath),
     true,
   );
-  assert.equal(
-    records(projection["derivedFrom"]).some(({ path }) => path === `${manifestTestPackageRoot}/package.json`),
-    true,
-  );
-  await fixture(async (root) => {
-    const path = `${manifestTestPackageRoot}/package.json`;
-    const manifest = await readJson(root, path);
-    manifest["private"] = false;
-    await writeJson(root, path, manifest);
-    await assert.rejects(deriveQualityTopology(root), /requires a private TEST package/u);
-  });
+  for (const testRoot of [manifestTestPackageRoot, ...manifestSummaryTestPackageRoots]) {
+    assert.equal(
+      records(projection["derivedFrom"]).some(({ path }) => path === `${testRoot}/package.json`),
+      true,
+    );
+    await fixture(async (root) => {
+      const path = `${testRoot}/package.json`;
+      const manifest = await readJson(root, path);
+      manifest["private"] = false;
+      await writeJson(root, path, manifest);
+      await assert.rejects(deriveQualityTopology(root), /requires a private TEST package/u);
+    });
+  }
   for (const [key, value] of [
     ["version", "v1"],
     ["path", "docs/architecture/feature-module-standard/unknown.md"],
