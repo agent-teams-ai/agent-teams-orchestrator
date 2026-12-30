@@ -135,3 +135,9 @@ project-owned terminology rules; CSpell uses the reviewed project dictionary.
 External HTTP availability is checked separately because it is nondeterministic.
 
 - [Agent Context Package](../packages/contexts/agent-context/README.md)
+
+## Research direction for self-hosted deployment automation
+
+An open-source Ansible example could help users install the supported headless Orchestrator stack and give maintainers disposable environments for integration and recovery checks. Keep service configuration, health checks, migrations and version compatibility with Orchestrator. An external playbook can apply those supported procedures and run a smoke test. Operators supply their inventory and credentials.
+
+Use the [Platform research note](https://github.com/agent-teams-ai/agent-teams-platform/blob/main/docs/README.md#research-direction-for-reusable-ansible-deployment-templates) for the Qaspa reference, suggested template scope, and checks for repeat installs, updates and recovery. A playbook remains a candidate until a supported server profile and a real repeatable installation justify it.
